@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة تعلم الإنجليزية خطوة بخطوة</title>
+  <meta name="description" content="تعلم الإنجليزية بطريقة تفاعلية مع حسابات، إحصائيات، نطق صوتي، بطاقات مراجعة، واختبارات سريعة." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      background: var(--card); padding: 16px 20px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin: 18px 0;
+    }
+    .stat {
+      background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .stat .num { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    button {
+      cursor: pointer; border: none; border-radius: 10px; padding: 10px 14px;
+      font-weight: 600; background: var(--accent); color: #06202a;
+    }
+    button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    button.green { background: var(--accent-2); color: #052e16; }
+    .panel {
+      display: none; background: var(--card); padding: 20px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .panel.active { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; }
+    .auth-box {
+      display: grid; gap: 10px; max-width: 420px; margin: 12px 0;
+      background: var(--card-2); padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    input {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap button {
+      position: absolute; left: 6px; padding: 6px 10px; font-size: 0.85rem;
+    }
+    .flashcard {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 28px; text-align: center; margin: 14px 0;
+    }
+    .word-en { font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .msg { margin-top: 8px; font-size: 0.92rem; color: var(--accent-2); }
+    .err { color: #fca5a5; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>منصة تعلم الإنجليزية خطوة بخطوة</h1>
+        <div class="muted" id="userStatus">أنت تتصفح كزائر</div>
+      </div>
+      <div class="row">
+        <button class="secondary" onclick="showTab('account')">حسابي / دخول</button>
+        <button class="secondary" id="logoutBtn" onclick="logout()" style="display:none;">خروج</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="muted">عدد المشاهدات</div>
+        <div class="num" id="viewsCount">0</div>
+      </div>
+      <div class="stat">
+        <div class="muted">عدد الحسابات المسجلة</div>
+        <div class="num" id="usersCount">0</div>
+      </div>
+      <div class="stat">
+        <div class="muted">كلمات راجعتها</div>
+        <div class="num" id="reviewedCount">0</div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button onclick="showTab('vocab')">الجدول اليومي</button>
+      <button class="secondary" onclick="showTab('flashcards')">بطاقات المراجعة</button>
+      <button class="secondary" onclick="showTab('quiz')">اختبار سريع</button>
+      <button class="secondary" onclick="showTab('account')">الحسابات والإحصائيات</button>
+    </div>
+
+    <section id="vocab" class="panel active">
+      <h2>الجدول التراكمي للكلمات</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>الكلمة</th>
+            <th>المعنى</th>
+            <th>مثال</th>
+            <th>نطق</th>
+          </tr>
+        </thead>
+        <tbody id="vocabBody"></tbody>
+      </table>
+    </section>
+
+    <section id="flashcards" class="panel">
+      <h2>بطاقات المراجعة</h2>
+      <div class="flashcard">
+        <div class="word-en" id="fcWord"></div>
+        <div id="fcMeaning" style="margin-top:8px; font-size:1.2rem;"></div>
+        <div class="muted" id="fcExample" style="margin-top:6px;"></div>
+      </div>
+      <div class="row">
+        <button onclick="speakCurrent()">نطق عادي</button>
+        <button class="secondary" onclick="speakCurrent(0.65)">نطق بطيء</button>
+        <button class="green" onclick="nextCard()">البطاقة التالية</button>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <h2>اختبار سريع</h2>
+      <p id="quizQuestion"></p>
+      <div class="row" id="quizOptions"></div>
+      <div class="msg" id="quizResult"></div>
+    </section>
+
+    <section id="account" class="panel">
+      <h2>تسجيل الدخول أو إنشاء حساب</h2>
+      <div class="auth-box">
+        <input type="text" id="authName" placeholder="الاسم (مطلوب عند إنشاء حساب)" />
+        <input type="email" id="authEmail" placeholder="البريد الإلكتروني" />
+        <div class="pass-wrap">
+          <input type="password" id="authPass" placeholder="كلمة المرور (6 أحرف أو أكثر)" />
+          <button type="button" class="secondary" onclick="togglePass()">إظهار</button>
+        </div>
+        <div class="row">
+          <button onclick="registerUser()">إنشاء حساب جديد</button>
+          <button class="green" onclick="loginUser()">دخول إلى الحساب</button>
+        </div>
+        <div class="msg" id="authMsg"></div>
+      </div>
+      <h3>قائمة الحسابات المسجلة (على هذا الجهاز)</h3>
+      <ul id="usersList"></ul>
+    </section>
+  </div>
+
+  <script>
+    const VOCAB = [
+      { en: "Consistent", ar: "مواظب / ثابت", ex: "Be consistent with daily practice." },
+      { en: "Improve", ar: "يحسّن / يطوّر", ex: "Reading helps improve vocabulary." },
+      { en: "Confidence", ar: "ثقة بالنفس", ex: "Speaking builds confidence." },
+      { en: "Decision", ar: "قرار", ex: "That was a smart decision." }
+    ];
+
+    const KEYS = {
+      views: "eng_views_v1",
+      users: "eng_users_v1",
+      current: "eng_current_v1",
+      reviewed: "eng_reviewed_v1"
+    };
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(KEYS.users) || "[]");
+    }
+    function saveUsers(list) {
+      localStorage.setItem(KEYS.users, JSON.stringify(list));
+    }
+    function getCurrent() {
+      return JSON.parse(localStorage.getItem(KEYS.current) || "null");
+    }
+
+    function initStats() {
+      const views = Number(localStorage.getItem(KEYS.views) || "0") + 1;
+      localStorage.setItem(KEYS.views, String(views));
+      renderStats();
+    }
+
+    function renderStats() {
+      const users = getUsers();
+      const reviewed = JSON.parse(localStorage.getItem(KEYS.reviewed) || "[]");
+      document.getElementById("viewsCount").textContent = localStorage.getItem(KEYS.views) || "0";
+      document.getElementById("usersCount").textContent = users.length;
+      document.getElementById("reviewedCount").textContent = reviewed.length;
+
+      const cur = getCurrent();
+      document.getElementById("userStatus").textContent = cur
+        ? `مرحباً ${cur.name} (${cur.email})`
+        : "أنت تتصفح كزائر";
+      document.getElementById("logoutBtn").style.display = cur ? "inline-block" : "none";
+
+      const ul = document.getElementById("usersList");
+      ul.innerHTML = users.length
+        ? users.map(u => `<li>${u.name} — ${u.email}</li>`).join("")
+        : "<li class='muted'>لا يوجد حسابات مسجلة بعد.</li>";
+    }
+
+    function showTab(id) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function togglePass() {
+      const inp = document.getElementById("authPass");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function registerUser() {
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPass").value;
+      const msg = document.getElementById("authMsg");
+      msg.className = "msg err";
+
+      if (!name) return (msg.textContent = "اكتب اسمك أولاً.");
+      if (!email.includes("@")) return (msg.textContent = "اكتب بريداً إلكترونياً صحيحاً.");
+      if (pass.length < 6) return (msg.textContent = "كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+
+      const users = getUsers();
+      if (users.some(u => u.email === email)) {
+        return (msg.textContent = "هذا البريد مسجل مسبقاً، جرّب تسجيل الدخول.");
+      }
+      const user = { name, email, pass };
+      users.push(user);
+      saveUsers(users);
+      localStorage.setItem(KEYS.current, JSON.stringify(user));
+      msg.className = "msg";
+      msg.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح.";
+      renderStats();
+    }
+
+    function loginUser() {
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPass").value;
+      const msg = document.getElementById("authMsg");
+      msg.className = "msg err";
+
+      const user = getUsers().find(u => u.email === email && u.pass === pass);
+      if (!user) return (msg.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+
+      localStorage.setItem(KEYS.current, JSON.stringify(user));
+      msg.className = "msg";
+      msg.textContent = "تم تسجيل الدخول بنجاح.";
+      renderStats();
+    }
+
+    function logout() {
+      localStorage.removeItem(KEYS.current);
+      renderStats();
+    }
+
+    function speakText(text, rate = 1) {
+      if (!("speechSynthesis" in window)) {
+        alert("المتصفح لا يدعم النطق الصوتي المباشر.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function markReviewed(word) {
+      const set = new Set(JSON.parse(localStorage.getItem(KEYS.reviewed) || "[]"));
+      set.add(word);
+      localStorage.setItem(KEYS.reviewed, JSON.stringify([...set]));
+      renderStats();
+    }
+
+    let fcIdx = 0;
+    function renderVocab() {
+      const tbody = document.getElementById("vocabBody");
+      tbody.innerHTML = VOCAB.map(item => `
+        <tr>
+          <td><strong>${item.en}</strong></td>
+          <td>${item.ar}</td>
+          <td class="muted">${item.ex}</td>
+          <td><button onclick="speakText('${item.en}'); markReviewed('${item.en}');">نطق</button></td>
+        </tr>
+      `).join("");
+      renderCard();
+    }
+
+    function renderCard() {
+      const item = VOCAB[fcIdx];
+      document.getElementById("fcWord").textContent = item.en;
+      document.getElementById("fcMeaning").textContent = item.ar;
+      document.getElementById("fcExample").textContent = item.ex;
+      markReviewed(item.en);
+    }
+    function speakCurrent(rate = 1) {
+      speakText(VOCAB[fcIdx].en, rate);
+    }
+    function nextCard() {
+      fcIdx = (fcIdx + 1) % VOCAB.length;
+      renderCard();
+    }
+
+    function renderQuiz() {
+      const target = VOCAB[Math.floor(Math.random() * VOCAB.length)];
+      document.getElementById("quizQuestion").textContent = `ما معنى كلمة: ${target.en} ؟`;
+      const opts = document.getElementById("quizOptions");
+      opts.innerHTML = "";
+      VOCAB.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "secondary";
+        btn.textContent = item.ar;
+        btn.onclick = () => {
+          const res = document.getElementById("quizResult");
+          res.textContent = item.en === target.en ? "إجابة صحيحة!" : `غير صحيحة — المعنى هو: ${target.ar}`;
+        };
+        opts.appendChild(btn);
+      });
+    }
+
+    initStats();
+    renderVocab();
+    renderQuiz();
+  </script>
+</body>
+</html>
