@@ -9,14 +9,13 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link id="dynamicManifest" rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b162d'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%2338bdf8'%3EAKM%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #070d1a;
-      --card: rgba(20, 33, 59, 0.92);
-      --card-2: rgba(11, 20, 38, 0.96);
+      --card: rgba(20, 33, 59, 0.94);
+      --card-2: rgba(11, 20, 38, 0.97);
       --text: #f8fafc;
       --muted: #9fb0c8;
       --accent: #38bdf8;
@@ -24,7 +23,7 @@
       --accent-3: #a855f7;
       --warn: #f59e0b;
       --danger: #ef4444;
-      --border: rgba(148, 163, 184, 0.18);
+      --border: rgba(148, 163, 184, 0.2);
     }
     * { box-sizing: border-box; }
     body {
@@ -34,8 +33,8 @@
       min-height: 100vh;
       padding: 18px;
       background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.16), transparent 38%),
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.18), transparent 38%),
         linear-gradient(180deg, #060b16, var(--bg));
     }
     .app { max-width: 1040px; margin: 0 auto; }
@@ -54,10 +53,11 @@
     .chip span { color: var(--accent); }
     .auth-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     input, select, button {
-      border-radius: 12px; border: 1px solid var(--border); padding: 9px 13px;
-      font-size: 0.92rem; font-family: inherit; transition: transform 0.12s, opacity 0.2s, background 0.2s;
+      border-radius: 12px; border: 1px solid var(--border); padding: 10px 13px;
+      font-size: 0.93rem; font-family: inherit; transition: transform 0.12s, opacity 0.2s, background 0.2s;
     }
-    input, select { background: var(--card-2); color: var(--text); }
+    input, select { background: var(--card-2); color: var(--text); outline: none; }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.22); }
     button { cursor: pointer; background: linear-gradient(135deg, var(--accent), #0284c7); color: #04111d; font-weight: 800; border: none; }
     button:hover:not(:disabled) { transform: translateY(-1px); }
     button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
@@ -83,6 +83,27 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 20px;
       padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
     }
+    .gate-card {
+      max-width: 500px; margin: 36px auto; padding: 26px;
+      border-radius: 24px; border: 1px solid rgba(56,189,248,0.32);
+      background: linear-gradient(160deg, rgba(20,33,59,0.98), rgba(10,18,34,0.98));
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--card-2); padding: 6px; border-radius: 14px; margin-top: 16px; border: 1px solid var(--border);
+    }
+    .auth-tab { background: transparent; color: var(--muted); font-weight: 700; }
+    .auth-tab.active { background: linear-gradient(135deg, var(--accent), #0284c7); color: #04111d; }
+    .gate-row { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { width: 100%; padding-inline-end: 48px; }
+    .pass-toggle {
+      position: absolute; inset-inline-end: 8px; background: transparent; color: var(--muted);
+      padding: 6px 8px; font-size: 0.95rem;
+    }
+    .remember-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.88rem; color: var(--muted); }
+    .remember-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
     .progress-wrap { background: var(--card-2); border-radius: 999px; height: 12px; overflow: hidden; margin-top: 10px; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0%; transition: width 0.35s ease; }
@@ -155,8 +176,6 @@
       border: 1px solid var(--accent); padding: 11px 15px; border-radius: 14px; display: none; z-index: 60; font-weight: 700;
     }
     .footer-admin { text-align: center; margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .gate-card { max-width: 480px; margin: 48px auto; }
-    .gate-row { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     @media print {
       body { background: #fff; color: #0f172a; padding: 0; }
       .hero, .wotd-box, .levels-bar, .panel:not(#gradPanel), .footer-admin, .toast, #chatSection, .no-print, #gateOverlay { display: none !important; }
@@ -168,17 +187,38 @@
 </head>
 <body>
   <div class="app">
-    <section class="panel gate-card" id="gateOverlay" style="display:none;">
-      <h2 style="margin:0;">👤 إنشاء حساب أو تسجيل الدخول</h2>
-      <p style="color:var(--muted); margin:8px 0 0; line-height:1.6;">
-        لازم تنشئ حساب حتى ينحفظ تقدمك، نقاطك، ومستوياتك على هذا الجهاز.
-      </p>
-      <div class="gate-row">
-        <input id="accName" type="text" placeholder="اسم المستخدم (مثال: khaled)" />
-        <input id="accPass" type="password" placeholder="رمز سري لحسابك (4 خانات+)" onkeydown="if(event.key==='Enter') createOrLoginAccount()" />
-        <button class="ok" onclick="createOrLoginAccount()">إنشاء حساب / دخول</button>
+    <section class="gate-card" id="gateOverlay" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 style="margin:0; font-size:1.45rem;">🔐 بوابة AKM Learning</h2>
+          <p style="color:var(--muted); margin:6px 0 0; font-size:0.9rem;">
+            سجّل دخولك أو أنشئ حساباً لحفظ نقاطك، مستوياتك، وشهادتك.
+          </p>
+        </div>
+        <button id="gateInstallBtn" class="ok" style="padding:8px 12px; font-size:0.84rem;" onclick="installApp()">📲 تثبيت</button>
       </div>
-      <div id="accError" style="color:var(--danger); margin-top:10px; font-weight:700;"></div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="setAuthTab('login')">تسجيل الدخول</button>
+        <button id="tabRegister" class="auth-tab" onclick="setAuthTab('register')">حساب جديد</button>
+      </div>
+
+      <div class="gate-row">
+        <input id="accName" type="text" placeholder="اسم المستخدم (مثال: khaled)" autocomplete="username" />
+        <div class="pass-wrap">
+          <input id="accPass" type="password" placeholder="الرمز السري (4 خانات على الأقل)" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAuthForm()" />
+          <button type="button" class="pass-toggle" onclick="togglePassVisibility()" aria-label="Toggle password">👁️</button>
+        </div>
+        <div id="confirmPassWrap" class="pass-wrap" style="display:none;">
+          <input id="accPassConfirm" type="password" placeholder="تأكيد الرمز السري" autocomplete="new-password" onkeydown="if(event.key==='Enter') submitAuthForm()" />
+        </div>
+        <div class="remember-row">
+          <label><input id="rememberAcc" type="checkbox" checked /> حفظ الحساب على هذا الجهاز</label>
+          <span id="authHint" style="color:var(--accent); font-weight:700;">عزل كامل لكل حساب</span>
+        </div>
+        <button id="authSubmitBtn" class="ok" onclick="submitAuthForm()">دخول إلى حسابي</button>
+      </div>
+      <div id="accError" style="color:var(--danger); margin-top:12px; font-weight:700; min-height:20px;"></div>
     </section>
 
     <div id="mainAppContent">
@@ -922,7 +962,7 @@
         ["✅","صحة","Logic","Valid","صحيح / سليم","Valid argument.","حجة سليمة."],
         ["🏁","ختام","Summary","Takeaway","الخلاصة الأهم","Main takeaway.","الخلاصة الأهم."]
       ]
-    };
+    ];
 
     const LEVELS = BASE_LEVELS.map(lvl => {
       const extra = (EXTRA_PACKS[lvl.level] || []).map((row, idx) => {
@@ -968,6 +1008,7 @@
     };
 
     const KEY = "akm_learning_v11";
+    const REMEMBER_KEY = "akm_remembered_user_v1";
     const state = loadState();
     let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
     let filterMode = "all";
@@ -985,25 +1026,51 @@
     let isSendingChat = false;
     let adminUnlocked = false;
     let deferredInstallPrompt = null;
+    let authTabMode = "login";
+
+    function setupInlineManifestFallback() {
+      const link = document.getElementById("dynamicManifest");
+      if (!link) return;
+      const svgIcon = encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230b162d'/><text x='96' y='118' font-size='68' font-weight='bold' text-anchor='middle' fill='%2338bdf8'>AKM</text></svg>");
+      const manifestData = {
+        name: "AKM Learning",
+        short_name: "AKM",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#070d1a",
+        theme_color: "#070d1a",
+        icons: [
+          { src: `data:image/svg+xml,${svgIcon}`, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+          { src: `data:image/svg+xml,${svgIcon}`, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
+        ]
+      };
+      try {
+        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+        link.href = URL.createObjectURL(blob);
+      } catch {}
+    }
 
     function isStandaloneApp() {
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
 
     function renderInstallBtn() {
-      const btn = document.getElementById("installAppBtn");
-      if (!btn) return;
       const tr = t();
-      if (isStandaloneApp()) {
-        btn.textContent = tr.installInstalled;
-        btn.disabled = true;
-      } else if (deferredInstallPrompt) {
-        btn.textContent = tr.installApp;
-        btn.disabled = false;
-      } else {
-        btn.textContent = tr.installManual;
-        btn.disabled = false;
-      }
+      const btns = [document.getElementById("installAppBtn"), document.getElementById("gateInstallBtn")];
+      btns.forEach(btn => {
+        if (!btn) return;
+        if (isStandaloneApp()) {
+          btn.textContent = tr.installInstalled;
+          btn.disabled = true;
+        } else if (deferredInstallPrompt) {
+          btn.textContent = tr.installApp;
+          btn.disabled = false;
+        } else {
+          btn.textContent = tr.installManual;
+          btn.disabled = false;
+        }
+      });
     }
 
     async function installApp() {
@@ -1039,6 +1106,7 @@
       showToast(t().toastInstalled);
     });
 
+    setupInlineManifestFallback();
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -1080,31 +1148,68 @@
       saveAccounts(accounts);
     }
 
+    function setAuthTab(mode) {
+      authTabMode = mode === "register" ? "register" : "login";
+      document.getElementById("tabLogin").classList.toggle("active", authTabMode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", authTabMode === "register");
+      document.getElementById("confirmPassWrap").style.display = authTabMode === "register" ? "flex" : "none";
+      document.getElementById("authSubmitBtn").textContent = authTabMode === "register" ? "إنشاء حساب جديد" : "دخول إلى حسابي";
+      document.getElementById("accError").textContent = "";
+    }
+
+    function togglePassVisibility() {
+      const inp = document.getElementById("accPass");
+      const conf = document.getElementById("accPassConfirm");
+      const nextType = inp.type === "password" ? "text" : "password";
+      inp.type = nextType;
+      if (conf) conf.type = nextType;
+    }
+
     function syncAccountGate() {
       const loggedIn = !!state.currentUser;
       document.getElementById("gateOverlay").style.display = loggedIn ? "none" : "block";
       document.getElementById("mainAppContent").style.display = loggedIn ? "block" : "none";
+      if (!loggedIn) {
+        try {
+          const savedUser = localStorage.getItem(REMEMBER_KEY) || "";
+          if (savedUser) document.getElementById("accName").value = savedUser;
+        } catch {}
+        renderInstallBtn();
+      }
     }
 
-    function createOrLoginAccount() {
+    function submitAuthForm() {
       const name = (document.getElementById("accName").value || "").trim();
       const pass = (document.getElementById("accPass").value || "").trim();
+      const confirmPass = (document.getElementById("accPassConfirm").value || "").trim();
+      const remember = document.getElementById("rememberAcc").checked;
       const err = document.getElementById("accError");
-      if (name.length < 2 || pass.length < 4) {
-        err.textContent = "اكتب اسم مستخدم (حرفين+) ورمز سري (4 خانات+).";
+
+      if (name.length < 2) {
+        err.textContent = "اكتب اسم مستخدم من حرفين على الأقل.";
         sfx("bad");
         return;
       }
+      if (pass.length < 4) {
+        err.textContent = "الرمز السري لازم يكون 4 خانات على الأقل.";
+        sfx("bad");
+        return;
+      }
+
       const accounts = getAccounts();
       const key = name.toLowerCase();
-      if (accounts[key]) {
-        if (accounts[key].pass !== pass) {
-          err.textContent = "الرمز السري غير صحيح لهذا الحساب.";
+
+      if (authTabMode === "register") {
+        if (accounts[key]) {
+          err.textContent = "هذا الاسم مسجل مسبقاً، بدّل إلى «تسجيل الدخول».";
           sfx("bad");
           return;
         }
-        Object.assign(state, accounts[key].data, { currentUser: accounts[key].name });
-      } else {
+        if (pass !== confirmPass) {
+          err.textContent = "تأكيد الرمز السري غير متطابق.";
+          sfx("bad");
+          return;
+        }
         const fresh = {
           saved: [], mastered: [], wotdCompleted: [],
           chatHistory: [], userChatCount: 0,
@@ -1116,15 +1221,33 @@
         accounts[key] = { name, pass, data: fresh };
         saveAccounts(accounts);
         Object.assign(state, fresh, { currentUser: name });
+      } else {
+        if (!accounts[key]) {
+          err.textContent = "الحساب غير موجود، بدّل إلى «حساب جديد».";
+          sfx("bad");
+          return;
+        }
+        if (accounts[key].pass !== pass) {
+          err.textContent = "الرمز السري غير صحيح لهذا الحساب.";
+          sfx("bad");
+          return;
+        }
+        Object.assign(state, accounts[key].data, { currentUser: accounts[key].name });
       }
-      if (!state.users.includes(name)) state.users.push(name);
+
+      try {
+        if (remember) localStorage.setItem(REMEMBER_KEY, state.currentUser);
+        else localStorage.removeItem(REMEMBER_KEY);
+      } catch {}
+
+      if (!state.users.includes(state.currentUser)) state.users.push(state.currentUser);
       currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
       err.textContent = "";
       saveState();
       syncAccountGate();
       renderAll();
       sfx("achievement");
-      showToast(t().toastWelcome(name));
+      showToast(t().toastWelcome(state.currentUser));
     }
 
     function logoutUser() {
@@ -1134,6 +1257,7 @@
       saveState();
       syncAccountGate();
       document.getElementById("accPass").value = "";
+      document.getElementById("accPassConfirm").value = "";
     }
 
     function applyLangAttr() {
