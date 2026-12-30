@@ -135,7 +135,7 @@
     </p>
     <div class="actions" style="justify-content:center;">
       <button class="secondary" id="maintMusicBtn" onclick="toggleMaintMusicQuick()">🎵 كتم موسيقى الانتظار</button>
-      <button class="warn" onclick="toggleMaintAdminGate()">🛡️ دخول الإدارة (PIN)</button>
+      <button class="warn ui-hidden" id="maintAdminBtn" onclick="toggleMaintAdminGate()">🛡️ دخول الإدارة (PIN)</button>
     </div>
     <div class="maintenance-admin-box" id="maintAdminBox">
       <div class="actions">
@@ -195,7 +195,7 @@
           <button class="secondary" id="langToggleBtn" onclick="toggleLang()">🌐 English</button>
           <button class="secondary" id="enOnlyBtn" onclick="toggleEnOnly()">🇬🇧 EN-Only</button>
           <button class="secondary" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت</button>
-          <button class="purple" onclick="jumpToSection('suggestionsPanel')">💬 الاقتراحات</button>
+          <button class="purple ui-hidden" id="suggestionsNavBtn" onclick="jumpToSection('suggestionsPanel')">💬 الاقتراحات</button>
         </div>
       </div>
       <div class="auth-box" id="authArea"></div>
@@ -296,11 +296,11 @@
       </div>
     </section>
 
-    <section class="panel" id="suggestionsPanel">
+    <section class="panel ui-hidden" id="suggestionsPanel">
       <div class="toolbar">
         <div>
-          <h2 style="margin:0;">💬 اقتراحات وملاحظات المتدربين</h2>
-          <div style="color:var(--muted);font-size:.9rem;">شاركنا اقتراحك لتحسين الدورة أو الصوت أو الشهادة.</div>
+          <h2 style="margin:0;">💬 اقتراحات وملاحظات المتدربين (للإدارة فقط)</h2>
+          <div style="color:var(--muted);font-size:.9rem;">هذا القسم مخفي عن المتدربين ويظهر لك ولمن تمنحه صلاحية الإدارة فقط.</div>
         </div>
         <select id="suggestionType">
           <option value="محتوى وكلمات">محتوى وكلمات</option>
@@ -318,8 +318,8 @@
       <div class="feedback-list" id="publicSuggestionsList"></div>
     </section>
 
-    <div style="text-align:center;">
-      <button class="secondary" id="adminToggleBtn" onclick="toggleAdmin()">🛡️ لوحة الإدارة</button>
+    <div style="text-align:center;" id="adminTriggerWrap">
+      <button class="secondary ui-hidden" id="adminToggleBtn" onclick="toggleAdmin()">🛡️ لوحة الإدارة</button>
       <section class="panel admin-box" id="adminPanel">
         <div class="actions" id="adminGate">
           <input id="adminPinInput" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter')unlockAdmin()" />
@@ -341,7 +341,7 @@
           </div>
 
           <div class="admin-controls">
-            <strong>🚧 إغلاق الدورة / شاشة حل المشكلة + إعلان عام:</strong>
+            <strong>📡 بث ومزامنة للطلاب (مربوط بـ remote-config.json على GitHub):</strong>
             <div class="actions">
               <button class="danger" id="adminMaintToggleBtn" onclick="adminToggleMaintenance()">🚧 إغلاق الدورة (جاري حل المشكلة)</button>
               <input id="adminMaintMsg" type="text" placeholder="رسالة شاشة حل المشكلة..." style="flex:1;" />
@@ -352,6 +352,20 @@
               <button class="warn" onclick="adminSaveAnnouncement()">نشر الإشعار</button>
               <button class="secondary" onclick="adminClearAnnouncement()">إخفاء</button>
             </div>
+            <div class="actions">
+              <button class="purple" onclick="copyBroadcastConfigJson()">📋 نسخ JSON للبث (remote-config.json)</button>
+              <button class="secondary" onclick="syncRemoteConfig(true)">🔄 فحص التحديثات الآن</button>
+            </div>
+          </div>
+
+          <div class="admin-controls">
+            <strong>🔐 صلاحيات الوصول للوحة الإدارة والاقتراحات:</strong>
+            <div class="actions">
+              <input id="adminGrantUserInput" type="text" placeholder="اسم مستخدم لمنحه صلاحية الإدارة..." style="flex:1;" />
+              <button class="ok" onclick="adminGrantAdminRole()">منح صلاحية</button>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminAllowShortcut" /> السماح بـ Ctrl+Shift+A / #admin</label>
+            </div>
+            <div id="adminRolesList" class="actions"></div>
           </div>
 
           <div class="admin-controls">
@@ -393,7 +407,7 @@
                 <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminMaintMusic" /> موسيقى الانتظار</label>
                 <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradSplashAuto" /> شاشة تهنئة تلقائية</label>
                 <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowInstallBtn" /> زر التثبيت</label>
-                <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> قسم الاقتراحات</label>
+                <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> إظهار الاقتراحات للمدراء</label>
                 <select id="adminMusicVolume">
                   <option value="0.35">صوت موسيقى: هادئ</option>
                   <option value="0.65">صوت موسيقى: متوسط</option>
@@ -505,7 +519,11 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const ADMIN_PIN = "khaled911@", ACCOUNTS_KEY = "akm_accounts_v1", KEY = "akm_learning_v23", TOTAL_LEVELS = 8;
+const ADMIN_PIN = "khaled911@";
+const ACCOUNTS_KEY = "akm_accounts_v1";
+const KEY = "akm_learning_v24";
+const TOTAL_LEVELS = 8;
+const CONFIG_URL = "https://raw.githubusercontent.com/shamikhaled911-sys/english-site/main/remote-config.json";
 
 const BASE_LEVELS = [
   { level: 1, name: "التحية والشارع اليومي", passScore: 4, words: [
@@ -642,6 +660,62 @@ function jumpToSection(id){
   el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function canUserAccessAdmin(){
+  const u = (state.currentUser || "").trim().toLowerCase();
+  if(!u) return false;
+  const roles = (state.adminUsers || []).map(x => String(x).toLowerCase());
+  return roles.includes(u);
+}
+
+function syncAdminVisibility(){
+  const allowed = canUserAccessAdmin();
+  const hashAdmin = !!state.allowAdminShortcut && window.location.hash === "#admin";
+  document.getElementById("adminToggleBtn").classList.toggle("ui-hidden", !(allowed || hashAdmin));
+  document.getElementById("maintAdminBtn").classList.toggle("ui-hidden", !(allowed || hashAdmin));
+  const showSugg = allowed && !!state.showSuggestions;
+  document.getElementById("suggestionsPanel")?.classList.toggle("ui-hidden", !showSugg);
+  document.getElementById("suggestionsNavBtn")?.classList.toggle("ui-hidden", !showSugg);
+  if(!allowed && !hashAdmin){
+    document.getElementById("adminPanel").classList.remove("show");
+    document.getElementById("maintAdminBox").classList.remove("show");
+  }
+}
+
+window.addEventListener("hashchange", syncAdminVisibility);
+document.addEventListener("keydown", e => {
+  if(e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a"){
+    if(!state.allowAdminShortcut && !canUserAccessAdmin()) return;
+    document.getElementById("adminPanel").classList.add("show");
+    jumpToSection("adminPanel");
+  }
+});
+
+async function syncRemoteConfig(showMsg=false){
+  try{
+    const res = await fetch(CONFIG_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if(!res.ok) return;
+    const cfg = await res.json();
+    if(typeof cfg.maintenanceMode === "boolean") state.maintenanceMode = cfg.maintenanceMode;
+    if(typeof cfg.maintenanceMsg === "string") state.maintenanceMsg = cfg.maintenanceMsg;
+    if(typeof cfg.announcementText === "string") state.announcementText = cfg.announcementText;
+    if(cfg.customWotd && cfg.customWotd.en && cfg.customWotd.ar) state.customWotd = cfg.customWotd;
+    syncMaintenanceUI();
+    renderWotd();
+    if(showMsg) showToast("تمت مزامنة إعدادات البث ✅");
+  }catch{}
+}
+
+function copyBroadcastConfigJson(){
+  const payload = {
+    maintenanceMode: !!state.maintenanceMode,
+    maintenanceMsg: state.maintenanceMsg || "",
+    announcementText: state.announcementText || "",
+    customWotd: state.customWotd || null
+  };
+  const txt = JSON.stringify(payload, null, 2);
+  navigator.clipboard?.writeText(txt).then(()=>showToast("تم نسخ remote-config.json 📋")).catch(()=>prompt("انسخ JSON:", txt));
+}
+
 async function ensureAudioCtx(){
   state.soundOn = true;
   const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -652,7 +726,6 @@ async function ensureAudioCtx(){
   }
   return audioCtx;
 }
-
 async function testLaptopAudioNow(){
   const ctx = await ensureAudioCtx();
   if(!ctx) return showToast("المتصفح لا يدعم Web Audio");
@@ -667,7 +740,6 @@ async function testLaptopAudioNow(){
   });
   showToast("تم إرسال نغمة اختبار للابتوب 🔊");
 }
-
 async function playSfx(type){
   if(!state.soundOn) return;
   try{
@@ -689,7 +761,6 @@ async function playSfx(type){
     else if(type === "err"){ tone(240,0,0.14,0.13,"sawtooth"); tone(190,0.11,0.18,0.12,"sawtooth"); }
   }catch{}
 }
-
 function stopAmbientMusic(){
   clearInterval(musicLoopTimer); musicLoopTimer = null;
   if(customAudioEl){ try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch{} customAudioEl = null; }
@@ -699,7 +770,6 @@ function stopAmbientMusic(){
   musicNodes.forEach(n => { try{ n.stop(); n.disconnect(); }catch{} });
   musicNodes = [];
 }
-
 async function startAmbientMusic(kind="welcome"){
   stopAmbientMusic();
   if(!state.soundOn) return;
@@ -721,7 +791,6 @@ async function startAmbientMusic(kind="welcome"){
       return;
     }catch{ showToast("تعذر تشغيل الملف/الرابط — تم التبديل للحن المدمج"); }
   }
-
   const ctx = await ensureAudioCtx();
   if(!ctx) return;
 
@@ -755,24 +824,13 @@ async function startAmbientMusic(kind="welcome"){
   playNote();
   musicLoopTimer = setInterval(playNote, preset.tempo);
 }
-
 function pickLocalMusic(ev, kind){
   const f = ev.target.files && ev.target.files[0];
   if(!f) return;
   const url = URL.createObjectURL(f);
-  if(kind === "graduation"){
-    state.gradMusicUrl = url; state.gradTrack = "custom";
-    document.getElementById("adminGradUrl").value = url; document.getElementById("adminGradTrack").value = "custom";
-    showGraduationSplash(state.currentUser || "خالد");
-  } else if(kind === "maintenance"){
-    state.maintMusicUrl = url; state.maintTrack = "custom";
-    document.getElementById("adminMaintUrl").value = url; document.getElementById("adminMaintTrack").value = "custom";
-    if(state.maintenanceMode) startAmbientMusic("maintenance");
-  } else {
-    state.welcomeMusicUrl = url; state.welcomeTrack = "custom";
-    document.getElementById("adminWelcomeUrl").value = url; document.getElementById("adminWelcomeTrack").value = "custom";
-    showWelcomeSplash(state.currentUser || "خالد");
-  }
+  if(kind === "graduation"){ state.gradMusicUrl = url; state.gradTrack = "custom"; document.getElementById("adminGradUrl").value = url; document.getElementById("adminGradTrack").value = "custom"; showGraduationSplash(state.currentUser || "خالد"); }
+  else if(kind === "maintenance"){ state.maintMusicUrl = url; state.maintTrack = "custom"; document.getElementById("adminMaintUrl").value = url; document.getElementById("adminMaintTrack").value = "custom"; if(state.maintenanceMode) startAmbientMusic("maintenance"); }
+  else { state.welcomeMusicUrl = url; state.welcomeTrack = "custom"; document.getElementById("adminWelcomeUrl").value = url; document.getElementById("adminWelcomeTrack").value = "custom"; showWelcomeSplash(state.currentUser || "خالد"); }
   saveState();
 }
 
@@ -806,6 +864,7 @@ function loadState(){
     showInstallBtn:true,showSuggestions:true,musicVolume:0.65,gradCelebrated:false,
     welcomeTrack:"ambient",gradTrack:"celebration",maintTrack:"wait",welcomeMusicUrl:"",gradMusicUrl:"",maintMusicUrl:"",
     maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى. سنعود قريباً.",announcementText:"",
+    adminUsers:["khaled"],allowAdminShortcut:false,
     customWotd:null,suggestions:[],auditLog:[]
   };
   try{
@@ -824,6 +883,8 @@ function loadState(){
     merged.maintenanceMode = !!raw.maintenanceMode;
     merged.maintenanceMsg = raw.maintenanceMsg || fb.maintenanceMsg;
     merged.announcementText = raw.announcementText || "";
+    merged.adminUsers = Array.isArray(raw.adminUsers) && raw.adminUsers.length ? raw.adminUsers : ["khaled"];
+    merged.allowAdminShortcut = !!raw.allowAdminShortcut;
     merged.suggestions = Array.isArray(raw.suggestions) ? raw.suggestions : [];
     merged.auditLog = Array.isArray(raw.auditLog) ? raw.auditLog : [];
     merged.visits = (Number(merged.visits)||0) + 1;
@@ -851,28 +912,18 @@ function syncMaintenanceUI(){
   const screen = document.getElementById("maintenanceScreen");
   document.getElementById("maintenanceMsgText").textContent = state.maintenanceMsg || "الدورة مغلقة مؤقتاً للصيانة.";
   screen.classList.toggle("show", !!state.maintenanceMode);
-  if(state.maintenanceMode){
-    startAmbientMusic("maintenance");
-    document.getElementById("maintMusicBtn").textContent = "🎵 كتم موسيقى الانتظار";
-  } else if(splashMode === "maintenance"){
-    stopAmbientMusic();
-  }
+  if(state.maintenanceMode){ startAmbientMusic("maintenance"); document.getElementById("maintMusicBtn").textContent = "🎵 كتم موسيقى الانتظار"; }
+  else if(splashMode === "maintenance"){ stopAmbientMusic(); }
   const ann = document.getElementById("announceBar");
   ann.textContent = state.announcementText ? `📢 ${state.announcementText}` : "";
   ann.classList.toggle("show", !!state.announcementText);
 }
-function toggleMaintMusicQuick(){
-  if(musicLoopTimer || customAudioEl){ stopAmbientMusic(); document.getElementById("maintMusicBtn").textContent="🎵 تشغيل موسيقى الانتظار"; }
-  else { startAmbientMusic("maintenance"); document.getElementById("maintMusicBtn").textContent="🎵 كتم موسيقى الانتظار"; }
-}
+function toggleMaintMusicQuick(){ if(musicLoopTimer || customAudioEl){ stopAmbientMusic(); document.getElementById("maintMusicBtn").textContent="🎵 تشغيل موسيقى الانتظار"; } else { startAmbientMusic("maintenance"); document.getElementById("maintMusicBtn").textContent="🎵 كتم موسيقى الانتظار"; } }
 function toggleMaintAdminGate(){ document.getElementById("maintAdminBox").classList.toggle("show"); }
 function unlockFromMaintenance(){
   if(document.getElementById("maintPinInput").value.trim() !== ADMIN_PIN){ playSfx("err"); return showToast("الرمز غير صحيح"); }
-  state.maintenanceMode = false;
-  document.getElementById("maintPinInput").value = "";
-  document.getElementById("maintAdminBox").classList.remove("show");
-  addAuditLog("إلغاء إغلاق الدورة من شاشة الصيانة");
-  saveState(); syncMaintenanceUI(); refreshAdminPanel(); playSfx("login"); showToast("تم فتح الدورة ✅");
+  state.maintenanceMode = false; document.getElementById("maintPinInput").value = ""; document.getElementById("maintAdminBox").classList.remove("show");
+  addAuditLog("إلغاء إغلاق الدورة من شاشة الصيانة"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); playSfx("login"); showToast("تم فتح الدورة ✅");
 }
 
 function showWelcomeSplash(username){
@@ -930,12 +981,12 @@ function submitAuthForm(){
   currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
   saveState();syncGate();renderAll();showWelcomeSplash(state.currentUser);
 }
-function logoutUser(){stopAmbientMusic();state.currentUser=null;saveState();syncGate();}
+function logoutUser(){stopAmbientMusic();state.currentUser=null;saveState();syncGate();syncAdminVisibility();}
 function syncGate(){ const ok=!!state.currentUser; document.getElementById("gateOverlay").style.display=ok?"none":"block"; document.getElementById("mainAppContent").style.display=ok?"block":"none"; }
 
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;renderInstallButtons();});
 window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;renderInstallButtons();playSfx("win");showToast("تم التثبيت كتطبيق مستقل 🎉");});
-function renderInstallButtons(){ const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone; document.querySelectorAll(".install-btn").forEach(b=>{ b.classList.toggle("ui-hidden", !state.showInstallBtn); b.disabled=!!standalone; b.textContent=standalone?"✅ تطبيق":"📲 تثبيت"; }); document.getElementById("suggestionsPanel")?.classList.toggle("ui-hidden", !state.showSuggestions); }
+function renderInstallButtons(){ const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone; document.querySelectorAll(".install-btn").forEach(b=>{ b.classList.toggle("ui-hidden", !state.showInstallBtn); b.disabled=!!standalone; b.textContent=standalone?"✅ تطبيق":"📲 تثبيت"; }); syncAdminVisibility(); }
 async function installApp(){ if(deferredInstallPrompt){ deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt=null; renderInstallButtons(); return; } showToast("افتح ⋮ في Chrome واختر «تثبيت التطبيق» (Install app)"); }
 if("serviceWorker"in navigator){ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{})); }
 
@@ -944,7 +995,7 @@ function toggleEnOnly(){state.enOnly=!state.enOnly;saveState();renderWords();ren
 function toggleSound(){state.soundOn=!state.soundOn;if(!state.soundOn)stopAmbientMusic();saveState();renderAuth();if(state.soundOn)playSfx("xp");showToast(state.soundOn?"🔊 الصوت مفعّل":"🔇 الصوت مكتوم");}
 
 function getActiveWotd(){ return state.customWotd || DEFAULT_WOTD; }
-function renderAuth(){ document.getElementById("userGreeting").textContent=state.currentUser?`أهلاً ${state.currentUser}`:"AKM Learning"; document.getElementById("authArea").innerHTML=state.currentUser?`<span>${state.currentUser}</span><button class="secondary" onclick="logoutUser()">خروج</button>`:""; document.getElementById("xpVal").textContent=state.xp; document.getElementById("streakVal").textContent=state.streak; document.getElementById("bestMatchVal").textContent=state.bestMatch; document.getElementById("completionVal").textContent=`${state.passedLevels.length}/${TOTAL_LEVELS}`; document.getElementById("bonusVal").textContent=(state.bonusCycles||0)*8; document.getElementById("soundToggleBtn").textContent=state.soundOn?"🔊 الصوت: مفعّل":"🔇 مكتوم"; document.getElementById("langToggleBtn").textContent=state.lang==="ar"?"🌐 English":"🌐 العربية"; renderInstallButtons(); }
+function renderAuth(){ document.getElementById("userGreeting").textContent=state.currentUser?`أهلاً ${state.currentUser}`:"AKM Learning"; document.getElementById("authArea").innerHTML=state.currentUser?`<span>${state.currentUser}</span><button class="secondary" onclick="logoutUser()">خروج</button>`:""; document.getElementById("xpVal").textContent=state.xp; document.getElementById("streakVal").textContent=state.streak; document.getElementById("bestMatchVal").textContent=state.bestMatch; document.getElementById("completionVal").textContent=`${state.passedLevels.length}/${TOTAL_LEVELS}`; document.getElementById("bonusVal").textContent=(state.bonusCycles||0)*8; document.getElementById("soundToggleBtn").textContent=state.soundOn?"🔊 الصوت: مفعّل":"🔇 مكتوم"; document.getElementById("langToggleBtn").textContent=state.lang==="ar"?"🌐 English":"🌐 العربية"; renderInstallButtons(); syncAdminVisibility(); }
 function renderWotd(){ const w=getActiveWotd(); document.getElementById("wotdWord").textContent=state.enOnly?w.en:`${w.en} — ${w.ar}`; document.getElementById("wotdDetails").textContent=w.ex; document.getElementById("wotdDetailsAr").textContent=state.enOnly?"":`ترجمة المثال: ${w.exAr}`; const done=state.wotdCompleted.includes(w.id); const btn=document.getElementById("wotdDoneBtn");btn.disabled=done;btn.textContent=done?"✅ متقنة":"✅ أتقنتها (+20 XP)"; }
 function speakWotd(r){speak(getActiveWotd().en,r);}
 function completeWotd(){const w=getActiveWotd();if(state.wotdCompleted.includes(w.id))return;state.wotdCompleted.push(w.id);state.xp+=20;saveState();renderAuth();renderWotd();playSfx("xp");showToast("+20 XP 🎉");}
@@ -977,6 +1028,27 @@ function toggleAdmin(){ const p=document.getElementById("adminPanel"); p.classLi
 function unlockAdmin(){ if(document.getElementById("adminPinInput").value.trim()!==ADMIN_PIN){playSfx("err");return showToast("الرمز غير صحيح");} document.getElementById("adminContent").classList.add("unlocked");document.getElementById("adminGate").style.display="none"; refreshAdminPanel();playSfx("login"); }
 function lockAdminSession(){ document.getElementById("adminContent").classList.remove("unlocked"); document.getElementById("adminGate").style.display="flex"; document.getElementById("adminPinInput").value=""; showToast("تم قفل جلسة الإدارة"); }
 
+function renderAdminRolesChips(){
+  const el = document.getElementById("adminRolesList");
+  const roles = state.adminUsers || [];
+  el.innerHTML = roles.map(r => `<span class="chip">🛡️ ${r} <button class="danger" style="padding:2px 7px;font-size:.75rem;" onclick="adminRevokeAdminRole('${r}')">×</button></span>`).join("");
+}
+function adminGrantAdminRole(){
+  const name = (document.getElementById("adminGrantUserInput").value || "").trim().toLowerCase();
+  if(!name) return showToast("اكتب اسم المستخدم");
+  state.adminUsers = Array.from(new Set([...(state.adminUsers||[]), name]));
+  document.getElementById("adminGrantUserInput").value = "";
+  addAuditLog(`منح صلاحية الإدارة إلى ${name}`);
+  saveState(); syncAdminVisibility(); refreshAdminPanel(); showToast("تم منح الصلاحية ✅");
+}
+function adminRevokeAdminRole(name){
+  const k = String(name).toLowerCase();
+  if(k === "khaled") return showToast("لا يمكن سحب صلاحية الحساب الرئيسي");
+  state.adminUsers = (state.adminUsers||[]).filter(x => String(x).toLowerCase() !== k);
+  addAuditLog(`سحب صلاحية الإدارة من ${k}`);
+  saveState(); syncAdminVisibility(); refreshAdminPanel(); showToast("تم سحب الصلاحية");
+}
+
 function refreshAdminPanel(){
   const acc=getAccounts();
   document.getElementById("adminVisits").textContent=state.visits;
@@ -986,6 +1058,8 @@ function refreshAdminPanel(){
   document.getElementById("adminMaintToggleBtn").textContent=state.maintenanceMode?"✅ إلغاء الإغلاق (فتح الدورة)":"🚧 إغلاق الدورة (جاري حل المشكلة)";
   document.getElementById("adminMaintMsg").value=state.maintenanceMsg||"";
   document.getElementById("adminAnnouncementInput").value=state.announcementText||"";
+  document.getElementById("adminAllowShortcut").checked=!!state.allowAdminShortcut;
+  renderAdminRolesChips();
   document.getElementById("adminTargetLevel").value=String(currentLevel);
   document.getElementById("adminCustomXp").value=String(state.xp||0);
   document.getElementById("adminCustomName").value=state.customCertName||"";
@@ -1022,56 +1096,13 @@ function refreshAdminPanel(){
   aEl.innerHTML = !(state.auditLog||[]).length ? '<div style="color:var(--muted);font-size:.88rem;">لا توجد عمليات مسجلة بعد.</div>' : state.auditLog.slice(0,12).map(a=>`<div class="audit-item"><span>${a.action}</span><span style="color:var(--muted);font-size:.82rem;">${a.time}</span></div>`).join("");
 }
 
-function adminToggleMaintenance(){
-  state.maintenanceMode = !state.maintenanceMode;
-  addAuditLog(state.maintenanceMode ? "إغلاق الدورة (شاشة حل المشكلة)" : "فتح الدورة للجميع");
-  saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast(state.maintenanceMode ? "تم إغلاق الدورة 🚧" : "تم فتح الدورة ✅");
-}
-function adminSaveMaintenanceMsg(){
-  const msg = (document.getElementById("adminMaintMsg").value || "").trim();
-  if(msg) state.maintenanceMsg = msg;
-  addAuditLog("تحديث رسالة شاشة حل المشكلة");
-  saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم حفظ رسالة الصيانة");
-}
-function adminSaveAnnouncement(){
-  state.announcementText = (document.getElementById("adminAnnouncementInput").value || "").trim();
-  addAuditLog("نشر إشعار عام");
-  saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم نشر الإشعار");
-}
-function adminClearAnnouncement(){
-  state.announcementText = "";
-  addAuditLog("إخفاء الإشعار العام");
-  saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم إخفاء الإشعار");
-}
-function adminClearAuditLog(){
-  if(!confirm("تأكيد مسح سجل عمليات الإدارة بالكامل؟")) return;
-  state.auditLog = [];
-  saveState(); refreshAdminPanel(); showToast("تم مسح سجل العمليات 🗑️");
-}
-function adminResetUiDefaults(){
-  state.welcomeMusicEnabled=true; state.gradMusicEnabled=true; state.maintMusicEnabled=true;
-  state.gradSplashAuto=true; state.showInstallBtn=true; state.showSuggestions=true;
-  state.musicVolume=0.65; state.welcomeTrack="ambient"; state.gradTrack="celebration"; state.maintTrack="wait";
-  addAuditLog("استعادة افتراضي الواجهة والموسيقى");
-  saveState(); renderInstallButtons(); refreshAdminPanel(); showToast("تمت استعادة الإعدادات الافتراضية");
-}
-function adminSaveMediaAndButtons(){
-  state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked;
-  state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked;
-  state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked;
-  state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked;
-  state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked;
-  state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked;
-  state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65;
-  state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient";
-  state.gradTrack=document.getElementById("adminGradTrack").value||"celebration";
-  state.maintTrack=document.getElementById("adminMaintTrack").value||"wait";
-  state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim();
-  state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim();
-  state.maintMusicUrl=(document.getElementById("adminMaintUrl").value||"").trim();
-  addAuditLog("تحديث إعدادات الموسيقى والأزرار");
-  saveState(); renderInstallButtons(); refreshAdminPanel(); playSfx("xp"); showToast("تم حفظ إعدادات الموسيقى والأزرار");
-}
+function adminToggleMaintenance(){ state.maintenanceMode = !state.maintenanceMode; addAuditLog(state.maintenanceMode ? "إغلاق الدورة (شاشة حل المشكلة)" : "فتح الدورة للجميع"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast(state.maintenanceMode ? "تم إغلاق الدورة 🚧" : "تم فتح الدورة ✅"); }
+function adminSaveMaintenanceMsg(){ const msg = (document.getElementById("adminMaintMsg").value || "").trim(); if(msg) state.maintenanceMsg = msg; addAuditLog("تحديث رسالة شاشة حل المشكلة"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم حفظ رسالة الصيانة"); }
+function adminSaveAnnouncement(){ state.announcementText = (document.getElementById("adminAnnouncementInput").value || "").trim(); addAuditLog("نشر إشعار عام"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم نشر الإشعار"); }
+function adminClearAnnouncement(){ state.announcementText = ""; addAuditLog("إخفاء الإشعار العام"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم إخفاء الإشعار"); }
+function adminClearAuditLog(){ if(!confirm("تأكيد مسح سجل عمليات الإدارة بالكامل؟")) return; state.auditLog = []; saveState(); refreshAdminPanel(); showToast("تم مسح سجل العمليات 🗑️"); }
+function adminResetUiDefaults(){ state.welcomeMusicEnabled=true; state.gradMusicEnabled=true; state.maintMusicEnabled=true; state.gradSplashAuto=true; state.showInstallBtn=true; state.showSuggestions=true; state.musicVolume=0.65; state.welcomeTrack="ambient"; state.gradTrack="celebration"; state.maintTrack="wait"; addAuditLog("استعادة افتراضي الواجهة والموسيقى"); saveState(); renderInstallButtons(); refreshAdminPanel(); showToast("تمت استعادة الإعدادات الافتراضية"); }
+function adminSaveMediaAndButtons(){ state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked; state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked; state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked; state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked; state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked; state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked; state.allowAdminShortcut=!!document.getElementById("adminAllowShortcut").checked; state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65; state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient"; state.gradTrack=document.getElementById("adminGradTrack").value||"celebration"; state.maintTrack=document.getElementById("adminMaintTrack").value||"wait"; state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim(); state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim(); state.maintMusicUrl=(document.getElementById("adminMaintUrl").value||"").trim(); addAuditLog("تحديث إعدادات الموسيقى والأزرار"); saveState(); renderInstallButtons(); syncAdminVisibility(); refreshAdminPanel(); playSfx("xp"); showToast("تم حفظ إعدادات الموسيقى والأزرار"); }
 function adminUnlockAllLevels(){ const wasComplete=state.passedLevels.length>=TOTAL_LEVELS; state.unlockedLevel=TOTAL_LEVELS;state.passedLevels=[1,2,3,4,5,6,7,8];state.bonusCycles=Math.max(1,state.bonusCycles||0); addAuditLog("فتح جميع المراحل (8/8)");saveState();renderAll();refreshAdminPanel();playSfx("win");showToast("تم فتح جميع المراحل الـ 8"); if(!wasComplete && state.gradSplashAuto) showGraduationSplash(state.currentUser||"خالد"); }
 function adminResetLevels(){ state.unlockedLevel=1;state.passedLevels=[];state.gradCelebrated=false;currentLevel=1; addAuditLog("قفل المراحل إلى 1/8");saveState();renderAll();refreshAdminPanel();showToast("تمت إعادة المراحل إلى 1/8"); }
 function adminSetCurrentLevel(){ const lvl=Math.min(TOTAL_LEVELS,Math.max(1,Number(document.getElementById("adminTargetLevel").value)||1)); state.unlockedLevel=Math.max(state.unlockedLevel||1,lvl);currentLevel=lvl; addAuditLog(`تعيين المستوى الحالي إلى ${lvl}`);saveState();renderAll();refreshAdminPanel();showToast(`تم الانتقال إلى Level ${lvl}`); }
@@ -1093,8 +1124,8 @@ function adminExportBackup(){ const payload={accounts:getAccounts(),state}; cons
 function adminImportBackup(ev){ const file=ev.target.files && ev.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=()=>{ try{ const parsed=JSON.parse(reader.result); if(parsed.accounts)saveAccounts(parsed.accounts); if(parsed.state)Object.assign(state,parsed.state); addAuditLog("استيراد نسخة احتياطية JSON");saveState();syncMaintenanceUI();syncGate();renderAll();refreshAdminPanel();playSfx("win");showToast("تم استيراد النسخة الاحتياطية"); }catch{playSfx("err");showToast("ملف JSON غير صالح");} }; reader.readAsText(file); }
 function adminWipeAllAccounts(){ if(!confirm("تأكيد مسح جميع الحسابات؟"))return; localStorage.removeItem(ACCOUNTS_KEY);state.users=[];state.currentUser=null; addAuditLog("مسح جميع الحسابات");saveState();syncGate();refreshAdminPanel();showToast("تم مسح جميع الحسابات"); }
 
-function renderAll(){ try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();renderSuggestions();syncMaintenanceUI();}catch(e){console.error(e);} }
-syncGate();renderAll();
+function renderAll(){ try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();renderSuggestions();syncMaintenanceUI();syncAdminVisibility();}catch(e){console.error(e);} }
+syncGate();renderAll();syncRemoteConfig(false);
 </script>
 </body>
 </html>
