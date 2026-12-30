@@ -3,341 +3,1201 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AKM Learnin</title>
-  <meta name="description" content="تعلم الإنجليزية بطريقة تفاعلية مع حسابات، إحصائيات، نطق صوتي، بطاقات مراجعة، واختبارات سريعة." />
+  <title>AKM Learning</title>
+  <meta name="description" content="AKM Learning - Interactive English vocabulary platform with Word of the Day, TTS audio, matching game, level quizzes, and completion certificate." />
+  <meta name="theme-color" content="#070d1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
+      --bg: #070d1a;
+      --card: rgba(20, 33, 59, 0.92);
+      --card-2: rgba(11, 20, 38, 0.96);
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #9fb0c8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --accent-3: #a855f7;
+      --warn: #f59e0b;
       --danger: #ef4444;
-      --border: rgba(255,255,255,0.12);
+      --border: rgba(148, 163, 184, 0.18);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      min-height: 100vh;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.16), transparent 38%),
+        linear-gradient(180deg, #060b16, var(--bg));
     }
-    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-    header {
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
-      background: var(--card); padding: 16px 20px; border-radius: 14px; border: 1px solid var(--border);
+    .app { max-width: 1040px; margin: 0 auto; }
+    .hero {
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.35);
     }
-    h1 { margin: 0; font-size: 1.35rem; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px; margin: 18px 0;
+    .brand h1 { margin: 0; font-size: 1.65rem; }
+    .brand p { margin: 5px 0 0; color: var(--muted); font-size: 0.94rem; }
+    .xp-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+    .chip {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 12px; font-size: 0.86rem; font-weight: 700;
     }
-    .stat {
-      background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+    .chip span { color: var(--accent); }
+    .auth-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select, button {
+      border-radius: 12px; border: 1px solid var(--border); padding: 9px 13px;
+      font-size: 0.92rem; font-family: inherit; transition: transform 0.12s, opacity 0.2s, background 0.2s;
     }
-    .stat .num { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    button {
-      cursor: pointer; border: none; border-radius: 10px; padding: 10px 14px;
-      font-weight: 600; background: var(--accent); color: #06202a;
+    input, select { background: var(--card-2); color: var(--text); }
+    button { cursor: pointer; background: linear-gradient(135deg, var(--accent), #0284c7); color: #04111d; font-weight: 800; border: none; }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+    button.ok { background: linear-gradient(135deg, #4ade80, #16a34a); color: #052e16; }
+    button.warn { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1f1300; }
+    button.purple { background: linear-gradient(135deg, #c084fc, #7e22ce); color: #fff; }
+    button.active-mode { outline: 2px solid var(--accent-2); box-shadow: 0 0 0 2px rgba(34,197,94,0.28); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .wotd-box {
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(168,85,247,0.14));
+      border: 1px solid var(--border); border-radius: 18px; padding: 15px 18px;
+      margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: space-between; align-items: center;
     }
-    button.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    button.green { background: var(--accent-2); color: #052e16; }
+    .wotd-meta { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .levels-bar { display: flex; gap: 8px; overflow-x: auto; padding: 14px 2px; align-items: center; }
+    .level-pill {
+      white-space: nowrap; padding: 10px 15px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text); font-weight: 700;
+    }
+    .level-pill.active { background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #fff; border-color: transparent; }
     .panel {
-      display: none; background: var(--card); padding: 20px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
     }
-    .panel.active { display: block; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; }
-    .auth-box {
-      display: grid; gap: 10px; max-width: 420px; margin: 12px 0;
-      background: var(--card-2); padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .progress-wrap { background: var(--card-2); border-radius: 999px; height: 12px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0%; transition: width 0.35s ease; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 13px; margin-top: 14px; }
+    .word-card {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 16px; padding: 15px;
+      display: flex; flex-direction: column; gap: 8px;
     }
-    input {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    .word-card.mastered { border-color: rgba(34, 197, 94, 0.55); }
+    .word-head { display: flex; justify-content: space-between; align-items: center; }
+    .emoji { font-size: 1.85rem; }
+    .tag { font-size: 0.76rem; padding: 3px 8px; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--accent); font-weight: 700; }
+    .en { font-size: 1.25rem; font-weight: 800; }
+    .ar { color: #7dd3fc; font-weight: 700; font-size: 1.02rem; }
+    .ex { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+    .hidden-meaning { filter: blur(6px); user-select: none; cursor: pointer; }
+    .ar-hidden-mode { display: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .quiz-q { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .listen-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 10px; }
+    .opts.listening-locked { opacity: 0.45; pointer-events: none; }
+    .feedback { margin-top: 8px; font-size: 0.88rem; font-weight: 700; }
+    .match-hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .match-bar { background: var(--card-2); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 10px; }
+    .match-bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width 0.25s ease; }
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    @media (max-width: 640px) { .match-board { grid-template-columns: 1fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-btn {
+      width: 100%; text-align: center; padding: 13px; border-radius: 14px;
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border); font-weight: 700;
     }
-    .pass-wrap { position: relative; display: flex; align-items: center; }
-    .pass-wrap button {
-      position: absolute; left: 6px; padding: 6px 10px; font-size: 0.85rem;
+    .match-btn.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.35); }
+    .match-btn.matched { background: rgba(34,197,94,0.22); border-color: var(--accent-2); color: #86efac; cursor: default; transform: scale(0.98); }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
     }
-    .flashcard {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
-      padding: 28px; text-align: center; margin: 14px 0;
+    .match-btn.wrong { background: rgba(239,68,68,0.22); border-color: var(--danger); animation: shake 0.25s ease-in-out 2; }
+    .chat-box {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      margin-top: 12px;
     }
-    .word-en { font-size: 2rem; font-weight: 700; color: var(--accent); }
-    .msg { margin-top: 8px; font-size: 0.92rem; color: var(--accent-2); }
-    .err { color: #fca5a5; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .msg { padding: 10px 13px; border-radius: 14px; max-width: 85%; line-height: 1.5; }
+    .msg.user { align-self: flex-start; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); }
+    .msg.bot { align-self: flex-end; background: rgba(168,85,247,0.16); border: 1px solid rgba(168,85,247,0.35); }
+    .msg small { display: block; color: var(--muted); margin-top: 4px; }
+    .cert-card {
+      background: linear-gradient(145deg, #0f1c36, #182747);
+      border: 2px solid rgba(251, 191, 36, 0.7);
+      border-radius: 22px; padding: 26px; text-align: center; margin-top: 14px;
+    }
+    .cert-card h3 { margin: 0; color: #fde68a; font-size: 1.55rem; }
+    .cert-name { font-size: 1.85rem; font-weight: 900; margin: 12px 0; color: #fff; }
+    .cert-meta { color: var(--muted); font-size: 0.95rem; }
+    .admin-box { display: none; margin-top: 14px; text-align: start; }
+    .admin-box.show { display: block; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .stat strong { font-size: 1.45rem; display: block; color: var(--accent); }
+    .toast {
+      position: fixed; bottom: 18px; left: 18px; background: #0b162b; color: #f8fafc;
+      border: 1px solid var(--accent); padding: 11px 15px; border-radius: 14px; display: none; z-index: 60; font-weight: 700;
+    }
+    .footer-admin { text-align: center; margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    @media print {
+      body { background: #fff; color: #0f172a; padding: 0; }
+      .hero, .wotd-box, .levels-bar, .panel:not(#gradPanel), .footer-admin, .toast, #chatSection, .no-print { display: none !important; }
+      #gradPanel { display: block !important; box-shadow: none; border: none; background: #fff; }
+      .cert-card { background: #fff; color: #0f172a; border: 3px solid #d97706; }
+      .cert-name, .cert-card h3 { color: #0f172a; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>AKM Learning</h1>
-        <div class="muted" id="userStatus">أنت تتصفح كزائر</div>
+  <div class="app">
+    <header class="hero">
+      <div class="brand">
+        <h1>✨ AKM Learning</h1>
+        <p id="userGreeting"></p>
+        <div class="xp-strip">
+          <div class="chip">⚡ XP: <span id="xpVal">0</span></div>
+          <div class="chip"><span id="streakLabel">🔥 Streak:</span> <span id="streakVal">1</span></div>
+          <div class="chip"><span id="bestMatchLabel">🏆 Best:</span> <span id="bestMatchVal">0</span></div>
+          <div class="chip"><span id="completionLabel">🎓 Levels:</span> <span id="completionVal">0/5</span></div>
+          <button id="langToggleBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleLang()">🌐 English</button>
+          <button id="enOnlyBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleEnOnly()"></button>
+          <button id="soundToggleBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleSound()"></button>
+          <button id="installAppBtn" class="ok" style="padding:6px 12px; border-radius:999px; font-size:0.84rem; display:none;" onclick="installApp()"></button>
+        </div>
       </div>
-      <div class="row">
-        <button class="secondary" onclick="showTab('account')">حسابي / دخول</button>
-        <button class="secondary" id="logoutBtn" onclick="logout()" style="display:none;">خروج</button>
-      </div>
+      <div class="auth-box" id="authArea"></div>
     </header>
 
-    <section class="stats">
-      <div class="stat">
-        <div class="muted">عدد المشاهدات</div>
-        <div class="num" id="viewsCount">0</div>
+    <section class="wotd-box" id="wotdBox">
+      <div>
+        <div style="font-weight:800;"><span id="wotdTitle">🗓️ كلمة اليوم</span> <span class="tag" id="wotdDiff"></span></div>
+        <div style="margin-top:6px; font-size:1.15rem; font-weight:800;" id="wotdWord"></div>
+        <div class="wotd-meta" id="wotdDetails"></div>
       </div>
-      <div class="stat">
-        <div class="muted">عدد الحسابات المسجلة</div>
-        <div class="num" id="usersCount">0</div>
-      </div>
-      <div class="stat">
-        <div class="muted">كلمات راجعتها</div>
-        <div class="num" id="reviewedCount">0</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="wotdSpeakBtn" onclick="speakWotd(1)"></button>
+        <button id="wotdSlowBtn" class="secondary" onclick="speakWotd(0.72)"></button>
+        <button class="ok" id="wotdDoneBtn" onclick="completeWotd()"></button>
       </div>
     </section>
 
-    <div class="tabs">
-      <button onclick="showTab('vocab')">الجدول اليومي</button>
-      <button class="secondary" onclick="showTab('flashcards')">بطاقات المراجعة</button>
-      <button class="secondary" onclick="showTab('quiz')">اختبار سريع</button>
-      <button class="secondary" onclick="showTab('account')">الحسابات والإحصائيات</button>
+    <div class="levels-bar" id="levelsBar"></div>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div>
+          <strong id="levelTitle" style="font-size:1.15rem;"></strong>
+          <span id="levelBadge" style="margin-inline-start:8px; color:var(--muted); font-size:0.9rem;"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="searchInput" type="text" oninput="renderWords()" style="width:165px;" />
+          <button id="allBtn" class="secondary" onclick="sfx('click'); filterMode='all'; renderWords();"></button>
+          <button id="savedBtn" class="secondary" onclick="sfx('click'); filterMode='saved'; renderWords();"></button>
+          <button id="blurBtn" class="purple" onclick="toggleBlur()"></button>
+          <button id="gameBtn" class="ok" onclick="openGame()"></button>
+          <button id="quizBtn" class="warn" onclick="startQuiz()"></button>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="grid" id="wordsGrid"></div>
+    </section>
+
+    <section class="panel" id="gamePanel" style="display:none;">
+      <div class="toolbar">
+        <div>
+          <h2 id="gameTitle" style="margin:0; font-size:1.15rem;"></h2>
+          <span id="gameSubtitle" style="color:var(--muted); font-size:0.88rem;"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="hintBtn" class="purple" onclick="useHint()"></button>
+          <button id="restartGameBtn" class="secondary" onclick="sfx('click'); startMatchGame()"></button>
+          <button id="closeGameBtn" class="secondary" onclick="sfx('click'); closeGame()"></button>
+        </div>
+      </div>
+      <div class="match-hud">
+        <span class="chip"><span id="timerLabel">⏱️ Time:</span> <span id="timerVal">45</span>s</span>
+        <span class="chip">🔥 Combo: <span id="comboVal">0</span>x</span>
+        <span class="chip"><span id="matchLabel">🎯 Match:</span> <span id="matchCountVal">0</span>/5</span>
+      </div>
+      <div class="match-bar"><div id="matchBarFill"></div></div>
+      <div class="match-board">
+        <div class="match-col" id="enCol"></div>
+        <div class="match-col" id="arCol"></div>
+      </div>
+      <div id="gameStatus" style="margin-top:12px; font-weight:800; color:var(--accent);"></div>
+    </section>
+
+    <section class="panel" id="quizPanel" style="display:none;">
+      <div class="toolbar">
+        <h2 id="quizTitle" style="margin:0; font-size:1.15rem;"></h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="listenModeBtn" class="secondary" onclick="toggleListeningQuiz()"></button>
+          <button id="playAllListenBtn" class="purple" onclick="playCurrentListeningQuiz()"></button>
+          <button id="closeQuizBtn" class="secondary" onclick="sfx('click'); closeQuiz()"></button>
+        </div>
+      </div>
+      <div id="quizBody" style="margin-top:12px;"></div>
+      <button id="submitQuizBtn" class="ok" onclick="submitQuiz()"></button>
+      <div id="quizResult" style="margin-top:12px; font-weight:800;"></div>
+    </section>
+
+    <section class="panel" id="gradPanel">
+      <div class="toolbar">
+        <div>
+          <h2 id="gradTitle" style="margin:0; font-size:1.2rem;"></h2>
+          <span id="gradStatusText" style="color:var(--muted); font-size:0.9rem;"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <select id="chatLevelSelect" onchange="renderPrompts(); renderGraduation();"></select>
+          <select id="chatScenarioSelect" onchange="renderPrompts()"></select>
+        </div>
+      </div>
+
+      <div id="chatSection" style="margin-top:14px;">
+        <div id="promptChips" style="display:flex; flex-wrap:wrap; gap:6px;" class="no-print"></div>
+        <div class="chat-box" id="chatBox"></div>
+        <div style="display:flex; gap:8px; margin-top:10px;" class="no-print">
+          <input id="chatInput" type="text" style="flex:1;" onkeydown="if(event.key==='Enter') sendChat()" />
+          <button id="sendChatBtn" onclick="sendChat()"></button>
+        </div>
+      </div>
+
+      <div class="cert-card" id="certCard">
+        <div style="font-size:0.9rem; color:#fde68a; letter-spacing:1px;">CERTIFICATE OF COMPLETION</div>
+        <h3 id="certHeading"></h3>
+        <p id="certSub" style="margin:6px 0 0; color:var(--muted);"></p>
+        <div class="cert-name" id="certName"></div>
+        <div class="cert-meta" id="certMeta"></div>
+        <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;" class="no-print">
+          <button class="warn" id="printCertBtn" onclick="printCertificate()" disabled></button>
+          <button class="ok" id="downloadCertBtn" onclick="downloadCertificatePng()" disabled></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-admin">
+      <button id="adminBtn" class="secondary" onclick="sfx('click'); toggleAdmin()"></button>
+      <button class="secondary" onclick="downloadPwaFile('manifest')">⬇️ manifest.json</button>
+      <button class="secondary" onclick="downloadPwaFile('sw')">⬇️ sw.js</button>
+      <section class="panel admin-box" id="adminPanel" style="width:100%;">
+        <h3 id="adminTitle" style="margin-top:0;"></h3>
+        <div class="stats">
+          <div class="stat"><span id="adminVisitsLbl"></span><strong id="adminVisits">0</strong></div>
+          <div class="stat"><span id="adminUsersLbl"></span><strong id="adminUsers">0</strong></div>
+          <div class="stat"><span id="adminPassedLbl"></span><strong id="adminPassed">0</strong></div>
+        </div>
+        <div id="adminUsersList" style="color:var(--muted); font-size:0.9rem;"></div>
+      </section>
     </div>
-
-    <section id="vocab" class="panel active">
-      <h2>الجدول التراكمي للكلمات</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>الكلمة</th>
-            <th>المعنى</th>
-            <th>مثال</th>
-            <th>نطق</th>
-          </tr>
-        </thead>
-        <tbody id="vocabBody"></tbody>
-      </table>
-    </section>
-
-    <section id="flashcards" class="panel">
-      <h2>بطاقات المراجعة</h2>
-      <div class="flashcard">
-        <div class="word-en" id="fcWord"></div>
-        <div id="fcMeaning" style="margin-top:8px; font-size:1.2rem;"></div>
-        <div class="muted" id="fcExample" style="margin-top:6px;"></div>
-      </div>
-      <div class="row">
-        <button onclick="speakCurrent()">نطق عادي</button>
-        <button class="secondary" onclick="speakCurrent(0.65)">نطق بطيء</button>
-        <button class="green" onclick="nextCard()">البطاقة التالية</button>
-      </div>
-    </section>
-
-    <section id="quiz" class="panel">
-      <h2>اختبار سريع</h2>
-      <p id="quizQuestion"></p>
-      <div class="row" id="quizOptions"></div>
-      <div class="msg" id="quizResult"></div>
-    </section>
-
-    <section id="account" class="panel">
-      <h2>تسجيل الدخول أو إنشاء حساب</h2>
-      <div class="auth-box">
-        <input type="text" id="authName" placeholder="الاسم (مطلوب عند إنشاء حساب)" />
-        <input type="email" id="authEmail" placeholder="البريد الإلكتروني" />
-        <div class="pass-wrap">
-          <input type="password" id="authPass" placeholder="كلمة المرور (6 أحرف أو أكثر)" />
-          <button type="button" class="secondary" onclick="togglePass()">إظهار</button>
-        </div>
-        <div class="row">
-          <button onclick="registerUser()">إنشاء حساب جديد</button>
-          <button class="green" onclick="loginUser()">دخول إلى الحساب</button>
-        </div>
-        <div class="msg" id="authMsg"></div>
-      </div>
-      <h3>قائمة الحسابات المسجلة (على هذا الجهاز)</h3>
-      <ul id="usersList"></ul>
-    </section>
   </div>
 
-  <script>
-    const VOCAB = [
-      { en: "Consistent", ar: "مواظب / ثابت", ex: "Be consistent with daily practice." },
-      { en: "Improve", ar: "يحسّن / يطوّر", ex: "Reading helps improve vocabulary." },
-      { en: "Confidence", ar: "ثقة بالنفس", ex: "Speaking builds confidence." },
-      { en: "Decision", ar: "قرار", ex: "That was a smart decision." }
-    ];
+  <div class="toast" id="toast"></div>
 
-    const KEYS = {
-      views: "eng_views_v1",
-      users: "eng_users_v1",
-      current: "eng_current_v1",
-      reviewed: "eng_reviewed_v1"
+  <script>
+    const ADMIN_PIN = "2026";
+    const I18N = {
+      ar: {
+        dir: "rtl", lang: "ar", switchBtn: "🌐 English",
+        enOnlyOff: "🇬🇧 EN-Only: مطفأ", enOnlyOn: "🇬🇧 EN-Only: مفعّل",
+        listenOff: "🎧 استماع فقط: مطفأ", listenOn: "🎧 استماع فقط: مفعّل",
+        playAudio: "🔊 تشغيل الكلمة",
+        heroDefault: "تعلّم كلمات الحياة اليومية بالإنجليزية بأسلوب ممتع، أصوات تفاعلية، لعبة توصيل، وامتحان بعد كل ليفيل",
+        heroUser: (n) => `أهلاً ${n} — كمّل مستوياتك، العب التوصيل، واجتز الامتحان`,
+        namePlaceholder: "اسمك لحفظ تقدمك", login: "دخول", logout: "خروج", studentFallback: "طالب AKM",
+        streak: "🔥 Streak:", best: "🏆 أفضل لعبة:", levelsChip: "🎓 الختم:",
+        soundOn: "🔊 الصوت: مفعّل", soundOff: "🔇 الصوت: مكتوم", install: "📲 تثبيت التطبيق",
+        wotdTitle: "🗓️ كلمة اليوم", speak: "🔊 نطق", slow: "🐢 بطيء",
+        wotdDone: "✅ أتقنتها (+20 XP)", wotdDoneAlready: "✅ متقنة اليوم",
+        wotdMeta: (ex, c) => `مثال: ${ex} | المنجز: ${c} كلمة يومية`,
+        tierEasy: "صعوبة: سهل 🌱", tierMed: "صعوبة: متوسط ⚡", tierHard: "صعوبة: متقدم 🔥",
+        levelPrefix: "المستوى", passedBadge: "(مجتاز ✅)", passReq: (p) => `(النجاح: ${p}/6)`,
+        levelPill: (locked, passed, n) => `${locked ? "🔒" : passed ? "✅" : "⚡"} ليفيل ${n}`,
+        searchPlaceholder: "ابحث عن كلمة...", all: "الكل", saved: "⭐ المحفوظة",
+        blur: "👁️ إخفاء/إظهار", game: "🎮 لعبة التوصيل", quiz: "📝 امتحان الليفل",
+        noMatches: "ما في كلمات مطابقة للفلتر الحالي.",
+        gameTitle: "🎮 لعبة توصيل الكلمات التفاعلية", gameSub: "طابق 5 كلمات مع معناها قبل انتهاء الوقت",
+        hint: "💡 تلميحة", restart: "🔄 إعادة", close: "إغلاق",
+        timerLbl: "⏱️ الوقت:", matchLbl: "🎯 التطابق:", timeUp: "انتهى الوقت! جرّب مرة ثانية.",
+        matchWin: (s) => `أسطوري! خلصتها ونقاطك: ${s} 🏆`, newRound: "جولة جديدة",
+        quizTitle: "🏆 امتحان مراجعة المستوى", submitQuiz: "تسليم الامتحان",
+        quizPrompt: (idx, e, en) => `<strong>${idx}.</strong> شو معنى ${e} <strong>${en}</strong> في الحياة اليومية؟`,
+        quizListenPrompt: (idx) => `<strong>${idx}.</strong> استمع للكلمة ثم اختر المعنى الصحيح:`,
+        quizListeningWait: "جاري نطق الكلمة قبل إظهار الخيارات...",
+        quizPass: (s, t) => `كفو! جبت ${s}/${t} وانفتح المستوى التالي 🎉 (+50 XP)`,
+        quizFail: (s, t) => `جبت ${s}/${t} — راجع الكلمات وارجع جرّب.`,
+        gradTitle: "🎓 مرحلة الختم: محادثة على مستواك + شهادة إتمام",
+        gradLock: (p) => `المستويات المجتازة: ${p}/5 — اختم الكل لفتح المحادثة.`,
+        gradChatReq: (rem) => `ختمت الكل! أكمل ${rem} رسائل محادثة لفتح الشهادة.`,
+        gradOpen: "مبروك! المحادثة والشهادة مفتوحتان بالكامل 🎉",
+        lvlBeginner: "مستوى المبتدئ", lvlInter: "مستوى متوسط", lvlAdv: "مستوى متقدم",
+        scCafe: "مقهى وطلب", scWork: "مقابلة عمل", scTravel: "سفر ومطار",
+        chatPlaceholder: "اكتب جملة بالإنجليزي وتحدّث...", send: "إرسال",
+        chatWelcome: "أهلاً بك في جلسة الختم! ابدأ المحادثة بالإنجليزية أو اختر جملة جاهزة.",
+        you: "أنت",
+        certHeading: "شهادة إتمام منصة AKM Learning",
+        certSub: "تُمنح هذه الشهادة تقديراً لإتمام المسار التفاعلي بنجاح لـ:",
+        certLocked: (p, c) => `الحالة: قيد الإكمال (${p}/5 مستويات • ${c}/3 محادثات)`,
+        certUnlocked: (lvl, xp, date, code) => `المسار: ${lvl} | XP: ${xp} | التاريخ: ${date} | رمز التحقق: ${code}`,
+        printCert: "🖨️ طباعة / حفظ PDF", downloadCert: "🖼️ تنزيل صورة PNG",
+        adminBtn: "🔐 لوحة الإدارة (لك فقط)", adminTitle: "إحصائيات خاصة بالمالك",
+        visits: "إجمالي الزيارات", users: "الحسابات المسجلة", passed: "المستويات المجتازة",
+        noUsers: "لا يوجد حسابات مسجلة بعد.", usersList: (u) => "المسجلون: " + u.join("، "),
+        toastName: "اكتب اسمك أولاً", toastWelcome: (n) => `أهلاً ${n} ✨`,
+        toastWotd: "تم حفظ كلمة اليوم +20 XP 🎉", toastXp: "+10 XP 🎯",
+        toastChatLock: "اختم المستويات الـ 5 أولاً لفتح المحادثة",
+        toastMatch: (xp, c) => `صح! +${xp} XP 🔥 (Combo x${c})`,
+        toastPng: "تم تنزيل الشهادة PNG 🎉", toastPngErr: "تعذر التنزيل، جرّب طباعة PDF",
+        toastPinErr: "الرمز غير صحيح", toastInstalled: "تم تثبيت AKM Learning 🎉",
+        toastEnOnly: (on) => on ? "وضع EN-Only مفعّل (إخفاء العربي)" : "وضع EN-Only مطفأ",
+        toastListenMode: (on) => on ? "وضع امتحان الاستماع مفعّل 🎧" : "وضع امتحان الاستماع مطفأ"
+      },
+      en: {
+        dir: "ltr", lang: "en", switchBtn: "🌐 العربية",
+        enOnlyOff: "🇬🇧 EN-Only: Off", enOnlyOn: "🇬🇧 EN-Only: On",
+        listenOff: "🎧 Listening Only: Off", listenOn: "🎧 Listening Only: On",
+        playAudio: "🔊 Play Word",
+        heroDefault: "Learn everyday English vocabulary with audio, matching games, level quizzes, and a certificate",
+        heroUser: (n) => `Welcome ${n} — finish levels, play matching, and pass quizzes`,
+        namePlaceholder: "Your name to save progress", login: "Sign in", logout: "Sign out", studentFallback: "AKM Student",
+        streak: "🔥 Streak:", best: "🏆 Best:", levelsChip: "🎓 Levels:",
+        soundOn: "🔊 Sound: On", soundOff: "🔇 Sound: Muted", install: "📲 Install App",
+        wotdTitle: "🗓️ Word of the Day", speak: "🔊 Speak", slow: "🐢 Slow",
+        wotdDone: "✅ Mastered (+20 XP)", wotdDoneAlready: "✅ Done Today",
+        wotdMeta: (ex, c) => `Example: ${ex} | Completed: ${c} daily words`,
+        tierEasy: "Level: Easy 🌱", tierMed: "Level: Medium ⚡", tierHard: "Level: Hard 🔥",
+        levelPrefix: "Level", passedBadge: "(Passed ✅)", passReq: (p) => `(Pass: ${p}/6)`,
+        levelPill: (locked, passed, n) => `${locked ? "🔒" : passed ? "✅" : "⚡"} Level ${n}`,
+        searchPlaceholder: "Search word...", all: "All", saved: "⭐ Saved",
+        blur: "👁️ Hide/Show", game: "🎮 Match Game", quiz: "📝 Level Quiz",
+        noMatches: "No words match the current filter.",
+        gameTitle: "🎮 Word Matching Game", gameSub: "Match 5 words with their clues before time runs out",
+        hint: "💡 Hint", restart: "🔄 Restart", close: "Close",
+        timerLbl: "⏱️ Time:", matchLbl: "🎯 Matched:", timeUp: "Time's up! Try again.",
+        matchWin: (s) => `Awesome! Score: ${s} 🏆`, newRound: "New Round",
+        quizTitle: "🏆 Level Review Quiz", submitQuiz: "Submit Quiz",
+        quizPrompt: (idx, e, en) => `<strong>${idx}.</strong> Which context fits ${e} <strong>${en}</strong>?`,
+        quizListenPrompt: (idx) => `<strong>${idx}.</strong> Listen to the word, then pick the matching meaning:`,
+        quizListeningWait: "Speaking the word before showing options...",
+        quizPass: (s, t) => `Great job! ${s}/${t} — next level unlocked 🎉 (+50 XP)`,
+        quizFail: (s, t) => `Score: ${s}/${t} — review the words and retry.`,
+        gradTitle: "🎓 Graduation: Level Roleplay Chat + Certificate",
+        gradLock: (p) => `Levels passed: ${p}/5 — complete all 5 to unlock chat.`,
+        gradChatReq: (rem) => `All 5 passed! Send ${rem} more chat messages to unlock the certificate.`,
+        gradOpen: "Congrats! Chat and certificate are unlocked 🎉",
+        lvlBeginner: "Beginner", lvlInter: "Intermediate", lvlAdv: "Advanced",
+        scCafe: "Café & Order", scWork: "Job Interview", scTravel: "Travel & Airport",
+        chatPlaceholder: "Type an English sentence...", send: "Send",
+        chatWelcome: "Welcome to graduation chat! Type in English or tap a starter prompt.",
+        you: "You",
+        certHeading: "AKM Learning Completion Certificate",
+        certSub: "Awarded for completing the interactive track to:",
+        certLocked: (p, c) => `Status: In progress (${p}/5 levels • ${c}/3 chats)`,
+        certUnlocked: (lvl, xp, date, code) => `Track: ${lvl} | XP: ${xp} | Date: ${date} | Code: ${code}`,
+        printCert: "🖨️ Print / Save PDF", downloadCert: "🖼️ Download PNG",
+        adminBtn: "🔐 Admin Panel", adminTitle: "Owner Statistics",
+        visits: "Total Visits", users: "Registered Users", passed: "Levels Passed",
+        noUsers: "No registered accounts yet.", usersList: (u) => "Users: " + u.join(", "),
+        toastName: "Enter your name first", toastWelcome: (n) => `Welcome ${n} ✨`,
+        toastWotd: "Word of the Day saved +20 XP 🎉", toastXp: "+10 XP 🎯",
+        toastChatLock: "Complete all 5 levels first to unlock chat",
+        toastMatch: (xp, c) => `Nice! +${xp} XP 🔥 (Combo x${c})`,
+        toastPng: "Certificate PNG downloaded 🎉", toastPngErr: "Download failed, try PDF print",
+        toastPinErr: "Invalid PIN", toastInstalled: "AKM Learning installed 🎉",
+        toastEnOnly: (on) => on ? "EN-Only mode enabled (Arabic hidden)" : "EN-Only mode disabled",
+        toastListenMode: (on) => on ? "Listening-only quiz mode enabled 🎧" : "Listening-only quiz mode disabled"
+      }
     };
 
-    function getUsers() {
-      return JSON.parse(localStorage.getItem(KEYS.users) || "[]");
-    }
-    function saveUsers(list) {
-      localStorage.setItem(KEYS.users, JSON.stringify(list));
-    }
-    function getCurrent() {
-      return JSON.parse(localStorage.getItem(KEYS.current) || "null");
+    const LEVELS = [
+      {
+        level: 1, name: { ar: "التحية والشارع اليومي (10 كلمات)", en: "Greetings & Street (10 words)" }, passScore: 4,
+        words: [
+          { id: "l1w1", emoji: "👋", tag: { ar: "تحية", en: "Greeting" }, en: "What's up?", ar: "شو الأخبار؟", ex: "Hey! What's up today?" },
+          { id: "l1w2", emoji: "🙏", tag: { ar: "أدب", en: "Polite" }, en: "Excuse me", ar: "عن إذنك / لو سمحت", ex: "Excuse me, is this seat free?" },
+          { id: "l1w3", emoji: "👍", tag: { ar: "موافقة", en: "Agree" }, en: "Sounds good", ar: "فكرة حلوة / تمام", ex: "Let's meet at six. Sounds good!" },
+          { id: "l1w4", emoji: "⏱️", tag: { ar: "وقت", en: "Time" }, en: "Hold on", ar: "استنى شوي", ex: "Hold on, I'm checking my phone." },
+          { id: "l1w5", emoji: "🤷", tag: { ar: "موقف", en: "Reply" }, en: "No problem", ar: "ولا يهمك / عادي", ex: "Thanks for helping. No problem!" },
+          { id: "l1w6", emoji: "🙂", tag: { ar: "حال", en: "Status" }, en: "Doing well", ar: "الحمد لله تمام", ex: "I'm doing well, thanks for asking." },
+          { id: "l1w7", emoji: "👋", tag: { ar: "وداع", en: "Farewell" }, en: "Take care", ar: "دير بالك على حالك", ex: "Bye, text me when you arrive. Take care!" },
+          { id: "l1w8", emoji: "🔁", tag: { ar: "فهم", en: "Clarify" }, en: "Say that again", ar: "عيدها لو سمحت", ex: "Sorry, could you say that again?" },
+          { id: "l1w9", emoji: "🙋", tag: { ar: "مساعدة", en: "Ready" }, en: "I'm ready", ar: "أنا جاهز", ex: "I'm ready whenever you are." },
+          { id: "l1w10", emoji: "🤝", tag: { ar: "تعارف", en: "Intro" }, en: "Nice to meet you", ar: "تشرفت بمعرفتك", ex: "Hi Omar, nice to meet you." }
+        ]
+      },
+      {
+        level: 2, name: { ar: "الأكل، القهوة، والتسوق (10 كلمات)", en: "Food, Coffee & Shopping (10 words)" }, passScore: 4,
+        words: [
+          { id: "l2w1", emoji: "☕", tag: { ar: "قهوة", en: "Coffee" }, en: "To go", ar: "سفري / للخارج", ex: "One iced coffee to go, please." },
+          { id: "l2w2", emoji: "🧾", tag: { ar: "حساب", en: "Check" }, en: "The bill", ar: "الفاتورة / الحساب", ex: "Can we have the bill, please?" },
+          { id: "l2w3", emoji: "🏷️", tag: { ar: "سعر", en: "Price" }, en: "Discount", ar: "خصم / تنزيلات", ex: "Is there any student discount?" },
+          { id: "l2w4", emoji: "💳", tag: { ar: "دفع", en: "Payment" }, en: "By card", ar: "بالبطاقة", ex: "Can I pay by card or cash?" },
+          { id: "l2w5", emoji: "🍽️", tag: { ar: "مطعم", en: "Dining" }, en: "Recommend", ar: "تنصح بـ", ex: "What dish do you recommend?" },
+          { id: "l2w6", emoji: "🌶️", tag: { ar: "ذوق", en: "Taste" }, en: "Spicy", ar: "حار / مشطشط", ex: "Not too spicy, just medium." },
+          { id: "l2w7", emoji: "🛍️", tag: { ar: "تسوق", en: "Retail" }, en: "In stock", ar: "متوفر", ex: "Do you have this size in stock?" },
+          { id: "l2w8", emoji: "💵", tag: { ar: "مبلغ", en: "Budget" }, en: "Affordable", ar: "سعره مناسب", ex: "This phone is very affordable." },
+          { id: "l2w9", emoji: "🥤", tag: { ar: "طلب", en: "Order" }, en: "Refill", ar: "إعادة تعبئة", ex: "Free refill on sodas here." },
+          { id: "l2w10", emoji: "😋", tag: { ar: "طعم", en: "Flavor" }, en: "Delicious", ar: "لذيذ جداً", ex: "This shawarma is delicious." }
+        ]
+      },
+      {
+        level: 3, name: { ar: "المواصلات والاتجاهات (10 كلمات)", en: "Transit & Directions (10 words)" }, passScore: 4,
+        words: [
+          { id: "l3w1", emoji: "🗺️", tag: { ar: "طريق", en: "Route" }, en: "Shortcut", ar: "طريق مختصر", ex: "I know a shortcut through the park." },
+          { id: "l3w2", emoji: "🚏", tag: { ar: "مواصلات", en: "Transit" }, en: "Next stop", ar: "المحطة الجاية", ex: "Get ready, it's the next stop." },
+          { id: "l3w3", emoji: "🚦", tag: { ar: "زحمة", en: "Road" }, en: "Traffic jam", ar: "أزمة سير", ex: "We're stuck in a traffic jam." },
+          { id: "l3w4", emoji: "📍", tag: { ar: "موقع", en: "Location" }, en: "Around the corner", ar: "على الزاوية / قريب جداً", ex: "The pharmacy is right around the corner." },
+          { id: "l3w5", emoji: "⏰", tag: { ar: "تأخير", en: "Timing" }, en: "Delayed", ar: "متأخر", ex: "The bus is delayed by ten minutes." },
+          { id: "l3w6", emoji: "🧳", tag: { ar: "سفر", en: "Travel" }, en: "Boarding", ar: "صعود الطائرة", ex: "Boarding starts in twenty minutes." },
+          { id: "l3w7", emoji: "🧭", tag: { ar: "اتجاه", en: "Direction" }, en: "Straight ahead", ar: "طوالي / للأمام", ex: "Go straight ahead for two blocks." },
+          { id: "l3w8", emoji: "🅿️", tag: { ar: "سيارة", en: "Parking" }, en: "Parking spot", ar: "موقف سيارة", ex: "Hard to find a parking spot downtown." },
+          { id: "l3w9", emoji: "🎟️", tag: { ar: "حجز", en: "Booking" }, en: "Reservation", ar: "حجز مسبق", ex: "I have a reservation under Khaled." },
+          { id: "l3w10", emoji: "🏁", tag: { ar: "وصول", en: "Arrival" }, en: "Arrived", ar: "وصل", ex: "Just arrived home safely." }
+        ]
+      },
+      {
+        level: 4, name: { ar: "العمل، الدراسة، والتقنية (10 كلمات)", en: "Work, Study & Tech (10 words)" }, passScore: 4,
+        words: [
+          { id: "l4w1", emoji: "📅", tag: { ar: "دوام", en: "Schedule" }, en: "Deadline", ar: "آخر موعد للتسليم", ex: "The project deadline is tomorrow." },
+          { id: "l4w2", emoji: "📌", tag: { ar: "أولوية", en: "Priority" }, en: "Urgent", ar: "عاجل / مستعجل", ex: "Please reply, this email is urgent." },
+          { id: "l4w3", emoji: "📎", tag: { ar: "ملف", en: "Files" }, en: "Attachment", ar: "مرفق", ex: "Check my CV in the attachment." },
+          { id: "l4w4", emoji: "📶", tag: { ar: "إنترنت", en: "Network" }, en: "Connection", ar: "اتصال", ex: "My internet connection dropped." },
+          { id: "l4w5", emoji: "🛠️", tag: { ar: "حل", en: "Tech" }, en: "Workaround", ar: "حل بديل مؤقت", ex: "We found a quick workaround." },
+          { id: "l4w6", emoji: "📊", tag: { ar: "تقييم", en: "Review" }, en: "Feedback", ar: "ملاحظات / تقييم", ex: "Any feedback on my design?" },
+          { id: "l4w7", emoji: "🔁", tag: { ar: "تحديث", en: "Safety" }, en: "Backup", ar: "نسخة احتياطية", ex: "Always keep a backup of your code." },
+          { id: "l4w8", emoji: "🧠", tag: { ar: "فهم", en: "Clarity" }, en: "Make sense", ar: "منطقي / مفهوم", ex: "Does that explanation make sense?" },
+          { id: "l4w9", emoji: "🗓️", tag: { ar: "تأجيل", en: "Calendar" }, en: "Reschedule", ar: "إعادة جدولة", ex: "Can we reschedule the meeting?" },
+          { id: "l4w10", emoji: "✅", tag: { ar: "إنجاز", en: "Status" }, en: "Done", ar: "خلص / منجز", ex: "All tasks are done for today." }
+        ]
+      },
+      {
+        level: 5, name: { ar: "المشاعر والردود اليومية (10 كلمات)", en: "Feelings & Replies (10 words)" }, passScore: 4,
+        words: [
+          { id: "l5w1", emoji: "😮", tag: { ar: "دهشة", en: "Surprise" }, en: "No way", ar: "مش معقول!", ex: "You finished it in an hour? No way!" },
+          { id: "l5w2", emoji: "😮‍💨", tag: { ar: "ارتياح", en: "Relief" }, en: "Relief", ar: "ارتياح", ex: "Passing the exam was a huge relief." },
+          { id: "l5w3", emoji: "🤔", tag: { ar: "تردد", en: "Choice" }, en: "Depends", ar: "حسب الوضع", ex: "Will you go? It depends on my shift." },
+          { id: "l5w4", emoji: "🙌", tag: { ar: "تشجيع", en: "Support" }, en: "Keep it up", ar: "استمر / برافو", ex: "Great progress, keep it up!" },
+          { id: "l5w5", emoji: "😕", tag: { ar: "حيرة", en: "Doubt" }, en: "Confused", ar: "محتار / مشوش", ex: "I'm a bit confused about this rule." },
+          { id: "l5w6", emoji: "💡", tag: { ar: "إدراك", en: "Insight" }, en: "Got it", ar: "فهمت عليك", ex: "Oh, now I got it!" },
+          { id: "l5w7", emoji: "🛑", tag: { ar: "رفض لطيف", en: "Decline" }, en: "Maybe later", ar: "ممكن بعدين", ex: "I'm tired now, maybe later." },
+          { id: "l5w8", emoji: "🌱", tag: { ar: "تطور", en: "Growth" }, en: "Step by step", ar: "خطوة بخطوة", ex: "Learning a language takes step by step." },
+          { id: "l5w9", emoji: "🎯", tag: { ar: "تركيز", en: "Focus" }, en: "Focused", ar: "مركّز", ex: "Stay focused for twenty minutes." },
+          { id: "l5w10", emoji: "❤️", tag: { ar: "امتنان", en: "Thanks" }, en: "Appreciate", ar: "أقدّر جداً", ex: "I really appreciate your support." }
+        ]
+      }
+    ];
+
+    const DAILY_POOL = [
+      { id: "d1", tier: "easy", emoji: "☕", en: "Grab a coffee", ar: "نشرب قهوة عالسريع", ex: "Let's grab a coffee before class." },
+      { id: "d2", tier: "easy", emoji: "👍", en: "My bad", ar: "غلطتي / آسف", ex: "My bad, I forgot to text you." },
+      { id: "d3", tier: "easy", emoji: "⏳", en: "In a bit", ar: "بعد شوي", ex: "I'll call you in a bit." },
+      { id: "d4", tier: "medium", emoji: "🧠", en: "Ring a bell", ar: "يبدو مألوفاً", ex: "That name rings a bell." },
+      { id: "d5", tier: "medium", emoji: "🧩", en: "Figure it out", ar: "نحلّها / نفهمها", ex: "Don't worry, we'll figure it out." },
+      { id: "d6", tier: "medium", emoji: "⚡", en: "Heads up", ar: "تنبيه مسبق", ex: "Heads up, the quiz is tomorrow." },
+      { id: "d7", tier: "hard", emoji: "🎯", en: "Cut to the chase", ar: "ادخل بالموضوع مباشرة", ex: "Let's cut to the chase." },
+      { id: "d8", tier: "hard", emoji: "🛠️", en: "On the same page", ar: "متفقين على نفس الفكرة", ex: "Glad we're on the same page." },
+      { id: "d9", tier: "hard", emoji: "🚀", en: "Step up your game", ar: "طوّر مستواك أكثر", ex: "Time to step up your game." }
+    ];
+
+    const PROMPTS = {
+      beginner: {
+        cafe: ["Hi, one coffee to go please.", "Can I pay by card?", "Sounds good, thanks!"],
+        work: ["Nice to meet you.", "I'm ready for the interview.", "No problem, thank you."],
+        travel: ["Excuse me, where is the gate?", "Is the bus delayed?", "Straight ahead?"]
+      },
+      intermediate: {
+        cafe: ["What do you recommend here?", "Not too spicy, just medium.", "Can we get the bill?"],
+        work: ["I can meet the deadline tomorrow.", "I attached my updated CV.", "Can we reschedule?"],
+        travel: ["I have a reservation under Khaled.", "Is there a shortcut downtown?", "Just arrived safely."]
+      },
+      advanced: {
+        cafe: ["Let's cut to the chase and grab a quick coffee.", "Glad we're on the same page."],
+        work: ["We found a reliable workaround for the issue.", "I'd appreciate your feedback."],
+        travel: ["Boarding is delayed, so let's step up our plan.", "That route rings a bell."]
+      }
+    };
+
+    const KEY = "akm_learning_v9";
+    const state = loadState();
+    let currentLevel = 1;
+    let filterMode = "all";
+    let blurMeanings = false;
+    let quizQuestions = [];
+    let quizRevealTimers = [];
+    let matchTimer = null;
+    let matchLeft = 45;
+    let selectedEn = null;
+    let selectedAr = null;
+    let matchedCount = 0;
+    let combo = 0;
+    let audioCtx = null;
+    let speakTimer = null;
+    let isSendingChat = false;
+    let deferredInstallPrompt = null;
+
+    function t() { return I18N[state.lang === "en" ? "en" : "ar"]; }
+
+    function applyLangAttr() {
+      const tr = t();
+      document.documentElement.lang = tr.lang;
+      document.documentElement.dir = tr.dir;
+      document.getElementById("langToggleBtn").textContent = tr.switchBtn;
+      const enBtn = document.getElementById("enOnlyBtn");
+      enBtn.textContent = state.enOnly ? tr.enOnlyOn : tr.enOnlyOff;
+      enBtn.classList.toggle("active-mode", !!state.enOnly);
+      const listenBtn = document.getElementById("listenModeBtn");
+      if (listenBtn) {
+        listenBtn.textContent = state.listeningQuiz ? tr.listenOn : tr.listenOff;
+        listenBtn.classList.toggle("active-mode", !!state.listeningQuiz);
+      }
+      const playAllBtn = document.getElementById("playAllListenBtn");
+      if (playAllBtn) {
+        playAllBtn.textContent = tr.playAudio;
+        playAllBtn.style.display = state.listeningQuiz ? "inline-block" : "none";
+      }
     }
 
-    function initStats() {
-      const views = Number(localStorage.getItem(KEYS.views) || "0") + 1;
-      localStorage.setItem(KEYS.views, String(views));
-      renderStats();
+    function toggleLang() {
+      sfx("click");
+      state.lang = state.lang === "en" ? "ar" : "en";
+      saveState();
+      renderAll();
     }
 
-    function renderStats() {
-      const users = getUsers();
-      const reviewed = JSON.parse(localStorage.getItem(KEYS.reviewed) || "[]");
-      document.getElementById("viewsCount").textContent = localStorage.getItem(KEYS.views) || "0";
-      document.getElementById("usersCount").textContent = users.length;
-      document.getElementById("reviewedCount").textContent = reviewed.length;
-
-      const cur = getCurrent();
-      document.getElementById("userStatus").textContent = cur
-        ? `مرحباً ${cur.name} (${cur.email})`
-        : "أنت تتصفح كزائر";
-      document.getElementById("logoutBtn").style.display = cur ? "inline-block" : "none";
-
-      const ul = document.getElementById("usersList");
-      ul.innerHTML = users.length
-        ? users.map(u => `<li>${u.name} — ${u.email}</li>`).join("")
-        : "<li class='muted'>لا يوجد حسابات مسجلة بعد.</li>";
+    function toggleEnOnly() {
+      sfx("click");
+      state.enOnly = !state.enOnly;
+      saveState();
+      applyLangAttr();
+      renderWotd();
+      renderWords();
+      if (document.getElementById("gamePanel").style.display !== "none") startMatchGame();
+      if (document.getElementById("quizPanel").style.display !== "none") startQuiz();
+      showToast(t().toastEnOnly(state.enOnly));
     }
 
-    function showTab(id) {
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
+    function toggleListeningQuiz() {
+      sfx("click");
+      state.listeningQuiz = !state.listeningQuiz;
+      saveState();
+      applyLangAttr();
+      showToast(t().toastListenMode(state.listeningQuiz));
+      if (document.getElementById("quizPanel").style.display !== "none") startQuiz();
     }
 
-    function togglePass() {
-      const inp = document.getElementById("authPass");
-      inp.type = inp.type === "password" ? "text" : "password";
+    function buildIconDataUrl(size) {
+      try {
+        const c = document.createElement("canvas"); c.width = size; c.height = size;
+        const ctx = c.getContext("2d");
+        const g = ctx.createLinearGradient(0, 0, size, size);
+        g.addColorStop(0, "#0ea5e9"); g.addColorStop(1, "#7e22ce");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(0, 0, size, size, size * 0.22); ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = `900 ${Math.round(size * 0.36)}px system-ui, sans-serif`;
+        ctx.fillText("AKM", size / 2, size / 2 + size * 0.02);
+        return c.toDataURL("image/png");
+      } catch { return ""; }
+    }
+
+    function getManifestJson() {
+      return JSON.stringify({
+        name: "AKM Learning", short_name: "AKM Learning", start_url: "./", scope: "./",
+        display: "standalone", background_color: "#070d1a", theme_color: "#070d1a",
+        dir: t().dir, lang: t().lang,
+        icons: [
+          { src: "icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "icon-512.png", sizes: "512x512", type: "image/png" }
+        ]
+      }, null, 2);
+    }
+
+    function getSwJs() {
+      return `const CACHE_NAME = "akm-learning-v9";
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(["./", "./index.html"]).catch(() => {})));
+  self.skipWaiting();
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
+  self.clients.claim();
+});
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(
+    fetch(e.request).then((res) => {
+      if (res && res.status === 200 && res.type === "basic") {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(e.request))
+  );
+});`;
+    }
+
+    function downloadPwaFile(kind) {
+      sfx("click");
+      const content = kind === "manifest" ? getManifestJson() : getSwJs();
+      const name = kind === "manifest" ? "manifest.json" : "sw.js";
+      const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function setupPwaRuntime() {
+      try {
+        const icon192 = buildIconDataUrl(192), icon512 = buildIconDataUrl(512);
+        if (icon192) {
+          const appleLink = document.createElement("link"); appleLink.rel = "apple-touch-icon"; appleLink.href = icon192;
+          document.head.appendChild(appleLink);
+        }
+        const manifestObj = {
+          name: "AKM Learning", short_name: "AKM Learning", start_url: location.href, scope: "./",
+          display: "standalone", background_color: "#070d1a", theme_color: "#070d1a",
+          dir: t().dir, lang: t().lang,
+          icons: [
+            ...(icon192 ? [{ src: icon192, sizes: "192x192", type: "image/png" }] : []),
+            ...(icon512 ? [{ src: icon512, sizes: "512x512", type: "image/png" }] : [])
+          ]
+        };
+        const mBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const mLink = document.createElement("link"); mLink.rel = "manifest"; mLink.href = URL.createObjectURL(mBlob);
+        document.head.appendChild(mLink);
+      } catch {}
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        window.addEventListener("load", () => {
+          const swBlob = new Blob([getSwJs()], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        });
+      }
+    }
+
+    function getAudioCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playNote(freq, duration = 0.1, type = "sine", vol = 0.08, delay = 0) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + duration);
+      } catch {}
+    }
+
+    function sfx(kind, comboLevel = 1) {
+      if (!state.soundOn) return;
+      if (kind === "click") playNote(520, 0.06, "sine", 0.045);
+      else if (kind === "save") { playNote(587, 0.08, "sine", 0.06); playNote(880, 0.11, "sine", 0.06, 0.07); }
+      else if (kind === "xp") { playNote(660, 0.09, "triangle", 0.07); playNote(990, 0.14, "sine", 0.07, 0.08); }
+      else if (kind === "hint") { playNote(440, 0.09, "sine", 0.05); playNote(660, 0.11, "sine", 0.05, 0.07); }
+      else if (kind === "match") {
+        const base = 520 + Math.min(comboLevel, 5) * 65;
+        playNote(base, 0.09, "triangle", 0.08); playNote(base * 1.25, 0.12, "sine", 0.08, 0.07);
+      } else if (kind === "bad") { playNote(220, 0.12, "sawtooth", 0.05); playNote(175, 0.16, "triangle", 0.06, 0.09); }
+      else if (kind === "win") { [523, 659, 784, 1046].forEach((f, i) => playNote(f, 0.18, "triangle", 0.08, i * 0.09)); }
+    }
+
+    function toggleSound() { state.soundOn = !state.soundOn; saveState(); renderSoundBtn(); if (state.soundOn) sfx("click"); }
+    function renderSoundBtn() { document.getElementById("soundToggleBtn").textContent = state.soundOn ? t().soundOn : t().soundOff; }
+
+    function loadState() {
+      const fallback = {
+        visits: 0, users: [], currentUser: null, lang: "ar", enOnly: false, listeningQuiz: false,
+        saved: [], mastered: [], wotdCompleted: [],
+        chatHistory: [], userChatCount: 0,
+        xp: 0, bestMatch: 0, streak: 1, soundOn: true,
+        lastDay: new Date().toDateString(), unlockedLevel: 1, passedLevels: [],
+        certCode: "AKM-" + Math.floor(100000 + Math.random() * 900000)
+      };
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || "null") || fallback;
+        const today = new Date().toDateString();
+        if (raw.lastDay && raw.lastDay !== today) {
+          const diff = Math.round((new Date(today) - new Date(raw.lastDay)) / 86400000);
+          raw.streak = diff === 1 ? (raw.streak || 1) + 1 : 1;
+        }
+        raw.lastDay = today; raw.visits = (raw.visits || 0) + 1;
+        const merged = {
+          ...fallback, ...raw,
+          lang: raw.lang === "en" ? "en" : "ar",
+          enOnly: !!raw.enOnly,
+          listeningQuiz: !!raw.listeningQuiz,
+          users: Array.isArray(raw.users) ? raw.users : [],
+          saved: Array.isArray(raw.saved) ? raw.saved : [],
+          mastered: Array.isArray(raw.mastered) ? raw.mastered : [],
+          wotdCompleted: Array.isArray(raw.wotdCompleted) ? raw.wotdCompleted : [],
+          chatHistory: Array.isArray(raw.chatHistory) ? raw.chatHistory : [],
+          passedLevels: Array.isArray(raw.passedLevels) ? raw.passedLevels : []
+        };
+        try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch {}
+        return merged;
+      } catch { return fallback; }
+    }
+
+    function saveState() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+    function showToast(msg) {
+      const el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block";
+      clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 2300);
+    }
+
+    function speak(text, rate = 1) {
+      if (!("speechSynthesis" in window)) return;
+      clearTimeout(speakTimer);
+      speakTimer = setTimeout(() => {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(String(text || ""));
+          u.lang = "en-US"; u.rate = rate; u.onerror = () => {};
+          window.speechSynthesis.speak(u);
+        } catch {}
+      }, 60);
+    }
+
+    function getDayIndex() { const now = new Date(); return Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000); }
+    function getWotdTier() {
+      const c = state.wotdCompleted.length;
+      if (c >= 15) return { key: "hard", label: t().tierHard };
+      if (c >= 5) return { key: "medium", label: t().tierMed };
+      return { key: "easy", label: t().tierEasy };
+    }
+    function getTodayWord() {
+      const tier = getWotdTier();
+      const list = DAILY_POOL.filter(w => w.tier === tier.key);
+      return { word: list[getDayIndex() % list.length], tier };
+    }
+    function renderWotd() {
+      const tr = t(), { word, tier } = getTodayWord(), done = state.wotdCompleted.includes(word.id);
+      document.getElementById("wotdTitle").textContent = tr.wotdTitle;
+      document.getElementById("wotdDiff").textContent = tier.label;
+      document.getElementById("wotdWord").textContent = state.enOnly ? `${word.emoji} ${word.en}` : `${word.emoji} ${word.en} — ${word.ar}`;
+      document.getElementById("wotdDetails").textContent = tr.wotdMeta(word.ex, state.wotdCompleted.length);
+      document.getElementById("wotdSpeakBtn").textContent = tr.speak;
+      document.getElementById("wotdSlowBtn").textContent = tr.slow;
+      const btn = document.getElementById("wotdDoneBtn");
+      btn.disabled = done; btn.textContent = done ? tr.wotdDoneAlready : tr.wotdDone;
+    }
+    function speakWotd(rate = 1) { const { word } = getTodayWord(); sfx("click"); speak(word.en, rate); }
+    function completeWotd() {
+      const { word } = getTodayWord();
+      if (state.wotdCompleted.includes(word.id)) return;
+      state.wotdCompleted.push(word.id); state.xp += 20;
+      saveState(); renderAuth(); renderWotd(); sfx("win"); showToast(t().toastWotd);
     }
 
     function registerUser() {
-      const name = document.getElementById("authName").value.trim();
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("authPass").value;
-      const msg = document.getElementById("authMsg");
-      msg.className = "msg err";
-
-      if (!name) return (msg.textContent = "اكتب اسمك أولاً.");
-      if (!email.includes("@")) return (msg.textContent = "اكتب بريداً إلكترونياً صحيحاً.");
-      if (pass.length < 6) return (msg.textContent = "كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
-
-      const users = getUsers();
-      if (users.some(u => u.email === email)) {
-        return (msg.textContent = "هذا البريد مسجل مسبقاً، جرّب تسجيل الدخول.");
+      const name = document.getElementById("nameInput").value.trim();
+      if (!name) { sfx("bad"); return showToast(t().toastName); }
+      if (!state.users.includes(name)) state.users.push(name);
+      state.currentUser = name; saveState(); renderAuth(); renderGraduation(); sfx("win"); showToast(t().toastWelcome(name));
+    }
+    function logoutUser() { sfx("click"); state.currentUser = null; saveState(); renderAuth(); renderGraduation(); }
+    function renderAuth() {
+      const tr = t(), area = document.getElementById("authArea"), greeting = document.getElementById("userGreeting");
+      if (state.currentUser) {
+        greeting.textContent = tr.heroUser(state.currentUser);
+        area.innerHTML = `<span style="color:var(--accent);font-weight:800;">${state.currentUser}</span><button class="secondary" onclick="logoutUser()">${tr.logout}</button>`;
+      } else {
+        greeting.textContent = tr.heroDefault;
+        area.innerHTML = `<input id="nameInput" type="text" placeholder="${tr.namePlaceholder}" /><button onclick="registerUser()">${tr.login}</button>`;
       }
-      const user = { name, email, pass };
-      users.push(user);
-      saveUsers(users);
-      localStorage.setItem(KEYS.current, JSON.stringify(user));
-      msg.className = "msg";
-      msg.textContent = "تم إنشاء الحساب وتسجيل الدخول بنجاح.";
-      renderStats();
+      document.getElementById("streakLabel").textContent = tr.streak;
+      document.getElementById("bestMatchLabel").textContent = tr.best;
+      document.getElementById("completionLabel").textContent = tr.levelsChip;
+      document.getElementById("installAppBtn").textContent = tr.install;
+      document.getElementById("xpVal").textContent = state.xp;
+      document.getElementById("streakVal").textContent = state.streak;
+      document.getElementById("bestMatchVal").textContent = state.bestMatch;
+      document.getElementById("completionVal").textContent = `${state.passedLevels.length}/5`;
+      renderSoundBtn();
     }
 
-    function loginUser() {
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("authPass").value;
-      const msg = document.getElementById("authMsg");
-      msg.className = "msg err";
-
-      const user = getUsers().find(u => u.email === email && u.pass === pass);
-      if (!user) return (msg.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.");
-
-      localStorage.setItem(KEYS.current, JSON.stringify(user));
-      msg.className = "msg";
-      msg.textContent = "تم تسجيل الدخول بنجاح.";
-      renderStats();
-    }
-
-    function logout() {
-      localStorage.removeItem(KEYS.current);
-      renderStats();
-    }
-
-    function speakText(text, rate = 1) {
-      if (!("speechSynthesis" in window)) {
-        alert("المتصفح لا يدعم النطق الصوتي المباشر.");
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-US";
-      u.rate = rate;
-      window.speechSynthesis.speak(u);
-    }
-
-    function markReviewed(word) {
-      const set = new Set(JSON.parse(localStorage.getItem(KEYS.reviewed) || "[]"));
-      set.add(word);
-      localStorage.setItem(KEYS.reviewed, JSON.stringify([...set]));
-      renderStats();
-    }
-
-    let fcIdx = 0;
-    function renderVocab() {
-      const tbody = document.getElementById("vocabBody");
-      tbody.innerHTML = VOCAB.map(item => `
-        <tr>
-          <td><strong>${item.en}</strong></td>
-          <td>${item.ar}</td>
-          <td class="muted">${item.ex}</td>
-          <td><button onclick="speakText('${item.en}'); markReviewed('${item.en}');">نطق</button></td>
-        </tr>
-      `).join("");
-      renderCard();
-    }
-
-    function renderCard() {
-      const item = VOCAB[fcIdx];
-      document.getElementById("fcWord").textContent = item.en;
-      document.getElementById("fcMeaning").textContent = item.ar;
-      document.getElementById("fcExample").textContent = item.ex;
-      markReviewed(item.en);
-    }
-    function speakCurrent(rate = 1) {
-      speakText(VOCAB[fcIdx].en, rate);
-    }
-    function nextCard() {
-      fcIdx = (fcIdx + 1) % VOCAB.length;
-      renderCard();
-    }
-
-    function renderQuiz() {
-      const target = VOCAB[Math.floor(Math.random() * VOCAB.length)];
-      document.getElementById("quizQuestion").textContent = `ما معنى كلمة: ${target.en} ؟`;
-      const opts = document.getElementById("quizOptions");
-      opts.innerHTML = "";
-      VOCAB.forEach(item => {
+    function renderLevels() {
+      const tr = t(), bar = document.getElementById("levelsBar"); bar.innerHTML = "";
+      LEVELS.forEach(lvl => {
+        const locked = lvl.level > state.unlockedLevel, passed = state.passedLevels.includes(lvl.level);
         const btn = document.createElement("button");
-        btn.className = "secondary";
-        btn.textContent = item.ar;
-        btn.onclick = () => {
-          const res = document.getElementById("quizResult");
-          res.textContent = item.en === target.en ? "إجابة صحيحة!" : `غير صحيحة — المعنى هو: ${target.ar}`;
-        };
-        opts.appendChild(btn);
+        btn.className = "level-pill" + (lvl.level === currentLevel ? " active" : "");
+        btn.disabled = locked; btn.textContent = tr.levelPill(locked, passed, lvl.level);
+        btn.onclick = () => { sfx("click"); currentLevel = lvl.level; closeQuiz(); closeGame(); renderAll(); };
+        bar.appendChild(btn);
       });
     }
 
-    initStats();
-    renderVocab();
-    renderQuiz();
+    function renderWords() {
+      const tr = t(), lang = state.lang === "en" ? "en" : "ar";
+      const lvl = LEVELS.find(l => l.level === currentLevel);
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      document.getElementById("levelTitle").textContent = `${tr.levelPrefix} ${lvl.level}: ${lvl.name[lang]}`;
+      const passed = state.passedLevels.includes(lvl.level);
+      document.getElementById("levelBadge").textContent = passed ? tr.passedBadge : tr.passReq(lvl.passScore);
+      document.getElementById("searchInput").placeholder = tr.searchPlaceholder;
+      document.getElementById("allBtn").textContent = tr.all;
+      document.getElementById("savedBtn").textContent = tr.saved;
+      document.getElementById("blurBtn").textContent = tr.blur;
+      document.getElementById("gameBtn").textContent = tr.game;
+      document.getElementById("quizBtn").textContent = tr.quiz;
+      const masteredInLevel = lvl.words.filter(w => state.mastered.includes(w.id)).length;
+      document.getElementById("progressFill").style.width = Math.round((masteredInLevel / lvl.words.length) * 100) + "%";
+      const grid = document.getElementById("wordsGrid"); grid.innerHTML = "";
+      let list = filterMode === "saved" ? lvl.words.filter(w => state.saved.includes(w.id)) : lvl.words;
+      if (q) list = list.filter(w => w.en.toLowerCase().includes(q) || (!state.enOnly && w.ar.includes(q)) || w.tag.ar.includes(q) || w.tag.en.toLowerCase().includes(q));
+      if (!list.length) { grid.innerHTML = `<p style="color:var(--muted);">${tr.noMatches}</p>`; return; }
+      list.forEach(w => {
+        const isSaved = state.saved.includes(w.id), isMastered = state.mastered.includes(w.id);
+        const card = document.createElement("div"); card.className = "word-card" + (isMastered ? " mastered" : "");
+        const arClass = state.enOnly ? "ar ar-hidden-mode" : `ar ${blurMeanings ? "hidden-meaning" : ""}`;
+        card.innerHTML = `
+          <div class="word-head"><span class="emoji">${w.emoji}</span><span class="tag">${w.tag[lang]}</span></div>
+          <div class="en">${w.en}</div>
+          <div class="${arClass}" onclick="this.classList.remove('hidden-meaning')">${w.ar}</div>
+          <div class="ex ${blurMeanings ? "hidden-meaning" : ""}" onclick="this.classList.remove('hidden-meaning')">${w.ex}</div>
+          <div class="actions">
+            <button onclick="markMastered('${w.id}'); speak('${w.en.replace(/'/g, "\\'")}', 1)">${tr.speak}</button>
+            <button class="secondary" onclick="sfx('click'); speak('${w.en.replace(/'/g, "\\'")}', 0.72)">${tr.slow}</button>
+            <button class="secondary" onclick="toggleSave('${w.id}')">${isSaved ? "⭐" : "☆"}</button>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleBlur() { sfx("click"); blurMeanings = !blurMeanings; renderWords(); }
+    function markMastered(id) {
+      if (!state.mastered.includes(id)) { state.mastered.push(id); state.xp += 10; sfx("xp"); saveState(); renderAuth(); renderWords(); showToast(t().toastXp); }
+      else sfx("click");
+    }
+    function toggleSave(id) {
+      if (state.saved.includes(id)) { state.saved = state.saved.filter(x => x !== id); sfx("click"); }
+      else { state.saved.push(id); sfx("save"); }
+      saveState(); renderWords();
+    }
+
+    function openGame() { sfx("click"); closeQuiz(); document.getElementById("gamePanel").style.display = "block"; startMatchGame(); }
+    function closeGame() { clearInterval(matchTimer); document.getElementById("gamePanel").style.display = "none"; }
+    function updateMatchHud() {
+      document.getElementById("comboVal").textContent = combo;
+      document.getElementById("matchCountVal").textContent = matchedCount;
+      document.getElementById("matchBarFill").style.width = ((matchedCount / 5) * 100) + "%";
+    }
+    function useHint() {
+      const enBtns = [...document.querySelectorAll("#enCol .match-btn:not(.matched)")];
+      if (!enBtns.length) return;
+      sfx("hint");
+      const pick = enBtns[0], arMatch = document.querySelector(`#arCol .match-btn[data-id="${pick.dataset.id}"]:not(.matched)`);
+      pick.classList.add("selected"); if (arMatch) arMatch.classList.add("selected");
+      setTimeout(() => { pick.classList.remove("selected"); if (arMatch) arMatch.classList.remove("selected"); }, 900);
+    }
+    function startMatchGame() {
+      clearInterval(matchTimer); const tr = t(), lang = state.lang === "en" ? "en" : "ar";
+      document.getElementById("gameTitle").textContent = tr.gameTitle;
+      document.getElementById("gameSubtitle").textContent = tr.gameSub;
+      document.getElementById("hintBtn").textContent = tr.hint;
+      document.getElementById("restartGameBtn").textContent = tr.restart;
+      document.getElementById("closeGameBtn").textContent = tr.close;
+      document.getElementById("timerLabel").textContent = tr.timerLbl;
+      document.getElementById("matchLabel").textContent = tr.matchLbl;
+      const lvl = LEVELS.find(l => l.level === currentLevel);
+      const pairs = [...lvl.words].sort(() => Math.random() - 0.5).slice(0, 5);
+      const enShuffled = [...pairs].sort(() => Math.random() - 0.5), arShuffled = [...pairs].sort(() => Math.random() - 0.5);
+      selectedEn = null; selectedAr = null; matchedCount = 0; combo = 0; matchLeft = 45;
+      document.getElementById("timerVal").textContent = matchLeft; document.getElementById("gameStatus").textContent = ""; updateMatchHud();
+      const enCol = document.getElementById("enCol"), arCol = document.getElementById("arCol"); enCol.innerHTML = ""; arCol.innerHTML = "";
+      enShuffled.forEach(item => {
+        const b = document.createElement("button"); b.className = "match-btn"; b.textContent = `${item.emoji} ${item.en}`; b.dataset.id = item.id;
+        b.onclick = () => { if (b.classList.contains("matched")) return; sfx("click"); speak(item.en, 1); [...enCol.children].forEach(x => x.classList.remove("selected")); b.classList.add("selected"); selectedEn = b; checkMatch(); };
+        enCol.appendChild(b);
+      });
+      arShuffled.forEach(item => {
+        const b = document.createElement("button"); b.className = "match-btn";
+        b.textContent = state.enOnly ? `${item.tag[lang]} — ${item.ex}` : item.ar;
+        b.dataset.id = item.id;
+        b.onclick = () => { if (b.classList.contains("matched")) return; sfx("click"); [...arCol.children].forEach(x => x.classList.remove("selected")); b.classList.add("selected"); selectedAr = b; checkMatch(); };
+        arCol.appendChild(b);
+      });
+      matchTimer = setInterval(() => {
+        matchLeft--; document.getElementById("timerVal").textContent = matchLeft;
+        if (matchLeft <= 0) { clearInterval(matchTimer); sfx("bad"); document.getElementById("gameStatus").textContent = t().timeUp; }
+      }, 1000);
+    }
+    function checkMatch() {
+      if (!selectedEn || !selectedAr) return;
+      const a = selectedEn, b = selectedAr; selectedEn = null; selectedAr = null;
+      if (a.dataset.id === b.dataset.id) {
+        a.classList.remove("selected"); b.classList.remove("selected"); a.classList.add("matched"); b.classList.add("matched");
+        matchedCount++; combo++; const bonusXp = 15 + (combo * 5); state.xp += bonusXp; sfx("match", combo); saveState(); renderAuth(); updateMatchHud();
+        showToast(t().toastMatch(bonusXp, combo));
+        if (matchedCount === 5) {
+          clearInterval(matchTimer); sfx("win"); const score = matchLeft * 10 + 100 + combo * 20;
+          if (score > state.bestMatch) state.bestMatch = score;
+          saveState(); renderAuth();
+          document.getElementById("gameStatus").innerHTML = `${t().matchWin(score)} <button class="ok" style="margin-inline-start:8px;" onclick="sfx('click'); startMatchGame()">${t().newRound}</button>`;
+        }
+      } else {
+        combo = 0; sfx("bad"); updateMatchHud(); a.classList.add("wrong"); b.classList.add("wrong");
+        setTimeout(() => { a.classList.remove("selected", "wrong"); b.classList.remove("selected", "wrong"); }, 450);
+      }
+    }
+
+    function clearQuizTimers() {
+      quizRevealTimers.forEach(id => clearTimeout(id));
+      quizRevealTimers = [];
+    }
+
+    function speakQuizQuestion(idx, rate = 1) {
+      const q = quizQuestions[idx];
+      if (!q) return;
+      sfx("click");
+      speak(q.target.en, rate);
+      if (state.listeningQuiz && q.elOpts && q.elWait) {
+        q.elOpts.classList.add("listening-locked");
+        q.elWait.textContent = t().quizListeningWait;
+        const waitMs = Math.max(1200, Math.min(2800, q.target.en.length * 110 / rate));
+        const timerId = setTimeout(() => {
+          q.elOpts.classList.remove("listening-locked");
+          q.elWait.textContent = "";
+        }, waitMs);
+        quizRevealTimers.push(timerId);
+      }
+    }
+
+    function playCurrentListeningQuiz() {
+      if (!quizQuestions.length) return;
+      const nextIdx = quizQuestions.findIndex(q => !q.picked);
+      speakQuizQuestion(nextIdx >= 0 ? nextIdx : 0, 1);
+    }
+
+    function startQuiz() {
+      sfx("click"); closeGame(); clearQuizTimers();
+      const tr = t(), lang = state.lang === "en" ? "en" : "ar";
+      applyLangAttr();
+      document.getElementById("quizTitle").textContent = tr.quizTitle;
+      document.getElementById("closeQuizBtn").textContent = tr.close;
+      document.getElementById("submitQuizBtn").textContent = tr.submitQuiz;
+      const lvl = LEVELS.find(l => l.level === currentLevel), pool = [...lvl.words];
+      quizQuestions = [...lvl.words].sort(() => Math.random() - 0.5).slice(0, 6).map(target => {
+        const distractors = pool.filter(x => x.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 2);
+        return { target, options: [target, ...distractors].sort(() => Math.random() - 0.5), picked: null, elFeedback: null, elOpts: null, elWait: null };
+      });
+      const body = document.getElementById("quizBody"); body.innerHTML = "";
+      quizQuestions.forEach((q, idx) => {
+        const box = document.createElement("div"); box.className = "quiz-q";
+        const promptHtml = state.listeningQuiz ? tr.quizListenPrompt(idx + 1) : tr.quizPrompt(idx + 1, q.target.emoji, q.target.en);
+        box.innerHTML = `<div>${promptHtml}</div>`;
+        if (state.listeningQuiz) {
+          const listenRow = document.createElement("div"); listenRow.className = "listen-row";
+          const bSpeak = document.createElement("button"); bSpeak.textContent = tr.speak; bSpeak.onclick = () => speakQuizQuestion(idx, 1);
+          const bSlow = document.createElement("button"); bSlow.className = "secondary"; bSlow.textContent = tr.slow; bSlow.onclick = () => speakQuizQuestion(idx, 0.72);
+          const waitSpan = document.createElement("span"); waitSpan.style.cssText = "color:var(--muted);font-size:0.85rem;";
+          q.elWait = waitSpan;
+          listenRow.append(bSpeak, bSlow, waitSpan);
+          box.appendChild(listenRow);
+        }
+        const opts = document.createElement("div"); opts.className = "opts"; q.elOpts = opts;
+        const fb = document.createElement("div"); fb.className = "feedback"; q.elFeedback = fb;
+        q.options.forEach(opt => {
+          const b = document.createElement("button"); b.className = "secondary";
+          b.textContent = state.enOnly ? `${opt.tag[lang]} · ${opt.ex}` : opt.ar;
+          b.onclick = () => { sfx("click"); q.picked = opt.id; [...opts.children].forEach(c => c.className = "secondary"); b.className = "ok"; };
+          opts.appendChild(b);
+        });
+        box.appendChild(opts); box.appendChild(fb); body.appendChild(box);
+      });
+      document.getElementById("quizResult").textContent = ""; document.getElementById("quizPanel").style.display = "block";
+      if (state.listeningQuiz && quizQuestions.length) {
+        const firstTimer = setTimeout(() => speakQuizQuestion(0, 1), 220);
+        quizRevealTimers.push(firstTimer);
+      }
+    }
+    function submitQuiz() {
+      clearQuizTimers();
+      let score = 0; const lang = state.lang === "en" ? "en" : "ar";
+      quizQuestions.forEach(q => {
+        if (q.elOpts) q.elOpts.classList.remove("listening-locked");
+        if (q.elWait) q.elWait.textContent = "";
+        if (q.picked === q.target.id) { score++; q.elFeedback.style.color = "var(--accent-2)"; q.elFeedback.textContent = `✅ ${q.target.en} — ${q.target.ex}`; }
+        else {
+          q.elFeedback.style.color = "var(--danger)";
+          const ans = state.enOnly ? `${q.target.tag[lang]} · ${q.target.ex}` : q.target.ar;
+          q.elFeedback.textContent = `❌ ${q.target.en}: ${ans}`;
+        }
+      });
+      const lvl = LEVELS.find(l => l.level === currentLevel), res = document.getElementById("quizResult"), tr = t();
+      if (score >= lvl.passScore) {
+        sfx("win");
+        if (!state.passedLevels.includes(currentLevel)) { state.passedLevels.push(currentLevel); state.xp += 50; }
+        const nextLevel = currentLevel + 1;
+        if (LEVELS.some(l => l.level === nextLevel) && state.unlockedLevel < nextLevel) state.unlockedLevel = nextLevel;
+        saveState(); renderAuth(); renderLevels(); renderWords(); renderGraduation();
+        res.style.color = "var(--accent-2)"; res.textContent = tr.quizPass(score, quizQuestions.length);
+      } else {
+        sfx("bad"); res.style.color = "var(--warn)"; res.textContent = tr.quizFail(score, quizQuestions.length);
+      }
+    }
+    function closeQuiz() { clearQuizTimers(); document.getElementById("quizPanel").style.display = "none"; }
+    function isCompletedAll() { return state.passedLevels.length >= LEVELS.length; }
+
+    function renderSelectOptions() {
+      const tr = t(), lvlSel = document.getElementById("chatLevelSelect"), scSel = document.getElementById("chatScenarioSelect");
+      const prevLvl = lvlSel.value || "beginner", prevSc = scSel.value || "cafe";
+      lvlSel.innerHTML = `<option value="beginner">${tr.lvlBeginner}</option><option value="intermediate">${tr.lvlInter}</option><option value="advanced">${tr.lvlAdv}</option>`;
+      scSel.innerHTML = `<option value="cafe">${tr.scCafe}</option><option value="work">${tr.scWork}</option><option value="travel">${tr.scTravel}</option>`;
+      lvlSel.value = prevLvl; scSel.value = prevSc;
+    }
+
+    function renderPrompts() {
+      const lvl = document.getElementById("chatLevelSelect").value, sc = document.getElementById("chatScenarioSelect").value;
+      const wrap = document.getElementById("promptChips"); wrap.innerHTML = "";
+      (PROMPTS[lvl]?.[sc] || []).forEach(txt => {
+        const b = document.createElement("button"); b.className = "secondary"; b.style.fontSize = "0.82rem"; b.textContent = "💬 " + txt;
+        b.disabled = !isCompletedAll() || isSendingChat;
+        b.onclick = () => { document.getElementById("chatInput").value = txt; sendChat(); };
+        wrap.appendChild(b);
+      });
+    }
+    function generateTutorReply(userText, lvl, sc) {
+      const clean = userText.trim(), lower = clean.toLowerCase();
+      let tip = state.lang === "en" ? "Clear sentence!" : "جملة ممتازة ومفهومة!";
+      if (!/[.?!]$/.test(clean)) tip = state.lang === "en" ? "Tip: add punctuation at the end." : "ملاحظة: أضف علامة ترقيم في نهاية الجملة.";
+      let reply = "Great! Keep going.";
+      if (sc === "cafe") reply = lower.includes("coffee") ? "Sure thing! One fresh coffee coming right up. Anything else?" : "Welcome to AKM Café! What would you like to order?";
+      else if (sc === "work") reply = lower.includes("cv") || lower.includes("deadline") ? "That sounds professional. Tell me about your biggest strength." : "Nice to meet you! How do you handle tight deadlines?";
+      else reply = lower.includes("gate") || lower.includes("bus") ? "Head straight ahead and turn left at the sign." : "Have a safe trip! Let me know if you need help.";
+      if (lvl === "advanced") reply += " Also, try linking your ideas with 'however' or 'in addition'.";
+      return `${reply} — (${tip})`;
+    }
+    function sendChat() {
+      if (isSendingChat) return;
+      if (!isCompletedAll()) { sfx("bad"); return showToast(t().toastChatLock); }
+      const input = document.getElementById("chatInput"), text = input.value.trim();
+      if (!text) return;
+      isSendingChat = true;
+      const lvl = document.getElementById("chatLevelSelect").value, sc = document.getElementById("chatScenarioSelect").value;
+      const botReply = generateTutorReply(text, lvl, sc);
+      state.chatHistory.push({ role: "user", text }); state.chatHistory.push({ role: "bot", text: botReply });
+      state.userChatCount = (state.userChatCount || 0) + 1; state.xp += 15;
+      saveState(); input.value = ""; sfx("match", 2); speak(botReply.split("—")[0], 0.95);
+      renderAuth(); renderChat(); renderGraduation();
+      setTimeout(() => { isSendingChat = false; renderPrompts(); }, 250);
+    }
+    function renderChat() {
+      const tr = t(), box = document.getElementById("chatBox");
+      if (!state.chatHistory.length) {
+        box.innerHTML = `<div class="msg bot">${tr.chatWelcome}<small>AKM Tutor</small></div>`;
+        return;
+      }
+      box.innerHTML = state.chatHistory.map(m => `<div class="msg ${m.role}">${m.text}<small>${m.role === "user" ? (state.currentUser || tr.you) : "AKM Tutor"}</small></div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+    function renderGraduation() {
+      const tr = t();
+      document.getElementById("gradTitle").textContent = tr.gradTitle;
+      document.getElementById("chatInput").placeholder = tr.chatPlaceholder;
+      document.getElementById("sendChatBtn").textContent = tr.send;
+      document.getElementById("certHeading").textContent = tr.certHeading;
+      document.getElementById("certSub").textContent = tr.certSub;
+      document.getElementById("printCertBtn").textContent = tr.printCert;
+      document.getElementById("downloadCertBtn").textContent = tr.downloadCert;
+      renderSelectOptions();
+      const done = isCompletedAll(), chatReady = (state.userChatCount || 0) >= 3, certUnlocked = done && chatReady;
+      document.getElementById("chatInput").disabled = !done; document.getElementById("sendChatBtn").disabled = !done;
+      renderPrompts(); renderChat();
+      const statusEl = document.getElementById("gradStatusText");
+      if (!done) statusEl.textContent = tr.gradLock(state.passedLevels.length);
+      else if (!chatReady) statusEl.textContent = tr.gradChatReq(3 - (state.userChatCount || 0));
+      else statusEl.textContent = tr.gradOpen;
+      const lvlLabel = document.getElementById("chatLevelSelect").selectedOptions[0].text;
+      document.getElementById("certName").textContent = state.currentUser || tr.studentFallback;
+      document.getElementById("certMeta").textContent = certUnlocked
+        ? tr.certUnlocked(lvlLabel, state.xp, new Date().toLocaleDateString(state.lang === "en" ? "en-US" : "ar-JO"), state.certCode)
+        : tr.certLocked(state.passedLevels.length, state.userChatCount || 0);
+      document.getElementById("printCertBtn").disabled = !certUnlocked;
+      document.getElementById("downloadCertBtn").disabled = !certUnlocked;
+    }
+    function printCertificate() { sfx("win"); try { window.print(); } catch {} }
+    function downloadCertificatePng() {
+      sfx("win"); const tr = t();
+      try {
+        const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 760;
+        const ctx = canvas.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, 1200, 760);
+        grad.addColorStop(0, "#0b162d"); grad.addColorStop(1, "#1e293b");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 760);
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 8; ctx.strokeRect(36, 36, 1128, 688);
+        ctx.fillStyle = "#fde68a"; ctx.textAlign = "center"; ctx.font = "bold 28px Tahoma, sans-serif";
+        ctx.fillText("AKM LEARNING — CERTIFICATE OF COMPLETION", 600, 150);
+        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 46px Tahoma, sans-serif";
+        ctx.fillText(tr.certHeading, 600, 235);
+        ctx.fillStyle = "#94a3b8"; ctx.font = "28px Tahoma, sans-serif";
+        ctx.fillText(tr.certSub, 600, 315);
+        ctx.fillStyle = "#38bdf8"; ctx.font = "bold 62px Tahoma, sans-serif";
+        ctx.fillText(state.currentUser || tr.studentFallback, 600, 405);
+        const lvlLabel = document.getElementById("chatLevelSelect").selectedOptions[0].text;
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "26px Tahoma, sans-serif";
+        ctx.fillText(`${lvlLabel}  |  XP: ${state.xp}  |  ${new Date().toLocaleDateString(state.lang === "en" ? "en-US" : "ar-JO")}`, 600, 505);
+        ctx.fillStyle = "#fbbf24"; ctx.font = "22px Tahoma, sans-serif";
+        ctx.fillText(`Verification Code: ${state.certCode}`, 600, 610);
+        const link = document.createElement("a");
+        link.download = "AKM-Learning-Certificate.png"; link.href = canvas.toDataURL("image/png"); link.click();
+        showToast(tr.toastPng);
+      } catch { showToast(tr.toastPngErr); }
+    }
+
+    function toggleAdmin() {
+      const panel = document.getElementById("adminPanel"), tr = t();
+      if (panel.classList.contains("show")) return panel.classList.remove("show");
+      const pin = prompt(tr.adminBtn + ":");
+      if (pin !== ADMIN_PIN) { sfx("bad"); return showToast(tr.toastPinErr); }
+      sfx("xp");
+      document.getElementById("adminTitle").textContent = tr.adminTitle;
+      document.getElementById("adminVisitsLbl").textContent = tr.visits;
+      document.getElementById("adminUsersLbl").textContent = tr.users;
+      document.getElementById("adminPassedLbl").textContent = tr.passed;
+      document.getElementById("adminVisits").textContent = state.visits;
+      document.getElementById("adminUsers").textContent = state.users.length;
+      document.getElementById("adminPassed").textContent = state.passedLevels.length;
+      document.getElementById("adminUsersList").textContent = state.users.length ? tr.usersList(state.users) : tr.noUsers;
+      panel.classList.add("show");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); deferredInstallPrompt = e;
+      const btn = document.getElementById("installAppBtn"); if (btn) btn.style.display = "inline-block";
+    });
+    async function installApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice; deferredInstallPrompt = null;
+      const btn = document.getElementById("installAppBtn"); if (btn) btn.style.display = "none";
+      if (choice && choice.outcome === "accepted") { sfx("win"); showToast(t().toastInstalled); }
+    }
+    window.addEventListener("appinstalled", () => {
+      const btn = document.getElementById("installAppBtn"); if (btn) btn.style.display = "none";
+    });
+
+    setupPwaRuntime();
+    function renderAll() {
+      applyLangAttr();
+      document.getElementById("adminBtn").textContent = t().adminBtn;
+      renderAuth(); renderWotd(); renderLevels(); renderWords(); renderGraduation();
+    }
+    renderAll();
   </script>
 </body>
 </html>
