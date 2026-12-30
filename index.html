@@ -42,7 +42,7 @@
     .word-card.mastered{border-color:rgba(34,197,94,.55)}
     .word-head{display:flex;justify-content:space-between;align-items:center}
     .tag{font-size:.75rem;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--accent);font-weight:700}
-    .en{font-size:1.2rem;font-weight:800}.ar{color:#7dd3fc;font-weight:700}.ex{color:var(--muted);font-size:.88rem}.ex-ar{color:#cbd5e1;font-size:.84rem}
+    .en{font-size:1.2rem;font-weight:800}.ar{color:#7dd3fc;font-weight:700}.ex{color:var(--muted);font-size:.88rem}.ex-ar{color:#e2e8f0;font-size:.86rem}
     .hidden-meaning{filter:blur(6px);cursor:pointer}.ar-hidden-mode{display:none}
     .gate-card{max-width:480px;margin:40px auto;padding:26px;border-radius:22px;border:1px solid rgba(56,189,248,.35);background:var(--card)}
     .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card-2);padding:6px;border-radius:14px;margin-top:14px}
@@ -50,14 +50,15 @@
     .gate-row{display:flex;flex-direction:column;gap:11px;margin-top:14px}
     .chat-box{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:12px}
     .msg{padding:10px 12px;border-radius:12px;max-width:85%}.msg.user{background:rgba(56,189,248,.18)}.msg.bot{align-self:flex-end;background:rgba(168,85,247,.18)}
-    .cert-card{background:linear-gradient(145deg,#0f1c36,#182747);border:2px solid rgba(251,191,36,.7);border-radius:22px;padding:24px;text-align:center;margin-top:14px}
+    .cert-card{background:linear-gradient(145deg,#0f1c36,#182747);border:2px solid rgba(251,191,36,.75);border-radius:22px;padding:24px;text-align:center;margin-top:14px}
     .cert-name{font-size:1.7rem;font-weight:900;margin:10px 0}
     .toast{position:fixed;bottom:18px;left:18px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:11px 15px;border-radius:14px;display:none;z-index:99;font-weight:700}
     .match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.match-col{display:flex;flex-direction:column;gap:8px}
     .match-btn{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border)}.match-btn.selected{border-color:var(--accent)}.match-btn.matched{background:rgba(34,197,94,.22);color:#86efac}
     .quiz-q{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
-    .admin-box{display:none}.admin-box.show{display:block}.admin-content{display:none}.admin-content.unlocked{display:block}
+    .admin-box{display:none;text-align:start}.admin-box.show{display:block}.admin-content{display:none}.admin-content.unlocked{display:block}
     .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px}.stat{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.4rem;color:var(--accent)}
+    .admin-cert-preview{margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
     @media (max-width:640px){.match-board{grid-template-columns:1fr}}
   </style>
 </head>
@@ -92,7 +93,7 @@
           <div class="chip">🏆 Best: <span id="bestMatchVal">0</span></div>
           <div class="chip">🎓 Levels: <span id="completionVal">0/8</span></div>
           <div class="chip">🏅 Bonus: <span id="bonusVal">0</span></div>
-          <button class="ok install-btn" onclick="installApp()">📲 تثبيت التطبيق</button>
+          <button class="ok install-btn" onclick="installApp()">📲 تثبيت</button>
           <button class="secondary" id="langToggleBtn" onclick="toggleLang()">🌐 English</button>
           <button class="secondary" id="enOnlyBtn" onclick="toggleEnOnly()">🇬🇧 EN-Only</button>
           <button class="secondary" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت</button>
@@ -177,13 +178,13 @@
         <div id="certMeta" style="color:var(--muted);"></div>
         <div class="actions" style="justify-content:center;margin-top:14px;">
           <button class="warn" id="printCertBtn" onclick="window.print()" disabled>🖨️ طباعة / PDF</button>
-          <button class="ok" id="downloadCertBtn" onclick="downloadCert()" disabled>🖼️ PNG</button>
+          <button class="ok" id="downloadCertBtn" onclick="downloadCert(false)" disabled>🖼️ PNG</button>
         </div>
       </div>
     </section>
 
     <div style="text-align:center;">
-      <button class="secondary" onclick="toggleAdmin()">🛡️ لوحة المالك</button>
+      <button class="secondary" onclick="toggleAdmin()">🛡️ لوحة الإدارة</button>
       <section class="panel admin-box" id="adminPanel">
         <div class="actions" id="adminGate">
           <input id="adminPinInput" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter')unlockAdmin()" />
@@ -193,9 +194,22 @@
           <div class="stats">
             <div class="stat"><span>الزيارات</span><strong id="adminVisits">0</strong></div>
             <div class="stat"><span>الحسابات</span><strong id="adminUsers">0</strong></div>
-            <div class="stat"><span>المجالات المجتازة</span><strong id="adminPassed">0</strong></div>
+            <div class="stat"><span>المستويات المجتازة</span><strong id="adminPassed">0</strong></div>
           </div>
           <div id="adminUsersList" style="color:var(--muted);"></div>
+
+          <div class="admin-cert-preview">
+            <strong>🏅 معاينة شكل الشهادة (للإدارة فقط):</strong>
+            <div class="cert-card">
+              <div style="color:#fde68a;">CERTIFICATE OF COMPLETION — PREVIEW</div>
+              <h3 style="margin:6px 0;">شهادة إتمام AKM Learning</h3>
+              <div class="cert-name" id="adminCertName">خالد الشامي</div>
+              <div style="color:var(--muted);">المسار: 8/8 مستويات • رمز التحقق: AKM-PREVIEW</div>
+              <div class="actions" style="justify-content:center;margin-top:12px;">
+                <button class="ok" onclick="downloadCert(true)">🖼️ تنزيل معاينة PNG</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -204,7 +218,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const ADMIN_PIN = "2026", ACCOUNTS_KEY = "akm_accounts_v1", KEY = "akm_learning_v13", TOTAL_LEVELS = 8;
+const ADMIN_PIN = "khaled911@", ACCOUNTS_KEY = "akm_accounts_v1", KEY = "akm_learning_v14", TOTAL_LEVELS = 8;
 
 const BASE_LEVELS = [
   { level: 1, name: "التحية والشارع اليومي", passScore: 4, words: [
@@ -335,6 +349,24 @@ let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
 let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null;
 let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
 
+function setupInlineManifest(){
+  const link = document.getElementById("dynamicManifest");
+  if(!link) return;
+  const svg = encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230b162d'/><text x='96' y='118' font-size='68' font-weight='bold' text-anchor='middle' fill='%2338bdf8'>AKM</text></svg>");
+  const manifest = {
+    name: "AKM Learning",
+    short_name: "AKM",
+    start_url: "./",
+    scope: "./",
+    display: "standalone",
+    background_color: "#070d1a",
+    theme_color: "#070d1a",
+    icons: [{ src: `data:image/svg+xml,${svg}`, sizes: "192x192", type: "image/svg+xml", purpose: "any" }]
+  };
+  try { link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" })); } catch {}
+}
+setupInlineManifest();
+
 function loadState(){
   const fb = {visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],bonusCycles:0,certCode:"AKM-"+Math.floor(100000+Math.random()*900000)};
   try {
@@ -353,7 +385,7 @@ function saveState(){
     if(acc[k]){acc[k].data={saved:state.saved,mastered:state.mastered,wotdCompleted:state.wotdCompleted,chatHistory:state.chatHistory,userChatCount:state.userChatCount,xp:state.xp,bestMatch:state.bestMatch,streak:state.streak,unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,bonusCycles:state.bonusCycles,certCode:state.certCode};saveAccounts(acc);}
   }
 }
-function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",2200);}
+function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",2600);}
 function speak(txt,rate=1){if(!("speechSynthesis"in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt||"").replace(/\s*\(\d+\)$/,""));u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);}catch{}}
 
 function setAuthTab(m){
@@ -392,16 +424,25 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredIns
 window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;renderInstallButtons();showToast("تم التثبيت 🎉");});
 function renderInstallButtons(){
   const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-  document.querySelectorAll(".install-btn").forEach(b=>{b.disabled=!!standalone;b.textContent=standalone?"✅ مثبّت":(deferredInstallPrompt?"📲 تثبيت التطبيق":"📲 إضافة للشاشة الرئيسية");});
+  document.querySelectorAll(".install-btn").forEach(b=>{
+    b.disabled=!!standalone;
+    b.textContent=standalone?"✅ مثبّت":"📲 تثبيت";
+  });
 }
 async function installApp(){
-  if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;renderInstallButtons();return;}
-  showToast("افتح قائمة المتصفح واختر: إضافة إلى الشاشة الرئيسية");
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    renderInstallButtons();
+    return;
+  }
+  showToast("اضغط ⋮ في المتصفح ثم «إضافة إلى الشاشة الرئيسية»");
 }
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
 
 function toggleLang(){state.lang=state.lang==="ar"?"en":"ar";document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";saveState();renderAll();}
-function toggleEnOnly(){state.enOnly=!state.enOnly;saveState();renderWords();}
+function toggleEnOnly(){state.enOnly=!state.enOnly;saveState();renderWords();renderWotd();}
 function toggleSound(){state.soundOn=!state.soundOn;saveState();renderAuth();}
 
 function renderAuth(){
@@ -420,7 +461,7 @@ function renderWotd(){
   const w=DAILY_POOL[0];
   document.getElementById("wotdWord").textContent=state.enOnly?w.en:`${w.en} — ${w.ar}`;
   document.getElementById("wotdDetails").textContent=w.ex;
-  document.getElementById("wotdDetailsAr").textContent=state.enOnly?"":w.exAr;
+  document.getElementById("wotdDetailsAr").textContent=state.enOnly?"":`ترجمة المثال: ${w.exAr}`;
   const done=state.wotdCompleted.includes(w.id);
   const btn=document.getElementById("wotdDoneBtn");btn.disabled=done;btn.textContent=done?"✅ متقنة":"✅ أتقنتها (+20 XP)";
 }
@@ -443,11 +484,21 @@ function renderWords(){
   document.getElementById("levelBadge").textContent=state.passedLevels.includes(lvl.level)?"(مجتاز ✅)":"";
   const mastered=lvl.words.filter(w=>state.mastered.includes(w.id)).length;
   document.getElementById("progressFill").style.width=Math.round((mastered/lvl.words.length)*100)+"%";
-  const list=(filterMode==="saved"?lvl.words.filter(w=>state.saved.includes(w.id)):lvl.words).filter(w=>!q||w.en.toLowerCase().includes(q)||w.ar.includes(q));
+  const list=(filterMode==="saved"?lvl.words.filter(w=>state.saved.includes(w.id)):lvl.words).filter(w=>!q||w.en.toLowerCase().includes(q)||w.ar.includes(q)||w.exAr.includes(q));
   const grid=document.getElementById("wordsGrid");grid.innerHTML="";
   list.forEach(w=>{
     const c=document.createElement("div");c.className="word-card"+(state.mastered.includes(w.id)?" mastered":"");
-    c.innerHTML=`<div class="word-head"><span>${w.emoji}</span><span class="tag">${w.tag}</span></div><div class="en">${w.en}</div><div class="ar ${state.enOnly?"ar-hidden-mode":""} ${blurMeanings?"hidden-meaning":""}" onclick="this.classList.remove('hidden-meaning')">${w.ar}</div><div class="ex">${w.ex}</div><div class="actions"><button onclick="markMastered('${w.id}');speak('${w.en.replace(/'/g,"\\'")}',1)">🔊 نطق</button><button class="secondary" onclick="toggleSave('${w.id}')">${state.saved.includes(w.id)?"⭐":"☆"}</button></div>`;
+    const hideAr = state.enOnly ? "ar-hidden-mode" : (blurMeanings ? "hidden-meaning" : "");
+    c.innerHTML=`
+      <div class="word-head"><span>${w.emoji}</span><span class="tag">${w.tag}</span></div>
+      <div class="en">${w.en}</div>
+      <div class="ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.ar}</div>
+      <div class="ex">${w.ex}</div>
+      <div class="ex-ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.exAr}</div>
+      <div class="actions">
+        <button onclick="markMastered('${w.id}');speak('${w.en.replace(/'/g,"\\'")}',1)">🔊 نطق</button>
+        <button class="secondary" onclick="toggleSave('${w.id}')">${state.saved.includes(w.id)?"⭐":"☆"}</button>
+      </div>`;
     grid.appendChild(c);
   });
 }
@@ -511,11 +562,15 @@ function renderGraduation(){
   document.getElementById("certMeta").textContent=ready?`XP: ${state.xp} | Code: ${state.certCode}`:"قيد الإكمال";
   document.getElementById("printCertBtn").disabled=!ready;document.getElementById("downloadCertBtn").disabled=!ready;
 }
-function downloadCert(){
+function downloadCert(isPreview=false){
   const c=document.createElement("canvas");c.width=1000;c.height=600;const ctx=c.getContext("2d");
-  ctx.fillStyle="#0b162d";ctx.fillRect(0,0,1000,600);ctx.fillStyle="#fde68a";ctx.font="bold 36px Tahoma";ctx.textAlign="center";
-  ctx.fillText("AKM Learning Certificate",500,200);ctx.fillStyle="#fff";ctx.font="bold 50px Tahoma";ctx.fillText(state.currentUser||"Student",500,310);
-  const a=document.createElement("a");a.download="AKM-Certificate.png";a.href=c.toDataURL();a.click();
+  ctx.fillStyle="#0b162d";ctx.fillRect(0,0,1000,600);
+  ctx.strokeStyle="#fbbf24";ctx.lineWidth=8;ctx.strokeRect(28,28,944,544);
+  ctx.fillStyle="#fde68a";ctx.font="bold 34px Tahoma";ctx.textAlign="center";
+  ctx.fillText(isPreview?"AKM Learning Certificate (Preview)":"AKM Learning Certificate",500,190);
+  ctx.fillStyle="#fff";ctx.font="bold 50px Tahoma";ctx.fillText(state.currentUser||"خالد الشامي",500,310);
+  ctx.fillStyle="#9fb0c8";ctx.font="24px Tahoma";ctx.fillText(`XP: ${state.xp} | Code: ${isPreview?"AKM-PREVIEW":state.certCode}`,500,400);
+  const a=document.createElement("a");a.download=isPreview?"AKM-Certificate-Preview.png":"AKM-Certificate.png";a.href=c.toDataURL();a.click();
 }
 function toggleAdmin(){document.getElementById("adminPanel").classList.toggle("show");}
 function unlockAdmin(){
@@ -524,7 +579,8 @@ function unlockAdmin(){
   document.getElementById("adminVisits").textContent=state.visits;
   document.getElementById("adminUsers").textContent=Object.keys(getAccounts()).length;
   document.getElementById("adminPassed").textContent=state.passedLevels.length;
-  document.getElementById("adminUsersList").textContent=state.users.join("، ");
+  document.getElementById("adminUsersList").textContent=state.users.join("، ") || "لا يوجد حسابات بعد.";
+  document.getElementById("adminCertName").textContent=state.currentUser||"خالد الشامي";
 }
 function renderAll(){
   try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();}catch(e){console.error(e);}
