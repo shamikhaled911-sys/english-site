@@ -67,7 +67,7 @@
     .welcome-title{margin:14px 0 6px;font-size:1.75rem;font-weight:900;background:linear-gradient(90deg,#38bdf8,#fde68a,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .welcome-sub{color:var(--muted);margin:0 0 18px;font-size:.98rem}
     .welcome-bar{height:6px;border-radius:999px;background:rgba(148,163,184,.2);overflow:hidden;margin-bottom:16px}
-    .welcome-fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#22c55e,#fbbf24);transition:width 1.6s linear}
+    .welcome-fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#22c55e,#fbbf24);transition:width 4.9s linear}
     @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
     @keyframes floatEmojis{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
@@ -540,10 +540,10 @@ function showWelcomeSplash(username){
   fill.style.transition="none"; fill.style.width="0%";
   splash.classList.add("show");
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    fill.style.transition="width 1.7s linear";
+    fill.style.transition="width 4.9s linear";
     fill.style.width="100%";
   }));
-  welcomeTimer=setTimeout(finishWelcomeSplash,1800);
+  welcomeTimer=setTimeout(finishWelcomeSplash,5000);
 }
 function finishWelcomeSplash(){
   clearTimeout(welcomeTimer);
