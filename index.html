@@ -6,9 +6,6 @@
   <title>AKM Learning</title>
   <meta name="description" content="AKM Learning - Interactive English vocabulary platform with Word of the Day, TTS audio, matching game, level quizzes, and completion certificate." />
   <meta name="theme-color" content="#070d1a" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" href="data:," />
   <style>
     :root {
@@ -189,10 +186,10 @@
             <div class="chip"><span id="streakLabel">🔥 Streak:</span> <span id="streakVal">1</span></div>
             <div class="chip"><span id="bestMatchLabel">🏆 Best:</span> <span id="bestMatchVal">0</span></div>
             <div class="chip"><span id="completionLabel">🎓 Levels:</span> <span id="completionVal">0/8</span></div>
+            <div class="chip">🏅 Bonus: <span id="bonusVal">0</span></div>
             <button id="langToggleBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleLang()">🌐 English</button>
             <button id="enOnlyBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleEnOnly()"></button>
             <button id="soundToggleBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleSound()"></button>
-            <button id="installAppBtn" class="ok" style="padding:6px 12px; border-radius:999px; font-size:0.84rem; display:none;" onclick="installApp()"></button>
           </div>
         </div>
         <div class="auth-box" id="authArea"></div>
@@ -311,7 +308,7 @@
         <section class="panel admin-box" id="adminPanel" style="width:100%;">
           <h3 id="adminTitle" style="margin-top:0;"></h3>
           <div class="admin-gate" id="adminGate">
-            <input id="adminPinInput" type="password" placeholder="PIN (2026)" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+            <input id="adminPinInput" type="password" autocomplete="off" onkeydown="if(event.key==='Enter') unlockAdmin()" />
             <button id="adminUnlockBtn" class="ok" onclick="unlockAdmin()">فتح اللوحة</button>
           </div>
           <div class="admin-content" id="adminContent">
@@ -344,7 +341,7 @@
         heroUser: (n) => `أهلاً ${n} — كمّل مستوياتك، العب التوصيل، واجتز الامتحان`,
         logout: "خروج", studentFallback: "طالب AKM",
         streak: "🔥 Streak:", best: "🏆 أفضل لعبة:", levelsChip: "🎓 الختم:",
-        soundOn: "🔊 الصوت: مفعّل", soundOff: "🔇 الصوت: مكتوم", install: "📲 تثبيت التطبيق",
+        soundOn: "🔊 الصوت: مفعّل", soundOff: "🔇 الصوت: مكتوم",
         wotdTitle: "🗓️ كلمة اليوم", speak: "🔊 نطق", slow: "🐢 بطيء",
         wotdDone: "✅ أتقنتها (+20 XP)", wotdDoneAlready: "✅ متقنة اليوم",
         wotdMeta: (ex, c) => `مثال: ${ex} | المنجز: ${c} كلمة يومية`,
@@ -380,7 +377,7 @@
         certUnlocked: (lvl, xp, date, code) => `المسار: ${lvl} | XP: ${xp} | التاريخ: ${date} | رمز التحقق: ${code}`,
         printCert: "🖨️ طباعة / حفظ PDF", downloadCert: "🖼️ تنزيل صورة PNG",
         adminBtn: "🛡️ لوحة المالك", adminTitle: "بيانات المالك الخاصة",
-        adminUnlock: "فتح اللوحة", adminPinPlaceholder: "أدخل الرمز (2026)",
+        adminUnlock: "فتح اللوحة", adminPinPlaceholder: "",
         visits: "إجمالي الزيارات", users: "الحسابات المسجلة", passed: "المستويات المجتازة",
         noUsers: "لا يوجد حسابات مسجلة بعد.", usersList: (u) => "المسجلون: " + u.join("، "),
         toastWelcome: (n) => `أهلاً ${n} ✨`,
@@ -389,9 +386,9 @@
         toastMatch: (xp, c) => `صح! +${xp} XP 🔥 (Combo x${c})`,
         toastPng: "تم تنزيل الشهادة PNG 🎉", toastPngErr: "تعذر التنزيل، جرّب طباعة PDF",
         toastPinErr: "الرمز غير صحيح", toastPinOk: "تم فتح لوحة المالك ✅",
-        toastInstalled: "تم تثبيت AKM Learning 🎉",
         toastEnOnly: (on) => on ? "وضع EN-Only مفعّل (إخفاء العربي)" : "وضع EN-Only مطفأ",
-        toastListenMode: (on) => on ? "وضع امتحان الاستماع مفعّل 🎧" : "وضع امتحان الاستماع مطفأ"
+        toastListenMode: (on) => on ? "وضع امتحان الاستماع مفعّل 🎧" : "وضع امتحان الاستماع مطفأ",
+        toastBonus8: "أسطوري! ختمت الـ 8 ليفلات وانضاف لك +8 🏆"
       },
       en: {
         dir: "ltr", lang: "en", switchBtn: "🌐 العربية",
@@ -402,7 +399,7 @@
         heroUser: (n) => `Welcome ${n} — finish levels, play matching, and pass quizzes`,
         logout: "Sign out", studentFallback: "AKM Student",
         streak: "🔥 Streak:", best: "🏆 Best:", levelsChip: "🎓 Levels:",
-        soundOn: "🔊 Sound: On", soundOff: "🔇 Sound: Muted", install: "📲 Install App",
+        soundOn: "🔊 Sound: On", soundOff: "🔇 Sound: Muted",
         wotdTitle: "🗓️ Word of the Day", speak: "🔊 Speak", slow: "🐢 Slow",
         wotdDone: "✅ Mastered (+20 XP)", wotdDoneAlready: "✅ Done Today",
         wotdMeta: (ex, c) => `Example: ${ex} | Completed: ${c} daily words`,
@@ -438,7 +435,7 @@
         certUnlocked: (lvl, xp, date, code) => `Track: ${lvl} | XP: ${xp} | Date: ${date} | Code: ${code}`,
         printCert: "🖨️ Print / Save PDF", downloadCert: "🖼️ Download PNG",
         adminBtn: "🛡️ Owner Hub", adminTitle: "Owner Data",
-        adminUnlock: "Unlock", adminPinPlaceholder: "Enter PIN (2026)",
+        adminUnlock: "Unlock", adminPinPlaceholder: "",
         visits: "Total Visits", users: "Registered Users", passed: "Levels Passed",
         noUsers: "No registered accounts yet.", usersList: (u) => "Users: " + u.join(", "),
         toastWelcome: (n) => `Welcome ${n} ✨`,
@@ -447,15 +444,15 @@
         toastMatch: (xp, c) => `Nice! +${xp} XP 🔥 (Combo x${c})`,
         toastPng: "Certificate PNG downloaded 🎉", toastPngErr: "Download failed, try PDF print",
         toastPinErr: "Invalid PIN", toastPinOk: "Owner hub unlocked ✅",
-        toastInstalled: "AKM Learning installed 🎉",
         toastEnOnly: (on) => on ? "EN-Only mode enabled (Arabic hidden)" : "EN-Only mode disabled",
-        toastListenMode: (on) => on ? "Listening-only quiz mode enabled 🎧" : "Listening-only quiz mode disabled"
+        toastListenMode: (on) => on ? "Listening-only quiz mode enabled 🎧" : "Listening-only quiz mode disabled",
+        toastBonus8: "Awesome! Completed all 8 levels and earned +8 🏆"
       }
     };
 
-    const LEVELS = [
+    const BASE_LEVELS = [
       {
-        level: 1, name: { ar: "التحية والشارع اليومي (10 كلمات)", en: "Greetings & Street (10 words)" }, passScore: 4,
+        level: 1, name: { ar: "التحية والشارع اليومي (50 كلمة)", en: "Greetings & Street (50 words)" }, passScore: 4,
         words: [
           { id: "l1w1", emoji: "👋", tag: { ar: "تحية", en: "Greeting" }, en: "What's up?", ar: "شو الأخبار؟", ex: "Hey! What's up today?", exAr: "أهلاً! شو الأخبار اليوم؟" },
           { id: "l1w2", emoji: "🙏", tag: { ar: "أدب", en: "Polite" }, en: "Excuse me", ar: "عن إذنك / لو سمحت", ex: "Excuse me, is this seat free?", exAr: "لو سمحت، هذا المقعد فاضي؟" },
@@ -470,7 +467,7 @@
         ]
       },
       {
-        level: 2, name: { ar: "الأكل، القهوة، والتسوق (10 كلمات)", en: "Food, Coffee & Shopping (10 words)" }, passScore: 4,
+        level: 2, name: { ar: "الأكل، القهوة، والتسوق (50 كلمة)", en: "Food, Coffee & Shopping (50 words)" }, passScore: 4,
         words: [
           { id: "l2w1", emoji: "☕", tag: { ar: "قهوة", en: "Coffee" }, en: "To go", ar: "سفري / للخارج", ex: "One iced coffee to go, please.", exAr: "قهوة مثلجة سفري لو سمحت." },
           { id: "l2w2", emoji: "🧾", tag: { ar: "حساب", en: "Check" }, en: "The bill", ar: "الفاتورة / الحساب", ex: "Can we have the bill, please?", exAr: "ممكن الحساب لو سمحت؟" },
@@ -485,7 +482,7 @@
         ]
       },
       {
-        level: 3, name: { ar: "المواصلات والاتجاهات (10 كلمات)", en: "Transit & Directions (10 words)" }, passScore: 4,
+        level: 3, name: { ar: "المواصلات والاتجاهات (50 كلمة)", en: "Transit & Directions (50 words)" }, passScore: 4,
         words: [
           { id: "l3w1", emoji: "🗺️", tag: { ar: "طريق", en: "Route" }, en: "Shortcut", ar: "طريق مختصر", ex: "I know a shortcut through the park.", exAr: "أعرف طريقاً مختصراً عبر الحديقة." },
           { id: "l3w2", emoji: "🚏", tag: { ar: "مواصلات", en: "Transit" }, en: "Next stop", ar: "المحطة الجاية", ex: "Get ready, it's the next stop.", exAr: "استعد، هذه المحطة الجاية." },
@@ -500,7 +497,7 @@
         ]
       },
       {
-        level: 4, name: { ar: "العمل، الدراسة، والتقنية (10 كلمات)", en: "Work, Study & Tech (10 words)" }, passScore: 4,
+        level: 4, name: { ar: "العمل، الدراسة، والتقنية (50 كلمة)", en: "Work, Study & Tech (50 words)" }, passScore: 4,
         words: [
           { id: "l4w1", emoji: "📅", tag: { ar: "دوام", en: "Schedule" }, en: "Deadline", ar: "آخر موعد للتسليم", ex: "The project deadline is tomorrow.", exAr: "آخر موعد لتسليم المشروع غداً." },
           { id: "l4w2", emoji: "📌", tag: { ar: "أولوية", en: "Priority" }, en: "Urgent", ar: "عاجل / مستعجل", ex: "Please reply, this email is urgent.", exAr: "الرجاء الرد، هذا الإيميل عاجل." },
@@ -515,7 +512,7 @@
         ]
       },
       {
-        level: 5, name: { ar: "المشاعر والردود اليومية (10 كلمات)", en: "Feelings & Replies (10 words)" }, passScore: 4,
+        level: 5, name: { ar: "المشاعر والردود اليومية (50 كلمة)", en: "Feelings & Replies (50 words)" }, passScore: 4,
         words: [
           { id: "l5w1", emoji: "😮", tag: { ar: "دهشة", en: "Surprise" }, en: "No way", ar: "مش معقول!", ex: "You finished it in an hour? No way!", exAr: "خلصته بساعة؟ مش معقول!" },
           { id: "l5w2", emoji: "😮‍💨", tag: { ar: "ارتياح", en: "Relief" }, en: "Relief", ar: "ارتياح", ex: "Passing the exam was a huge relief.", exAr: "النجاح في الامتحان كان راحة كبيرة." },
@@ -530,7 +527,7 @@
         ]
       },
       {
-        level: 6, name: { ar: "الصحة والروتين اليومي (10 كلمات)", en: "Health & Daily Routine (10 words)" }, passScore: 4,
+        level: 6, name: { ar: "الصحة والروتين اليومي (50 كلمة)", en: "Health & Daily Routine (50 words)" }, passScore: 4,
         words: [
           { id: "l6w1", emoji: "💧", tag: { ar: "صحة", en: "Habit" }, en: "Stay hydrated", ar: "اشرب ماء كفاية", ex: "Remember to stay hydrated today.", exAr: "تذكر تشرب ماء كفاية اليوم." },
           { id: "l6w2", emoji: "😴", tag: { ar: "نوم", en: "Rest" }, en: "Get some rest", ar: "ارتاح شوي", ex: "You look tired, get some rest.", exAr: "مبين عليك تعبان، ارتاح شوي." },
@@ -545,7 +542,7 @@
         ]
       },
       {
-        level: 7, name: { ar: "المال والخدمات اليومية (10 كلمات)", en: "Money & Services (10 words)" }, passScore: 4,
+        level: 7, name: { ar: "المال والخدمات اليومية (50 كلمة)", en: "Money & Services (50 words)" }, passScore: 4,
         words: [
           { id: "l7w1", emoji: "💰", tag: { ar: "ميزانية", en: "Finance" }, en: "Save up", ar: "ادّخر / حوّش", ex: "I'm saving up for a new laptop.", exAr: "عم بحوّش لاب توب جديد." },
           { id: "l7w2", emoji: "🧾", tag: { ar: "إيصال", en: "Receipt" }, en: "Keep the receipt", ar: "احتفظ بالوصل", ex: "Keep the receipt for warranty.", exAr: "احتفظ بالوصل مشان الكفالة." },
@@ -560,7 +557,7 @@
         ]
       },
       {
-        level: 8, name: { ar: "النقاش المتقدم والإقناع (10 كلمات)", en: "Debate & Persuasion (10 words)" }, passScore: 4,
+        level: 8, name: { ar: "النقاش المتقدم والإقناع (50 كلمة)", en: "Debate & Persuasion (50 words)" }, passScore: 4,
         words: [
           { id: "l8w1", emoji: "⚖️", tag: { ar: "موازنة", en: "Logic" }, en: "Pros and cons", ar: "الإيجابيات والسلبيات", ex: "Let's list the pros and cons.", exAr: "خلينا نكتب الإيجابيات والسلبيات." },
           { id: "l8w2", emoji: "🗣️", tag: { ar: "رأي", en: "Opinion" }, en: "In my view", ar: "برأيي / من وجهة نظري", ex: "In my view, practice matters most.", exAr: "برأيي، الممارسة هي الأهم." },
@@ -575,6 +572,358 @@
         ]
       }
     ];
+
+    const EXTRA_PACKS = {
+      1: [
+        ["🌞","صباح","Morning","Good morning","صباح الخير","Good morning! Did you sleep well?","صباح الخير! نمت منيح؟"],
+        ["🌆","مساء","Evening","Good evening","مساء الخير","Good evening, welcome in.","مساء الخير، أهلاً بك."],
+        ["🙇","اعتذار","Apology","My apologies","أعتذر بشدة","My apologies for the delay.","أعتذر بشدة على التأخير."],
+        ["👌","تأكيد","Confirm","For sure","أكيد / طبعاً","Are you coming? For sure!","جاي معنا؟ أكيد!"],
+        ["🗣️","سؤال","Check","Any news?","في أخبار جديدة؟","Any news about the job?","في أخبار عن الشغل؟"],
+        ["👂","إنصات","Listen","Hear me out","اسمعني للآخر","Hear me out before deciding.","اسمعني للآخر قبل ما تقرر."],
+        ["🤐","سر","Secret","Keep it quiet","خلّيه بيننا","It's a surprise, keep it quiet.","هاي مفاجأة، خلّيها بيننا."],
+        ["📍","تجمع","Meetup","On my way","أنا في الطريق","On my way, five minutes.","أنا بالطريق، خمس دقائق."],
+        ["🏠","ترحيب","Welcome","Make yourself at home","اعتبر بيتك","Water is inside, make yourself at home.","المي جوا، اعتبر حالك ببيتك."],
+        ["📞","اتصال","Call","Call me back","ارجع اتصل فيّ","Call me back when free.","ارجع اتصل فيّ لما تفضى."],
+        ["💬","توضيح","Meaning","What do you mean?","شو قصدك؟","What do you mean by that?","شو قصدك بهذا الكلام؟"],
+        ["👀","تنبيه","Look","Watch out","انتبه / دير بالك","Watch out for that step.","انتبه من هاي الدرجة."],
+        ["🛑","توقف","Pause","Wait a second","استنى ثانية","Wait a second, forgot keys.","استنى ثانية، نسيت المفاتيح."],
+        ["🤲","دعاء","Blessing","God bless you","الله يعطيك العافية","Thanks, God bless you.","شكراً، الله يعطيك العافية."],
+        ["🎉","تهنئة","Congrats","Congrats!","مبروك!","Congrats on passing!","مبروك النجاح!"],
+        ["🧭","مساعدة","Guide","Can I help?","أقدر أساعدك؟","You look lost, can I help?","مبين ضايع، أقدر أساعدك؟"],
+        ["🤷‍♂️","تجاهل","Shrug","Never mind","ولا يهمك / انسى","Never mind, I found it.","انسى الموضوع، لقيته."],
+        ["🙌","مباركة","Cheer","Good luck","بالتوفيق","Good luck today!","بالتوفيق اليوم!"],
+        ["⌛","موعد","Later","Catch you later","بنشوفك لاحقاً","Catch you later!","بنشوفك لاحقاً!"],
+        ["📖","لغة","Practice","Speak slowly","احكِ على مهلك","Please speak slowly.","لو سمحت احكِ على مهلك."],
+        ["🧾","إيصال","Check","Is that all?","هذا كل شيء؟","One coffee. Is that all?","قهوة وحدة. هذا كل شيء؟"],
+        ["🔋","طاقة","Energy","Wide awake","مصحصح تماماً","I'm wide awake now.","صرت مصحصح تماماً هسه."],
+        ["💤","نوم","Sleep","Sleep tight","تصبح على خير","Good night, sleep tight!","تصبح على خير!"],
+        ["🤝","دعم","Backup","I've got your back","أنا في ظهرك","Don't worry, I've got your back.","لا تقلق، أنا في ظهرك."],
+        ["🧩","توافق","Agree","Exact same","بالضبط نفس الشيء","Exact same idea!","بالضبط نفس الفكرة!"],
+        ["📢","لفت نظر","Notice","Guess what?","احزر شو صار؟","Guess what? I'm in!","احزر شو صار؟ انقبلت!"],
+        ["🕶️","هدوء","Chill","Take it easy","روّق / هدّي","Take it easy, relax.","روّق وهدّي أعصابك."],
+        ["🚶‍♂️","مرور","Path","After you","تفضل قبلي","Please, after you.","تفضل قبلي لو سمحت."],
+        ["📱","رسالة","Text","Drop me a text","ابعتلي رسالة","Drop me a text later.","ابعتلي رسالة لاحقاً."],
+        ["❓","استفسار","Ask","How come?","ليش هيك؟","How come it's closed?","ليش مسكّر؟"],
+        ["💡","تذكير","Note","Good point","نقطة ممتازة","Good point, I agree.","نقطة ممتازة، أتفق."],
+        ["🎈","فرح","Joy","So glad","مبسوط جداً","So glad you came.","مبسوط جداً إنك جيت."],
+        ["🌧️","طقس","Weather","Chilly outside","الجو بارد برا","Wear a coat, chilly outside.","البس معطف، الجو بارد."],
+        ["🧳","توديع","Trip","Safe travels","تروح وترجع بالسلامة","Safe travels!","تروح وترجع بالسلامة!"],
+        ["⌛","انتظار","Wait","Be right back","راجع فوراً","Be right back in a sec.","راجع فوراً خلال ثانية."],
+        ["🤔","تأكيد","Check","Fair enough","مقنع / معك حق","Fair enough, let's go.","مقنع، يلا نبدأ."],
+        ["👏","إشادة","Praise","Well done","أحسنت / كفو","Well done on the work!","أحسنت على الشغل!"],
+        ["🔄","بدء","Start","Let's begin","خلينا نبدأ","Everyone ready? Let's begin.","الكل جاهز؟ خلينا نبدأ."],
+        ["🙏","شكر","Thanks","Much appreciated","مشكور جداً","Much appreciated!","مشكور جداً!"],
+        ["👋","ختام","Bye","See you soon","نراك قريباً","See you soon!","نراك قريباً!"]
+      ],
+      2: [
+        ["📋","قائمة","Menu","Menu please","القائمة لو سمحت","Menu please, thank you.","القائمة لو سمحت، شكراً."],
+        ["💧","ماء","Drink","Tap water","ماء عادي","Just tap water, thanks.","ماء عادي بس، شكراً."],
+        ["🧊","برودة","Ice","Light ice","ثلج خفيف","Iced latte, light ice.","لاتيه مثلج مع ثلج خفيف."],
+        ["🥛","حليب","Dairy","Oat milk","حليب الشوفان","With oat milk please.","بحليب الشوفان لو سمحت."],
+        ["🥐","مخبوزات","Bakery","Freshly baked","مخبوز طازج","Freshly baked bread.","خبز مخبوز طازج."],
+        ["🥗","حساسية","Diet","No nuts","بدون مكسرات","No nuts in the salad.","بدون مكسرات بالسلطة."],
+        ["🍖","استواء","Meat","Well done","مستوي بالكامل","Steak well done please.","الستيك مستوي بالكامل."],
+        ["📦","تغليف","Box","Doggy bag","علبة للباقي","Box for the rest?","علبة للباقي؟"],
+        ["🧂","إضافات","Extras","On the side","على جنب","Sauce on the side.","الصوص على جنب."],
+        ["🪑","جلوس","Table","Table for two","طاولة لشخصين","Table for two please.","طاولة لشخصين لو سمحت."],
+        ["⏳","تحضير","Wait","How long?","كم يأخذ وقت؟","How long is the wait?","كم يأخذ وقت الانتظار؟"],
+        ["🥧","حلويات","Dessert","Sweet tooth","حب الحلويات","I have a sweet tooth.","بحب الحلويات."],
+        ["🍋","نكهة","Sour","Tangy","حامض منعش","Tangy lemon flavor.","نكهة ليمون منعشة."],
+        ["🍞","كمية","Portion","Generous portion","كمية سخية","Generous portions here.","كميات سخية هون."],
+        ["🧻","خدمة","Dining","Napkins","محارم ورقية","Extra napkins please.","محارم إضافية لو سمحت."],
+        ["👕","ملابس","Fit","True to size","مقاسه مضبوط","True to size shirt.","قميص مقاسه مضبوط."],
+        ["🪞","قياس","Fitting","Fitting room","غرفة القياس","Where's the fitting room?","وين غرفة القياس؟"],
+        ["🏷️","تصفية","Sale","Clearance","تصفية نهائية","Found it on clearance.","لقيته بالتصفية."],
+        ["🛍️","كيس","Bag","Shopping bag","كيس تسوق","Need a shopping bag?","محتاج كيس تسوق؟"],
+        ["🧾","فاتورة","Receipt","Gift receipt","وصل هدية","Add a gift receipt.","حط وصل هدية."],
+        ["🔄","إرجاع","Refund","Full refund","استرجاع كامل","Full refund please.","استرجاع كامل لو سمحت."],
+        ["⚖️","جودة","Quality","Worth it","يستاهل سعره","Pricey, but worth it.","غالي شوي، بس يستاهل."],
+        ["🧱","خامة","Material","Pure cotton","قطن صافي","100% pure cotton.","قطن صافي 100%."],
+        ["🎨","ألوان","Colors","Other shades","ألوان ثانية","Any other shades?","في ألوان ثانية؟"],
+        ["⏳","نفاد","Stock","Sold out","نفدت الكمية","Tickets sold out fast.","التذاكر خلصت بسرعة."],
+        ["💳","تقسيط","Installments","Zero interest","بدون فوائد","Zero interest plan.","خطة تقسيط بدون فوائد."],
+        ["🛒","سلة","Cart","Checkout","إتمام الشراء","Ready to checkout.","جاهز لإتمام الشراء."],
+        ["🍎","فواكه","Produce","Ripe","ناضج / مستوي","Pick ripe fruit.","نقّي الفواكه المستوية."],
+        ["🥫","معلبات","Grocery","Shelf life","مدة الصلاحية","Check shelf life.","شوف مدة الصلاحية."],
+        ["☕","تحميص","Roast","Medium roast","تحميص وسط","Medium roast beans.","حبوب تحميص وسط."],
+        ["🍯","حلاوة","Sugar","Less sweet","أقل حلاوة","Tea less sweet please.","الشاي أقل حلاوة."],
+        ["🍽️","مشاركة","Sharing","To share","للمشاركة","Pizza to share.","بيتزا للمشاركة."],
+        ["🥂","إكرامية","Tip","Keep the change","خلّي الباقي معك","Keep the change!","خلّي الباقي معك!"],
+        ["🧾","ضريبة","Tax","Tax included","شامل الضريبة","Is tax included?","الضريبة داخلة؟"],
+        ["🏷️","عرض","Promo","Buy one get one","اشتري واحد والثاني مجاناً","Buy one get one free.","اشتري واحد والثاني مجاناً."],
+        ["🧤","إكسسوار","Gear","Handy item","غرض عملي","Very handy item.","غرض عملي جداً."],
+        ["📦","مقاس","Size","One size fits all","مقاس موحّد","One size fits all.","مقاس موحّد للجميع."],
+        ["🏪","فرع","Branch","Nearest branch","أقرب فرع","Nearest branch here?","أقرب فرع هون؟"],
+        ["🕒","دوام","Hours","Closing time","موعد الإغلاق","What's closing time?","شو موعد الإغلاق؟"],
+        ["🌟","تقييم","Review","Five stars","خمس نجوم","Five stars service!","خدمة خمس نجوم!"]
+      ],
+      3: [
+        ["↩️","انعطاف","Turn","Turn left","لف يسار","Turn left at the light.","لف يسار عند الإشارة."],
+        ["↪️","انعطاف","Turn","Turn right","لف يمين","Turn right next.","لف يمين بعدين."],
+        ["🔄","دوار","Road","Roundabout","دوار / صينية","Second exit roundabout.","المخرج الثاني بالدوار."],
+        ["🚸","مشاة","Safety","Crosswalk","ممر مشاة","Use the crosswalk.","استخدم ممر المشاة."],
+        ["🚕","تكسي","Ride","Drop me off","نزّلني هون","Drop me off here.","نزّلني هون لو سمحت."],
+        ["🛫","مطار","Flight","Departure gate","بوابة المغادرة","Check departure gate.","تأكد من بوابة المغادرة."],
+        ["🛂","جوازات","Airport","Passport control","الجوازات","Passport control ahead.","الجوازات قدامنا."],
+        ["🎒","أمتعة","Luggage","Carry-on","حقيبة يد","Only a carry-on.","حقيبة يد بس."],
+        ["💺","مقعد","Seat","Aisle seat","مقعد بجانب الممر","Aisle seat please.","مقعد بجانب الممر."],
+        ["🪟","مقعد","Seat","Window seat","مقعد بجانب الشباك","Window seat please.","مقعد بجانب الشباك."],
+        ["🎫","تذكرة","Ticket","Round trip","ذهاب وإياب","Round trip ticket.","تذكرة ذهاب وإياب."],
+        ["🚆","قطار","Rail","Platform","رصيف القطار","Platform four train.","قطار الرصيف الرابع."],
+        ["⛽","وقود","Car","Gas station","محطة وقود","Stop at gas station.","وقف بمحطة وقود."],
+        ["🛣️","طريق سريع","Highway","Toll road","طريق برسوم","Take the toll road.","اسلك الطريق السريع."],
+        ["📶","خرائط","GPS","Lost signal","انقطع الإرسال","GPS lost signal.","انقطع إرسال الـ GPS."],
+        ["🧭","وجهة","Trip","Destination","الوجهة","Near destination.","قريب من الوجهة."],
+        ["🚶","مشي","Distance","Walking distance","مسافة مشي","Walking distance hotel.","فندق على مسافة مشي."],
+        ["🏨","فندق","Hotel","Check-in","تسجيل الدخول","Check-in at two.","الدخول الساعة ثنتين."],
+        ["🗝️","مغادرة","Hotel","Check-out","تسجيل المغادرة","Late check-out.","تأخير المغادرة."],
+        ["🚨","طوارئ","Road","Detour","تحويلة مرورية","Detour ahead.","تحويلة قدامنا."],
+        ["🚲","دراجة","Bike","Bike lane","مسار دراجات","Stay in bike lane.","خليك بمسار الدراجات."],
+        ["🪪","رخصة","Driving","Speed limit","الحد الأقصى للسرعة","Watch speed limit.","انتبه لحد السرعة."],
+        ["🧭","اتجاه","Compass","Heading north","متجه شمالاً","Heading north now.","متجهين شمالاً هسه."],
+        ["🧳","تأخير","Flight","Connecting flight","رحلة ترانزيت","Connecting flight soon.","رحلة ترانزيت قريبة."],
+        ["🛑","توقف","Bus","Final stop","المحطة الأخيرة","Final stop here.","المحطة الأخيرة هون."],
+        ["📍","معلم","Area","Landmark","معلم معروف","Use tower as landmark.","اعتبر البرج معلماً."],
+        ["🧳","فقدان","Airport","Lost baggage","أمتعة مفقودة","Report lost baggage.","بلّغ عن الأمتعة المفقودة."],
+        ["🕒","موعد","Transit","On schedule","في موعده","Right on schedule.","في موعده بالضبط."],
+        ["🚗","مشاركة","Ride","Carpool","مشاركة سيارة","Carpool to campus.","نتشارك سيارة للجامعة."],
+        ["🅿️","موقف","Garage","Underground parking","موقف تحت الأرض","Underground parking left.","الموقف تحت الأرض يسار."],
+        ["🧭","مقابل","Place","Across from","مقابل / قبالة","Across from the mall.","مقابل المول."],
+        ["🚌","حجز","Seat","Fully booked","محجوز بالكامل","Bus is fully booked.","الباص محجوز بالكامل."],
+        ["🧭","توجيه","Map","Pin location","إرسال الموقع","Send a pin location.","ابعتلي موقعك."],
+        ["🚧","إغلاق","Road","Road closed","الطريق مغلق","Road closed ahead.","الطريق مغلق قدامنا."],
+        ["🧳","سفر","Customs","Nothing to declare","لا يوجد تصريح","Nothing to declare.","لا يوجد ما أصرح عنه."],
+        ["⏱️","مدة","Trip","Travel time","مدة الرحلة","Two hours travel time.","مدة الرحلة ساعتان."],
+        ["🚕","أجرة","Taxi","Use the meter","شغّل العداد","Use the meter please.","شغّل العداد لو سمحت."],
+        ["🧭","مخرج","Road","Next exit","المخرج الجاي","Take the next exit.","اطلع من المخرج الجاي."],
+        ["🛫","تأكيد","Flight","Boarding pass","بطاقة الصعود","Boarding pass ready.","بطاقة الصعود جاهزة."],
+        ["🏡","عودة","Home","Head back","نرجع / نلف نرجع","Let's head back.","خلينا نرجع."],
+      ],
+      4: [
+        ["💻","برمجة","Code","Bug fix","إصلاح خطأ برمجي","Shipped a quick bug fix.","نشرنا إصلاح خطأ سريع."],
+        ["🚀","نشر","Release","Deploy","رفع / نشر النسخة","Deploy after testing.","ارفع بعد الاختبار."],
+        ["📂","مستودع","Git","Pull request","طلب دمج","Review my pull request.","راجع طلب الدمج."],
+        ["📝","توثيق","Docs","Documentation","توثيق تقني","Update API docs.","حدّث توثيق الـ API."],
+        ["🧪","اختبار","QA","Edge case","حالة حدية","Test edge cases.","اختبر الحالات الحدية."],
+        ["⚙️","إعدادات","Config","Environment variable","متغير بيئة","Use env variables.","استخدم متغيرات البيئة."],
+        ["🖥️","شاشة","Meeting","Screen share","مشاركة الشاشة","Start screen share.","افتح مشاركة الشاشة."],
+        ["🎙️","صوت","Call","You're on mute","المايك مكتوم","You're on mute!","المايك مكتوم عندك!"],
+        ["📌","متابعة","Work","Follow up","متابعة لاحقة","Follow up tomorrow.","تابع الموضوع بكرة."],
+        ["🎯","نطاق","Project","Scope creep","توسّع غير مخطط","Avoid scope creep.","تجنّب توسّع النطاق."],
+        ["📚","دراسة","Study","Syllabus","الخطة الدراسية","Check the syllabus.","شوف الخطة الدراسية."],
+        ["🏫","محاضرة","Uni","Attendance","الحضور والغياب","Attendance matters.","الحضور مهم."],
+        ["📄","واجب","Study","Assignment","واجب جامعي","Submit assignment.","سلّم الواجب."],
+        ["🎓","معدل","Uni","GPA","المعدل التراكمي","Raise your GPA.","ارفع معدلك التراكمي."],
+        ["🧑‍🏫","ساعات","Uni","Office hours","الساعات المكتبية","Visit office hours.","راجع الساعات المكتبية."],
+        ["📝","مراجعة","Exam","Study guide","ملخص مراجعة","Share study guide.","شارك ملخص المراجعة."],
+        ["💼","توظيف","Career","Internship","تدريب عملي","Summer internship.","تدريب صيفي."],
+        ["🤝","مقابلة","HR","Walk me through","اشرح باختصار","Walk me through it.","اشرح لي باختصار."],
+        ["📈","أداء","Work","KPI","مؤشر أداء","Hit monthly KPI.","حققنا مؤشر الأداء."],
+        ["⏱️","وردية","Shift","Night shift","دوام ليلي","Working night shift.","دوام ليلي."],
+        ["📦","مخزون","Ops","Inventory","الجرد / المخزون","Inventory check today.","جرد المخزون اليوم."],
+        ["🔐","أمان","Auth","Two-factor auth","التحقق الثنائي","Enable 2FA now.","فعّل التحقق الثنائي."],
+        ["🌐","استضافة","Web","Cache busting","تجاوز الكاش","Use cache busting.","تجاوز الكاش القديم."],
+        ["⚡","أداء","Web","Latency","زمن الاستجابة","Low latency app.","تطبيق سريع الاستجابة."],
+        ["🧩","واجهة","UI","Responsive","متجاوب","Responsive mobile UI.","واجهة متجاوبة للموبايل."],
+        ["🗄️","بيانات","DB","Query","استعلام قاعدة بيانات","Fast DB query.","استعلام سريع."],
+        ["📜","سجل","Logs","Error log","سجل الأخطاء","Read error log.","اقرأ سجل الأخطاء."],
+        ["🔄","تزامن","Data","Sync","مزامنة","Sync when online.","زامن عند الاتصال."],
+        ["🧠","ذكاء","AI","Prompt","تعليمة / موجه","Clear AI prompt.","تعليمة واضحة للذكاء."],
+        ["🛠️","صيانة","Ops","Downtime","توقف مؤقت","Short downtime.","توقف صيانة قصير."],
+        ["📊","عرض","Team","Slide deck","عرض شرائح","Send slide deck.","ابعت ملف الشرائح."],
+        ["🗓️","مزامنة","Team","Stand-up","اجتماع سريع","Daily stand-up.","اجتماع يومي سريع."],
+        ["✍️","مسودة","Writing","Rough draft","مسودة أولية","Rough draft ready.","المسودة جاهزة."],
+        ["🔍","تدقيق","Review","Proofread","تدقيق لغوي","Proofread before send.","دقق قبل الإرسال."],
+        ["🤝","تعاون","Team","Onboard","تهيئة موظف","Onboard new hires.","هيّئ الموظفين الجدد."],
+        ["📌","عائق","Agile","Blocker","عائق عمل","Any blockers?","في أي عوائق؟"],
+        ["🏆","إنجاز","Goal","Milestone","مرحلة إنجاز","First milestone!","أول مرحلة إنجاز!"],
+        ["📁","أرشيف","Files","Archive","أرشفة","Archive old files.","أرشف الملفات القديمة."],
+        ["⌨️","اختصار","Tools","Shortcut","اختصار لوحة مفاتيح","Use shortcuts.","استخدم الاختصارات."],
+        ["✅","موافقة","Sign-off","Sign off","اعتماد نهائي","Final sign-off.","الاعتماد النهائي."]
+      ],
+      5: [
+        ["🤩","حماس","Excitement","Can't wait","متحمس جداً","Can't wait for Friday!","متحمس جداً ليوم الجمعة!"],
+        ["😅","إحراج","Awkward","My bad","غلطتي","My bad, sorry!","غلطتي، آسف!"],
+        ["😌","طمأنينة","Calm","All good","كل شيء تمام","All good here.","كل شيء تمام هون."],
+        ["😤","إحباط","Frustrated","Fed up","زهقت / مليت","Fed up with bugs.","زهقت من الأخطاء."],
+        ["🙏","رجاء","Hope","Fingers crossed","بالتوفيق / يا رب","Fingers crossed!","يا رب يزبط!"],
+        ["🤝","تأييد","Agree","Count me in","احسبني معكم","Count me in!","احسبني معكم!"],
+        ["🙅","اعتذار","Decline","Count me out","اعفيني هالمرة","Count me out today.","اعفيني اليوم."],
+        ["🥳","احتفال","Joy","Woohoo!","يا سلام!","Woohoo, we did it!","يا سلام، عملناها!"],
+        ["😐","حياد","Neutral","So-so","وسط / مشي الحال","How is it? So-so.","كيف الوضع؟ وسط."],
+        ["🫠","إرهاق","Tired","Worn out","منهك تماماً","Worn out today.","منهك تماماً اليوم."],
+        ["🧐","شك","Doubt","Sketchy","مريب / مشكوك فيه","That link looks sketchy.","الرابط مشبوه."],
+        ["🫶","تضامن","Care","Feel for you","متعاطف معك","I feel for you.","متعاطف معك."],
+        ["⚡","تفاؤل","Hope","Bright side","الجانب المشرق","Look on the bright side.","شوف الجانب المشرق."],
+        ["🧊","برود","Tone","No hard feelings","بدون زعل","No hard feelings.","بدون زعل."],
+        ["🎯","حزم","Resolve","Up to you","راجعلك / براحتك","Up to you!","راجعلك!"],
+        ["🤫","تحفظ","Caution","Careful","احذر","Be careful out there.","خليك حذر برا."],
+        ["💬","صراحة","Honesty","Honestly","بصراحة","Honestly, it works.","بصراحة، شغّال."],
+        ["🕰️","صبر","Patience","Hang in there","اصبر وكمّل","Hang in there!","اصبر وكمّل!"],
+        ["👏","تقدير","Respect","Props to you","تحية لك","Props to your effort!","تحية لمجهودك!"],
+        ["🤔","تأمل","Thought","Makes sense","منطقي","That makes sense.","هذا منطقي."],
+        ["🧭","تردد","Unsure","Not sure","مش متأكد","Not sure yet.","مش متأكد لسا."],
+        ["💥","صدمة","Shock","Mind blown","انبهرت تماماً","Mind blown!","انبهرت تماماً!"],
+        ["🌱","أمل","Growth","Getting better","عم بيتحسن","Getting better daily.","عم بيتحسن يومياً."],
+        ["🛡️","ثقة","Trust","Count on me","اعتمد عليّ","Count on me.","اعتمد عليّ."],
+        ["🎈","ارتياح","Ease","No rush","على راحتك","Take your time, no rush.","على راحتك، بلا استعجال."],
+        ["📌","إصرار","Drive","Won't give up","ما راح أستسلم","Won't give up!","ما راح أستسلم!"],
+        ["🔄","تغيير","Shift","Change of plans","تغيير خطة","Change of plans.","تغيير في الخطة."],
+        ["💡","وضوح","Clear","Crystal clear","واضح جداً","Crystal clear now.","واضح جداً هسه."],
+        ["🙌","شكر","Gratitude","Bless you","يعطيك العافية","Bless you for helping.","يعطيك العافية ع المساعدة."],
+        ["😮‍💨","تنفيس","Relief","Phew!","الحمد لله!","Phew, made it!","الحمد لله، لحقنا!"],
+        ["🤝","تسامح","Grace","My mistake","خطأي","My mistake, fixed.","خطأي وتم إصلاحه."],
+        ["🔥","شغف","Passion","Obsessed","مغرم بـ","Obsessed with coding.","مغرم بالبرمجة."],
+        ["🧘","سكينة","Peace","Peace of mind","راحة بال","Peace of mind.","راحة بال."],
+        ["🗣️","موافقة","Support","Second that","أؤيد هذا الرأي","I second that!","أؤيد هذا الرأي!"],
+        ["📉","خيبة","Letdown","Bummer","خسارة / شي يزعّل","What a bummer.","شي يزعّل."],
+        ["🌟","إعجاب","Admire","Impressive","مثير للإعجاب","Impressive result!","نتيجة مبهرة!"],
+        ["🧩","انسجام","Fit","Click","ينسجم بسرعة","We clicked fast.","انسجمنا بسرعة."],
+        ["⏳","تأمل","Wait","Sleep on it","فكّر فيه لبكرة","Sleep on it.","فكّر فيه لبكرة."],
+        ["🛑","حدود","Limit","Enough","كفاية","That's enough.","هذا يكفي."],
+        ["❤️","مودة","Warmth","Miss you","اشتقنالك","Miss you guys!","اشتقنالكم!"]
+      ],
+      6: [
+        ["🦷","أسنان","Health","Toothache","وجع أسنان","Bad toothache today.","وجع أسنان قوي اليوم."],
+        ["🤒","حرارة","Health","Fever","حرارة / سخونة","Check for fever.","افحص الحرارة."],
+        ["🤧","برد","Health","Runny nose","رشح / سيلان أنف","Just a runny nose.","رشح خفيف بس."],
+        ["🧴","عناية","Skin","Sunscreen","واقي شمس","Apply sunscreen.","حط واقي شمس."],
+        ["🏋️","لياقة","Gym","Warm up","إحماء","Warm up first.","اعمل إحماء أولاً."],
+        ["🧘‍♂️","تمدد","Fitness","Stretch","تمارين إطالة","Stretch after sitting.","تمدد بعد الجلوس."],
+        ["🥗","ألياف","Food","Whole grains","حبوب كاملة","Eat whole grains.","كل حبوب كاملة."],
+        ["🛌","نوم","Sleep","Nap","قيلولة","Short afternoon nap.","قيلولة قصيرة العصر."],
+        ["📵","شاشات","Habits","Screen break","راحة من الشاشة","Take a screen break.","خذ راحة من الشاشة."],
+        ["🧠","ذاكرة","Health","Brain fog","تشوش ذهني","Coffee helps brain fog.","القهوة تخفف التشوش."],
+        ["🫀","نبض","Fitness","Heart rate","معدل النبض","Track heart rate.","راقب معدل النبض."],
+        ["🩺","صيدلية","Meds","Painkiller","مسكن ألم","Mild painkiller.","مسكن ألم خفيف."],
+        ["🌡️","قياس","Clinic","Blood pressure","ضغط الدم","Check blood pressure.","افحص ضغط الدم."],
+        ["🧼","نظافة","Hygiene","Sanitize","تعقيم","Sanitize your hands.","عقّم يديك."],
+        ["🥛","عظام","Diet","Calcium","كالسيوم","Good source of calcium.","مصدر جيد للكالسيوم."],
+        ["🏃","جري","Cardio","Jogging","هرولة","Morning jogging.","هرولة صباحية."],
+        ["🌙","ليل","Sleep","Bedtime","موعد النوم","Fixed bedtime.","موعد نوم ثابت."],
+        ["🍵","أعشاب","Calm","Herbal tea","شاي أعشاب","Warm herbal tea.","شاي أعشاب دافئ."],
+        ["👀","نظر","Eye","Eye strain","إجهاد العين","Reduce eye strain.","قلّل إجهاد العين."],
+        ["🦴","ظهر","Posture","Good posture","جلسة صحيحة","Keep good posture.","حافظ على جلسة صحيحة."],
+        ["🩹","إسعاف","Care","Bandage","لاصق طبي","Put a bandage on.","حط لاصق طبي."],
+        ["🫁","تنفس","Health","Fresh air","هواء نقي","Step out for fresh air.","اطلع للهواء النقي."],
+        ["🍏","فواكه","Diet","Vitamins","فيتامينات","Rich in vitamins.","غني بالفيتامينات."],
+        ["⏳","تعافي","Health","Recovery","تعافي","Muscle recovery.","تعافي العضلات."],
+        ["📅","موعد","Clinic","Appointment","موعد طبي","Doctor appointment.","موعد دكتور."],
+        ["🧪","مختبر","Lab","Blood test","فحص دم","Fasting blood test.","فحص دم صيام."],
+        ["🥤","ترطيب","Habit","Electrolytes","أملاح إماهة","Drink electrolytes.","اشرب أملاح إماهة."],
+        ["🚶‍♀️","نشاط","Walk","Step count","عدد الخطوات","Hit 8k steps.","حقق 8 آلاف خطوة."],
+        ["🔕","هدوء","Sleep","Quiet hours","ساعات هدوء","Quiet hours at night.","ساعات هدوء ليلاً."],
+        ["🧴","ترطيب","Skin","Moisturizer","مرطب","Use moisturizer.","استخدم مرطباً."],
+        ["🍽️","توازن","Meals","Light dinner","عشاء خفيف","Prefer a light dinner.","أفضل عشاء خفيف."],
+        ["☀️","شمس","Health","Vitamin D","فيتامين د","Morning sun vitamin D.","فيتامين د من شمس الصبح."],
+        ["🧠","تركيز","Mind","Meditation","تأمل","Five min meditation.","تأمل خمس دقائق."],
+        ["🩺","لقاح","Clinic","Vaccination","تطعيم","Up to date vaccination.","التطعيم محدث."],
+        ["💧","شرب","Habit","Sip water","ارتشف الماء","Sip water slowly.","ارتشف الماء ببطء."],
+        ["🏋️‍♀️","قوة","Gym","Strength","تمارين قوة","Strength training.","تمارين قوة."],
+        ["🕒","انتظام","Habit","Consistency","الاستمرارية","Consistency wins.","الاستمرارية تكسب."],
+        ["🛌","راحة","Sleep","Deep sleep","نوم عميق","Need deep sleep.","محتاج نوم عميق."],
+        ["🌿","طبيعة","Calm","Outdoors","في الهواء الطلق","Time outdoors.","وقت في الهواء الطلق."],
+        ["✅","عافية","Health","Wellness","عافية شاملة","Daily wellness.","عافية يومية."]
+      ],
+      7: [
+        ["💳","بطاقة","Bank","Credit limit","حد البطاقة","Check credit limit.","شوف حد البطاقة."],
+        ["🏦","حساب","Bank","Savings","حساب توفير","High-yield savings.","حساب توفير."],
+        ["📈","استثمار","Finance","Return","عائد","Long-term return.","عائد طويل الأمد."],
+        ["📉","تضخم","Economy","Inflation","تضخم","Inflation raises prices.","التضخم يرفع الأسعار."],
+        ["🧾","مصاريف","Budget","Fixed costs","تكاليف ثابتة","Rent is fixed cost.","الإيجار تكلفة ثابتة."],
+        ["🪙","عملة","FX","Exchange rate","سعر الصرف","Today's exchange rate.","سعر الصرف اليوم."],
+        ["🛡️","تأمين","Risk","Insurance","تأمين","Health insurance.","تأمين صحي."],
+        ["📄","عقد","Legal","Terms","الشروط","Read the terms.","اقرأ الشروط."],
+        ["💼","دخل","Work","Income","دخل","Side income.","دخل إضافي."],
+        ["🧮","حساب","Tax","Tax return","إقرار ضريبي","File tax return.","قدّم الإقرار الضريبي."],
+        ["🏧","سحب","Bank","ATM fee","رسوم الصراف","No ATM fee.","بدون رسوم صراف."],
+        ["📦","شحن","Shop","Tracking","تتبع الشحنة","Package tracking.","تتبع الطرد."],
+        ["🏷️","سعر","Shop","Unit price","سعر الوحدة","Compare unit price.","قارن سعر الوحدة."],
+        ["💳","دفع","Pay","Refundable","قابل للاسترداد","Refundable deposit.","تأمين قابل للاسترداد."],
+        ["🔒","حماية","Bank","Fraud alert","تنبيه احتيال","Got a fraud alert.","جاني تنبيه احتيال."],
+        ["📊","ميزانية","Plan","Emergency fund","صندوق طوارئ","Build emergency fund.","كوّن صندوق طوارئ."],
+        ["🤝","تفاوض","Deal","Counteroffer","عرض مضاد","Sent a counteroffer.","أرسلت عرضاً مضاداً."],
+        ["🧾","فاتورة","Bills","Due date","تاريخ الاستحقاق","Before due date.","قبل تاريخ الاستحقاق."],
+        ["📉","خصم","Cost","Waive fee","إعفاء من الرسوم","Waive the fee.","أعفِ من الرسوم."],
+        ["💼","راتب","Work","Payroll","كشف الرواتب","Monthly payroll.","رواتب شهرية."],
+        ["🏦","قرض","Bank","Interest rate","سعر الفائدة","Low interest rate.","فائدة منخفضة."],
+        ["🛍️","قيمة","Shop","Bargain","صفقة رابحة","Total bargain!","صفقة رابحة!"],
+        ["🧾","إثبات","Audit","Invoice","فاتورة رسمية","Send an invoice.","ابعت فاتورة رسمية."],
+        ["🌐","دولي","Bank","Wire transfer","تحويل دولي","International wire.","تحويل دولي."],
+        ["⏳","اشتراك","Plan","Renewal","تجديد","Auto renewal.","تجديد تلقائي."],
+        ["🎯","هدف","Money","Financial goal","هدف مالي","Set financial goal.","حدد هدفاً مالياً."],
+        ["📉","خسارة","Risk","Write-off","شطب / خسارة","Tax write-off.","شطب ضريبي."],
+        ["🧾","كفالة","Shop","Warranty","كفالة","Two-year warranty.","كفالة سنتين."],
+        ["💳","نقاط","Bank","Cashback","استرداد نقدي","5% cashback.","استرداد نقدي 5%."],
+        ["⚖️","توازن","Budget","Break-even","نقطة التعادل","Reach break-even.","الوصول للتعادل."],
+        ["📂","مستند","Finance","Statement","كشف حساب","Bank statement.","كشف حساب بنكي."],
+        ["🪙","مبلغ","Cash","Deposit","دفعة مقدمة","Security deposit.","دفعة تأمين."],
+        ["🔄","إلغاء","Account","Opt out","إلغاء الاشتراك","Opt out anytime.","إلغاء بأي وقت."],
+        ["📈","نمو","Biz","Revenue","إيرادات","Recurring revenue.","إيرادات متكررة."],
+        ["💼","تكلفة","Biz","Overhead","مصاريف تشغيلية","Low overhead.","مصاريف تشغيلية قليلة."],
+        ["🧾","خصم","Shop","Coupon","كوبون خصم","Apply coupon.","طبّق كوبون الخصم."],
+        ["🏦","تحقق","Bank","Pending","قيد الانتظار","Transfer pending.","التحويل قيد الانتظار."],
+        ["✅","تسوية","Debt","Settle up","تصفية الحساب","Let's settle up.","نصفّي الحساب."],
+        ["💡","ترشيد","Plan","Spend tracker","متتبع مصاريف","Use spend tracker.","استخدم متتبع المصاريف."],
+        ["🔐","توقيع","Legal","Authorized","مفوّض","Authorized user.","مستخدم مفوّض."]
+      ],
+      8: [
+        ["🧠","منطق","Logic","Assumption","افتراض","Check assumptions.","افحص الافتراضات."],
+        ["📌","حجة","Debate","Claim","ادعاء","Back up your claim.","ادعم ادعاءك بدليل."],
+        ["🔍","تحليل","Study","Bias","تحيز","Watch for bias.","انتبه للتحيز."],
+        ["⚖️","توازن","Logic","Trade-off","مقايضة","Every trade-off counts.","كل مقايدة لها ثمن."],
+        ["🗣️","إقناع","Speech","Nuance","تفصيل دقيق","Add some nuance.","أضف تفصيلاً دقيقاً."],
+        ["🧩","ربط","Logic","Context","السياق","Read in context.","اقرأ ضمن السياق."],
+        ["🎯","دقة","Talk","Specifics","تفاصيل محددة","Share specifics.","اذكر تفاصيل محددة."],
+        ["🚧","اعتراض","Debate","Counterpoint","نقطة معارضة","Fair counterpoint.","نقطة معارضة وجيهة."],
+        ["📊","بيانات","Proof","Sample size","حجم العينة","Small sample size.","حجم عينة صغير."],
+        ["🔄","استنتاج","Logic","Implication","دلالة / تبعة","Key implication.","تبعة أساسية."],
+        ["🛡️","تحوط","Risk","Caveat","تحفظ / قيد","One major caveat.","قيد رئيسي واحد."],
+        ["📣","تأكيد","Speech","Reiterate","أعيد التأكيد","Let me reiterate.","خليني أعيد التأكيد."],
+        ["🧭","منظور","View","Perspective","منظور","Fresh perspective.","منظور جديد."],
+        ["🧱","أساس","Logic","Framework","إطار عمل","Clear framework.","إطار عمل واضح."],
+        ["❓","تشكيك","Debate","Skeptical","متشكك","Stay skeptical.","خليك متشككاً."],
+        ["🤝","إجماع","Group","Consensus","إجماع","Team consensus.","إجماع الفريق."],
+        ["📌","جذور","Issue","Root cause","السبب الجذري","Find root cause.","اعرف السبب الجذري."],
+        ["⚖️","إنصاف","Ethics","Objectivity","موضوعية","Aim for objectivity.","استهدف الموضوعية."],
+        ["🔍","تدقيق","Proof","Verify","تحقق","Verify sources.","تحقق من المصادر."],
+        ["💬","تلخيص","Speech","Paraphrase","إعادة صياغة","Paraphrase that.","أعد صياغتها."],
+        ["📈","تعميم","Logic","Overgeneralize","تعميم مفرط","Don't overgeneralize.","لا تعمّم بشكل مفرط."],
+        ["🎯","ملاءمة","Debate","Relevant","ذو صلة","Keep it relevant.","خلّيه ذا صلة."],
+        ["🧠","استدلال","Logic","Correlation","ارتباط","Not causation.","مش بالضرورة سبب."],
+        ["🚨","مبالغة","Speech","Exaggerate","يبالغ","No need to exaggerate.","ما في داعي للمبالغة."],
+        ["🏛️","مبدأ","Ethics","Precedent","سابقة","Sets a precedent.","يشكّل سابقة."],
+        ["📌","تخصيص","Focus","Scope","نطاق","Define the scope.","حدّد النطاق."],
+        ["🗣️","مراوغة","Debate","Deflect","يتهرب","Avoid deflecting.","تجنّب التهرب."],
+        ["🔍","تفنيد","Logic","Refute","يفنّد","Refute the myth.","فنّد الخرافة."],
+        ["🤝","تنازل","Deal","Concession","تنازل","Minor concession.","تنازل بسيط."],
+        ["📊","مقارنة","Data","Benchmark","معيار قياس","Industry benchmark.","معيار الصناعة."],
+        ["💡","استنباط","Logic","Deduce","يستنتج","Deduce from clues.","استنتج من الأدلة."],
+        ["🎯","حسم","Decision","Decisive","حاسم","Decisive move.","خطوة حاسمة."],
+        ["📝","توضيح","Speech","Elaborate","يوضّح بتوسع","Please elaborate.","وضّح أكثر لو سمحت."],
+        ["⚖️","تعارض","Ethics","Conflict","تعارض مصالح","Conflict of interest.","تعارض مصالح."],
+        ["🌐","شمولية","View","Holistic","شمولي","Holistic view.","نظرة شمولية."],
+        ["⏳","مدى","Plan","Long-term","طويل الأمد","Long-term value.","قيمة طويلة الأمد."],
+        ["🔍","فجوة","Audit","Blind spot","نقطة عمياء","Cover blind spots.","غطّ النقاط العمياء."],
+        ["🗣️","خطاب","Speech","Rhetoric","بلاغة / خطاب","Persuasive rhetoric.","خطاب مقنع."],
+        ["✅","صحة","Logic","Valid","صحيح / سليم","Valid argument.","حجة سليمة."],
+        ["🏁","ختام","Summary","Takeaway","الخلاصة الأهم","Main takeaway.","الخلاصة الأهم."]
+      ]
+    };
+
+    const LEVELS = BASE_LEVELS.map(lvl => {
+      const extra = (EXTRA_PACKS[lvl.level] || []).map((row, idx) => {
+        const [emoji, tagAr, tagEn, en, ar, ex, exAr] = row;
+        return {
+          id: `l${lvl.level}w${idx + 11}`,
+          emoji,
+          tag: { ar: tagAr, en: tagEn },
+          en, ar, ex, exAr
+        };
+      });
+      return { ...lvl, words: [...lvl.words, ...extra] };
+    });
 
     const DAILY_POOL = [
       { id: "d1", tier: "easy", emoji: "☕", en: "Grab a coffee", ar: "نشرب قهوة عالسريع", ex: "Let's grab a coffee before class.", exAr: "خلينا نشرب قهوة قبل المحاضرة." },
@@ -606,7 +955,7 @@
       }
     };
 
-    const KEY = "akm_learning_v10";
+    const KEY = "akm_learning_v11";
     const state = loadState();
     let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
     let filterMode = "all";
@@ -622,7 +971,6 @@
     let audioCtx = null;
     let speakTimer = null;
     let isSendingChat = false;
-    let deferredInstallPrompt = null;
     let adminUnlocked = false;
 
     function t() { return I18N[state.lang === "en" ? "en" : "ar"]; }
@@ -647,6 +995,7 @@
         chatHistory: state.chatHistory, userChatCount: state.userChatCount,
         xp: state.xp, bestMatch: state.bestMatch, streak: state.streak,
         unlockedLevel: state.unlockedLevel, passedLevels: state.passedLevels,
+        bonusCycles: state.bonusCycles || 0,
         certCode: state.certCode
       };
     }
@@ -689,6 +1038,7 @@
           chatHistory: [], userChatCount: 0,
           xp: 0, bestMatch: 0, streak: 1,
           unlockedLevel: 1, passedLevels: [],
+          bonusCycles: 0,
           certCode: "AKM-" + Math.floor(100000 + Math.random() * 900000)
         };
         accounts[key] = { name, pass, data: fresh };
@@ -762,73 +1112,6 @@
       if (document.getElementById("quizPanel").style.display !== "none") startQuiz();
     }
 
-    function buildIconDataUrl(size) {
-      try {
-        const c = document.createElement("canvas"); c.width = size; c.height = size;
-        const ctx = c.getContext("2d");
-        const g = ctx.createLinearGradient(0, 0, size, size);
-        g.addColorStop(0, "#0ea5e9"); g.addColorStop(1, "#7e22ce");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(0, 0, size, size, size * 0.22); ctx.fill();
-        ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.font = `900 ${Math.round(size * 0.36)}px system-ui, sans-serif`;
-        ctx.fillText("AKM", size / 2, size / 2 + size * 0.02);
-        return c.toDataURL("image/png");
-      } catch { return ""; }
-    }
-
-    function getSwJs() {
-      return `const CACHE_NAME = "akm-learning-v10";
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(["./", "./index.html"]).catch(() => {})));
-  self.skipWaiting();
-});
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
-  self.clients.claim();
-});
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    fetch(e.request).then((res) => {
-      if (res && res.status === 200 && res.type === "basic") {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
-      }
-      return res;
-    }).catch(() => caches.match(e.request))
-  );
-});`;
-    }
-
-    function setupPwaRuntime() {
-      try {
-        const icon192 = buildIconDataUrl(192), icon512 = buildIconDataUrl(512);
-        if (icon192) {
-          const appleLink = document.createElement("link"); appleLink.rel = "apple-touch-icon"; appleLink.href = icon192;
-          document.head.appendChild(appleLink);
-        }
-        const manifestObj = {
-          name: "AKM Learning", short_name: "AKM Learning", start_url: "./",
-          display: "standalone", background_color: "#070d1a", theme_color: "#070d1a",
-          dir: t().dir, lang: t().lang,
-          icons: [
-            ...(icon192 ? [{ src: icon192, sizes: "192x192", type: "image/png" }] : []),
-            ...(icon512 ? [{ src: icon512, sizes: "512x512", type: "image/png" }] : [])
-          ]
-        };
-        const mBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-        const mLink = document.createElement("link"); mLink.rel = "manifest"; mLink.href = URL.createObjectURL(mBlob);
-        document.head.appendChild(mLink);
-      } catch {}
-
-      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-        window.addEventListener("load", () => {
-          const swBlob = new Blob([getSwJs()], { type: "application/javascript" });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-        });
-      }
-    }
-
     function getAudioCtx() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
@@ -884,6 +1167,7 @@ self.addEventListener("fetch", (e) => {
         chatHistory: [], userChatCount: 0,
         xp: 0, bestMatch: 0, streak: 1, soundOn: true,
         lastDay: new Date().toDateString(), unlockedLevel: 1, passedLevels: [],
+        bonusCycles: 0,
         certCode: "AKM-" + Math.floor(100000 + Math.random() * 900000)
       };
       try {
@@ -899,6 +1183,7 @@ self.addEventListener("fetch", (e) => {
           lang: raw.lang === "en" ? "en" : "ar",
           enOnly: !!raw.enOnly,
           listeningQuiz: !!raw.listeningQuiz,
+          bonusCycles: Number(raw.bonusCycles) || 0,
           users: Array.isArray(raw.users) ? raw.users : [],
           saved: Array.isArray(raw.saved) ? raw.saved : [],
           mastered: Array.isArray(raw.mastered) ? raw.mastered : [],
@@ -976,11 +1261,11 @@ self.addEventListener("fetch", (e) => {
       document.getElementById("streakLabel").textContent = tr.streak;
       document.getElementById("bestMatchLabel").textContent = tr.best;
       document.getElementById("completionLabel").textContent = tr.levelsChip;
-      document.getElementById("installAppBtn").textContent = tr.install;
       document.getElementById("xpVal").textContent = state.xp;
       document.getElementById("streakVal").textContent = state.streak;
       document.getElementById("bestMatchVal").textContent = state.bestMatch;
       document.getElementById("completionVal").textContent = `${state.passedLevels.length}/${TOTAL_LEVELS}`;
+      document.getElementById("bonusVal").textContent = (state.bonusCycles || 0) * 8;
       renderSoundBtn();
     }
 
@@ -1199,10 +1484,15 @@ self.addEventListener("fetch", (e) => {
       });
       const lvl = LEVELS.find(l => l.level === currentLevel) || LEVELS[0], res = document.getElementById("quizResult"), tr = t();
       if (score >= lvl.passScore) {
+        const wasComplete = state.passedLevels.length >= TOTAL_LEVELS;
         sfx("achievement");
         if (!state.passedLevels.includes(currentLevel)) { state.passedLevels.push(currentLevel); state.xp += 50; }
         const nextLevel = currentLevel + 1;
         if (LEVELS.some(l => l.level === nextLevel) && state.unlockedLevel < nextLevel) state.unlockedLevel = nextLevel;
+        if (!wasComplete && state.passedLevels.length >= TOTAL_LEVELS) {
+          state.bonusCycles = (state.bonusCycles || 0) + 1;
+          showToast(tr.toastBonus8);
+        }
         saveState(); renderAuth(); renderLevels(); renderWords(); renderGraduation();
         res.style.color = "var(--accent-2)"; res.textContent = tr.quizPass(score, quizQuestions.length);
       } else {
@@ -1359,22 +1649,6 @@ self.addEventListener("fetch", (e) => {
       showToast(t().toastPinOk);
     }
 
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault(); deferredInstallPrompt = e;
-      const btn = document.getElementById("installAppBtn"); if (btn) btn.style.display = "inline-block";
-    });
-    async function installApp() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice; deferredInstallPrompt = null;
-      const btn = document.getElementById("installAppBtn"); if (btn) btn.style.display = "none";
-      if (choice && choice.outcome === "accepted") { sfx("achievement"); showToast(t().toastInstalled); }
-    }
-    window.addEventListener("appinstalled", () => {
-      const btn = document.getElementById("installAppBtn"); if (btn) btn.style.display = "none";
-    });
-
-    setupPwaRuntime();
     function renderAll() {
       applyLangAttr();
       document.getElementById("adminBtn").textContent = t().adminBtn;
