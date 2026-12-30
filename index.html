@@ -744,16 +744,14 @@ function applyRemoteConfig(cfg, sourceLabel="Firebase"){
   if(typeof cfg.maintenanceMode === "boolean") state.maintenanceMode = cfg.maintenanceMode;
   if(typeof cfg.maintenanceMsg === "string") state.maintenanceMsg = cfg.maintenanceMsg;
 
-  if(typeof cfg.announcementText === "string"){
+  if(typeof cfg.announcementText === "string" && cfg.announcementText.trim() !== ""){
     const nextAnn = cfg.announcementText.trim();
-    const isNew = nextAnn && nextAnn !== lastSeenAnnouncement;
+    const isNew = nextAnn !== lastSeenAnnouncement;
     state.announcementText = nextAnn;
     if(isNew){
       lastSeenAnnouncement = nextAnn;
       showTopAlert(`📢 إشعار جديد: ${nextAnn}`);
       playSfx("xp");
-    } else if(!nextAnn){
-      lastSeenAnnouncement = "";
     }
   }
 
@@ -1314,8 +1312,43 @@ function refreshAdminPanel(){
 
 function adminToggleMaintenance(){ state.maintenanceMode = !state.maintenanceMode; addAuditLog(state.maintenanceMode ? "إغلاق الدورة (شاشة حل المشكلة)" : "فتح الدورة للجميع"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast(state.maintenanceMode ? "تم إغلاق الدورة 🚧" : "تم فتح الدورة ✅"); }
 function adminSaveMaintenanceMsg(){ const msg = (document.getElementById("adminMaintMsg").value || "").trim(); if(msg) state.maintenanceMsg = msg; addAuditLog("تحديث رسالة شاشة حل المشكلة"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم حفظ رسالة الصيانة"); }
-function adminSaveAnnouncement(){ state.announcementText = (document.getElementById("adminAnnouncementInput").value || "").trim(); lastSeenAnnouncement = state.announcementText; addAuditLog("نشر إشعار عام"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم نشر الإشعار"); }
-function adminClearAnnouncement(){ state.announcementText = ""; lastSeenAnnouncement = ""; addAuditLog("إخفاء الإشعار العام"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم إخفاء الإشعار"); }
+async function adminSaveAnnouncement(){
+  const txt = (document.getElementById("adminAnnouncementInput").value || "").trim();
+  state.announcementText = txt;
+  lastSeenAnnouncement = txt;
+  addAuditLog(txt ? "نشر إشعار عام" : "إخفاء الإشعار العام");
+  saveState(false);
+  syncMaintenanceUI();
+  refreshAdminPanel();
+  try{
+    await fetch(`${FIREBASE_DB_URL}/config.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ announcementText: txt, updatedAt: new Date().toISOString() })
+    });
+    showToast(txt ? "تم نشر الإشعار وبثه ✅" : "تم إخفاء الإشعار ✅");
+  }catch{
+    showToast("تعذر حفظ الإشعار في Firebase");
+  }
+}
+async function adminClearAnnouncement(){
+  state.announcementText = "";
+  lastSeenAnnouncement = "";
+  addAuditLog("إخفاء الإشعار العام");
+  saveState(false);
+  syncMaintenanceUI();
+  refreshAdminPanel();
+  try{
+    await fetch(`${FIREBASE_DB_URL}/config.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ announcementText: "", updatedAt: new Date().toISOString() })
+    });
+    showToast("تم إخفاء الإشعار");
+  }catch{
+    showToast("تم إخفاء الإشعار محلياً");
+  }
+}
 function adminClearAuditLog(){ if(!confirm("تأكيد مسح سجل عمليات الإدارة بالكامل؟")) return; state.auditLog = []; saveState(false); refreshAdminPanel(); showToast("تم مسح سجل العمليات 🗑️"); }
 function adminResetUiDefaults(){ state.welcomeMusicEnabled=true; state.gradMusicEnabled=true; state.maintMusicEnabled=true; state.gradSplashAuto=true; state.showInstallBtn=true; state.showSuggestions=true; state.musicVolume=0.65; state.welcomeTrack="ambient"; state.gradTrack="celebration"; state.maintTrack="wait"; addAuditLog("استعادة افتراضي الواجهة والموسيقى"); saveState(false); renderInstallButtons(); refreshAdminPanel(); showToast("تمت استعادة الإعدادات الافتراضية"); }
 function adminSaveMediaAndButtons(){ state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked; state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked; state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked; state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked; state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked; state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked; state.allowAdminShortcut=!!document.getElementById("adminAllowShortcut").checked; state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65; state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient"; state.gradTrack=document.getElementById("adminGradTrack").value||"celebration"; state.maintTrack=document.getElementById("adminMaintTrack").value||"wait"; state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim(); state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim(); state.maintMusicUrl=(document.getElementById("adminMaintUrl").value||"").trim(); addAuditLog("تحديث إعدادات الموسيقى والأزرار"); saveState(false); renderInstallButtons(); syncAdminVisibility(); refreshAdminPanel(); playSfx("xp"); showToast("تم حفظ إعدادات الموسيقى والأزرار"); }
@@ -1335,25 +1368,25 @@ function adminMaxUser(k){ const acc=getAccounts(); if(!acc[k])return; acc[k].dat
 function adminResetUserPass(k){ const acc=getAccounts(); if(!acc[k])return; const next=prompt(`أدخل رمزاً سرياً جديداً لحساب ${acc[k].name} (4+ أحرف):`); if(!next || next.trim().length<4)return showToast("الرمز قصير أو ملغى"); acc[k].pass=next.trim();saveAccounts(acc); addAuditLog(`تغيير رمز حساب ${acc[k].name}`);saveState(false);refreshAdminPanel();showToast("تم تحديث الرمز السري"); }
 async function adminToggleDisableUser(k){
   const acc = getAccounts();
-  let nextDisabled = true;
-  let name = k;
+  const currentDis = acc[k] ? !!acc[k].disabled : !!(remoteUsersCache[k] && remoteUsersCache[k].disabled);
+  const nextDisabled = !currentDis;
+  const name = (acc[k] && acc[k].name) || (remoteUsersCache[k] && remoteUsersCache[k].name) || k;
 
   if(acc[k]){
-    acc[k].disabled = !acc[k].disabled;
-    nextDisabled = acc[k].disabled;
-    name = acc[k].name;
+    acc[k].disabled = nextDisabled;
     saveAccounts(acc);
-    await syncUserProfileToFirebase(acc[k]);
-  } else if(remoteUsersCache[k]){
-    nextDisabled = !remoteUsersCache[k].disabled;
-    name = remoteUsersCache[k].name || k;
+  }
+  if(remoteUsersCache[k]){
     remoteUsersCache[k].disabled = nextDisabled;
+  }
+
+  try{
     await fetch(`${FIREBASE_DB_URL}/users/${k}.json`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ disabled: nextDisabled, deleted: false, updatedAt: new Date().toISOString() })
-    }).catch(()=>{});
-  }
+      body: JSON.stringify({ name, disabled: nextDisabled, deleted: false, updatedAt: new Date().toISOString() })
+    });
+  }catch{}
 
   await fetchRemoteUsers();
   addAuditLog(`${nextDisabled ? "تجميد" : "فك تجميد"} حساب ${name}`);
