@@ -20,8 +20,10 @@
     body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--text);min-height:100vh;padding:18px;background:radial-gradient(circle at 12% 10%,rgba(56,189,248,.18),transparent 36%),radial-gradient(circle at 88% 18%,rgba(168,85,247,.18),transparent 38%),linear-gradient(180deg,#060b16,var(--bg))}
     .app{max-width:1040px;margin:0 auto}
     .hero,.panel,.wotd-box,.announce-bar{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:14px}
-    .announce-bar{display:none;border-color:rgba(251,191,36,.55);background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(56,189,248,.12));font-weight:700;text-align:center}
+    .announce-bar{display:none;position:sticky;top:10px;z-index:180;border-color:rgba(251,191,36,.75);background:linear-gradient(135deg,rgba(245,158,11,.24),rgba(56,189,248,.18));font-weight:800;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
     .announce-bar.show{display:block}
+    .top-alert{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:450;display:none;background:linear-gradient(135deg,#fbbf24,#d97706);color:#1f1300;font-weight:900;padding:12px 20px;border-radius:999px;box-shadow:0 14px 35px rgba(0,0,0,.6);cursor:pointer;max-width:92vw;text-align:center}
+    .top-alert.show{display:block;animation:popIn .25s ease}
     .hero{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
     .brand h1{margin:0;font-size:1.6rem}.brand p{margin:5px 0 0;color:var(--muted)}
     .xp-strip,.toolbar,.auth-box,.actions,.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -110,6 +112,8 @@
   </style>
 </head>
 <body>
+<div class="top-alert" id="topAlertBanner" onclick="this.classList.remove('show');jumpToSection('announceBar');"></div>
+
 <div class="maintenance-screen" id="maintenanceScreen">
   <div class="maintenance-card">
     <div style="font-size:2.7rem;">🛠️⏳🔧</div>
@@ -512,10 +516,6 @@ const ACCOUNTS_KEY = "akm_accounts_v1";
 const KEY = "akm_learning_v26";
 const TOTAL_LEVELS = 8;
 const FIREBASE_DB_URL = "https://akm-learning-default-rtdb.firebaseio.com";
-const CONFIG_URLS = [
-  "https://raw.githubusercontent.com/shamikhaled911-sys/english-site/main/remote-config.json",
-  "https://cdn.jsdelivr.net/gh/shamikhaled911-sys/english-site@main/remote-config.json"
-];
 
 const BASE_LEVELS = [
   { level: 1, name: "التحية والشارع اليومي", passScore: 4, words: [
@@ -631,8 +631,6 @@ const LEVELS = BASE_LEVELS.map(lvl => {
   return { level: lvl.level, name: `${lvl.name} (50 كلمة)`, passScore: lvl.passScore, words };
 });
 
-const DEFAULT_WOTD = { id: "d1", en: "Grab a coffee", ar: "نشرب قهوة", ex: "Let's grab a coffee.", exAr: "خلينا نشرب قهوة." };
-
 const DAILY_WOTD_POOL = [
   { en: "Grab a coffee", ar: "نشرب قهوة", ex: "Let's grab a coffee.", exAr: "خلينا نشرب قهوة." },
   { en: "Keep it up", ar: "استمر على هيك", ex: "Great job, keep it up!", exAr: "شغل ممتاز، استمر!" },
@@ -671,6 +669,8 @@ let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredIns
 let masterMusicGain = null, musicNodes = [], customAudioEl = null;
 let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
 let remoteUsersCache = {};
+let lastSeenAnnouncement = (state.announcementText || "").trim();
+let topAlertTimer = null;
 
 function sanitizeUserKey(name){
   return String(name || "").trim().toLowerCase().replace(/[.#$[\]]/g, "_");
@@ -680,6 +680,15 @@ function jumpToSection(id){
   const el = document.getElementById(id);
   if(!el) return;
   el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showTopAlert(text){
+  const el = document.getElementById("topAlertBanner");
+  if(!el) return;
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(topAlertTimer);
+  topAlertTimer = setTimeout(() => el.classList.remove("show"), 7000);
 }
 
 function canUserAccessAdmin(){
@@ -734,7 +743,19 @@ function applyRemoteConfig(cfg, sourceLabel="Firebase"){
   if(!cfg || typeof cfg !== "object") return;
   if(typeof cfg.maintenanceMode === "boolean") state.maintenanceMode = cfg.maintenanceMode;
   if(typeof cfg.maintenanceMsg === "string") state.maintenanceMsg = cfg.maintenanceMsg;
-  if(typeof cfg.announcementText === "string") state.announcementText = cfg.announcementText;
+
+  if(typeof cfg.announcementText === "string"){
+    const nextAnn = cfg.announcementText.trim();
+    const isNew = nextAnn && nextAnn !== lastSeenAnnouncement;
+    state.announcementText = nextAnn;
+    if(isNew){
+      lastSeenAnnouncement = nextAnn;
+      showTopAlert(`📢 إشعار جديد: ${nextAnn}`);
+      playSfx("xp");
+    } else if(!nextAnn){
+      lastSeenAnnouncement = "";
+    }
+  }
 
   if(Array.isArray(cfg.adminUsers)){
     const cleaned = Array.from(new Set(["khaled", ...cfg.adminUsers.map(x => String(x).trim().toLowerCase()).filter(Boolean)]));
@@ -761,6 +782,7 @@ async function syncUserProfileToFirebase(accEntry){
   const d = accEntry.data || {};
   const payload = {
     name: accEntry.name,
+    deleted: false,
     disabled: !!accEntry.disabled,
     xp: d.xp || 0,
     unlockedLevel: d.unlockedLevel || 1,
@@ -776,10 +798,16 @@ async function syncUserProfileToFirebase(accEntry){
   }catch{}
 }
 
-async function deleteUserProfileFromFirebase(name){
+async function markUserDeletedInFirebase(name){
   const key = sanitizeUserKey(name);
   if(!key) return;
-  try{ await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, { method: "DELETE" }); }catch{}
+  try{
+    await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, deleted: true, disabled: true, updatedAt: new Date().toISOString() })
+    });
+  }catch{}
 }
 
 async function fetchRemoteUsers(){
@@ -787,7 +815,13 @@ async function fetchRemoteUsers(){
     const res = await fetch(`${FIREBASE_DB_URL}/users.json?t=${Date.now()}`, { cache: "no-store" });
     if(!res.ok) return remoteUsersCache;
     const data = await res.json();
-    remoteUsersCache = (data && typeof data === "object") ? data : {};
+    const cleaned = {};
+    if(data && typeof data === "object"){
+      Object.entries(data).forEach(([k, v]) => {
+        if(v && !v.deleted) cleaned[k] = v;
+      });
+    }
+    remoteUsersCache = cleaned;
     return remoteUsersCache;
   }catch{
     return remoteUsersCache;
@@ -804,6 +838,7 @@ async function pushRemoteConfig(showMsg=false){
     });
     if(!res.ok) throw new Error("HTTP " + res.status);
     state.remoteConfigVersion = payload.version;
+    lastSeenAnnouncement = (payload.announcementText || "").trim();
     saveState(false);
     const t = new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     setSyncStatus(`Firebase v${payload.version} @ ${t}`);
@@ -813,6 +848,31 @@ async function pushRemoteConfig(showMsg=false){
   }
 }
 
+async function checkCurrentUserRemoteStatus(){
+  if(!state.currentUser) return;
+  const k = sanitizeUserKey(state.currentUser);
+  if(!k) return;
+  try{
+    const res = await fetch(`${FIREBASE_DB_URL}/users/${k}.json?t=${Date.now()}`, { cache: "no-store" });
+    if(!res.ok) return;
+    const u = await res.json();
+    if(!u) return;
+    if(u.deleted){
+      const acc = getAccounts();
+      if(acc[k]){ delete acc[k]; saveAccounts(acc); }
+      logoutUser();
+      showToast("تم حذف حسابك من الإدارة");
+      return;
+    }
+    if(u.disabled){
+      const acc = getAccounts();
+      if(acc[k]){ acc[k].disabled = true; saveAccounts(acc); }
+      logoutUser();
+      showToast("تم تجميد حسابك من الإدارة");
+    }
+  }catch{}
+}
+
 async function syncRemoteConfig(showMsg=false){
   try{
     const res = await fetch(`${FIREBASE_DB_URL}/config.json?t=${Date.now()}`, { cache: "no-store" });
@@ -820,13 +880,7 @@ async function syncRemoteConfig(showMsg=false){
       const cfg = await res.json();
       if(cfg && typeof cfg === "object"){
         applyRemoteConfig(cfg, "Firebase");
-        if(state.currentUser){
-          const acc = getAccounts(), k = sanitizeUserKey(state.currentUser);
-          if(acc[k] && acc[k].disabled){
-            logoutUser();
-            showToast("تم تجميد حسابك من الإدارة");
-          }
-        }
+        await checkCurrentUserRemoteStatus();
         if(document.getElementById("adminContent").classList.contains("unlocked")){
           await fetchRemoteUsers();
           refreshAdminPanel();
@@ -836,18 +890,6 @@ async function syncRemoteConfig(showMsg=false){
       }
     }
   }catch{}
-
-  for(const baseUrl of CONFIG_URLS){
-    try{
-      const sep = baseUrl.includes("?") ? "&" : "?";
-      const res = await fetch(`${baseUrl}${sep}t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`, { cache: "no-store" });
-      if(!res.ok) continue;
-      const cfg = await res.json();
-      applyRemoteConfig(cfg, "GitHub");
-      if(showMsg) showToast("تمت المزامنة من GitHub ✅");
-      return;
-    }catch{}
-  }
   setSyncStatus("فشل الاتصال");
   if(showMsg) showToast("تعذر قراءة الإعدادات عن بعد");
 }
@@ -1114,21 +1156,26 @@ function toggleSplashMusicQuick(){ if(activeMusicKind === splashMode){ stopAmbie
 function previewWelcomeMusic(){ showWelcomeSplash(state.currentUser || "خالد"); }
 
 function setAuthTab(m){ authTabMode=m; document.getElementById("tabLogin").classList.toggle("active",m==="login"); document.getElementById("tabRegister").classList.toggle("active",m==="register"); document.getElementById("accPassConfirm").style.display=m==="register"?"block":"none"; document.getElementById("authSubmitBtn").textContent=m==="register"?"إنشاء حساب":"دخول إلى حسابي"; document.getElementById("accError").textContent=""; }
-function submitAuthForm(){
+async function submitAuthForm(){
   const name=(document.getElementById("accName").value||"").trim(), pass=(document.getElementById("accPass").value||"").trim(), conf=(document.getElementById("accPassConfirm").value||"").trim(), err=document.getElementById("accError");
   if(name.length<2||pass.length<4){playSfx("err");err.textContent="اكتب اسم (2+) ورمز (4+).";return;}
   const acc=getAccounts(), k=sanitizeUserKey(name);
+  let remoteU = null;
+  try{ const r = await fetch(`${FIREBASE_DB_URL}/users/${k}.json?t=${Date.now()}`, { cache:"no-store" }); if(r.ok) remoteU = await r.json(); }catch{}
+  if(remoteU && remoteU.deleted){ playSfx("err"); err.textContent="هذا الحساب محذوف من الإدارة."; return; }
+  if(remoteU && remoteU.disabled){ playSfx("err"); err.textContent="هذا الحساب مجمّد من الإدارة."; return; }
+
   if(authTabMode==="register"){
     if(acc[k]){playSfx("err");err.textContent="الحساب موجود مسبقاً.";return;}
     if(pass!==conf){playSfx("err");err.textContent="الرمز غير متطابق.";return;}
     const d={saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),gradCelebrated:false};
     acc[k]={name,pass,disabled:false,data:d};saveAccounts(acc);Object.assign(state,d,{currentUser:name});
-    syncUserProfileToFirebase(acc[k]);
+    await syncUserProfileToFirebase(acc[k]);
   } else {
     if(!acc[k]||acc[k].pass!==pass){playSfx("err");err.textContent="بيانات الدخول غير صحيحة.";return;}
     if(acc[k].disabled){playSfx("err");err.textContent="هذا الحساب مجمّد من الإدارة.";return;}
     Object.assign(state,acc[k].data,{currentUser:acc[k].name});
-    syncUserProfileToFirebase(acc[k]);
+    await syncUserProfileToFirebase(acc[k]);
   }
   if(!state.users.includes(state.currentUser))state.users.push(state.currentUser);
   currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
@@ -1262,8 +1309,8 @@ function refreshAdminPanel(){
 
 function adminToggleMaintenance(){ state.maintenanceMode = !state.maintenanceMode; addAuditLog(state.maintenanceMode ? "إغلاق الدورة (شاشة حل المشكلة)" : "فتح الدورة للجميع"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast(state.maintenanceMode ? "تم إغلاق الدورة 🚧" : "تم فتح الدورة ✅"); }
 function adminSaveMaintenanceMsg(){ const msg = (document.getElementById("adminMaintMsg").value || "").trim(); if(msg) state.maintenanceMsg = msg; addAuditLog("تحديث رسالة شاشة حل المشكلة"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم حفظ رسالة الصيانة"); }
-function adminSaveAnnouncement(){ state.announcementText = (document.getElementById("adminAnnouncementInput").value || "").trim(); addAuditLog("نشر إشعار عام"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم نشر الإشعار"); }
-function adminClearAnnouncement(){ state.announcementText = ""; addAuditLog("إخفاء الإشعار العام"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم إخفاء الإشعار"); }
+function adminSaveAnnouncement(){ state.announcementText = (document.getElementById("adminAnnouncementInput").value || "").trim(); lastSeenAnnouncement = state.announcementText; addAuditLog("نشر إشعار عام"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم نشر الإشعار"); }
+function adminClearAnnouncement(){ state.announcementText = ""; lastSeenAnnouncement = ""; addAuditLog("إخفاء الإشعار العام"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم إخفاء الإشعار"); }
 function adminClearAuditLog(){ if(!confirm("تأكيد مسح سجل عمليات الإدارة بالكامل؟")) return; state.auditLog = []; saveState(false); refreshAdminPanel(); showToast("تم مسح سجل العمليات 🗑️"); }
 function adminResetUiDefaults(){ state.welcomeMusicEnabled=true; state.gradMusicEnabled=true; state.maintMusicEnabled=true; state.gradSplashAuto=true; state.showInstallBtn=true; state.showSuggestions=true; state.musicVolume=0.65; state.welcomeTrack="ambient"; state.gradTrack="celebration"; state.maintTrack="wait"; addAuditLog("استعادة افتراضي الواجهة والموسيقى"); saveState(false); renderInstallButtons(); refreshAdminPanel(); showToast("تمت استعادة الإعدادات الافتراضية"); }
 function adminSaveMediaAndButtons(){ state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked; state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked; state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked; state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked; state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked; state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked; state.allowAdminShortcut=!!document.getElementById("adminAllowShortcut").checked; state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65; state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient"; state.gradTrack=document.getElementById("adminGradTrack").value||"celebration"; state.maintTrack=document.getElementById("adminMaintTrack").value||"wait"; state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim(); state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim(); state.maintMusicUrl=(document.getElementById("adminMaintUrl").value||"").trim(); addAuditLog("تحديث إعدادات الموسيقى والأزرار"); saveState(false); renderInstallButtons(); syncAdminVisibility(); refreshAdminPanel(); playSfx("xp"); showToast("تم حفظ إعدادات الموسيقى والأزرار"); }
@@ -1281,26 +1328,31 @@ function adminResetAutoWotd(){ state.customWotd=null; addAuditLog("العودة 
 function adminSwitchToUser(k){ const acc=getAccounts(); if(!acc[k])return; Object.assign(state,acc[k].data,{currentUser:acc[k].name}); currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS); addAuditLog(`الدخول إلى حساب ${acc[k].name}`);saveState(false);syncGate();renderAll();refreshAdminPanel();showToast("تم التبديل إلى "+acc[k].name); }
 function adminMaxUser(k){ const acc=getAccounts(); if(!acc[k])return; acc[k].data={...(acc[k].data||{}),unlockedLevel:TOTAL_LEVELS,passedLevels:[1,2,3,4,5,6,7,8],certUnlockedByAdmin:true,xp:Math.max(1000,(acc[k].data||{}).xp||0)}; saveAccounts(acc); syncUserProfileToFirebase(acc[k]); if(state.currentUser && sanitizeUserKey(state.currentUser)===k){Object.assign(state,acc[k].data);renderAll();} addAuditLog(`ترقية حساب ${acc[k].name} إلى 8/8 + شهادة`);saveState(false);refreshAdminPanel();playSfx("win");showToast("تم إكمال حساب "+acc[k].name); if(state.gradSplashAuto) showGraduationSplash(acc[k].name); }
 function adminResetUserPass(k){ const acc=getAccounts(); if(!acc[k])return; const next=prompt(`أدخل رمزاً سرياً جديداً لحساب ${acc[k].name} (4+ أحرف):`); if(!next || next.trim().length<4)return showToast("الرمز قصير أو ملغى"); acc[k].pass=next.trim();saveAccounts(acc); addAuditLog(`تغيير رمز حساب ${acc[k].name}`);saveState(false);refreshAdminPanel();showToast("تم تحديث الرمز السري"); }
-function adminToggleDisableUser(k){
+async function adminToggleDisableUser(k){
   const acc=getAccounts();
+  let nextDisabled = true;
+  let name = k;
   if(acc[k]){
-    acc[k].disabled=!acc[k].disabled;
+    acc[k].disabled = !acc[k].disabled;
+    nextDisabled = acc[k].disabled;
+    name = acc[k].name;
     saveAccounts(acc);
-    syncUserProfileToFirebase(acc[k]);
-    addAuditLog(`${acc[k].disabled?"تجميد":"فك تجميد"} حساب ${acc[k].name}`);
+    await syncUserProfileToFirebase(acc[k]);
   } else if(remoteUsersCache[k]){
-    remoteUsersCache[k].disabled = !remoteUsersCache[k].disabled;
-    fetch(`${FIREBASE_DB_URL}/users/${k}/disabled.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(remoteUsersCache[k].disabled) }).catch(()=>{});
-    addAuditLog(`${remoteUsersCache[k].disabled?"تجميد":"فك تجميد"} حساب ${remoteUsersCache[k].name || k}`);
+    nextDisabled = !remoteUsersCache[k].disabled;
+    name = remoteUsersCache[k].name || k;
+    remoteUsersCache[k].disabled = nextDisabled;
+    await fetch(`${FIREBASE_DB_URL}/users/${k}/disabled.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(nextDisabled) }).catch(()=>{});
   }
-  saveState(false);refreshAdminPanel();
+  addAuditLog(`${nextDisabled?"تجميد":"فك تجميد"} حساب ${name}`);
+  saveState(false);refreshAdminPanel();showToast(nextDisabled?"تم تجميد الحساب ✅":"تم فك التجميد ✅");
 }
-function adminDeleteUser(k){
+async function adminDeleteUser(k){
   const acc=getAccounts();
   const name = (acc[k] && acc[k].name) || (remoteUsersCache[k] && remoteUsersCache[k].name) || k;
   if(acc[k]){ delete acc[k]; saveAccounts(acc); }
   delete remoteUsersCache[k];
-  deleteUserProfileFromFirebase(name);
+  await markUserDeletedInFirebase(name);
   state.users=state.users.filter(x=>sanitizeUserKey(x)!==k);
   if(state.currentUser && sanitizeUserKey(state.currentUser)===k){state.currentUser=null;syncGate();}
   addAuditLog(`حذف حساب ${name}`);saveState(false);refreshAdminPanel();showToast("تم حذف "+name);
