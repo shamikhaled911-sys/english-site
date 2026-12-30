@@ -340,10 +340,30 @@
               <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowInstallBtn" /> زر التثبيت</label>
               <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> قسم الاقتراحات</label>
               <select id="adminMusicVolume">
-                <option value="0.2">صوت موسيقى: هادئ</option>
-                <option value="0.45">صوت موسيقى: متوسط</option>
-                <option value="0.75">صوت موسيقى: عالي</option>
+                <option value="0.35">صوت موسيقى: هادئ</option>
+                <option value="0.65">صوت موسيقى: متوسط</option>
+                <option value="0.95">صوت موسيقى: عالي</option>
               </select>
+            </div>
+            <div class="actions">
+              <select id="adminWelcomeTrack">
+                <option value="ambient">لحن Welcome: هادئ (Ambient)</option>
+                <option value="piano">لحن Welcome: بيانو دافئ</option>
+                <option value="celebration">لحن Welcome: احتفالي</option>
+                <option value="custom">لحن Welcome: رابط MP3 مخصص</option>
+              </select>
+              <input id="adminWelcomeUrl" type="url" placeholder="رابط MP3/WAV لـ Welcome (اختياري)..." style="flex:1;" />
+            </div>
+            <div class="actions">
+              <select id="adminGradTrack">
+                <option value="celebration">لحن التهنئة: احتفالي</option>
+                <option value="piano">لحن التهنئة: بيانو دافئ</option>
+                <option value="ambient">لحن التهنئة: هادئ (Ambient)</option>
+                <option value="custom">لحن التهنئة: رابط MP3 مخصص</option>
+              </select>
+              <input id="adminGradUrl" type="url" placeholder="رابط MP3/WAV للتهنئة (اختياري)..." style="flex:1;" />
+            </div>
+            <div class="actions">
               <button class="ok" onclick="adminSaveMediaAndButtons()">حفظ الموسيقى والأزرار</button>
               <button class="secondary" onclick="previewWelcomeMusic()">🎵 تجربة موسيقى Welcome</button>
               <button class="purple" onclick="showGraduationSplash(state.currentUser||'خالد')">🎉 تجربة شاشة التهنئة</button>
@@ -525,9 +545,31 @@ const LEVELS = BASE_LEVELS.map(lvl => {
 
 const DEFAULT_WOTD = { id: "d1", en: "Grab a coffee", ar: "نشرب قهوة", ex: "Let's grab a coffee.", exAr: "خلينا نشرب قهوة." };
 
+const MUSIC_PRESETS = {
+  ambient: {
+    chord: [220.0, 261.63, 329.63, 493.88],
+    melody: [329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 440.0, 392.0],
+    wave: "sine",
+    tempo: 620
+  },
+  piano: {
+    chord: [261.63, 329.63, 392.0, 493.88],
+    melody: [523.25, 493.88, 392.0, 440.0, 392.0, 329.63, 392.0, 523.25],
+    wave: "triangle",
+    tempo: 540
+  },
+  celebration: {
+    chord: [261.63, 329.63, 392.0, 523.25],
+    melody: [523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 783.99],
+    wave: "triangle",
+    tempo: 460
+  }
+};
+
 const state = loadState();
 let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
 let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null, audioCtx = null, welcomeTimer = null, musicLoopTimer = null, splashMode = "welcome";
+let masterMusicGain = null, musicNodes = [], customAudioEl = null;
 let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
 
 async function ensureAudioCtx(){
@@ -535,7 +577,9 @@ async function ensureAudioCtx(){
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if(!Ctx) return null;
   if(!audioCtx) audioCtx = new Ctx();
-  if(audioCtx.state === "suspended") await audioCtx.resume();
+  if(audioCtx.state === "suspended"){
+    try{ await audioCtx.resume(); }catch{}
+  }
   return audioCtx;
 }
 
@@ -566,6 +610,19 @@ async function playSfx(type){
 function stopAmbientMusic(){
   clearInterval(musicLoopTimer);
   musicLoopTimer = null;
+  if(customAudioEl){
+    try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch{}
+    customAudioEl = null;
+  }
+  if(audioCtx && masterMusicGain){
+    try{
+      const now = audioCtx.currentTime;
+      masterMusicGain.gain.cancelScheduledValues(now);
+      masterMusicGain.gain.setTargetAtTime(0.0001, now, 0.08);
+    }catch{}
+  }
+  musicNodes.forEach(n => { try{ n.stop(); n.disconnect(); }catch{} });
+  musicNodes = [];
 }
 
 async function startAmbientMusic(kind="welcome"){
@@ -573,31 +630,63 @@ async function startAmbientMusic(kind="welcome"){
   if(!state.soundOn) return;
   if(kind === "welcome" && !state.welcomeMusicEnabled) return;
   if(kind === "graduation" && !state.gradMusicEnabled) return;
-  try{
-    const ctx = await ensureAudioCtx();
-    if(!ctx) return;
-    const baseVol = Math.min(0.8, Math.max(0.05, Number(state.musicVolume) || 0.35)) * 0.14;
-    const notes = kind === "graduation"
-      ? [523.25, 659.25, 783.99, 1046.5, 987.77, 783.99]
-      : [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
-    let step = 0;
-    const playNote = () => {
-      if(!state.soundOn) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = kind === "graduation" ? "triangle" : "sine";
-      osc.frequency.setValueAtTime(notes[step % notes.length], now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(baseVol, now + 0.12);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 1.2);
-      step++;
-    };
-    playNote();
-    musicLoopTimer = setInterval(playNote, kind === "graduation" ? 680 : 920);
-  }catch{}
+
+  const vol = Math.min(1, Math.max(0.15, Number(state.musicVolume) || 0.65));
+  const track = kind === "graduation" ? (state.gradTrack || "celebration") : (state.welcomeTrack || "ambient");
+  const customUrl = kind === "graduation" ? (state.gradMusicUrl || "").trim() : (state.welcomeMusicUrl || "").trim();
+
+  if(track === "custom" && customUrl){
+    try{
+      customAudioEl = new Audio(customUrl);
+      customAudioEl.loop = true;
+      customAudioEl.volume = Math.min(1, vol);
+      await customAudioEl.play();
+      return;
+    }catch{
+      showToast("تعذر تشغيل الرابط الصوتي — تم التبديل للحن المدمج");
+    }
+  }
+
+  const ctx = await ensureAudioCtx();
+  if(!ctx) return;
+
+  const preset = MUSIC_PRESETS[track] || MUSIC_PRESETS.ambient;
+  const now = ctx.currentTime;
+
+  masterMusicGain = ctx.createGain();
+  masterMusicGain.gain.setValueAtTime(0.001, now);
+  masterMusicGain.gain.exponentialRampToValueAtTime(vol * 0.45, now + 0.35);
+  masterMusicGain.connect(ctx.destination);
+
+  preset.chord.forEach(freq => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.08, now);
+    osc.connect(g); g.connect(masterMusicGain);
+    osc.start(now);
+    musicNodes.push(osc);
+  });
+
+  let step = 0;
+  const playNote = () => {
+    if(!state.soundOn || !masterMusicGain) return;
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = preset.wave;
+    osc.frequency.setValueAtTime(preset.melody[step % preset.melody.length], t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.32, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+    osc.connect(g); g.connect(masterMusicGain);
+    osc.start(t); osc.stop(t + 0.7);
+    step++;
+  };
+
+  playNote();
+  musicLoopTimer = setInterval(playNote, preset.tempo);
 }
 
 function makeBlueIconPng(size){
@@ -644,7 +733,8 @@ function loadState(){
     chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],
     bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),
     splashEnabled:true,splashSeconds:5,welcomeMusicEnabled:true,gradMusicEnabled:true,gradSplashAuto:true,
-    showInstallBtn:true,showSuggestions:true,musicVolume:0.35,gradCelebrated:false,
+    showInstallBtn:true,showSuggestions:true,musicVolume:0.65,gradCelebrated:false,
+    welcomeTrack:"ambient",gradTrack:"celebration",welcomeMusicUrl:"",gradMusicUrl:"",
     customWotd:null,suggestions:[],auditLog:[]
   };
   try {
@@ -658,7 +748,7 @@ function loadState(){
     merged.gradSplashAuto = raw.gradSplashAuto === undefined ? true : !!raw.gradSplashAuto;
     merged.showInstallBtn = raw.showInstallBtn === undefined ? true : !!raw.showInstallBtn;
     merged.showSuggestions = raw.showSuggestions === undefined ? true : !!raw.showSuggestions;
-    merged.musicVolume = Number(raw.musicVolume) || 0.35;
+    merged.musicVolume = Number(raw.musicVolume) || 0.65;
     merged.suggestions = Array.isArray(raw.suggestions) ? raw.suggestions : [];
     merged.auditLog = Array.isArray(raw.auditLog) ? raw.auditLog : [];
     merged.visits = (Number(merged.visits)||0) + 1;
@@ -705,6 +795,7 @@ function showWelcomeSplash(username){
   document.getElementById("welcomeTitleText").textContent="Welcome to AKM Learning";
   document.getElementById("welcomeUserText").textContent=`أهلاً ${username} 👋 جاري الدخول إلى الدورة (${sec} ثوانٍ)...`;
   document.getElementById("welcomeActionBtn").textContent="دخول إلى الدورة الآن →";
+  document.getElementById("welcomeMuteBtn").textContent="🎵 كتم الموسيقى";
   fill.style.transition="none"; fill.style.width="0%";
   splash.classList.add("show");
   startAmbientMusic("welcome");
@@ -728,6 +819,7 @@ function showGraduationSplash(username){
   document.getElementById("welcomeTitleText").textContent="Congratulations! Course Completed";
   document.getElementById("welcomeUserText").textContent=`ألف مبروك ${username}! أتممت الدورة بنجاح وشهادتك جاهزة.`;
   document.getElementById("welcomeActionBtn").textContent="الذهاب إلى الشهادة 🏅";
+  document.getElementById("welcomeMuteBtn").textContent="🎵 كتم الموسيقى";
   fill.style.transition="none"; fill.style.width="0%";
   splash.classList.add("show");
   startAmbientMusic("graduation");
@@ -747,7 +839,7 @@ function finishWelcomeSplash(){
   }
 }
 function toggleSplashMusicQuick(){
-  if(musicLoopTimer){
+  if(musicLoopTimer || customAudioEl){
     stopAmbientMusic();
     document.getElementById("welcomeMuteBtn").textContent="🎵 تشغيل الموسيقى";
   } else {
@@ -783,7 +875,7 @@ function submitAuthForm(){
   }
   if(!state.users.includes(state.currentUser))state.users.push(state.currentUser);
   currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
-  saveState();syncGate();renderAll();playSfx("login");showWelcomeSplash(state.currentUser);
+  saveState();syncGate();renderAll();showWelcomeSplash(state.currentUser);
 }
 function logoutUser(){stopAmbientMusic();state.currentUser=null;saveState();syncGate();}
 function syncGate(){
@@ -1070,9 +1162,13 @@ function refreshAdminPanel(){
   document.getElementById("adminGradSplashAuto").checked=!!state.gradSplashAuto;
   document.getElementById("adminShowInstallBtn").checked=!!state.showInstallBtn;
   document.getElementById("adminShowSuggestions").checked=!!state.showSuggestions;
+  document.getElementById("adminWelcomeTrack").value=state.welcomeTrack||"ambient";
+  document.getElementById("adminGradTrack").value=state.gradTrack||"celebration";
+  document.getElementById("adminWelcomeUrl").value=state.welcomeMusicUrl||"";
+  document.getElementById("adminGradUrl").value=state.gradMusicUrl||"";
   const volSel=document.getElementById("adminMusicVolume");
-  const curVol=Number(state.musicVolume)||0.35;
-  volSel.value=curVol<=0.25?"0.2":(curVol>=0.6?"0.75":"0.45");
+  const curVol=Number(state.musicVolume)||0.65;
+  volSel.value=curVol<=0.45?"0.35":(curVol>=0.85?"0.95":"0.65");
   const w=getActiveWotd();
   document.getElementById("adminWotdEn").value=w.en;
   document.getElementById("adminWotdAr").value=w.ar;
@@ -1128,7 +1224,11 @@ function adminSaveMediaAndButtons(){
   state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked;
   state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked;
   state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked;
-  state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.35;
+  state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65;
+  state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient";
+  state.gradTrack=document.getElementById("adminGradTrack").value||"celebration";
+  state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim();
+  state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim();
   addAuditLog("تحديث إعدادات الموسيقى والأزرار");
   saveState();renderInstallButtons();refreshAdminPanel();playSfx("xp");showToast("تم حفظ إعدادات الموسيقى والأزرار");
 }
