@@ -64,6 +64,9 @@
       background:linear-gradient(145deg,#0d1b36,#16294d);border:1px solid rgba(56,189,248,.48);
       box-shadow:0 24px 60px rgba(0,0,0,.55);animation:popIn .38s ease;
     }
+    .welcome-card.grad-theme{
+      background:linear-gradient(145deg,#1b1436,#2c1d4f);border-color:rgba(251,191,36,.65);
+    }
     .welcome-emojis{font-size:2.4rem;letter-spacing:8px;animation:floatEmojis 1.8s ease-in-out infinite}
     .welcome-title{margin:14px 0 6px;font-size:1.75rem;font-weight:900;background:linear-gradient(90deg,#38bdf8,#fde68a,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .welcome-sub{color:var(--muted);margin:0 0 18px;font-size:.98rem}
@@ -107,17 +110,21 @@
     .admin-users-table{display:flex;flex-direction:column;gap:8px;margin-top:8px}
     .admin-user-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:rgba(7,13,26,.7);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
     .admin-cert-preview{margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
+    .ui-hidden{display:none !important}
     @media (max-width:640px){.match-board{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
 <div class="welcome-splash" id="welcomeSplash">
-  <div class="welcome-card">
-    <div class="welcome-emojis">🎉✨🚀🎓</div>
-    <div class="welcome-title">Welcome to AKM Learning</div>
+  <div class="welcome-card" id="welcomeCardBox">
+    <div class="welcome-emojis" id="welcomeEmojis">🎉✨🚀🎓</div>
+    <div class="welcome-title" id="welcomeTitleText">Welcome to AKM Learning</div>
     <p class="welcome-sub" id="welcomeUserText">أهلاً بك! جاري تجهيز الدورة...</p>
     <div class="welcome-bar"><div class="welcome-fill" id="welcomeFill"></div></div>
-    <button class="ok" onclick="finishWelcomeSplash()">دخول إلى الدورة الآن →</button>
+    <div class="actions" style="justify-content:center;">
+      <button class="ok" id="welcomeActionBtn" onclick="finishWelcomeSplash()">دخول إلى الدورة الآن →</button>
+      <button class="secondary" id="welcomeMuteBtn" onclick="toggleSplashMusicQuick()">🎵 كتم الموسيقى</button>
+    </div>
   </div>
 </div>
 
@@ -325,6 +332,23 @@
               <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminSplashEnabled" /> تفعيل Welcome</label>
               <button class="secondary" onclick="adminSaveSplashSettings()">حفظ إعدادات Welcome</button>
             </div>
+
+            <div class="actions">
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminWelcomeMusic" /> موسيقى Welcome</label>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradMusic" /> موسيقى التهنئة</label>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradSplashAuto" /> شاشة تهنئة تلقائية</label>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowInstallBtn" /> زر التثبيت</label>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> قسم الاقتراحات</label>
+              <select id="adminMusicVolume">
+                <option value="0.2">صوت موسيقى: هادئ</option>
+                <option value="0.45">صوت موسيقى: متوسط</option>
+                <option value="0.75">صوت موسيقى: عالي</option>
+              </select>
+              <button class="ok" onclick="adminSaveMediaAndButtons()">حفظ الموسيقى والأزرار</button>
+              <button class="secondary" onclick="previewWelcomeMusic()">🎵 تجربة موسيقى Welcome</button>
+              <button class="purple" onclick="showGraduationSplash(state.currentUser||'خالد')">🎉 تجربة شاشة التهنئة</button>
+            </div>
+
             <div class="actions">
               <input id="adminWotdEn" type="text" placeholder="كلمة اليوم (EN)..." style="flex:1;" />
               <input id="adminWotdAr" type="text" placeholder="المعنى (AR)..." style="flex:1;" />
@@ -503,32 +527,76 @@ const DEFAULT_WOTD = { id: "d1", en: "Grab a coffee", ar: "نشرب قهوة", e
 
 const state = loadState();
 let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
-let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null, audioCtx = null, welcomeTimer = null;
+let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null, audioCtx = null, welcomeTimer = null, musicLoopTimer = null, splashMode = "welcome";
 let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
+
+async function ensureAudioCtx(){
+  if(!state.soundOn) return null;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if(!Ctx) return null;
+  if(!audioCtx) audioCtx = new Ctx();
+  if(audioCtx.state === "suspended") await audioCtx.resume();
+  return audioCtx;
+}
 
 async function playSfx(type){
   if(!state.soundOn) return;
   try{
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if(!Ctx) return;
-    if(!audioCtx) audioCtx = new Ctx();
-    if(audioCtx.state === "suspended") await audioCtx.resume();
-    const now = audioCtx.currentTime;
+    const ctx = await ensureAudioCtx();
+    if(!ctx) return;
+    const now = ctx.currentTime;
     const tone = (freq, start, dur, vol=0.14, wave="triangle") => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = wave;
       osc.frequency.setValueAtTime(freq, now + start);
       gain.gain.setValueAtTime(0.001, now + start);
       gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.connect(gain); gain.connect(ctx.destination);
       osc.start(now + start); osc.stop(now + start + dur + 0.02);
     };
     if(type === "login"){ tone(523.25,0,0.12,0.14,"sine"); tone(659.25,0.09,0.14,0.14,"sine"); tone(783.99,0.18,0.24,0.15,"sine"); }
     else if(type === "xp"){ tone(659.25,0,0.1,0.15,"triangle"); tone(880,0.08,0.2,0.16,"triangle"); }
     else if(type === "win"){ tone(523.25,0,0.12,0.15,"triangle"); tone(659.25,0.1,0.12,0.15,"triangle"); tone(783.99,0.2,0.14,0.15,"triangle"); tone(1046.5,0.3,0.3,0.17,"sine"); }
     else if(type === "err"){ tone(240,0,0.14,0.13,"sawtooth"); tone(190,0.11,0.18,0.12,"sawtooth"); }
+  }catch{}
+}
+
+function stopAmbientMusic(){
+  clearInterval(musicLoopTimer);
+  musicLoopTimer = null;
+}
+
+async function startAmbientMusic(kind="welcome"){
+  stopAmbientMusic();
+  if(!state.soundOn) return;
+  if(kind === "welcome" && !state.welcomeMusicEnabled) return;
+  if(kind === "graduation" && !state.gradMusicEnabled) return;
+  try{
+    const ctx = await ensureAudioCtx();
+    if(!ctx) return;
+    const baseVol = Math.min(0.8, Math.max(0.05, Number(state.musicVolume) || 0.35)) * 0.14;
+    const notes = kind === "graduation"
+      ? [523.25, 659.25, 783.99, 1046.5, 987.77, 783.99]
+      : [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
+    let step = 0;
+    const playNote = () => {
+      if(!state.soundOn) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = kind === "graduation" ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(notes[step % notes.length], now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(baseVol, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 1.2);
+      step++;
+    };
+    playNote();
+    musicLoopTimer = setInterval(playNote, kind === "graduation" ? 680 : 920);
   }catch{}
 }
 
@@ -575,7 +643,9 @@ function loadState(){
     visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],wotdCompleted:[],
     chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],
     bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),
-    splashEnabled:true,splashSeconds:5,customWotd:null,suggestions:[],auditLog:[]
+    splashEnabled:true,splashSeconds:5,welcomeMusicEnabled:true,gradMusicEnabled:true,gradSplashAuto:true,
+    showInstallBtn:true,showSuggestions:true,musicVolume:0.35,gradCelebrated:false,
+    customWotd:null,suggestions:[],auditLog:[]
   };
   try {
     const raw = JSON.parse(localStorage.getItem(KEY)||"null")||{};
@@ -583,6 +653,12 @@ function loadState(){
     merged.soundOn = raw.soundOn === undefined ? true : !!raw.soundOn;
     merged.splashEnabled = raw.splashEnabled === undefined ? true : !!raw.splashEnabled;
     merged.splashSeconds = Math.min(15, Math.max(1, Number(raw.splashSeconds) || 5));
+    merged.welcomeMusicEnabled = raw.welcomeMusicEnabled === undefined ? true : !!raw.welcomeMusicEnabled;
+    merged.gradMusicEnabled = raw.gradMusicEnabled === undefined ? true : !!raw.gradMusicEnabled;
+    merged.gradSplashAuto = raw.gradSplashAuto === undefined ? true : !!raw.gradSplashAuto;
+    merged.showInstallBtn = raw.showInstallBtn === undefined ? true : !!raw.showInstallBtn;
+    merged.showSuggestions = raw.showSuggestions === undefined ? true : !!raw.showSuggestions;
+    merged.musicVolume = Number(raw.musicVolume) || 0.35;
     merged.suggestions = Array.isArray(raw.suggestions) ? raw.suggestions : [];
     merged.auditLog = Array.isArray(raw.auditLog) ? raw.auditLog : [];
     merged.visits = (Number(merged.visits)||0) + 1;
@@ -600,7 +676,8 @@ function saveState(){
         saved:state.saved,mastered:state.mastered,wotdCompleted:state.wotdCompleted,chatHistory:state.chatHistory,
         userChatCount:state.userChatCount,xp:state.xp,bestMatch:state.bestMatch,streak:state.streak,
         unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,bonusCycles:state.bonusCycles,
-        certUnlockedByAdmin:state.certUnlockedByAdmin,customCertName:state.customCertName,certCode:state.certCode
+        certUnlockedByAdmin:state.certUnlockedByAdmin,customCertName:state.customCertName,certCode:state.certCode,
+        gradCelebrated:state.gradCelebrated
       };
       saveAccounts(acc);
     }
@@ -616,23 +693,70 @@ function speakExample(encodedText,rate=1){speak(decodeURIComponent(encodedText||
 
 function showWelcomeSplash(username){
   if(!state.splashEnabled) return;
+  splashMode = "welcome";
   clearTimeout(welcomeTimer);
   const sec = Math.min(15, Math.max(1, Number(state.splashSeconds) || 5));
   const fillSec = Math.max(0.4, sec - 0.1);
   const splash=document.getElementById("welcomeSplash");
+  const card=document.getElementById("welcomeCardBox");
   const fill=document.getElementById("welcomeFill");
+  card.classList.remove("grad-theme");
+  document.getElementById("welcomeEmojis").textContent="🎉✨🚀🎓";
+  document.getElementById("welcomeTitleText").textContent="Welcome to AKM Learning";
   document.getElementById("welcomeUserText").textContent=`أهلاً ${username} 👋 جاري الدخول إلى الدورة (${sec} ثوانٍ)...`;
+  document.getElementById("welcomeActionBtn").textContent="دخول إلى الدورة الآن →";
   fill.style.transition="none"; fill.style.width="0%";
   splash.classList.add("show");
+  startAmbientMusic("welcome");
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     fill.style.transition=`width ${fillSec}s linear`;
     fill.style.width="100%";
   }));
   welcomeTimer=setTimeout(finishWelcomeSplash,sec*1000);
 }
+
+function showGraduationSplash(username){
+  splashMode = "graduation";
+  clearTimeout(welcomeTimer);
+  const sec = Math.min(15, Math.max(3, Number(state.splashSeconds) || 5));
+  const fillSec = Math.max(0.4, sec - 0.1);
+  const splash=document.getElementById("welcomeSplash");
+  const card=document.getElementById("welcomeCardBox");
+  const fill=document.getElementById("welcomeFill");
+  card.classList.add("grad-theme");
+  document.getElementById("welcomeEmojis").textContent="🏆🎊🎓🌟";
+  document.getElementById("welcomeTitleText").textContent="Congratulations! Course Completed";
+  document.getElementById("welcomeUserText").textContent=`ألف مبروك ${username}! أتممت الدورة بنجاح وشهادتك جاهزة.`;
+  document.getElementById("welcomeActionBtn").textContent="الذهاب إلى الشهادة 🏅";
+  fill.style.transition="none"; fill.style.width="0%";
+  splash.classList.add("show");
+  startAmbientMusic("graduation");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    fill.style.transition=`width ${fillSec}s linear`;
+    fill.style.width="100%";
+  }));
+  welcomeTimer=setTimeout(finishWelcomeSplash,sec*1000);
+}
+
 function finishWelcomeSplash(){
   clearTimeout(welcomeTimer);
+  stopAmbientMusic();
   document.getElementById("welcomeSplash").classList.remove("show");
+  if(splashMode === "graduation"){
+    document.getElementById("gradPanel")?.scrollIntoView({behavior:"smooth"});
+  }
+}
+function toggleSplashMusicQuick(){
+  if(musicLoopTimer){
+    stopAmbientMusic();
+    document.getElementById("welcomeMuteBtn").textContent="🎵 تشغيل الموسيقى";
+  } else {
+    startAmbientMusic(splashMode);
+    document.getElementById("welcomeMuteBtn").textContent="🎵 كتم الموسيقى";
+  }
+}
+function previewWelcomeMusic(){
+  showWelcomeSplash(state.currentUser || "خالد");
 }
 
 function setAuthTab(m){
@@ -650,7 +774,7 @@ function submitAuthForm(){
   if(authTabMode==="register"){
     if(acc[k]){playSfx("err");err.textContent="الحساب موجود مسبقاً.";return;}
     if(pass!==conf){playSfx("err");err.textContent="الرمز غير متطابق.";return;}
-    const d={saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000)};
+    const d={saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),gradCelebrated:false};
     acc[k]={name,pass,disabled:false,data:d};saveAccounts(acc);Object.assign(state,d,{currentUser:name});
   } else {
     if(!acc[k]||acc[k].pass!==pass){playSfx("err");err.textContent="بيانات الدخول غير صحيحة.";return;}
@@ -661,7 +785,7 @@ function submitAuthForm(){
   currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
   saveState();syncGate();renderAll();playSfx("login");showWelcomeSplash(state.currentUser);
 }
-function logoutUser(){state.currentUser=null;saveState();syncGate();}
+function logoutUser(){stopAmbientMusic();state.currentUser=null;saveState();syncGate();}
 function syncGate(){
   const ok=!!state.currentUser;
   document.getElementById("gateOverlay").style.display=ok?"none":"block";
@@ -673,9 +797,11 @@ window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;renderIns
 function renderInstallButtons(){
   const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
   document.querySelectorAll(".install-btn").forEach(b=>{
+    b.classList.toggle("ui-hidden", !state.showInstallBtn);
     b.disabled=!!standalone;
     b.textContent=standalone?"✅ تطبيق":"📲 تثبيت";
   });
+  document.getElementById("suggestionsPanel")?.classList.toggle("ui-hidden", !state.showSuggestions);
 }
 async function installApp(){
   if(deferredInstallPrompt){
@@ -693,7 +819,7 @@ if("serviceWorker"in navigator){
 
 function toggleLang(){state.lang=state.lang==="ar"?"en":"ar";document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";saveState();renderAll();}
 function toggleEnOnly(){state.enOnly=!state.enOnly;saveState();renderWords();renderWotd();}
-function toggleSound(){state.soundOn=!state.soundOn;saveState();renderAuth();if(state.soundOn)playSfx("xp");showToast(state.soundOn?"🔊 الصوت مفعّل":"🔇 الصوت مكتوم");}
+function toggleSound(){state.soundOn=!state.soundOn;if(!state.soundOn)stopAmbientMusic();saveState();renderAuth();if(state.soundOn)playSfx("xp");showToast(state.soundOn?"🔊 الصوت مفعّل":"🔇 الصوت مكتوم");}
 
 function getActiveWotd(){ return state.customWotd || DEFAULT_WOTD; }
 function renderAuth(){
@@ -806,7 +932,15 @@ function submitQuiz(){
     const wasComplete=state.passedLevels.length>=TOTAL_LEVELS;
     if(!state.passedLevels.includes(currentLevel)){state.passedLevels.push(currentLevel);state.xp+=50;}
     if(state.unlockedLevel<currentLevel+1&&currentLevel<TOTAL_LEVELS)state.unlockedLevel=currentLevel+1;
-    if(!wasComplete&&state.passedLevels.length>=TOTAL_LEVELS)state.bonusCycles=(state.bonusCycles||0)+1;
+    const nowComplete=state.passedLevels.length>=TOTAL_LEVELS;
+    if(!wasComplete && nowComplete){
+      state.bonusCycles=(state.bonusCycles||0)+1;
+      if(state.gradSplashAuto && !state.gradCelebrated){
+        state.gradCelebrated=true;
+        saveState();renderAuth();renderLevels();renderGraduation();
+        showGraduationSplash(state.currentUser||"خالد");
+      }
+    }
     saveState();renderAuth();renderLevels();renderGraduation();
     playSfx("win");res.textContent=`ناجح! ${score}/6 🎉`;
   } else { playSfx("err");res.textContent=`${score}/6 — جرّب مرة ثانية.`; }
@@ -816,7 +950,14 @@ function sendChat(){
   if(state.passedLevels.length<TOTAL_LEVELS && !state.certUnlockedByAdmin)return showToast("اختم الـ 8 ليفلات أولاً");
   const inp=document.getElementById("chatInput"),txt=inp.value.trim();if(!txt)return;
   state.chatHistory.push({role:"user",text:txt},{role:"bot",text:"Great English! Keep going."});
-  state.userChatCount=(state.userChatCount||0)+1;state.xp+=15;inp.value="";saveState();renderAuth();renderGraduation();playSfx("xp");
+  state.userChatCount=(state.userChatCount||0)+1;state.xp+=15;inp.value="";
+  if(isCourseComplete() && state.gradSplashAuto && !state.gradCelebrated){
+    state.gradCelebrated=true;
+    saveState();renderAuth();renderGraduation();
+    showGraduationSplash(state.currentUser||"خالد");
+    return;
+  }
+  saveState();renderAuth();renderGraduation();playSfx("xp");
 }
 function isCourseComplete(){
   return !!state.certUnlockedByAdmin || (state.passedLevels.length>=TOTAL_LEVELS && (state.userChatCount||0)>=3);
@@ -924,6 +1065,14 @@ function refreshAdminPanel(){
   document.getElementById("adminCustomCode").value=state.certCode||"";
   document.getElementById("adminSplashSec").value=String(state.splashSeconds||5);
   document.getElementById("adminSplashEnabled").checked=!!state.splashEnabled;
+  document.getElementById("adminWelcomeMusic").checked=!!state.welcomeMusicEnabled;
+  document.getElementById("adminGradMusic").checked=!!state.gradMusicEnabled;
+  document.getElementById("adminGradSplashAuto").checked=!!state.gradSplashAuto;
+  document.getElementById("adminShowInstallBtn").checked=!!state.showInstallBtn;
+  document.getElementById("adminShowSuggestions").checked=!!state.showSuggestions;
+  const volSel=document.getElementById("adminMusicVolume");
+  const curVol=Number(state.musicVolume)||0.35;
+  volSel.value=curVol<=0.25?"0.2":(curVol>=0.6?"0.75":"0.45");
   const w=getActiveWotd();
   document.getElementById("adminWotdEn").value=w.en;
   document.getElementById("adminWotdAr").value=w.ar;
@@ -973,12 +1122,24 @@ function refreshAdminPanel(){
     ? state.auditLog.slice(0,10).map(a=>`<div class="audit-item"><span>${a.action}</span><span style="color:var(--muted);font-size:.82rem;">${a.time}</span></div>`).join("")
     : '<div style="color:var(--muted);font-size:.88rem;">لا توجد عمليات مسجلة بعد.</div>';
 }
+function adminSaveMediaAndButtons(){
+  state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked;
+  state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked;
+  state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked;
+  state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked;
+  state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked;
+  state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.35;
+  addAuditLog("تحديث إعدادات الموسيقى والأزرار");
+  saveState();renderInstallButtons();refreshAdminPanel();playSfx("xp");showToast("تم حفظ إعدادات الموسيقى والأزرار");
+}
 function adminUnlockAllLevels(){
+  const wasComplete=state.passedLevels.length>=TOTAL_LEVELS;
   state.unlockedLevel=TOTAL_LEVELS;state.passedLevels=[1,2,3,4,5,6,7,8];state.bonusCycles=Math.max(1,state.bonusCycles||0);
   addAuditLog("فتح جميع المراحل (8/8)");saveState();renderAll();refreshAdminPanel();playSfx("win");showToast("تم فتح جميع المراحل الـ 8");
+  if(!wasComplete && state.gradSplashAuto) showGraduationSplash(state.currentUser||"خالد");
 }
 function adminResetLevels(){
-  state.unlockedLevel=1;state.passedLevels=[];currentLevel=1;
+  state.unlockedLevel=1;state.passedLevels=[];state.gradCelebrated=false;currentLevel=1;
   addAuditLog("قفل المراحل إلى 1/8");saveState();renderAll();refreshAdminPanel();showToast("تمت إعادة المراحل إلى 1/8");
 }
 function adminSetCurrentLevel(){
@@ -994,6 +1155,7 @@ function adminToggleCertOverride(){
   state.certUnlockedByAdmin=!state.certUnlockedByAdmin;
   addAuditLog(state.certUnlockedByAdmin?"فتح الشهادة للمستخدم":"قفل الشهادة للمستخدم");
   saveState();renderGraduation();refreshAdminPanel();playSfx("xp");
+  if(state.certUnlockedByAdmin && state.gradSplashAuto) showGraduationSplash(state.currentUser||"خالد");
 }
 function adminAddXp(pts){
   state.xp=(state.xp||0)+pts;addAuditLog(`إضافة +${pts} XP`);
@@ -1001,7 +1163,7 @@ function adminAddXp(pts){
 }
 function adminResetProgress(){
   state.saved=[];state.mastered=[];state.wotdCompleted=[];state.chatHistory=[];state.userChatCount=0;
-  state.xp=0;state.bestMatch=0;state.unlockedLevel=1;state.passedLevels=[];state.bonusCycles=0;state.certUnlockedByAdmin=false;
+  state.xp=0;state.bestMatch=0;state.unlockedLevel=1;state.passedLevels=[];state.bonusCycles=0;state.certUnlockedByAdmin=false;state.gradCelebrated=false;
   currentLevel=1;addAuditLog("تصفير تقدم المستخدم الحالي");saveState();renderAll();refreshAdminPanel();showToast("تم تصفير تقدم المستخدم الحالي");
 }
 function adminApplyCertMeta(){
@@ -1035,6 +1197,7 @@ function adminMaxUser(k){
   saveAccounts(acc);
   if(state.currentUser && state.currentUser.toLowerCase()===k){Object.assign(state,acc[k].data);renderAll();}
   addAuditLog(`ترقية حساب ${acc[k].name} إلى 8/8 + شهادة`);saveState();refreshAdminPanel();playSfx("win");showToast("تم إكمال حساب "+acc[k].name);
+  if(state.gradSplashAuto) showGraduationSplash(acc[k].name);
 }
 function adminResetUserPass(k){
   const acc=getAccounts(); if(!acc[k])return;
