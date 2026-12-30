@@ -6,8 +6,10 @@
   <title>AKM Learning</title>
   <meta name="description" content="AKM Learning - Interactive English vocabulary platform with Word of the Day, TTS audio, matching game, level quizzes, and completion certificate." />
   <meta name="theme-color" content="#070d1a" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="data:," />
   <style>
     :root {
       --bg: #070d1a;
@@ -139,6 +141,9 @@
     .cert-meta { color: var(--muted); font-size: 0.95rem; }
     .admin-box { display: none; margin-top: 14px; text-align: start; }
     .admin-box.show { display: block; }
+    .admin-gate { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .admin-content { display: none; }
+    .admin-content.unlocked { display: block; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
     .stat strong { font-size: 1.45rem; display: block; color: var(--accent); }
@@ -289,12 +294,18 @@
       <button class="secondary" onclick="downloadPwaFile('sw')">⬇️ sw.js</button>
       <section class="panel admin-box" id="adminPanel" style="width:100%;">
         <h3 id="adminTitle" style="margin-top:0;"></h3>
-        <div class="stats">
-          <div class="stat"><span id="adminVisitsLbl"></span><strong id="adminVisits">0</strong></div>
-          <div class="stat"><span id="adminUsersLbl"></span><strong id="adminUsers">0</strong></div>
-          <div class="stat"><span id="adminPassedLbl"></span><strong id="adminPassed">0</strong></div>
+        <div class="admin-gate" id="adminGate">
+          <input id="adminPinInput" type="password" placeholder="PIN (2026)" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+          <button id="adminUnlockBtn" class="ok" onclick="unlockAdmin()">دخول الإدارة</button>
         </div>
-        <div id="adminUsersList" style="color:var(--muted); font-size:0.9rem;"></div>
+        <div class="admin-content" id="adminContent">
+          <div class="stats">
+            <div class="stat"><span id="adminVisitsLbl"></span><strong id="adminVisits">0</strong></div>
+            <div class="stat"><span id="adminUsersLbl"></span><strong id="adminUsers">0</strong></div>
+            <div class="stat"><span id="adminPassedLbl"></span><strong id="adminPassed">0</strong></div>
+          </div>
+          <div id="adminUsersList" style="color:var(--muted); font-size:0.9rem;"></div>
+        </div>
       </section>
     </div>
   </div>
@@ -348,6 +359,7 @@
         certUnlocked: (lvl, xp, date, code) => `المسار: ${lvl} | XP: ${xp} | التاريخ: ${date} | رمز التحقق: ${code}`,
         printCert: "🖨️ طباعة / حفظ PDF", downloadCert: "🖼️ تنزيل صورة PNG",
         adminBtn: "🔐 لوحة الإدارة (لك فقط)", adminTitle: "إحصائيات خاصة بالمالك",
+        adminUnlock: "دخول الإدارة", adminPinPlaceholder: "أدخل الرمز (2026)",
         visits: "إجمالي الزيارات", users: "الحسابات المسجلة", passed: "المستويات المجتازة",
         noUsers: "لا يوجد حسابات مسجلة بعد.", usersList: (u) => "المسجلون: " + u.join("، "),
         toastName: "اكتب اسمك أولاً", toastWelcome: (n) => `أهلاً ${n} ✨`,
@@ -355,7 +367,8 @@
         toastChatLock: "اختم المستويات الـ 5 أولاً لفتح المحادثة",
         toastMatch: (xp, c) => `صح! +${xp} XP 🔥 (Combo x${c})`,
         toastPng: "تم تنزيل الشهادة PNG 🎉", toastPngErr: "تعذر التنزيل، جرّب طباعة PDF",
-        toastPinErr: "الرمز غير صحيح", toastInstalled: "تم تثبيت AKM Learning 🎉",
+        toastPinErr: "الرمز غير صحيح", toastPinOk: "تم فتح لوحة الإدارة ✅",
+        toastInstalled: "تم تثبيت AKM Learning 🎉",
         toastEnOnly: (on) => on ? "وضع EN-Only مفعّل (إخفاء العربي)" : "وضع EN-Only مطفأ",
         toastListenMode: (on) => on ? "وضع امتحان الاستماع مفعّل 🎧" : "وضع امتحان الاستماع مطفأ"
       },
@@ -403,6 +416,7 @@
         certUnlocked: (lvl, xp, date, code) => `Track: ${lvl} | XP: ${xp} | Date: ${date} | Code: ${code}`,
         printCert: "🖨️ Print / Save PDF", downloadCert: "🖼️ Download PNG",
         adminBtn: "🔐 Admin Panel", adminTitle: "Owner Statistics",
+        adminUnlock: "Unlock Admin", adminPinPlaceholder: "Enter PIN (2026)",
         visits: "Total Visits", users: "Registered Users", passed: "Levels Passed",
         noUsers: "No registered accounts yet.", usersList: (u) => "Users: " + u.join(", "),
         toastName: "Enter your name first", toastWelcome: (n) => `Welcome ${n} ✨`,
@@ -410,7 +424,8 @@
         toastChatLock: "Complete all 5 levels first to unlock chat",
         toastMatch: (xp, c) => `Nice! +${xp} XP 🔥 (Combo x${c})`,
         toastPng: "Certificate PNG downloaded 🎉", toastPngErr: "Download failed, try PDF print",
-        toastPinErr: "Invalid PIN", toastInstalled: "AKM Learning installed 🎉",
+        toastPinErr: "Invalid PIN", toastPinOk: "Admin panel unlocked ✅",
+        toastInstalled: "AKM Learning installed 🎉",
         toastEnOnly: (on) => on ? "EN-Only mode enabled (Arabic hidden)" : "EN-Only mode disabled",
         toastListenMode: (on) => on ? "Listening-only quiz mode enabled 🎧" : "Listening-only quiz mode disabled"
       }
@@ -541,8 +556,17 @@
     let speakTimer = null;
     let isSendingChat = false;
     let deferredInstallPrompt = null;
+    let adminUnlocked = false;
 
     function t() { return I18N[state.lang === "en" ? "en" : "ar"]; }
+
+    function scrollToPanel(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      requestAnimationFrame(() => {
+        try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch {}
+      });
+    }
 
     function applyLangAttr() {
       const tr = t();
@@ -660,7 +684,7 @@ self.addEventListener("fetch", (e) => {
           document.head.appendChild(appleLink);
         }
         const manifestObj = {
-          name: "AKM Learning", short_name: "AKM Learning", start_url: location.href, scope: "./",
+          name: "AKM Learning", short_name: "AKM Learning", start_url: "./",
           display: "standalone", background_color: "#070d1a", theme_color: "#070d1a",
           dir: t().dir, lang: t().lang,
           icons: [
@@ -889,7 +913,7 @@ self.addEventListener("fetch", (e) => {
       saveState(); renderWords();
     }
 
-    function openGame() { sfx("click"); closeQuiz(); document.getElementById("gamePanel").style.display = "block"; startMatchGame(); }
+    function openGame() { sfx("click"); closeQuiz(); document.getElementById("gamePanel").style.display = "block"; startMatchGame(); scrollToPanel("gamePanel"); }
     function closeGame() { clearInterval(matchTimer); document.getElementById("gamePanel").style.display = "none"; }
     function updateMatchHud() {
       document.getElementById("comboVal").textContent = combo;
@@ -1019,7 +1043,9 @@ self.addEventListener("fetch", (e) => {
         });
         box.appendChild(opts); box.appendChild(fb); body.appendChild(box);
       });
-      document.getElementById("quizResult").textContent = ""; document.getElementById("quizPanel").style.display = "block";
+      document.getElementById("quizResult").textContent = "";
+      document.getElementById("quizPanel").style.display = "block";
+      scrollToPanel("quizPanel");
       if (state.listeningQuiz && quizQuestions.length) {
         const firstTimer = setTimeout(() => speakQuizQuestion(0, 1), 220);
         quizRevealTimers.push(firstTimer);
@@ -1159,13 +1185,11 @@ self.addEventListener("fetch", (e) => {
       } catch { showToast(tr.toastPngErr); }
     }
 
-    function toggleAdmin() {
-      const panel = document.getElementById("adminPanel"), tr = t();
-      if (panel.classList.contains("show")) return panel.classList.remove("show");
-      const pin = prompt(tr.adminBtn + ":");
-      if (pin !== ADMIN_PIN) { sfx("bad"); return showToast(tr.toastPinErr); }
-      sfx("xp");
+    function fillAdminStats() {
+      const tr = t();
       document.getElementById("adminTitle").textContent = tr.adminTitle;
+      document.getElementById("adminUnlockBtn").textContent = tr.adminUnlock;
+      document.getElementById("adminPinInput").placeholder = tr.adminPinPlaceholder;
       document.getElementById("adminVisitsLbl").textContent = tr.visits;
       document.getElementById("adminUsersLbl").textContent = tr.users;
       document.getElementById("adminPassedLbl").textContent = tr.passed;
@@ -1173,7 +1197,30 @@ self.addEventListener("fetch", (e) => {
       document.getElementById("adminUsers").textContent = state.users.length;
       document.getElementById("adminPassed").textContent = state.passedLevels.length;
       document.getElementById("adminUsersList").textContent = state.users.length ? tr.usersList(state.users) : tr.noUsers;
+    }
+
+    function toggleAdmin() {
+      const panel = document.getElementById("adminPanel");
+      if (panel.classList.contains("show")) return panel.classList.remove("show");
+      fillAdminStats();
       panel.classList.add("show");
+      scrollToPanel("adminPanel");
+      if (!adminUnlocked) {
+        const inp = document.getElementById("adminPinInput");
+        if (inp) inp.focus();
+      }
+    }
+
+    function unlockAdmin() {
+      const inp = document.getElementById("adminPinInput");
+      const pin = (inp ? inp.value : "").trim();
+      if (pin !== ADMIN_PIN) { sfx("bad"); return showToast(t().toastPinErr); }
+      adminUnlocked = true;
+      sfx("xp");
+      document.getElementById("adminContent").classList.add("unlocked");
+      document.getElementById("adminGate").style.display = "none";
+      fillAdminStats();
+      showToast(t().toastPinOk);
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -1195,6 +1242,7 @@ self.addEventListener("fetch", (e) => {
     function renderAll() {
       applyLangAttr();
       document.getElementById("adminBtn").textContent = t().adminBtn;
+      fillAdminStats();
       renderAuth(); renderWotd(); renderLevels(); renderWords(); renderGraduation();
     }
     renderAll();
