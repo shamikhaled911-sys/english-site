@@ -521,9 +521,12 @@
 <script>
 const ADMIN_PIN = "khaled911@";
 const ACCOUNTS_KEY = "akm_accounts_v1";
-const KEY = "akm_learning_v24";
+const KEY = "akm_learning_v25";
 const TOTAL_LEVELS = 8;
-const CONFIG_URL = "https://raw.githubusercontent.com/shamikhaled911-sys/english-site/main/remote-config.json";
+const CONFIG_URLS = [
+  "https://raw.githubusercontent.com/shamikhaled911-sys/english-site/main/remote-config.json",
+  "https://cdn.jsdelivr.net/gh/shamikhaled911-sys/english-site@main/remote-config.json"
+];
 
 const BASE_LEVELS = [
   { level: 1, name: "التحية والشارع اليومي", passScore: 4, words: [
@@ -650,7 +653,7 @@ const MUSIC_PRESETS = {
 
 const state = loadState();
 let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
-let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null, audioCtx = null, welcomeTimer = null, musicLoopTimer = null, splashMode = "welcome";
+let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null, audioCtx = null, welcomeTimer = null, musicLoopTimer = null, splashMode = "welcome", activeMusicKind = null;
 let masterMusicGain = null, musicNodes = [], customAudioEl = null;
 let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
 
@@ -691,22 +694,31 @@ document.addEventListener("keydown", e => {
 });
 
 async function syncRemoteConfig(showMsg=false){
-  try{
-    const res = await fetch(CONFIG_URL + "?t=" + Date.now(), { cache: "no-store" });
-    if(!res.ok) return;
-    const cfg = await res.json();
-    if(typeof cfg.maintenanceMode === "boolean") state.maintenanceMode = cfg.maintenanceMode;
-    if(typeof cfg.maintenanceMsg === "string") state.maintenanceMsg = cfg.maintenanceMsg;
-    if(typeof cfg.announcementText === "string") state.announcementText = cfg.announcementText;
-    if(cfg.customWotd && cfg.customWotd.en && cfg.customWotd.ar) state.customWotd = cfg.customWotd;
-    syncMaintenanceUI();
-    renderWotd();
-    if(showMsg) showToast("تمت مزامنة إعدادات البث ✅");
-  }catch{}
+  for(const baseUrl of CONFIG_URLS){
+    try{
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${baseUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
+      if(!res.ok) continue;
+      const cfg = await res.json();
+      const ver = Number(cfg.version || 0);
+      if(ver && ver < Number(state.remoteConfigVersion || 0)) continue;
+      if(ver) state.remoteConfigVersion = ver;
+      if(typeof cfg.maintenanceMode === "boolean") state.maintenanceMode = cfg.maintenanceMode;
+      if(typeof cfg.maintenanceMsg === "string") state.maintenanceMsg = cfg.maintenanceMsg;
+      if(typeof cfg.announcementText === "string") state.announcementText = cfg.announcementText;
+      if(cfg.customWotd && cfg.customWotd.en && cfg.customWotd.ar) state.customWotd = cfg.customWotd;
+      syncMaintenanceUI();
+      renderWotd();
+      if(showMsg) showToast("تمت مزامنة إعدادات البث ✅");
+      return;
+    }catch{}
+  }
+  if(showMsg) showToast("تعذر قراءة remote-config.json — تأكد من صيغة JSON");
 }
 
 function copyBroadcastConfigJson(){
   const payload = {
+    version: (Number(state.remoteConfigVersion) || 0) + 1,
     maintenanceMode: !!state.maintenanceMode,
     maintenanceMsg: state.maintenanceMsg || "",
     announcementText: state.announcementText || "",
@@ -762,10 +774,11 @@ async function playSfx(type){
   }catch{}
 }
 function stopAmbientMusic(){
+  activeMusicKind = null;
   clearInterval(musicLoopTimer); musicLoopTimer = null;
   if(customAudioEl){ try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch{} customAudioEl = null; }
   if(audioCtx && masterMusicGain){
-    try{ const now = audioCtx.currentTime; masterMusicGain.gain.cancelScheduledValues(now); masterMusicGain.gain.setTargetAtTime(0.0001, now, 0.08); }catch{}
+    try{ const now = audioCtx.currentTime; masterMusicGain.gain.cancelScheduledValues(now); masterMusicGain.gain.setTargetAtTime(0.0001, now, 0.06); }catch{}
   }
   musicNodes.forEach(n => { try{ n.stop(); n.disconnect(); }catch{} });
   musicNodes = [];
@@ -776,6 +789,7 @@ async function startAmbientMusic(kind="welcome"){
   if(kind === "welcome" && !state.welcomeMusicEnabled) return;
   if(kind === "graduation" && !state.gradMusicEnabled) return;
   if(kind === "maintenance" && !state.maintMusicEnabled) return;
+  activeMusicKind = kind;
 
   const vol = Math.min(1, Math.max(0.2, Number(state.musicVolume) || 0.65));
   let track = state.welcomeTrack || "ambient", customUrl = (state.welcomeMusicUrl || "").trim();
@@ -811,7 +825,7 @@ async function startAmbientMusic(kind="welcome"){
 
   let step = 0;
   const playNote = () => {
-    if(!state.soundOn || !masterMusicGain) return;
+    if(!state.soundOn || !masterMusicGain || activeMusicKind !== kind) return;
     const t = ctx.currentTime;
     const osc = ctx.createOscillator(), g = ctx.createGain();
     osc.type = preset.wave; osc.frequency.setValueAtTime(preset.melody[step % preset.melody.length], t);
@@ -863,7 +877,7 @@ function loadState(){
     splashEnabled:true,splashSeconds:5,welcomeMusicEnabled:true,gradMusicEnabled:true,maintMusicEnabled:true,gradSplashAuto:true,
     showInstallBtn:true,showSuggestions:true,musicVolume:0.65,gradCelebrated:false,
     welcomeTrack:"ambient",gradTrack:"celebration",maintTrack:"wait",welcomeMusicUrl:"",gradMusicUrl:"",maintMusicUrl:"",
-    maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى. سنعود قريباً.",announcementText:"",
+    maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى. سنعود قريباً.",announcementText:"",remoteConfigVersion:0,
     adminUsers:["khaled"],allowAdminShortcut:false,
     customWotd:null,suggestions:[],auditLog:[]
   };
@@ -883,6 +897,7 @@ function loadState(){
     merged.maintenanceMode = !!raw.maintenanceMode;
     merged.maintenanceMsg = raw.maintenanceMsg || fb.maintenanceMsg;
     merged.announcementText = raw.announcementText || "";
+    merged.remoteConfigVersion = Number(raw.remoteConfigVersion) || 0;
     merged.adminUsers = Array.isArray(raw.adminUsers) && raw.adminUsers.length ? raw.adminUsers : ["khaled"];
     merged.allowAdminShortcut = !!raw.allowAdminShortcut;
     merged.suggestions = Array.isArray(raw.suggestions) ? raw.suggestions : [];
@@ -910,15 +925,20 @@ function speakExample(encodedText,rate=1){speak(decodeURIComponent(encodedText||
 
 function syncMaintenanceUI(){
   const screen = document.getElementById("maintenanceScreen");
+  const isMaint = !!state.maintenanceMode;
   document.getElementById("maintenanceMsgText").textContent = state.maintenanceMsg || "الدورة مغلقة مؤقتاً للصيانة.";
-  screen.classList.toggle("show", !!state.maintenanceMode);
-  if(state.maintenanceMode){ startAmbientMusic("maintenance"); document.getElementById("maintMusicBtn").textContent = "🎵 كتم موسيقى الانتظار"; }
-  else if(splashMode === "maintenance"){ stopAmbientMusic(); }
+  screen.classList.toggle("show", isMaint);
+  if(isMaint){
+    if(activeMusicKind !== "maintenance") startAmbientMusic("maintenance");
+    document.getElementById("maintMusicBtn").textContent = "🎵 كتم موسيقى الانتظار";
+  } else if(activeMusicKind === "maintenance"){
+    stopAmbientMusic();
+  }
   const ann = document.getElementById("announceBar");
   ann.textContent = state.announcementText ? `📢 ${state.announcementText}` : "";
   ann.classList.toggle("show", !!state.announcementText);
 }
-function toggleMaintMusicQuick(){ if(musicLoopTimer || customAudioEl){ stopAmbientMusic(); document.getElementById("maintMusicBtn").textContent="🎵 تشغيل موسيقى الانتظار"; } else { startAmbientMusic("maintenance"); document.getElementById("maintMusicBtn").textContent="🎵 كتم موسيقى الانتظار"; } }
+function toggleMaintMusicQuick(){ if(activeMusicKind === "maintenance"){ stopAmbientMusic(); document.getElementById("maintMusicBtn").textContent="🎵 تشغيل موسيقى الانتظار"; } else { startAmbientMusic("maintenance"); document.getElementById("maintMusicBtn").textContent="🎵 كتم موسيقى الانتظار"; } }
 function toggleMaintAdminGate(){ document.getElementById("maintAdminBox").classList.toggle("show"); }
 function unlockFromMaintenance(){
   if(document.getElementById("maintPinInput").value.trim() !== ADMIN_PIN){ playSfx("err"); return showToast("الرمز غير صحيح"); }
@@ -959,7 +979,7 @@ function showGraduationSplash(username){
   welcomeTimer=setTimeout(finishWelcomeSplash,sec*1000);
 }
 function finishWelcomeSplash(){ clearTimeout(welcomeTimer); stopAmbientMusic(); document.getElementById("welcomeSplash").classList.remove("show"); if(splashMode === "graduation") jumpToSection("gradPanel"); }
-function toggleSplashMusicQuick(){ if(musicLoopTimer || customAudioEl){ stopAmbientMusic(); document.getElementById("welcomeMuteBtn").textContent="🎵 تشغيل الموسيقى"; } else { startAmbientMusic(splashMode); document.getElementById("welcomeMuteBtn").textContent="🎵 كتم الموسيقى"; } }
+function toggleSplashMusicQuick(){ if(activeMusicKind === splashMode){ stopAmbientMusic(); document.getElementById("welcomeMuteBtn").textContent="🎵 تشغيل الموسيقى"; } else { startAmbientMusic(splashMode); document.getElementById("welcomeMuteBtn").textContent="🎵 كتم الموسيقى"; } }
 function previewWelcomeMusic(){ showWelcomeSplash(state.currentUser || "خالد"); }
 
 function setAuthTab(m){ authTabMode=m; document.getElementById("tabLogin").classList.toggle("active",m==="login"); document.getElementById("tabRegister").classList.toggle("active",m==="register"); document.getElementById("accPassConfirm").style.display=m==="register"?"block":"none"; document.getElementById("authSubmitBtn").textContent=m==="register"?"إنشاء حساب":"دخول إلى حسابي"; document.getElementById("accError").textContent=""; }
@@ -1126,6 +1146,7 @@ function adminWipeAllAccounts(){ if(!confirm("تأكيد مسح جميع الح�
 
 function renderAll(){ try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();renderSuggestions();syncMaintenanceUI();syncAdminVisibility();}catch(e){console.error(e);} }
 syncGate();renderAll();syncRemoteConfig(false);
+setInterval(()=>syncRemoteConfig(false),25000);
 </script>
 </body>
 </html>
