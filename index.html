@@ -6,7 +6,12 @@
   <title>AKM Learning</title>
   <meta name="description" content="AKM Learning - Interactive English vocabulary platform with Word of the Day, TTS audio, matching game, level quizzes, and completion certificate." />
   <meta name="theme-color" content="#070d1a" />
-  <link rel="icon" href="data:," />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <style>
     :root {
       --bg: #070d1a;
@@ -187,6 +192,7 @@
             <div class="chip"><span id="bestMatchLabel">🏆 Best:</span> <span id="bestMatchVal">0</span></div>
             <div class="chip"><span id="completionLabel">🎓 Levels:</span> <span id="completionVal">0/8</span></div>
             <div class="chip">🏅 Bonus: <span id="bonusVal">0</span></div>
+            <button id="installAppBtn" class="ok" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="installApp()"></button>
             <button id="langToggleBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleLang()">🌐 English</button>
             <button id="enOnlyBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleEnOnly()"></button>
             <button id="soundToggleBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleSound()"></button>
@@ -334,6 +340,7 @@
     const I18N = {
       ar: {
         dir: "rtl", lang: "ar", switchBtn: "🌐 English",
+        installApp: "📲 تثبيت التطبيق", installInstalled: "✅ مثبّت", installManual: "📲 إضافة للشاشة الرئيسية",
         enOnlyOff: "🇬🇧 EN-Only: مطفأ", enOnlyOn: "🇬🇧 EN-Only: مفعّل",
         listenOff: "🎧 استماع فقط: مطفأ", listenOn: "🎧 استماع فقط: مفعّل",
         playAudio: "🔊 تشغيل الكلمة",
@@ -388,10 +395,13 @@
         toastPinErr: "الرمز غير صحيح", toastPinOk: "تم فتح لوحة المالك ✅",
         toastEnOnly: (on) => on ? "وضع EN-Only مفعّل (إخفاء العربي)" : "وضع EN-Only مطفأ",
         toastListenMode: (on) => on ? "وضع امتحان الاستماع مفعّل 🎧" : "وضع امتحان الاستماع مطفأ",
-        toastBonus8: "أسطوري! ختمت الـ 8 ليفلات وانضاف لك +8 🏆"
+        toastBonus8: "أسطوري! ختمت الـ 8 ليفلات وانضاف لك +8 🏆",
+        toastInstalled: "تم تثبيت التطبيق بنجاح 🎉",
+        toastInstallManual: "افتح قائمة المتصفح واختر: إضافة إلى الشاشة الرئيسية"
       },
       en: {
         dir: "ltr", lang: "en", switchBtn: "🌐 العربية",
+        installApp: "📲 Install App", installInstalled: "✅ Installed", installManual: "📲 Add to Home Screen",
         enOnlyOff: "🇬🇧 EN-Only: Off", enOnlyOn: "🇬🇧 EN-Only: On",
         listenOff: "🎧 Listening Only: Off", listenOn: "🎧 Listening Only: On",
         playAudio: "🔊 Play Word",
@@ -446,7 +456,9 @@
         toastPinErr: "Invalid PIN", toastPinOk: "Owner hub unlocked ✅",
         toastEnOnly: (on) => on ? "EN-Only mode enabled (Arabic hidden)" : "EN-Only mode disabled",
         toastListenMode: (on) => on ? "Listening-only quiz mode enabled 🎧" : "Listening-only quiz mode disabled",
-        toastBonus8: "Awesome! Completed all 8 levels and earned +8 🏆"
+        toastBonus8: "Awesome! Completed all 8 levels and earned +8 🏆",
+        toastInstalled: "App installed 🎉",
+        toastInstallManual: "Open browser menu and choose: Add to Home Screen"
       }
     };
 
@@ -698,7 +710,7 @@
         ["🚕","أجرة","Taxi","Use the meter","شغّل العداد","Use the meter please.","شغّل العداد لو سمحت."],
         ["🧭","مخرج","Road","Next exit","المخرج الجاي","Take the next exit.","اطلع من المخرج الجاي."],
         ["🛫","تأكيد","Flight","Boarding pass","بطاقة الصعود","Boarding pass ready.","بطاقة الصعود جاهزة."],
-        ["🏡","عودة","Home","Head back","نرجع / نلف نرجع","Let's head back.","خلينا نرجع."],
+        ["🏡","عودة","Home","Head back","نرجع / نلف نرجع","Let's head back.","خلينا نرجع."]
       ],
       4: [
         ["💻","برمجة","Code","Bug fix","إصلاح خطأ برمجي","Shipped a quick bug fix.","نشرنا إصلاح خطأ سريع."],
@@ -972,6 +984,66 @@
     let speakTimer = null;
     let isSendingChat = false;
     let adminUnlocked = false;
+    let deferredInstallPrompt = null;
+
+    function isStandaloneApp() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function renderInstallBtn() {
+      const btn = document.getElementById("installAppBtn");
+      if (!btn) return;
+      const tr = t();
+      if (isStandaloneApp()) {
+        btn.textContent = tr.installInstalled;
+        btn.disabled = true;
+      } else if (deferredInstallPrompt) {
+        btn.textContent = tr.installApp;
+        btn.disabled = false;
+      } else {
+        btn.textContent = tr.installManual;
+        btn.disabled = false;
+      }
+    }
+
+    async function installApp() {
+      const tr = t();
+      sfx("click");
+      if (isStandaloneApp()) return;
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          renderInstallBtn();
+          if (choice && choice.outcome === "accepted") {
+            sfx("achievement");
+            showToast(tr.toastInstalled);
+          }
+          return;
+        } catch {}
+      }
+      showToast(tr.toastInstallManual);
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      renderInstallBtn();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      renderInstallBtn();
+      sfx("achievement");
+      showToast(t().toastInstalled);
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
 
     function t() { return I18N[state.lang === "en" ? "en" : "ar"]; }
 
@@ -1069,6 +1141,7 @@
       document.documentElement.lang = tr.lang;
       document.documentElement.dir = tr.dir;
       document.getElementById("langToggleBtn").textContent = tr.switchBtn;
+      renderInstallBtn();
       const enBtn = document.getElementById("enOnlyBtn");
       enBtn.textContent = state.enOnly ? tr.enOnlyOn : tr.enOnlyOff;
       enBtn.classList.toggle("active-mode", !!state.enOnly);
@@ -1267,6 +1340,7 @@
       document.getElementById("completionVal").textContent = `${state.passedLevels.length}/${TOTAL_LEVELS}`;
       document.getElementById("bonusVal").textContent = (state.bonusCycles || 0) * 8;
       renderSoundBtn();
+      renderInstallBtn();
     }
 
     function renderLevels() {
