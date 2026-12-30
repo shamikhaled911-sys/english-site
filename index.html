@@ -52,12 +52,23 @@
     .gate-row{display:flex;flex-direction:column;gap:11px;margin-top:14px}
     .chat-box{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:12px}
     .msg{padding:10px 12px;border-radius:12px;max-width:85%}.msg.user{background:rgba(56,189,248,.18)}.msg.bot{align-self:flex-end;background:rgba(168,85,247,.18)}
-    .cert-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 55%),linear-gradient(145deg,#091326,#11203d 55%,#091326);border:2px solid rgba(251,191,36,.88);border-radius:24px;padding:30px 24px;text-align:center;margin-top:14px;box-shadow:inset 0 0 0 6px rgba(11,20,38,.92),inset 0 0 0 8px rgba(251,191,36,.38),0 18px 40px rgba(0,0,0,.45)}
+
+    .cert-wrap{position:relative;margin-top:14px}
+    .cert-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 55%),linear-gradient(145deg,#091326,#11203d 55%,#091326);border:2px solid rgba(251,191,36,.88);border-radius:24px;padding:30px 24px;text-align:center;box-shadow:inset 0 0 0 6px rgba(11,20,38,.92),inset 0 0 0 8px rgba(251,191,36,.38),0 18px 40px rgba(0,0,0,.45)}
     .cert-ribbon{display:inline-block;padding:5px 18px;border-radius:999px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.55);color:#fde68a;font-size:.82rem;letter-spacing:1.2px;font-weight:800}
     .cert-body{max-width:650px;margin:10px auto 0;color:#e2e8f0;font-size:.98rem;line-height:1.85}
     .cert-name{font-size:2rem;font-weight:900;margin:12px 0;background:linear-gradient(90deg,#fef08a,#f59e0b,#fef9c3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .cert-footer{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:14px;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(251,191,36,.38)}
     .cert-seal{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fde68a,#d97706);color:#1f1300;font-weight:900;font-size:.82rem;box-shadow:0 0 22px rgba(251,191,36,.35)}
+
+    .cert-locked-state .cert-card{filter:blur(8px) saturate(.6);pointer-events:none;user-select:none}
+    .cert-lock-overlay{
+      position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+      background:rgba(6,11,22,.56);border-radius:24px;padding:20px;text-align:center;z-index:5;cursor:not-allowed;user-select:none
+    }
+    .cert-lock-badge{background:rgba(15,23,42,.92);border:1px solid rgba(251,191,36,.65);color:#fde68a;padding:12px 20px;border-radius:16px;font-weight:800;font-size:.96rem}
+    .cert-wrap:not(.cert-locked-state) .cert-lock-overlay{display:none}
+
     .toast{position:fixed;bottom:18px;left:18px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:11px 15px;border-radius:14px;display:none;z-index:99;font-weight:700}
     .match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.match-col{display:flex;flex-direction:column;gap:8px}
     .match-btn{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border)}.match-btn.selected{border-color:var(--accent)}.match-btn.matched{background:rgba(34,197,94,.22);color:#86efac}
@@ -166,7 +177,7 @@
 
     <section class="panel" id="gradPanel">
       <div class="toolbar">
-        <div><h2 id="gradTitle" style="margin:0;">🎓 مرحلة الختم والمحادثة</h2><div id="gradStatusText" style="color:var(--muted);"></div></div>
+        <div><h2 id="gradTitle" style="margin:0;">🎓 مرحلة الختم والشهادة</h2><div id="gradStatusText" style="color:var(--muted);"></div></div>
         <div class="actions">
           <select id="chatLevelSelect" onchange="renderGraduation()"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
           <select id="chatScenarioSelect"><option value="cafe">Café</option><option value="work">Work</option><option value="travel">Travel</option></select>
@@ -176,6 +187,29 @@
       <div class="actions" style="margin-top:10px;">
         <input id="chatInput" type="text" placeholder="اكتب جملة بالإنجليزي..." style="flex:1;" onkeydown="if(event.key==='Enter')sendChat()" />
         <button id="sendChatBtn" onclick="sendChat()">إرسال</button>
+      </div>
+
+      <div class="cert-wrap cert-locked-state" id="studentCertWrap">
+        <div class="cert-lock-overlay" onclick="notifyCertLocked()">
+          <div class="cert-lock-badge">🔒 الشهادة مقفلة — أكمِل جميع المراحل الـ 8 والمحادثة لفتحها وتنزيلها</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-ribbon">شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • CERTIFICATE OF APPRECIATION</div>
+          <h3 style="margin:12px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
+          <div class="cert-body">تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:</div>
+          <div class="cert-name" id="certName"></div>
+          <div class="cert-body">بَعْدَ اجْتِيَازِ الدَّوْرَةِ وَإِكْمَالِ المَرَاحِلِ الثَّمَانِيَةِ بِنَجَاحٍ، يَحْصُلُ عَلَى شَهَادَةِ تَقْدِيرٍ تَكْرِيمًا لِجُهُودِهِ وَتَفَوُّقِهِ.</div>
+          <div id="certMeta" style="color:#fde68a;margin-top:8px;font-weight:700;"></div>
+          <div class="cert-footer">
+            <div><div style="color:#fde68a;font-weight:700;">الاعتماد والتوقيع</div><div style="color:var(--muted);font-size:.82rem;">إدارة AKM Academy</div></div>
+            <div class="cert-seal">AKM<br/>★</div>
+            <div><div style="color:#fde68a;font-weight:700;">تَارِيخُ الإِصْدَارِ</div><div id="certDate" style="color:var(--muted);font-size:.82rem;"></div></div>
+          </div>
+          <div class="actions" style="justify-content:center;margin-top:18px;">
+            <button class="warn" id="printCertBtn" onclick="window.print()" disabled>🖨️ طباعة / PDF</button>
+            <button class="ok" id="downloadCertBtn" onclick="downloadCert(false)" disabled>🖼️ PNG</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -195,13 +229,13 @@
           <div id="adminUsersList" style="color:var(--muted);"></div>
 
           <div class="admin-cert-preview">
-            <strong>🏅 الشهادة الرسمية (ظاهرة للإدارة فقط):</strong>
+            <strong>🏅 معاينة الشهادة الرسمية (للإدارة فقط):</strong>
             <div class="cert-card">
-              <div class="cert-ribbon">شَهَادَةُ إِتْمَامٍ وَتَقْدِيرٍ • CERTIFICATE OF COMPLETION</div>
+              <div class="cert-ribbon">شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • OFFICIAL PREVIEW</div>
               <h3 style="margin:12px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
               <div class="cert-body">تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:</div>
               <div class="cert-name" id="adminCertName">خَالِد أَيْمَن الشَّامِي</div>
-              <div class="cert-body">قَدْ أَتَمَّ بِنَجَاحٍ دَوْرَةَ اللُّغَةِ الإِنْجِلِيزِيَّةِ التَّفَاعُلِيَّةِ بِمُسْتَوَيَاتِهَا الثَّمَانِيَةِ وَاجْتَازَ التَّطْبِيقَاتِ العَمَلِيَّةَ بِجَدَارَةٍ.</div>
+              <div class="cert-body">بَعْدَ اجْتِيَازِ الدَّوْرَةِ وَإِكْمَالِ المَرَاحِلِ الثَّمَانِيَةِ بِنَجَاحٍ، يَحْصُلُ عَلَى شَهَادَةِ تَقْدِيرٍ تَكْرِيمًا لِجُهُودِهِ وَتَفَوُّقِهِ.</div>
               <div id="adminCertMeta" style="color:#fde68a;margin-top:8px;font-weight:700;">المسار: 8/8 مستويات • رمز التحقق: AKM-PREVIEW</div>
               <div class="cert-footer">
                 <div><div style="color:#fde68a;font-weight:700;">الاعتماد والتوقيع</div><div style="color:var(--muted);font-size:.82rem;">إدارة AKM Academy</div></div>
@@ -222,7 +256,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const ADMIN_PIN = "khaled911@", ACCOUNTS_KEY = "akm_accounts_v1", KEY = "akm_learning_v19", TOTAL_LEVELS = 8;
+const ADMIN_PIN = "khaled911@", ACCOUNTS_KEY = "akm_accounts_v1", KEY = "akm_learning_v21", TOTAL_LEVELS = 8;
 
 const BASE_LEVELS = [
   { level: 1, name: "التحية والشارع اليومي", passScore: 4, words: [
@@ -614,13 +648,30 @@ function sendChat(){
   state.chatHistory.push({role:"user",text:txt},{role:"bot",text:"Great English! Keep going."});
   state.userChatCount=(state.userChatCount||0)+1;state.xp+=15;inp.value="";saveState();renderAuth();renderGraduation();playSfx("xp");
 }
+function isCourseComplete(){
+  return state.passedLevels.length>=TOTAL_LEVELS && (state.userChatCount||0)>=3;
+}
+function notifyCertLocked(){
+  playSfx("err");
+  showToast("🔒 الشهادة مقفلة — أكمِل المراحل الـ 8 و3 رسائل محادثة أولاً");
+}
 function renderGraduation(){
-  const done=state.passedLevels.length>=TOTAL_LEVELS,ready=done&&(state.userChatCount||0)>=3;
-  document.getElementById("gradStatusText").textContent=done?(ready?"مكتملة 🎉":"أكمل 3 رسائل محادثة"):`المجالات: ${state.passedLevels.length}/${TOTAL_LEVELS}`;
+  const done=state.passedLevels.length>=TOTAL_LEVELS, ready=isCourseComplete();
+  const today = new Date().toLocaleDateString("ar-JO");
+  document.getElementById("gradStatusText").textContent=done?(ready?"مفتوحة 🎉":"أكمل 3 رسائل محادثة"):`المجالات: ${state.passedLevels.length}/${TOTAL_LEVELS}`;
   document.getElementById("chatInput").disabled=!done;document.getElementById("sendChatBtn").disabled=!done;
   document.getElementById("chatBox").innerHTML=(state.chatHistory||[]).map(m=>`<div class="msg ${m.role}">${m.text}</div>`).join("");
+
+  const wrap = document.getElementById("studentCertWrap");
+  wrap.classList.toggle("cert-locked-state", !ready);
+  document.getElementById("certName").textContent=state.currentUser||"طالب AKM";
+  document.getElementById("certMeta").textContent=ready?`التقدير: ممتاز • XP: ${state.xp} • رمز التحقق: ${state.certCode}`:"بانتظار إتمام الدورة";
+  document.getElementById("certDate").textContent=today;
+  document.getElementById("printCertBtn").disabled=!ready;
+  document.getElementById("downloadCertBtn").disabled=!ready;
 }
 function downloadCert(isPreview=false){
+  if(!isPreview && !isCourseComplete()) return notifyCertLocked();
   const c=document.createElement("canvas");c.width=1280;c.height=780;const ctx=c.getContext("2d");
   const bg=ctx.createLinearGradient(0,0,1280,780);
   bg.addColorStop(0,"#091326");bg.addColorStop(0.55,"#11203d");bg.addColorStop(1,"#091326");
@@ -628,14 +679,14 @@ function downloadCert(isPreview=false){
   ctx.strokeStyle="#fbbf24";ctx.lineWidth=8;ctx.strokeRect(28,28,1224,724);
   ctx.strokeStyle="rgba(251,191,36,.42)";ctx.lineWidth=2;ctx.strokeRect(48,48,1184,684);
   ctx.fillStyle="#fde68a";ctx.font="bold 28px Tahoma";ctx.textAlign="center";
-  ctx.fillText(isPreview?"شَهَادَةُ إِتْمَامٍ وَتَقْدِيرٍ • مُعَايَنَةُ الإِدَارَةِ":"شَهَادَةُ إِتْمَامٍ وَتَقْدِيرٍ • CERTIFICATE OF COMPLETION",640,128);
+  ctx.fillText(isPreview?"شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • مُعَايَنَةُ الإِدَارَةِ":"شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • CERTIFICATE OF APPRECIATION",640,128);
   ctx.fillStyle="#f8fafc";ctx.font="bold 38px Tahoma";ctx.fillText("أَكَادِيمِيَّةُ AKM Learning",640,192);
   ctx.fillStyle="#cbd5e1";ctx.font="26px Tahoma";ctx.fillText("تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:",640,255);
   const ng=ctx.createLinearGradient(300,0,980,0);ng.addColorStop(0,"#fef08a");ng.addColorStop(0.5,"#f59e0b");ng.addColorStop(1,"#fef9c3");
   ctx.fillStyle=ng;ctx.font="bold 64px Tahoma";ctx.fillText(state.currentUser||"خَالِد أَيْمَن الشَّامِي",640,355);
-  ctx.fillStyle="#e2e8f0";ctx.font="26px Tahoma";
-  ctx.fillText("قَدْ أَتَمَّ بِنَجَاحٍ دَوْرَةَ اللُّغَةِ الإِنْجِلِيزِيَّةِ التَّفَاعُلِيَّةِ بِمُسْتَوَيَاتِهَا الثَّمَانِيَةِ",640,435);
-  ctx.fillText("وَاجْتَازَ التَّطْبِيقَاتِ العَمَلِيَّةَ وَالاخْتِبَارَاتِ بِجَدَارَةٍ.",640,478);
+  ctx.fillStyle="#e2e8f0";ctx.font="25px Tahoma";
+  ctx.fillText("بَعْدَ اجْتِيَازِ الدَّوْرَةِ وَإِكْمَالِ المَرَاحِلِ الثَّمَانِيَةِ بِنَجَاحٍ،",640,432);
+  ctx.fillText("يَحْصُلُ عَلَى شَهَادَةِ تَقْدِيرٍ تَكْرِيمًا لِجُهُودِهِ وَتَفَوُّقِهِ.",640,476);
   ctx.fillStyle="#fde68a";ctx.font="bold 24px Tahoma";
   ctx.fillText(`XP: ${state.xp}  •  Levels: ${state.passedLevels.length}/8  •  Code: ${isPreview?"AKM-PREVIEW":state.certCode}`,640,545);
   ctx.beginPath();ctx.arc(640,655,54,0,Math.PI*2);ctx.fillStyle="#d97706";ctx.fill();
