@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#0284c7" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AKM Learning" />
   <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
   <link id="dynamicManifest" rel="manifest" href="manifest.json" />
   <style>
@@ -51,19 +52,12 @@
     .gate-row{display:flex;flex-direction:column;gap:11px;margin-top:14px}
     .chat-box{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:12px}
     .msg{padding:10px 12px;border-radius:12px;max-width:85%}.msg.user{background:rgba(56,189,248,.18)}.msg.bot{align-self:flex-end;background:rgba(168,85,247,.18)}
-
-    .cert-card{
-      position:relative;overflow:hidden;
-      background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 55%),linear-gradient(145deg,#091326,#11203d 55%,#091326);
-      border:2px solid rgba(251,191,36,.88);border-radius:24px;padding:30px 24px;text-align:center;margin-top:14px;
-      box-shadow:inset 0 0 0 6px rgba(11,20,38,.92),inset 0 0 0 8px rgba(251,191,36,.38),0 18px 40px rgba(0,0,0,.45)
-    }
+    .cert-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 55%),linear-gradient(145deg,#091326,#11203d 55%,#091326);border:2px solid rgba(251,191,36,.88);border-radius:24px;padding:30px 24px;text-align:center;margin-top:14px;box-shadow:inset 0 0 0 6px rgba(11,20,38,.92),inset 0 0 0 8px rgba(251,191,36,.38),0 18px 40px rgba(0,0,0,.45)}
     .cert-ribbon{display:inline-block;padding:5px 18px;border-radius:999px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.55);color:#fde68a;font-size:.82rem;letter-spacing:1.2px;font-weight:800}
     .cert-body{max-width:650px;margin:10px auto 0;color:#e2e8f0;font-size:.98rem;line-height:1.85}
     .cert-name{font-size:2rem;font-weight:900;margin:12px 0;background:linear-gradient(90deg,#fef08a,#f59e0b,#fef9c3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .cert-footer{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:14px;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(251,191,36,.38)}
     .cert-seal{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fde68a,#d97706);color:#1f1300;font-weight:900;font-size:.82rem;box-shadow:0 0 22px rgba(251,191,36,.35)}
-
     .toast{position:fixed;bottom:18px;left:18px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:11px 15px;border-radius:14px;display:none;z-index:99;font-weight:700}
     .match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.match-col{display:flex;flex-direction:column;gap:8px}
     .match-btn{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border)}.match-btn.selected{border-color:var(--accent)}.match-btn.matched{background:rgba(34,197,94,.22);color:#86efac}
@@ -172,7 +166,7 @@
 
     <section class="panel" id="gradPanel">
       <div class="toolbar">
-        <div><h2 id="gradTitle" style="margin:0;">🎓 مرحلة الختم والشهادة</h2><div id="gradStatusText" style="color:var(--muted);"></div></div>
+        <div><h2 id="gradTitle" style="margin:0;">🎓 مرحلة الختم والمحادثة</h2><div id="gradStatusText" style="color:var(--muted);"></div></div>
         <div class="actions">
           <select id="chatLevelSelect" onchange="renderGraduation()"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
           <select id="chatScenarioSelect"><option value="cafe">Café</option><option value="work">Work</option><option value="travel">Travel</option></select>
@@ -182,23 +176,6 @@
       <div class="actions" style="margin-top:10px;">
         <input id="chatInput" type="text" placeholder="اكتب جملة بالإنجليزي..." style="flex:1;" onkeydown="if(event.key==='Enter')sendChat()" />
         <button id="sendChatBtn" onclick="sendChat()">إرسال</button>
-      </div>
-      <div class="cert-card">
-        <div class="cert-ribbon">شَهَادَةُ إِتْمَامٍ وَتَقْدِيرٍ • CERTIFICATE OF COMPLETION</div>
-        <h3 id="certHeading" style="margin:12px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
-        <div class="cert-body">تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:</div>
-        <div class="cert-name" id="certName"></div>
-        <div class="cert-body">قَدْ أَتَمَّ بِنَجَاحٍ دَوْرَةَ اللُّغَةِ الإِنْجِلِيزِيَّةِ التَّفَاعُلِيَّةِ بِمُسْتَوَيَاتِهَا الثَّمَانِيَةِ وَاجْتَازَ التَّطْبِيقَاتِ العَمَلِيَّةَ بِجَدَارَةٍ.</div>
-        <div id="certMeta" style="color:#fde68a;margin-top:8px;font-weight:700;"></div>
-        <div class="cert-footer">
-          <div><div style="color:#fde68a;font-weight:700;">الاعتماد والتوقيع</div><div style="color:var(--muted);font-size:.82rem;">إدارة AKM Academy</div></div>
-          <div class="cert-seal">AKM<br/>★</div>
-          <div><div style="color:#fde68a;font-weight:700;">تَارِيخُ الإِصْدَارِ</div><div id="certDate" style="color:var(--muted);font-size:.82rem;"></div></div>
-        </div>
-        <div class="actions" style="justify-content:center;margin-top:18px;">
-          <button class="warn" id="printCertBtn" onclick="window.print()" disabled>🖨️ طباعة / PDF</button>
-          <button class="ok" id="downloadCertBtn" onclick="downloadCert(false)" disabled>🖼️ PNG</button>
-        </div>
       </div>
     </section>
 
@@ -218,21 +195,22 @@
           <div id="adminUsersList" style="color:var(--muted);"></div>
 
           <div class="admin-cert-preview">
-            <strong>🏅 معاينة شكل الشهادة (للإدارة فقط):</strong>
+            <strong>🏅 الشهادة الرسمية (ظاهرة للإدارة فقط):</strong>
             <div class="cert-card">
-              <div class="cert-ribbon">شَهَادَةُ إِتْمَامٍ وَتَقْدِيرٍ • OFFICIAL PREVIEW</div>
+              <div class="cert-ribbon">شَهَادَةُ إِتْمَامٍ وَتَقْدِيرٍ • CERTIFICATE OF COMPLETION</div>
               <h3 style="margin:12px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
               <div class="cert-body">تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:</div>
               <div class="cert-name" id="adminCertName">خَالِد أَيْمَن الشَّامِي</div>
               <div class="cert-body">قَدْ أَتَمَّ بِنَجَاحٍ دَوْرَةَ اللُّغَةِ الإِنْجِلِيزِيَّةِ التَّفَاعُلِيَّةِ بِمُسْتَوَيَاتِهَا الثَّمَانِيَةِ وَاجْتَازَ التَّطْبِيقَاتِ العَمَلِيَّةَ بِجَدَارَةٍ.</div>
-              <div style="color:#fde68a;margin-top:8px;font-weight:700;">المسار: 8/8 مستويات • رمز التحقق: AKM-PREVIEW</div>
+              <div id="adminCertMeta" style="color:#fde68a;margin-top:8px;font-weight:700;">المسار: 8/8 مستويات • رمز التحقق: AKM-PREVIEW</div>
               <div class="cert-footer">
                 <div><div style="color:#fde68a;font-weight:700;">الاعتماد والتوقيع</div><div style="color:var(--muted);font-size:.82rem;">إدارة AKM Academy</div></div>
                 <div class="cert-seal">AKM<br/>★</div>
                 <div><div style="color:#fde68a;font-weight:700;">تَارِيخُ الإِصْدَارِ</div><div id="adminCertDate" style="color:var(--muted);font-size:.82rem;"></div></div>
               </div>
               <div class="actions" style="justify-content:center;margin-top:18px;">
-                <button class="ok" onclick="downloadCert(true)">🖼️ تنزيل معاينة PNG</button>
+                <button class="warn" onclick="window.print()">🖨️ طباعة / PDF</button>
+                <button class="ok" onclick="downloadCert(true)">🖼️ تنزيل PNG</button>
               </div>
             </div>
           </div>
@@ -244,7 +222,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const ADMIN_PIN = "khaled911@", ACCOUNTS_KEY = "akm_accounts_v1", KEY = "akm_learning_v16", TOTAL_LEVELS = 8;
+const ADMIN_PIN = "khaled911@", ACCOUNTS_KEY = "akm_accounts_v1", KEY = "akm_learning_v19", TOTAL_LEVELS = 8;
 
 const BASE_LEVELS = [
   { level: 1, name: "التحية والشارع اليومي", passScore: 4, words: [
@@ -372,15 +350,15 @@ let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
 let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null, audioCtx = null;
 let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
 
-function playSfx(type){
+async function playSfx(type){
   if(!state.soundOn) return;
   try{
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if(!Ctx) return;
     if(!audioCtx) audioCtx = new Ctx();
-    if(audioCtx.state === "suspended") audioCtx.resume();
+    if(audioCtx.state === "suspended") await audioCtx.resume();
     const now = audioCtx.currentTime;
-    const tone = (freq, start, dur, vol=0.12, wave="triangle") => {
+    const tone = (freq, start, dur, vol=0.14, wave="triangle") => {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = wave;
@@ -391,10 +369,10 @@ function playSfx(type){
       osc.connect(gain); gain.connect(audioCtx.destination);
       osc.start(now + start); osc.stop(now + start + dur + 0.02);
     };
-    if(type === "login"){ tone(523.25,0,0.12,0.12,"sine"); tone(659.25,0.09,0.14,0.12,"sine"); tone(783.99,0.18,0.22,0.13,"sine"); }
-    else if(type === "xp"){ tone(659.25,0,0.1,0.13,"triangle"); tone(880,0.08,0.18,0.14,"triangle"); }
-    else if(type === "win"){ tone(523.25,0,0.12,0.13,"triangle"); tone(659.25,0.1,0.12,0.13,"triangle"); tone(783.99,0.2,0.14,0.13,"triangle"); tone(1046.5,0.3,0.28,0.15,"sine"); }
-    else if(type === "err"){ tone(240,0,0.14,0.11,"sawtooth"); tone(190,0.11,0.18,0.1,"sawtooth"); }
+    if(type === "login"){ tone(523.25,0,0.12,0.14,"sine"); tone(659.25,0.09,0.14,0.14,"sine"); tone(783.99,0.18,0.24,0.15,"sine"); }
+    else if(type === "xp"){ tone(659.25,0,0.1,0.15,"triangle"); tone(880,0.08,0.2,0.16,"triangle"); }
+    else if(type === "win"){ tone(523.25,0,0.12,0.15,"triangle"); tone(659.25,0.1,0.12,0.15,"triangle"); tone(783.99,0.2,0.14,0.15,"triangle"); tone(1046.5,0.3,0.3,0.17,"sine"); }
+    else if(type === "err"){ tone(240,0,0.14,0.13,"sawtooth"); tone(190,0.11,0.18,0.12,"sawtooth"); }
   }catch{}
 }
 
@@ -403,53 +381,45 @@ function makeBlueIconPng(size){
   c.width = size; c.height = size;
   const ctx = c.getContext("2d");
   const g = ctx.createLinearGradient(0, 0, size, size);
-  g.addColorStop(0, "#38bdf8");
-  g.addColorStop(0.55, "#0284c7");
-  g.addColorStop(1, "#1e3a8a");
+  g.addColorStop(0, "#38bdf8"); g.addColorStop(0.55, "#0284c7"); g.addColorStop(1, "#1e3a8a");
   ctx.fillStyle = g;
   ctx.beginPath();
   ctx.roundRect(0, 0, size, size, size * 0.23);
   ctx.fill();
-  ctx.strokeStyle = "rgba(255,255,255,0.28)";
-  ctx.lineWidth = Math.max(2, size * 0.025);
-  ctx.stroke();
   ctx.fillStyle = "#ffffff";
   ctx.font = `900 ${Math.round(size * 0.34)}px system-ui, Tahoma, sans-serif`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillText("AKM", size / 2, size * 0.54);
   return c.toDataURL("image/png");
 }
-function setupBluePwaManifest(){
+function setupStandaloneAppManifest(){
   try{
     const icon192 = makeBlueIconPng(192);
     const icon512 = makeBlueIconPng(512);
     const apple = document.getElementById("appleTouchIcon");
     if(apple) apple.href = icon192;
+    const baseUrl = new URL("./", window.location.href).href;
     const manifest = {
-      name: "AKM Learning",
-      short_name: "AKM",
-      start_url: "./",
-      scope: "./",
-      display: "standalone",
-      background_color: "#0284c7",
-      theme_color: "#0284c7",
+      id: baseUrl, name: "AKM Learning", short_name: "AKM", start_url: baseUrl, scope: baseUrl,
+      display: "standalone", display_override: ["standalone", "fullscreen"],
+      background_color: "#0284c7", theme_color: "#0284c7",
       icons: [
-        { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
-        { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" }
+        { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+        { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
       ]
     };
     const link = document.getElementById("dynamicManifest");
     if(link) link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
   }catch{}
 }
-setupBluePwaManifest();
+setupStandaloneAppManifest();
 
 function loadState(){
   const fb = {visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],bonusCycles:0,certCode:"AKM-"+Math.floor(100000+Math.random()*900000)};
   try {
     const raw = JSON.parse(localStorage.getItem(KEY)||"null")||{};
     const merged = {...fb, ...raw};
+    merged.soundOn = raw.soundOn === undefined ? true : !!raw.soundOn;
     merged.visits = (Number(merged.visits)||0) + 1;
     return merged;
   } catch { return fb; }
@@ -463,7 +433,7 @@ function saveState(){
     if(acc[k]){acc[k].data={saved:state.saved,mastered:state.mastered,wotdCompleted:state.wotdCompleted,chatHistory:state.chatHistory,userChatCount:state.userChatCount,xp:state.xp,bestMatch:state.bestMatch,streak:state.streak,unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,bonusCycles:state.bonusCycles,certCode:state.certCode};saveAccounts(acc);}
   }
 }
-function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",2600);}
+function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",3000);}
 function speak(txt,rate=1){if(!("speechSynthesis"in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt||"").replace(/\s*\(\d+\)$/,""));u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);}catch{}}
 
 function setAuthTab(m){
@@ -499,12 +469,12 @@ function syncGate(){
 }
 
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;renderInstallButtons();});
-window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;renderInstallButtons();playSfx("win");showToast("تم التثبيت 🎉");});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;renderInstallButtons();playSfx("win");showToast("تم التثبيت كتطبيق مستقل 🎉");});
 function renderInstallButtons(){
   const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
   document.querySelectorAll(".install-btn").forEach(b=>{
     b.disabled=!!standalone;
-    b.textContent=standalone?"✅ مثبّت":"📲 تثبيت";
+    b.textContent=standalone?"✅ تطبيق":"📲 تثبيت";
   });
 }
 async function installApp(){
@@ -515,13 +485,15 @@ async function installApp(){
     renderInstallButtons();
     return;
   }
-  showToast("اضغط ⋮ في المتصفح ثم «إضافة إلى الشاشة الرئيسية»");
+  showToast("افتح ⋮ في Chrome واختر «تثبيت التطبيق» (Install app)");
 }
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+if("serviceWorker"in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}));
+}
 
 function toggleLang(){state.lang=state.lang==="ar"?"en":"ar";document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";saveState();renderAll();}
 function toggleEnOnly(){state.enOnly=!state.enOnly;saveState();renderWords();renderWotd();}
-function toggleSound(){state.soundOn=!state.soundOn;saveState();renderAuth();if(state.soundOn)playSfx("xp");}
+function toggleSound(){state.soundOn=!state.soundOn;saveState();renderAuth();if(state.soundOn)playSfx("xp");showToast(state.soundOn?"🔊 الصوت مفعّل":"🔇 الصوت مكتوم");}
 
 function renderAuth(){
   document.getElementById("userGreeting").textContent=state.currentUser?`أهلاً ${state.currentUser}`:"AKM Learning";
@@ -644,14 +616,9 @@ function sendChat(){
 }
 function renderGraduation(){
   const done=state.passedLevels.length>=TOTAL_LEVELS,ready=done&&(state.userChatCount||0)>=3;
-  const today = new Date().toLocaleDateString("ar-JO");
-  document.getElementById("gradStatusText").textContent=done?(ready?"مفتوحة 🎉":"أكمل 3 رسائل محادثة"):`المجالات: ${state.passedLevels.length}/${TOTAL_LEVELS}`;
+  document.getElementById("gradStatusText").textContent=done?(ready?"مكتملة 🎉":"أكمل 3 رسائل محادثة"):`المجالات: ${state.passedLevels.length}/${TOTAL_LEVELS}`;
   document.getElementById("chatInput").disabled=!done;document.getElementById("sendChatBtn").disabled=!done;
   document.getElementById("chatBox").innerHTML=(state.chatHistory||[]).map(m=>`<div class="msg ${m.role}">${m.text}</div>`).join("");
-  document.getElementById("certName").textContent=state.currentUser||"طالب AKM";
-  document.getElementById("certMeta").textContent=ready?`التقدير: ممتاز • XP: ${state.xp} • رمز التحقق: ${state.certCode}`:"قيد الإكمال";
-  document.getElementById("certDate").textContent=today;
-  document.getElementById("printCertBtn").disabled=!ready;document.getElementById("downloadCertBtn").disabled=!ready;
 }
 function downloadCert(isPreview=false){
   const c=document.createElement("canvas");c.width=1280;c.height=780;const ctx=c.getContext("2d");
@@ -687,6 +654,7 @@ function unlockAdmin(){
   document.getElementById("adminPassed").textContent=state.passedLevels.length;
   document.getElementById("adminUsersList").textContent=state.users.join("، ") || "لا يوجد حسابات بعد.";
   document.getElementById("adminCertName").textContent=state.currentUser||"خَالِد أَيْمَن الشَّامِي";
+  document.getElementById("adminCertMeta").textContent=`المسار: ${state.passedLevels.length}/8 مستويات • XP: ${state.xp} • رمز التحقق: ${state.certCode}`;
   document.getElementById("adminCertDate").textContent=new Date().toLocaleDateString("ar-JO");
   playSfx("login");
 }
