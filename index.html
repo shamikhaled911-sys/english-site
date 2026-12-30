@@ -115,7 +115,7 @@
     .match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.match-col{display:flex;flex-direction:column;gap:8px}
     .match-btn{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border)}.match-btn.selected{border-color:var(--accent)}.match-btn.matched{background:rgba(34,197,94,.22);color:#86efac}
     .quiz-q{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
-    .admin-box{display:none;text-align:start}.admin-box.show{display:block}.admin-content{display:none}.admin-content.unlocked{display:block}
+    .admin-box{display:none;text-align:start;margin-bottom:14px}.admin-box.show{display:block}.admin-content{display:none}.admin-content.unlocked{display:block}
     .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px}.stat{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.4rem;color:var(--accent)}
     .admin-controls{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:12px;display:flex;flex-direction:column;gap:10px}
     .admin-users-table{display:flex;flex-direction:column;gap:8px;margin-top:8px}
@@ -186,6 +186,7 @@
         <h1>✨ AKM Learning</h1>
         <p id="userGreeting"></p>
         <div class="xp-strip">
+          <button class="warn ui-hidden" id="adminToggleBtn" onclick="toggleAdmin()">🛡️ لوحة الإدارة</button>
           <div class="chip">⚡ XP: <span id="xpVal">0</span></div>
           <div class="chip">🔥 Streak: <span id="streakVal">1</span></div>
           <div class="chip">🏆 Best: <span id="bestMatchVal">0</span></div>
@@ -200,6 +201,205 @@
       </div>
       <div class="auth-box" id="authArea"></div>
     </header>
+
+    <section class="panel admin-box" id="adminPanel">
+      <div class="actions" id="adminGate">
+        <input id="adminPinInput" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter')unlockAdmin()" />
+        <button class="ok" onclick="unlockAdmin()">فتح</button>
+      </div>
+      <div class="admin-content" id="adminContent">
+        <div class="toolbar">
+          <strong>🛡️ صلاحيات الإدارة الكاملة</strong>
+          <div class="actions">
+            <span class="chip" id="syncStatusChip">📡 Sync: --</span>
+            <button class="warn" onclick="testLaptopAudioNow()">🔊 اختبار صوت اللابتوب</button>
+            <button class="secondary" onclick="lockAdminSession()">🔒 قفل الإدارة الآن</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>الزيارات</span><strong id="adminVisits">0</strong></div>
+          <div class="stat"><span>الحسابات (بهذا المتصفح)</span><strong id="adminUsers">0</strong></div>
+          <div class="stat"><span>المستويات المجتازة</span><strong id="adminPassed">0</strong></div>
+          <div class="stat"><span>الاقتراحات</span><strong id="adminSuggestionsCount">0</strong></div>
+        </div>
+
+        <div class="admin-controls">
+          <strong>📡 بث ومزامنة فورية للطلاب (Firebase Realtime Database):</strong>
+          <div style="color:var(--muted);font-size:.86rem;">
+            ملاحظة: الحسابات المحفوظة في <code>localStorage</code> تظهر فقط على نفس الجهاز/المتصفح. أما الإغلاق والإشعارات وصلاحيات الإدارة فتُبث وتُقرأ مباشرة من Firebase.
+          </div>
+          <div class="actions">
+            <button class="danger" id="adminMaintToggleBtn" onclick="adminToggleMaintenance()">🚧 إغلاق الدورة (جاري حل المشكلة)</button>
+            <input id="adminMaintMsg" type="text" placeholder="رسالة شاشة حل المشكلة..." style="flex:1;" />
+            <button class="ok" onclick="adminSaveMaintenanceMsg()">حفظ الرسالة</button>
+          </div>
+          <div class="actions">
+            <input id="adminAnnouncementInput" type="text" placeholder="إشعار عام يظهر أعلى الصفحة للطلاب..." style="flex:1;" />
+            <button class="warn" onclick="adminSaveAnnouncement()">نشر الإشعار</button>
+            <button class="secondary" onclick="adminClearAnnouncement()">إخفاء</button>
+          </div>
+          <div class="actions">
+            <button class="purple" onclick="pushRemoteConfig(true)">🚀 بث فوري الآن</button>
+            <button class="secondary" onclick="copyBroadcastConfigJson()">📋 نسخ JSON</button>
+            <button class="secondary" onclick="syncRemoteConfig(true)">🔄 فحص التحديثات الآن</button>
+          </div>
+        </div>
+
+        <div class="admin-controls">
+          <strong>🔐 صلاحيات الوصول للوحة الإدارة والاقتراحات:</strong>
+          <div class="actions">
+            <input id="adminGrantUserInput" type="text" placeholder="اسم مستخدم لمنحه صلاحية الإدارة..." style="flex:1;" />
+            <button class="ok" onclick="adminGrantAdminRole()">منح صلاحية</button>
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminAllowShortcut" /> السماح بـ Ctrl+Shift+A / #admin</label>
+          </div>
+          <div id="adminRolesList" class="actions"></div>
+        </div>
+
+        <div class="admin-controls">
+          <strong>🎛️ تحكم كامل بالمستخدم الحالي والشهادة:</strong>
+          <div class="actions">
+            <button class="ok" onclick="adminUnlockAllLevels()">🔓 فتح كل المراحل (8/8)</button>
+            <button class="secondary" onclick="adminResetLevels()">🔒 قفل المراحل (1/8)</button>
+            <button class="purple" id="adminCertToggleBtn" onclick="adminToggleCertOverride()">🏅 فتح/قفل الشهادة</button>
+            <button class="warn" onclick="adminAddXp(100)">+100 XP</button>
+            <button class="warn" onclick="adminAddXp(500)">+500 XP</button>
+            <button class="secondary" onclick="adminResetProgress()">🔄 تصفير تقدم الحالي</button>
+          </div>
+          <div class="actions">
+            <select id="adminTargetLevel">
+              <option value="1">تعيين المستوى: 1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              <option value="7">7</option><option value="8">8</option>
+            </select>
+            <button class="secondary" onclick="adminSetCurrentLevel()">تطبيق المستوى</button>
+            <input id="adminCustomXp" type="number" placeholder="قيمة XP مخصصة" style="width:155px;" />
+            <button class="secondary" onclick="adminSetCustomXp()">تعيين XP</button>
+          </div>
+          <div class="actions">
+            <input id="adminCustomName" type="text" placeholder="اسم مخصص للشهادة..." style="flex:1;" />
+            <input id="adminCustomCode" type="text" placeholder="رمز التحقق..." style="width:170px;" />
+            <button class="ok" onclick="adminApplyCertMeta()">حفظ بيانات الشهادة</button>
+          </div>
+          <div class="actions">
+            <input id="adminSplashSec" type="number" min="1" max="15" placeholder="مدة Welcome (ثواني)" style="width:185px;" />
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminSplashEnabled" /> تفعيل Welcome</label>
+            <button class="secondary" onclick="adminSaveSplashSettings()">حفظ إعدادات Welcome</button>
+          </div>
+
+          <div class="admin-controls" style="margin-top:4px;">
+            <strong>🎵 التحكم بالموسيقى والأزرار (Welcome + التهنئة + الانتظار):</strong>
+            <div class="actions">
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminWelcomeMusic" /> موسيقى Welcome</label>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradMusic" /> موسيقى التهنئة</label>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminMaintMusic" /> موسيقى الانتظار</label>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradSplashAuto" /> شاشة تهنئة تلقائية</label>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowInstallBtn" /> زر التثبيت</label>
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> إظهار الاقتراحات للمدراء</label>
+              <select id="adminMusicVolume">
+                <option value="0.35">صوت موسيقى: هادئ</option>
+                <option value="0.65">صوت موسيقى: متوسط</option>
+                <option value="0.95">صوت موسيقى: عالي</option>
+              </select>
+            </div>
+            <div class="actions">
+              <select id="adminWelcomeTrack">
+                <option value="ambient">لحن Welcome: هادئ (Ambient)</option>
+                <option value="piano">لحن Welcome: بيانو دافئ</option>
+                <option value="celebration">لحن Welcome: احتفالي</option>
+                <option value="wait">لحن Welcome: انتظار هادئ</option>
+                <option value="custom">لحن Welcome: ملف/رابط مخصص</option>
+              </select>
+              <input id="adminWelcomeUrl" type="url" placeholder="رابط MP3/WAV لـ Welcome..." style="flex:1;" />
+              <button class="secondary" onclick="document.getElementById('welcomeFilePick').click()">📁 رفع ملف</button>
+              <input id="welcomeFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'welcome')" />
+            </div>
+            <div class="actions">
+              <select id="adminGradTrack">
+                <option value="celebration">لحن التهنئة: احتفالي</option>
+                <option value="piano">لحن التهنئة: بيانو دافئ</option>
+                <option value="ambient">لحن التهنئة: هادئ (Ambient)</option>
+                <option value="wait">لحن التهنئة: انتظار هادئ</option>
+                <option value="custom">لحن التهنئة: ملف/رابط مخصص</option>
+              </select>
+              <input id="adminGradUrl" type="url" placeholder="رابط MP3/WAV للتهنئة..." style="flex:1;" />
+              <button class="secondary" onclick="document.getElementById('gradFilePick').click()">📁 رفع ملف</button>
+              <input id="gradFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'graduation')" />
+            </div>
+            <div class="actions">
+              <select id="adminMaintTrack">
+                <option value="wait">لحن الانتظار: انتظار هادئ</option>
+                <option value="ambient">لحن الانتظار: هادئ (Ambient)</option>
+                <option value="piano">لحن الانتظار: بيانو دافئ</option>
+                <option value="celebration">لحن الانتظار: احتفالي</option>
+                <option value="custom">لحن الانتظار: ملف/رابط مخصص</option>
+              </select>
+              <input id="adminMaintUrl" type="url" placeholder="رابط MP3/WAV للانتظار..." style="flex:1;" />
+              <button class="secondary" onclick="document.getElementById('maintFilePick').click()">📁 رفع ملف</button>
+              <input id="maintFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'maintenance')" />
+            </div>
+            <div class="actions">
+              <button class="ok" onclick="adminSaveMediaAndButtons()">حفظ الموسيقى والأزرار</button>
+              <button class="secondary" onclick="previewWelcomeMusic()">🎵 تجربة Welcome</button>
+              <button class="purple" onclick="showGraduationSplash(state.currentUser||'خالد')">🎉 تجربة التهنئة</button>
+              <button class="warn" onclick="startAmbientMusic('maintenance')">⏳ تجربة الانتظار</button>
+              <button class="danger" onclick="stopAmbientMusic()">⏹️ إيقاف الموسيقى</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <input id="adminWotdEn" type="text" placeholder="كلمة اليوم (EN)..." style="flex:1;" />
+            <input id="adminWotdAr" type="text" placeholder="المعنى (AR)..." style="flex:1;" />
+            <button class="ok" onclick="adminSaveWotd()">تحديث كلمة اليوم</button>
+          </div>
+          <div class="actions">
+            <button class="secondary" onclick="adminExportBackup()">📤 تصدير JSON</button>
+            <button class="secondary" onclick="document.getElementById('adminImportFile').click()">📥 استيراد JSON</button>
+            <input id="adminImportFile" type="file" accept="application/json" style="display:none;" onchange="adminImportBackup(event)" />
+            <button class="secondary" onclick="adminResetUiDefaults()">♻️ استعادة افتراضي الواجهة</button>
+            <button class="danger" onclick="adminWipeAllAccounts()">🗑️ مسح كل الحسابات</button>
+          </div>
+        </div>
+
+        <div class="admin-controls">
+          <strong>👥 إدارة الحسابات المسجلة (بهذا المتصفح):</strong>
+          <div class="admin-users-table" id="adminUsersList"></div>
+        </div>
+
+        <div class="admin-controls">
+          <strong>💬 إدارة اقتراحات المتدربين:</strong>
+          <div class="feedback-list" id="adminSuggestionsList"></div>
+        </div>
+
+        <div class="admin-controls">
+          <div class="toolbar">
+            <strong>📜 سجل عمليات الإدارة (Audit Log):</strong>
+            <button class="danger" onclick="adminClearAuditLog()">🗑️ مسح السجل</button>
+          </div>
+          <div class="audit-list" id="adminAuditList"></div>
+        </div>
+
+        <div class="admin-cert-preview">
+          <strong>🏅 معاينة الشهادة الرسمية (للإدارة فقط):</strong>
+          <div class="cert-card">
+            <div class="cert-ribbon">شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • OFFICIAL PREVIEW</div>
+            <h3 style="margin:12px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
+            <div class="cert-body">تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:</div>
+            <div class="cert-name" id="adminCertName">خَالِد أَيْمَن الشَّامِي</div>
+            <div class="cert-body">بَعْدَ اجْتِيَازِ الدَّوْرَةِ وَإِكْمَالِ المَرَاحِلِ الثَّمَانِيَةِ بِنَجَاحٍ، يَحْصُلُ عَلَى شَهَادَةِ تَقْدِيرٍ تَكْرِيمًا لِجُهُودِهِ وَتَفَوُّقِهِ.</div>
+            <div id="adminCertMeta" style="color:#fde68a;margin-top:8px;font-weight:700;">المسار: 8/8 مستويات • رمز التحقق: AKM-PREVIEW</div>
+            <div class="cert-footer">
+              <div><div style="color:#fde68a;font-weight:700;">الاعتماد والتوقيع</div><div style="color:var(--muted);font-size:.82rem;">إدارة AKM Academy</div></div>
+              <div class="cert-seal">AKM<br/>★</div>
+              <div><div style="color:#fde68a;font-weight:700;">تَارِيخُ الإِصْدَارِ</div><div id="adminCertDate" style="color:var(--muted);font-size:.82rem;"></div></div>
+            </div>
+            <div class="actions" style="justify-content:center;margin-top:18px;">
+              <button class="warn" onclick="window.print()">🖨️ طباعة / PDF</button>
+              <button class="ok" onclick="downloadCert(true)">🖼️ تنزيل PNG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="wotd-box">
       <div>
@@ -317,203 +517,6 @@
       </div>
       <div class="feedback-list" id="publicSuggestionsList"></div>
     </section>
-
-    <div style="text-align:center;" id="adminTriggerWrap">
-      <button class="secondary ui-hidden" id="adminToggleBtn" onclick="toggleAdmin()">🛡️ لوحة الإدارة</button>
-      <section class="panel admin-box" id="adminPanel">
-        <div class="actions" id="adminGate">
-          <input id="adminPinInput" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter')unlockAdmin()" />
-          <button class="ok" onclick="unlockAdmin()">فتح</button>
-        </div>
-        <div class="admin-content" id="adminContent">
-          <div class="toolbar">
-            <strong>🛡️ صلاحيات الإدارة الكاملة</strong>
-            <div class="actions">
-              <button class="warn" onclick="testLaptopAudioNow()">🔊 اختبار صوت اللابتوب</button>
-              <button class="secondary" onclick="lockAdminSession()">🔒 قفل الإدارة الآن</button>
-            </div>
-          </div>
-          <div class="stats">
-            <div class="stat"><span>الزيارات</span><strong id="adminVisits">0</strong></div>
-            <div class="stat"><span>الحسابات</span><strong id="adminUsers">0</strong></div>
-            <div class="stat"><span>المستويات المجتازة</span><strong id="adminPassed">0</strong></div>
-            <div class="stat"><span>الاقتراحات</span><strong id="adminSuggestionsCount">0</strong></div>
-          </div>
-
-          <div class="admin-controls">
-            <strong>📡 بث ومزامنة للطلاب (مربوط بـ remote-config.json على GitHub):</strong>
-            <div class="actions">
-              <button class="danger" id="adminMaintToggleBtn" onclick="adminToggleMaintenance()">🚧 إغلاق الدورة (جاري حل المشكلة)</button>
-              <input id="adminMaintMsg" type="text" placeholder="رسالة شاشة حل المشكلة..." style="flex:1;" />
-              <button class="ok" onclick="adminSaveMaintenanceMsg()">حفظ الرسالة</button>
-            </div>
-            <div class="actions">
-              <input id="adminAnnouncementInput" type="text" placeholder="إشعار عام يظهر أعلى الصفحة للطلاب..." style="flex:1;" />
-              <button class="warn" onclick="adminSaveAnnouncement()">نشر الإشعار</button>
-              <button class="secondary" onclick="adminClearAnnouncement()">إخفاء</button>
-            </div>
-            <div class="actions">
-              <button class="purple" onclick="copyBroadcastConfigJson()">📋 نسخ JSON للبث (remote-config.json)</button>
-              <button class="secondary" onclick="syncRemoteConfig(true)">🔄 فحص التحديثات الآن</button>
-            </div>
-          </div>
-
-          <div class="admin-controls">
-            <strong>🔐 صلاحيات الوصول للوحة الإدارة والاقتراحات:</strong>
-            <div class="actions">
-              <input id="adminGrantUserInput" type="text" placeholder="اسم مستخدم لمنحه صلاحية الإدارة..." style="flex:1;" />
-              <button class="ok" onclick="adminGrantAdminRole()">منح صلاحية</button>
-              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminAllowShortcut" /> السماح بـ Ctrl+Shift+A / #admin</label>
-            </div>
-            <div id="adminRolesList" class="actions"></div>
-          </div>
-
-          <div class="admin-controls">
-            <strong>🎛️ تحكم كامل بالمستخدم الحالي والشهادة:</strong>
-            <div class="actions">
-              <button class="ok" onclick="adminUnlockAllLevels()">🔓 فتح كل المراحل (8/8)</button>
-              <button class="secondary" onclick="adminResetLevels()">🔒 قفل المراحل (1/8)</button>
-              <button class="purple" id="adminCertToggleBtn" onclick="adminToggleCertOverride()">🏅 فتح/قفل الشهادة</button>
-              <button class="warn" onclick="adminAddXp(100)">+100 XP</button>
-              <button class="warn" onclick="adminAddXp(500)">+500 XP</button>
-              <button class="secondary" onclick="adminResetProgress()">🔄 تصفير تقدم الحالي</button>
-            </div>
-            <div class="actions">
-              <select id="adminTargetLevel">
-                <option value="1">تعيين المستوى: 1</option><option value="2">2</option><option value="3">3</option>
-                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-                <option value="7">7</option><option value="8">8</option>
-              </select>
-              <button class="secondary" onclick="adminSetCurrentLevel()">تطبيق المستوى</button>
-              <input id="adminCustomXp" type="number" placeholder="قيمة XP مخصصة" style="width:155px;" />
-              <button class="secondary" onclick="adminSetCustomXp()">تعيين XP</button>
-            </div>
-            <div class="actions">
-              <input id="adminCustomName" type="text" placeholder="اسم مخصص للشهادة..." style="flex:1;" />
-              <input id="adminCustomCode" type="text" placeholder="رمز التحقق..." style="width:170px;" />
-              <button class="ok" onclick="adminApplyCertMeta()">حفظ بيانات الشهادة</button>
-            </div>
-            <div class="actions">
-              <input id="adminSplashSec" type="number" min="1" max="15" placeholder="مدة Welcome (ثواني)" style="width:185px;" />
-              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminSplashEnabled" /> تفعيل Welcome</label>
-              <button class="secondary" onclick="adminSaveSplashSettings()">حفظ إعدادات Welcome</button>
-            </div>
-
-            <div class="admin-controls" style="margin-top:4px;">
-              <strong>🎵 التحكم بالموسيقى والأزرار (Welcome + التهنئة + الانتظار):</strong>
-              <div class="actions">
-                <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminWelcomeMusic" /> موسيقى Welcome</label>
-                <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradMusic" /> موسيقى التهنئة</label>
-                <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminMaintMusic" /> موسيقى الانتظار</label>
-                <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradSplashAuto" /> شاشة تهنئة تلقائية</label>
-                <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowInstallBtn" /> زر التثبيت</label>
-                <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> إظهار الاقتراحات للمدراء</label>
-                <select id="adminMusicVolume">
-                  <option value="0.35">صوت موسيقى: هادئ</option>
-                  <option value="0.65">صوت موسيقى: متوسط</option>
-                  <option value="0.95">صوت موسيقى: عالي</option>
-                </select>
-              </div>
-              <div class="actions">
-                <select id="adminWelcomeTrack">
-                  <option value="ambient">لحن Welcome: هادئ (Ambient)</option>
-                  <option value="piano">لحن Welcome: بيانو دافئ</option>
-                  <option value="celebration">لحن Welcome: احتفالي</option>
-                  <option value="wait">لحن Welcome: انتظار هادئ</option>
-                  <option value="custom">لحن Welcome: ملف/رابط مخصص</option>
-                </select>
-                <input id="adminWelcomeUrl" type="url" placeholder="رابط MP3/WAV لـ Welcome..." style="flex:1;" />
-                <button class="secondary" onclick="document.getElementById('welcomeFilePick').click()">📁 رفع ملف</button>
-                <input id="welcomeFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'welcome')" />
-              </div>
-              <div class="actions">
-                <select id="adminGradTrack">
-                  <option value="celebration">لحن التهنئة: احتفالي</option>
-                  <option value="piano">لحن التهنئة: بيانو دافئ</option>
-                  <option value="ambient">لحن التهنئة: هادئ (Ambient)</option>
-                  <option value="wait">لحن التهنئة: انتظار هادئ</option>
-                  <option value="custom">لحن التهنئة: ملف/رابط مخصص</option>
-                </select>
-                <input id="adminGradUrl" type="url" placeholder="رابط MP3/WAV للتهنئة..." style="flex:1;" />
-                <button class="secondary" onclick="document.getElementById('gradFilePick').click()">📁 رفع ملف</button>
-                <input id="gradFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'graduation')" />
-              </div>
-              <div class="actions">
-                <select id="adminMaintTrack">
-                  <option value="wait">لحن الانتظار: انتظار هادئ</option>
-                  <option value="ambient">لحن الانتظار: هادئ (Ambient)</option>
-                  <option value="piano">لحن الانتظار: بيانو دافئ</option>
-                  <option value="celebration">لحن الانتظار: احتفالي</option>
-                  <option value="custom">لحن الانتظار: ملف/رابط مخصص</option>
-                </select>
-                <input id="adminMaintUrl" type="url" placeholder="رابط MP3/WAV للانتظار..." style="flex:1;" />
-                <button class="secondary" onclick="document.getElementById('maintFilePick').click()">📁 رفع ملف</button>
-                <input id="maintFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'maintenance')" />
-              </div>
-              <div class="actions">
-                <button class="ok" onclick="adminSaveMediaAndButtons()">حفظ الموسيقى والأزرار</button>
-                <button class="secondary" onclick="previewWelcomeMusic()">🎵 تجربة Welcome</button>
-                <button class="purple" onclick="showGraduationSplash(state.currentUser||'خالد')">🎉 تجربة التهنئة</button>
-                <button class="warn" onclick="startAmbientMusic('maintenance')">⏳ تجربة الانتظار</button>
-                <button class="danger" onclick="stopAmbientMusic()">⏹️ إيقاف الموسيقى</button>
-              </div>
-            </div>
-
-            <div class="actions">
-              <input id="adminWotdEn" type="text" placeholder="كلمة اليوم (EN)..." style="flex:1;" />
-              <input id="adminWotdAr" type="text" placeholder="المعنى (AR)..." style="flex:1;" />
-              <button class="ok" onclick="adminSaveWotd()">تحديث كلمة اليوم</button>
-            </div>
-            <div class="actions">
-              <button class="secondary" onclick="adminExportBackup()">📤 تصدير JSON</button>
-              <button class="secondary" onclick="document.getElementById('adminImportFile').click()">📥 استيراد JSON</button>
-              <input id="adminImportFile" type="file" accept="application/json" style="display:none;" onchange="adminImportBackup(event)" />
-              <button class="secondary" onclick="adminResetUiDefaults()">♻️ استعادة افتراضي الواجهة</button>
-              <button class="danger" onclick="adminWipeAllAccounts()">🗑️ مسح كل الحسابات</button>
-            </div>
-          </div>
-
-          <div class="admin-controls">
-            <strong>👥 إدارة الحسابات المسجلة:</strong>
-            <div class="admin-users-table" id="adminUsersList"></div>
-          </div>
-
-          <div class="admin-controls">
-            <strong>💬 إدارة اقتراحات المتدربين:</strong>
-            <div class="feedback-list" id="adminSuggestionsList"></div>
-          </div>
-
-          <div class="admin-controls">
-            <div class="toolbar">
-              <strong>📜 سجل عمليات الإدارة (Audit Log):</strong>
-              <button class="danger" onclick="adminClearAuditLog()">🗑️ مسح السجل</button>
-            </div>
-            <div class="audit-list" id="adminAuditList"></div>
-          </div>
-
-          <div class="admin-cert-preview">
-            <strong>🏅 معاينة الشهادة الرسمية (للإدارة فقط):</strong>
-            <div class="cert-card">
-              <div class="cert-ribbon">شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • OFFICIAL PREVIEW</div>
-              <h3 style="margin:12px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
-              <div class="cert-body">تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:</div>
-              <div class="cert-name" id="adminCertName">خَالِد أَيْمَن الشَّامِي</div>
-              <div class="cert-body">بَعْدَ اجْتِيَازِ الدَّوْرَةِ وَإِكْمَالِ المَرَاحِلِ الثَّمَانِيَةِ بِنَجَاحٍ، يَحْصُلُ عَلَى شَهَادَةِ تَقْدِيرٍ تَكْرِيمًا لِجُهُودِهِ وَتَفَوُّقِهِ.</div>
-              <div id="adminCertMeta" style="color:#fde68a;margin-top:8px;font-weight:700;">المسار: 8/8 مستويات • رمز التحقق: AKM-PREVIEW</div>
-              <div class="cert-footer">
-                <div><div style="color:#fde68a;font-weight:700;">الاعتماد والتوقيع</div><div style="color:var(--muted);font-size:.82rem;">إدارة AKM Academy</div></div>
-                <div class="cert-seal">AKM<br/>★</div>
-                <div><div style="color:#fde68a;font-weight:700;">تَارِيخُ الإِصْدَارِ</div><div id="adminCertDate" style="color:var(--muted);font-size:.82rem;"></div></div>
-              </div>
-              <div class="actions" style="justify-content:center;margin-top:18px;">
-                <button class="warn" onclick="window.print()">🖨️ طباعة / PDF</button>
-                <button class="ok" onclick="downloadCert(true)">🖼️ تنزيل PNG</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -521,8 +524,9 @@
 <script>
 const ADMIN_PIN = "khaled911@";
 const ACCOUNTS_KEY = "akm_accounts_v1";
-const KEY = "akm_learning_v25";
+const KEY = "akm_learning_v26";
 const TOTAL_LEVELS = 8;
+const FIREBASE_DB_URL = "https://akm-learning-default-rtdb.firebaseio.com";
 const CONFIG_URLS = [
   "https://raw.githubusercontent.com/shamikhaled911-sys/english-site/main/remote-config.json",
   "https://cdn.jsdelivr.net/gh/shamikhaled911-sys/english-site@main/remote-config.json"
@@ -667,7 +671,8 @@ function canUserAccessAdmin(){
   const u = (state.currentUser || "").trim().toLowerCase();
   if(!u) return false;
   const roles = (state.adminUsers || []).map(x => String(x).toLowerCase());
-  return roles.includes(u);
+  const remoteRoles = (state.remoteAdminUsers || []).map(x => String(x).toLowerCase());
+  return roles.includes(u) || remoteRoles.includes(u);
 }
 
 function syncAdminVisibility(){
@@ -693,39 +698,91 @@ document.addEventListener("keydown", e => {
   }
 });
 
-async function syncRemoteConfig(showMsg=false){
-  for(const baseUrl of CONFIG_URLS){
-    try{
-      const sep = baseUrl.includes("?") ? "&" : "?";
-      const res = await fetch(`${baseUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
-      if(!res.ok) continue;
-      const cfg = await res.json();
-      const ver = Number(cfg.version || 0);
-      if(ver && ver < Number(state.remoteConfigVersion || 0)) continue;
-      if(ver) state.remoteConfigVersion = ver;
-      if(typeof cfg.maintenanceMode === "boolean") state.maintenanceMode = cfg.maintenanceMode;
-      if(typeof cfg.maintenanceMsg === "string") state.maintenanceMsg = cfg.maintenanceMsg;
-      if(typeof cfg.announcementText === "string") state.announcementText = cfg.announcementText;
-      if(cfg.customWotd && cfg.customWotd.en && cfg.customWotd.ar) state.customWotd = cfg.customWotd;
-      syncMaintenanceUI();
-      renderWotd();
-      if(showMsg) showToast("تمت مزامنة إعدادات البث ✅");
-      return;
-    }catch{}
-  }
-  if(showMsg) showToast("تعذر قراءة remote-config.json — تأكد من صيغة JSON");
+function setSyncStatus(text){
+  const el = document.getElementById("syncStatusChip");
+  if(el) el.textContent = `📡 ${text}`;
 }
 
-function copyBroadcastConfigJson(){
-  const payload = {
+function buildBroadcastPayload(){
+  return {
     version: (Number(state.remoteConfigVersion) || 0) + 1,
     maintenanceMode: !!state.maintenanceMode,
     maintenanceMsg: state.maintenanceMsg || "",
     announcementText: state.announcementText || "",
+    adminUsers: Array.from(new Set([...(state.adminUsers || ["khaled"]), ...(state.remoteAdminUsers || [])])),
     customWotd: state.customWotd || null
   };
-  const txt = JSON.stringify(payload, null, 2);
-  navigator.clipboard?.writeText(txt).then(()=>showToast("تم نسخ remote-config.json 📋")).catch(()=>prompt("انسخ JSON:", txt));
+}
+
+function applyRemoteConfig(cfg, sourceLabel="Firebase"){
+  if(!cfg || typeof cfg !== "object") return;
+  if(typeof cfg.maintenanceMode === "boolean") state.maintenanceMode = cfg.maintenanceMode;
+  if(typeof cfg.maintenanceMsg === "string") state.maintenanceMsg = cfg.maintenanceMsg;
+  if(typeof cfg.announcementText === "string") state.announcementText = cfg.announcementText;
+  if(Array.isArray(cfg.adminUsers)){
+    state.remoteAdminUsers = cfg.adminUsers.map(x => String(x).toLowerCase());
+    state.adminUsers = Array.from(new Set([...(state.adminUsers || ["khaled"]), ...state.remoteAdminUsers]));
+  }
+  if(cfg.customWotd && cfg.customWotd.en && cfg.customWotd.ar) state.customWotd = cfg.customWotd;
+  if(cfg.version !== undefined) state.remoteConfigVersion = Number(cfg.version) || 0;
+  saveState();
+  const t = new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  setSyncStatus(`${sourceLabel} v${state.remoteConfigVersion} @ ${t}`);
+  syncMaintenanceUI();
+  syncAdminVisibility();
+  renderWotd();
+}
+
+async function pushRemoteConfig(showMsg=false){
+  const payload = buildBroadcastPayload();
+  try{
+    const res = await fetch(`${FIREBASE_DB_URL}/config.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    state.remoteConfigVersion = payload.version;
+    saveState();
+    const t = new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    setSyncStatus(`Firebase v${payload.version} @ ${t}`);
+    if(showMsg) showToast("تم البث للطلاب فوراً ✅");
+  }catch{
+    if(showMsg) showToast("تعذر البث إلى Firebase — تحقق من القواعد");
+  }
+}
+
+async function syncRemoteConfig(showMsg=false){
+  try{
+    const res = await fetch(`${FIREBASE_DB_URL}/config.json?t=${Date.now()}`, { cache: "no-store" });
+    if(res.ok){
+      const cfg = await res.json();
+      if(cfg && typeof cfg === "object"){
+        applyRemoteConfig(cfg, "Firebase");
+        if(showMsg) showToast("تمت مزامنة إعدادات البث ✅");
+        return;
+      }
+    }
+  }catch{}
+
+  for(const baseUrl of CONFIG_URLS){
+    try{
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${baseUrl}${sep}t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`, { cache: "no-store" });
+      if(!res.ok) continue;
+      const cfg = await res.json();
+      applyRemoteConfig(cfg, "GitHub");
+      if(showMsg) showToast("تمت المزامنة من GitHub ✅");
+      return;
+    }catch{}
+  }
+  setSyncStatus("فشل الاتصال");
+  if(showMsg) showToast("تعذر قراءة الإعدادات عن بعد");
+}
+
+function copyBroadcastConfigJson(){
+  const txt = JSON.stringify(buildBroadcastPayload(), null, 2);
+  navigator.clipboard?.writeText(txt).then(()=>showToast("تم نسخ JSON 📋")).catch(()=>prompt("انسخ JSON:", txt));
 }
 
 async function ensureAudioCtx(){
@@ -878,7 +935,7 @@ function loadState(){
     showInstallBtn:true,showSuggestions:true,musicVolume:0.65,gradCelebrated:false,
     welcomeTrack:"ambient",gradTrack:"celebration",maintTrack:"wait",welcomeMusicUrl:"",gradMusicUrl:"",maintMusicUrl:"",
     maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى. سنعود قريباً.",announcementText:"",remoteConfigVersion:0,
-    adminUsers:["khaled"],allowAdminShortcut:false,
+    adminUsers:["khaled"],remoteAdminUsers:["khaled"],allowAdminShortcut:false,
     customWotd:null,suggestions:[],auditLog:[]
   };
   try{
@@ -899,6 +956,7 @@ function loadState(){
     merged.announcementText = raw.announcementText || "";
     merged.remoteConfigVersion = Number(raw.remoteConfigVersion) || 0;
     merged.adminUsers = Array.isArray(raw.adminUsers) && raw.adminUsers.length ? raw.adminUsers : ["khaled"];
+    merged.remoteAdminUsers = Array.isArray(raw.remoteAdminUsers) ? raw.remoteAdminUsers : ["khaled"];
     merged.allowAdminShortcut = !!raw.allowAdminShortcut;
     merged.suggestions = Array.isArray(raw.suggestions) ? raw.suggestions : [];
     merged.auditLog = Array.isArray(raw.auditLog) ? raw.auditLog : [];
@@ -943,7 +1001,7 @@ function toggleMaintAdminGate(){ document.getElementById("maintAdminBox").classL
 function unlockFromMaintenance(){
   if(document.getElementById("maintPinInput").value.trim() !== ADMIN_PIN){ playSfx("err"); return showToast("الرمز غير صحيح"); }
   state.maintenanceMode = false; document.getElementById("maintPinInput").value = ""; document.getElementById("maintAdminBox").classList.remove("show");
-  addAuditLog("إلغاء إغلاق الدورة من شاشة الصيانة"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); playSfx("login"); showToast("تم فتح الدورة ✅");
+  addAuditLog("إلغاء إغلاق الدورة من شاشة الصيانة"); saveState(); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); playSfx("login"); showToast("تم فتح الدورة ✅");
 }
 
 function showWelcomeSplash(username){
@@ -1050,7 +1108,7 @@ function lockAdminSession(){ document.getElementById("adminContent").classList.r
 
 function renderAdminRolesChips(){
   const el = document.getElementById("adminRolesList");
-  const roles = state.adminUsers || [];
+  const roles = Array.from(new Set([...(state.adminUsers||[]), ...(state.remoteAdminUsers||[])]));
   el.innerHTML = roles.map(r => `<span class="chip">🛡️ ${r} <button class="danger" style="padding:2px 7px;font-size:.75rem;" onclick="adminRevokeAdminRole('${r}')">×</button></span>`).join("");
 }
 function adminGrantAdminRole(){
@@ -1059,14 +1117,15 @@ function adminGrantAdminRole(){
   state.adminUsers = Array.from(new Set([...(state.adminUsers||[]), name]));
   document.getElementById("adminGrantUserInput").value = "";
   addAuditLog(`منح صلاحية الإدارة إلى ${name}`);
-  saveState(); syncAdminVisibility(); refreshAdminPanel(); showToast("تم منح الصلاحية ✅");
+  saveState(); pushRemoteConfig(false); syncAdminVisibility(); refreshAdminPanel(); showToast("تمت الإضافة وبثها للطلاب ✅");
 }
 function adminRevokeAdminRole(name){
   const k = String(name).toLowerCase();
   if(k === "khaled") return showToast("لا يمكن سحب صلاحية الحساب الرئيسي");
   state.adminUsers = (state.adminUsers||[]).filter(x => String(x).toLowerCase() !== k);
+  state.remoteAdminUsers = (state.remoteAdminUsers||[]).filter(x => String(x).toLowerCase() !== k);
   addAuditLog(`سحب صلاحية الإدارة من ${k}`);
-  saveState(); syncAdminVisibility(); refreshAdminPanel(); showToast("تم سحب الصلاحية");
+  saveState(); pushRemoteConfig(false); syncAdminVisibility(); refreshAdminPanel(); showToast("تم سحب الصلاحية");
 }
 
 function refreshAdminPanel(){
@@ -1107,7 +1166,7 @@ function refreshAdminPanel(){
   document.getElementById("adminCertDate").textContent=new Date().toLocaleDateString("ar-JO");
 
   const listEl=document.getElementById("adminUsersList"), keys=Object.keys(acc);
-  listEl.innerHTML = !keys.length ? "لا يوجد حسابات مسجلة بعد." : keys.map(k=>{ const u=acc[k], d=u.data||{}; const passed=(d.passedLevels||[]).length, xp=d.xp||0, dis=!!u.disabled; return `<div class="admin-user-row"><div><strong>${u.name}</strong> ${dis?'<span class="status-pill rej">مجمّد</span>':""} <span style="color:var(--muted);">• ${passed}/8 مراحل • ${xp} XP</span></div><div class="actions"><button class="secondary" onclick="adminSwitchToUser('${k}')">دخول</button><button class="ok" onclick="adminMaxUser('${k}')">8/8 + شهادة</button><button class="secondary" onclick="adminResetUserPass('${k}')">تغيير الرمز</button><button class="warn" onclick="adminToggleDisableUser('${k}')">${dis?"فك التجميد":"تجميد"}</button><button class="danger" onclick="adminDeleteUser('${k}')">حذف</button></div></div>`; }).join("");
+  listEl.innerHTML = !keys.length ? "لا يوجد حسابات مسجلة على هذا المتصفح بعد." : keys.map(k=>{ const u=acc[k], d=u.data||{}; const passed=(d.passedLevels||[]).length, xp=d.xp||0, dis=!!u.disabled; return `<div class="admin-user-row"><div><strong>${u.name}</strong> ${dis?'<span class="status-pill rej">مجمّد</span>':""} <span style="color:var(--muted);">• ${passed}/8 مراحل • ${xp} XP</span></div><div class="actions"><button class="secondary" onclick="adminSwitchToUser('${k}')">دخول</button><button class="ok" onclick="adminMaxUser('${k}')">8/8 + شهادة</button><button class="secondary" onclick="adminResetUserPass('${k}')">تغيير الرمز</button><button class="warn" onclick="adminToggleDisableUser('${k}')">${dis?"فك التجميد":"تجميد"}</button><button class="danger" onclick="adminDeleteUser('${k}')">حذف</button></div></div>`; }).join("");
 
   const sEl=document.getElementById("adminSuggestionsList");
   sEl.innerHTML = !state.suggestions.length ? "لا توجد اقتراحات حالياً." : state.suggestions.map(s=>`<div class="feedback-item"><div><strong>${s.user}</strong> <span class="tag">${s.type}</span> <span style="color:var(--muted);font-size:.8rem;">${s.date}</span><div style="margin-top:4px;">${s.text}</div></div><div class="actions"><button class="ok" onclick="adminSetSuggestionStatus('${s.id}','done')">تنفيذ</button><button class="secondary" onclick="adminSetSuggestionStatus('${s.id}','rejected')">رفض</button><button class="danger" onclick="adminDeleteSuggestion('${s.id}')">حذف</button></div></div>`).join("");
@@ -1116,10 +1175,10 @@ function refreshAdminPanel(){
   aEl.innerHTML = !(state.auditLog||[]).length ? '<div style="color:var(--muted);font-size:.88rem;">لا توجد عمليات مسجلة بعد.</div>' : state.auditLog.slice(0,12).map(a=>`<div class="audit-item"><span>${a.action}</span><span style="color:var(--muted);font-size:.82rem;">${a.time}</span></div>`).join("");
 }
 
-function adminToggleMaintenance(){ state.maintenanceMode = !state.maintenanceMode; addAuditLog(state.maintenanceMode ? "إغلاق الدورة (شاشة حل المشكلة)" : "فتح الدورة للجميع"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast(state.maintenanceMode ? "تم إغلاق الدورة 🚧" : "تم فتح الدورة ✅"); }
-function adminSaveMaintenanceMsg(){ const msg = (document.getElementById("adminMaintMsg").value || "").trim(); if(msg) state.maintenanceMsg = msg; addAuditLog("تحديث رسالة شاشة حل المشكلة"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم حفظ رسالة الصيانة"); }
-function adminSaveAnnouncement(){ state.announcementText = (document.getElementById("adminAnnouncementInput").value || "").trim(); addAuditLog("نشر إشعار عام"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم نشر الإشعار"); }
-function adminClearAnnouncement(){ state.announcementText = ""; addAuditLog("إخفاء الإشعار العام"); saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم إخفاء الإشعار"); }
+function adminToggleMaintenance(){ state.maintenanceMode = !state.maintenanceMode; addAuditLog(state.maintenanceMode ? "إغلاق الدورة (شاشة حل المشكلة)" : "فتح الدورة للجميع"); saveState(); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast(state.maintenanceMode ? "تم إغلاق الدورة 🚧" : "تم فتح الدورة ✅"); }
+function adminSaveMaintenanceMsg(){ const msg = (document.getElementById("adminMaintMsg").value || "").trim(); if(msg) state.maintenanceMsg = msg; addAuditLog("تحديث رسالة شاشة حل المشكلة"); saveState(); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم حفظ رسالة الصيانة"); }
+function adminSaveAnnouncement(){ state.announcementText = (document.getElementById("adminAnnouncementInput").value || "").trim(); addAuditLog("نشر إشعار عام"); saveState(); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم نشر الإشعار"); }
+function adminClearAnnouncement(){ state.announcementText = ""; addAuditLog("إخفاء الإشعار العام"); saveState(); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم إخفاء الإشعار"); }
 function adminClearAuditLog(){ if(!confirm("تأكيد مسح سجل عمليات الإدارة بالكامل؟")) return; state.auditLog = []; saveState(); refreshAdminPanel(); showToast("تم مسح سجل العمليات 🗑️"); }
 function adminResetUiDefaults(){ state.welcomeMusicEnabled=true; state.gradMusicEnabled=true; state.maintMusicEnabled=true; state.gradSplashAuto=true; state.showInstallBtn=true; state.showSuggestions=true; state.musicVolume=0.65; state.welcomeTrack="ambient"; state.gradTrack="celebration"; state.maintTrack="wait"; addAuditLog("استعادة افتراضي الواجهة والموسيقى"); saveState(); renderInstallButtons(); refreshAdminPanel(); showToast("تمت استعادة الإعدادات الافتراضية"); }
 function adminSaveMediaAndButtons(){ state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked; state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked; state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked; state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked; state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked; state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked; state.allowAdminShortcut=!!document.getElementById("adminAllowShortcut").checked; state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65; state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient"; state.gradTrack=document.getElementById("adminGradTrack").value||"celebration"; state.maintTrack=document.getElementById("adminMaintTrack").value||"wait"; state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim(); state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim(); state.maintMusicUrl=(document.getElementById("adminMaintUrl").value||"").trim(); addAuditLog("تحديث إعدادات الموسيقى والأزرار"); saveState(); renderInstallButtons(); syncAdminVisibility(); refreshAdminPanel(); playSfx("xp"); showToast("تم حفظ إعدادات الموسيقى والأزرار"); }
@@ -1132,7 +1191,7 @@ function adminAddXp(pts){ state.xp=(state.xp||0)+pts;addAuditLog(`إضافة +${
 function adminResetProgress(){ state.saved=[];state.mastered=[];state.wotdCompleted=[];state.chatHistory=[];state.userChatCount=0; state.xp=0;state.bestMatch=0;state.unlockedLevel=1;state.passedLevels=[];state.bonusCycles=0;state.certUnlockedByAdmin=false;state.gradCelebrated=false; currentLevel=1;addAuditLog("تصفير تقدم المستخدم الحالي");saveState();renderAll();refreshAdminPanel();showToast("تم تصفير تقدم المستخدم الحالي"); }
 function adminApplyCertMeta(){ state.customCertName=(document.getElementById("adminCustomName").value||"").trim(); const code=(document.getElementById("adminCustomCode").value||"").trim(); if(code)state.certCode=code; addAuditLog("تحديث بيانات الشهادة");saveState();renderGraduation();refreshAdminPanel();playSfx("xp");showToast("تم حفظ بيانات الشهادة"); }
 function adminSaveSplashSettings(){ state.splashSeconds=Math.min(15,Math.max(1,Number(document.getElementById("adminSplashSec").value)||5)); state.splashEnabled=!!document.getElementById("adminSplashEnabled").checked; addAuditLog(`إعداد Welcome: ${state.splashEnabled?state.splashSeconds+"s":"معطّل"}`); saveState();refreshAdminPanel();showToast("تم حفظ إعدادات شاشة الترحيب"); }
-function adminSaveWotd(){ const en=(document.getElementById("adminWotdEn").value||"").trim(); const ar=(document.getElementById("adminWotdAr").value||"").trim(); if(!en||!ar)return showToast("أدخل الكلمة والمعنى"); state.customWotd={id:"custom_"+Date.now(),en,ar,ex:`Example: ${en}.`,exAr:`مثال: ${ar}.`}; addAuditLog(`تحديث كلمة اليوم إلى ${en}`);saveState();renderWotd();refreshAdminPanel();showToast("تم تحديث كلمة اليوم"); }
+function adminSaveWotd(){ const en=(document.getElementById("adminWotdEn").value||"").trim(); const ar=(document.getElementById("adminWotdAr").value||"").trim(); if(!en||!ar)return showToast("أدخل الكلمة والمعنى"); state.customWotd={id:"custom_"+Date.now(),en,ar,ex:`Example: ${en}.`,exAr:`مثال: ${ar}.`}; addAuditLog(`تحديث كلمة اليوم إلى ${en}`);saveState();pushRemoteConfig(false);renderWotd();refreshAdminPanel();showToast("تم تحديث كلمة اليوم وبثها"); }
 function adminSwitchToUser(k){ const acc=getAccounts(); if(!acc[k])return; Object.assign(state,acc[k].data,{currentUser:acc[k].name}); currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS); addAuditLog(`الدخول إلى حساب ${acc[k].name}`);saveState();syncGate();renderAll();refreshAdminPanel();showToast("تم التبديل إلى "+acc[k].name); }
 function adminMaxUser(k){ const acc=getAccounts(); if(!acc[k])return; acc[k].data={...(acc[k].data||{}),unlockedLevel:TOTAL_LEVELS,passedLevels:[1,2,3,4,5,6,7,8],certUnlockedByAdmin:true,xp:Math.max(1000,(acc[k].data||{}).xp||0)}; saveAccounts(acc); if(state.currentUser && state.currentUser.toLowerCase()===k){Object.assign(state,acc[k].data);renderAll();} addAuditLog(`ترقية حساب ${acc[k].name} إلى 8/8 + شهادة`);saveState();refreshAdminPanel();playSfx("win");showToast("تم إكمال حساب "+acc[k].name); if(state.gradSplashAuto) showGraduationSplash(acc[k].name); }
 function adminResetUserPass(k){ const acc=getAccounts(); if(!acc[k])return; const next=prompt(`أدخل رمزاً سرياً جديداً لحساب ${acc[k].name} (4+ أحرف):`); if(!next || next.trim().length<4)return showToast("الرمز قصير أو ملغى"); acc[k].pass=next.trim();saveAccounts(acc); addAuditLog(`تغيير رمز حساب ${acc[k].name}`);saveState();refreshAdminPanel();showToast("تم تحديث الرمز السري"); }
@@ -1146,7 +1205,7 @@ function adminWipeAllAccounts(){ if(!confirm("تأكيد مسح جميع الح�
 
 function renderAll(){ try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();renderSuggestions();syncMaintenanceUI();syncAdminVisibility();}catch(e){console.error(e);} }
 syncGate();renderAll();syncRemoteConfig(false);
-setInterval(()=>syncRemoteConfig(false),25000);
+setInterval(()=>syncRemoteConfig(false),5000);
 </script>
 </body>
 </html>
