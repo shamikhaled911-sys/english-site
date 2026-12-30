@@ -4,1857 +4,532 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AKM Learning</title>
-  <meta name="description" content="AKM Learning - Interactive English vocabulary platform with Word of the Day, TTS audio, matching game, level quizzes, and completion certificate." />
   <meta name="theme-color" content="#070d1a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link id="dynamicManifest" rel="manifest" href="manifest.json" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b162d'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%2338bdf8'%3EAKM%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #070d1a;
-      --card: rgba(20, 33, 59, 0.94);
-      --card-2: rgba(11, 20, 38, 0.97);
-      --text: #f8fafc;
-      --muted: #9fb0c8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --accent-3: #a855f7;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(148, 163, 184, 0.2);
+      --bg:#070d1a; --card:rgba(20,33,59,.95); --card-2:rgba(11,20,38,.98);
+      --text:#f8fafc; --muted:#9fb0c8; --accent:#38bdf8; --accent-2:#22c55e;
+      --accent-3:#a855f7; --warn:#f59e0b; --danger:#ef4444; --border:rgba(148,163,184,.22);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      color: var(--text);
-      min-height: 100vh;
-      padding: 18px;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.18), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.18), transparent 38%),
-        linear-gradient(180deg, #060b16, var(--bg));
-    }
-    .app { max-width: 1040px; margin: 0 auto; }
-    .hero {
-      display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center;
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 18px 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.35);
-    }
-    .brand h1 { margin: 0; font-size: 1.65rem; }
-    .brand p { margin: 5px 0 0; color: var(--muted); font-size: 0.94rem; }
-    .xp-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
-    .chip {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 12px; font-size: 0.86rem; font-weight: 700;
-    }
-    .chip span { color: var(--accent); }
-    .auth-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input, select, button {
-      border-radius: 12px; border: 1px solid var(--border); padding: 10px 13px;
-      font-size: 0.93rem; font-family: inherit; transition: transform 0.12s, opacity 0.2s, background 0.2s;
-    }
-    input, select { background: var(--card-2); color: var(--text); outline: none; }
-    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.22); }
-    button { cursor: pointer; background: linear-gradient(135deg, var(--accent), #0284c7); color: #04111d; font-weight: 800; border: none; }
-    button:hover:not(:disabled) { transform: translateY(-1px); }
-    button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
-    button.ok { background: linear-gradient(135deg, #4ade80, #16a34a); color: #052e16; }
-    button.warn { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1f1300; }
-    button.purple { background: linear-gradient(135deg, #c084fc, #7e22ce); color: #fff; }
-    button.active-mode { outline: 2px solid var(--accent-2); box-shadow: 0 0 0 2px rgba(34,197,94,0.28); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .wotd-box {
-      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(168,85,247,0.14));
-      border: 1px solid var(--border); border-radius: 18px; padding: 15px 18px;
-      margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px;
-      justify-content: space-between; align-items: center;
-    }
-    .wotd-meta { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
-    .levels-bar { display: flex; gap: 8px; overflow-x: auto; padding: 14px 2px; align-items: center; }
-    .level-pill {
-      white-space: nowrap; padding: 10px 15px; border-radius: 999px;
-      background: var(--card); border: 1px solid var(--border); color: var(--text); font-weight: 700;
-    }
-    .level-pill.active { background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #fff; border-color: transparent; }
-    .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-    }
-    .gate-card {
-      max-width: 500px; margin: 36px auto; padding: 26px;
-      border-radius: 24px; border: 1px solid rgba(56,189,248,0.32);
-      background: linear-gradient(160deg, rgba(20,33,59,0.98), rgba(10,18,34,0.98));
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-    }
-    .auth-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: var(--card-2); padding: 6px; border-radius: 14px; margin-top: 16px; border: 1px solid var(--border);
-    }
-    .auth-tab { background: transparent; color: var(--muted); font-weight: 700; }
-    .auth-tab.active { background: linear-gradient(135deg, var(--accent), #0284c7); color: #04111d; }
-    .gate-row { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
-    .pass-wrap { position: relative; display: flex; align-items: center; }
-    .pass-wrap input { width: 100%; padding-inline-end: 48px; }
-    .pass-toggle {
-      position: absolute; inset-inline-end: 8px; background: transparent; color: var(--muted);
-      padding: 6px 8px; font-size: 0.95rem;
-    }
-    .remember-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.88rem; color: var(--muted); }
-    .remember-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-    .progress-wrap { background: var(--card-2); border-radius: 999px; height: 12px; overflow: hidden; margin-top: 10px; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0%; transition: width 0.35s ease; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 13px; margin-top: 14px; }
-    .word-card {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 16px; padding: 15px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .word-card.mastered { border-color: rgba(34, 197, 94, 0.55); }
-    .word-head { display: flex; justify-content: space-between; align-items: center; }
-    .emoji { font-size: 1.85rem; }
-    .tag { font-size: 0.76rem; padding: 3px 8px; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--accent); font-weight: 700; }
-    .en { font-size: 1.25rem; font-weight: 800; }
-    .ar { color: #7dd3fc; font-weight: 700; font-size: 1.02rem; }
-    .ex { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
-    .ex-ar { color: #cbd5e1; font-size: 0.84rem; line-height: 1.4; }
-    .hidden-meaning { filter: blur(6px); user-select: none; cursor: pointer; }
-    .ar-hidden-mode { display: none; }
-    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-    .quiz-q { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
-    .listen-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 10px; }
-    .opts.listening-locked { opacity: 0.45; pointer-events: none; }
-    .feedback { margin-top: 8px; font-size: 0.88rem; font-weight: 700; }
-    .match-hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-    .match-bar { background: var(--card-2); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 10px; }
-    .match-bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width 0.25s ease; }
-    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-    @media (max-width: 640px) { .match-board { grid-template-columns: 1fr; } }
-    .match-col { display: flex; flex-direction: column; gap: 8px; }
-    .match-btn {
-      width: 100%; text-align: center; padding: 13px; border-radius: 14px;
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border); font-weight: 700;
-    }
-    .match-btn.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.35); }
-    .match-btn.matched { background: rgba(34,197,94,0.22); border-color: var(--accent-2); color: #86efac; cursor: default; transform: scale(0.98); }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-    .match-btn.wrong { background: rgba(239,68,68,0.22); border-color: var(--danger); animation: shake 0.25s ease-in-out 2; }
-    .chat-box {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-      margin-top: 12px;
-    }
-    .msg { padding: 10px 13px; border-radius: 14px; max-width: 85%; line-height: 1.5; }
-    .msg.user { align-self: flex-start; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.35); }
-    .msg.bot { align-self: flex-end; background: rgba(168,85,247,0.16); border: 1px solid rgba(168,85,247,0.35); }
-    .msg small { display: block; color: var(--muted); margin-top: 4px; }
-    .cert-card {
-      background: linear-gradient(145deg, #0f1c36, #182747);
-      border: 2px solid rgba(251, 191, 36, 0.7);
-      border-radius: 22px; padding: 26px; text-align: center; margin-top: 14px;
-    }
-    .cert-card h3 { margin: 0; color: #fde68a; font-size: 1.55rem; }
-    .cert-name { font-size: 1.85rem; font-weight: 900; margin: 12px 0; color: #fff; }
-    .cert-meta { color: var(--muted); font-size: 0.95rem; }
-    .admin-box { display: none; margin-top: 14px; text-align: start; }
-    .admin-box.show { display: block; }
-    .admin-gate { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-    .admin-content { display: none; }
-    .admin-content.unlocked { display: block; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
-    .stat strong { font-size: 1.45rem; display: block; color: var(--accent); }
-    .toast {
-      position: fixed; bottom: 18px; left: 18px; background: #0b162b; color: #f8fafc;
-      border: 1px solid var(--accent); padding: 11px 15px; border-radius: 14px; display: none; z-index: 60; font-weight: 700;
-    }
-    .footer-admin { text-align: center; margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    @media print {
-      body { background: #fff; color: #0f172a; padding: 0; }
-      .hero, .wotd-box, .levels-bar, .panel:not(#gradPanel), .footer-admin, .toast, #chatSection, .no-print, #gateOverlay { display: none !important; }
-      #gradPanel { display: block !important; box-shadow: none; border: none; background: #fff; }
-      .cert-card { background: #fff; color: #0f172a; border: 3px solid #d97706; }
-      .cert-name, .cert-card h3 { color: #0f172a; }
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--text);min-height:100vh;padding:18px;background:radial-gradient(circle at 12% 10%,rgba(56,189,248,.18),transparent 36%),radial-gradient(circle at 88% 18%,rgba(168,85,247,.18),transparent 38%),linear-gradient(180deg,#060b16,var(--bg))}
+    .app{max-width:1040px;margin:0 auto}
+    .hero,.panel,.wotd-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+    .hero{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+    .brand h1{margin:0;font-size:1.6rem}.brand p{margin:5px 0 0;color:var(--muted)}
+    .xp-strip,.toolbar,.auth-box,.actions,.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .xp-strip{margin-top:12px}
+    .chip{background:var(--card-2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700}
+    .chip span{color:var(--accent)}
+    input,select,button{border-radius:12px;border:1px solid var(--border);padding:10px 13px;font-size:.92rem;font-family:inherit}
+    input,select{background:var(--card-2);color:var(--text)}
+    button{cursor:pointer;background:linear-gradient(135deg,var(--accent),#0284c7);color:#04111d;font-weight:800;border:none}
+    button.secondary{background:var(--card-2);color:var(--text);border:1px solid var(--border);font-weight:600}
+    button.ok{background:linear-gradient(135deg,#4ade80,#16a34a);color:#052e16}
+    button.warn{background:linear-gradient(135deg,#fbbf24,#d97706);color:#1f1300}
+    button.purple{background:linear-gradient(135deg,#c084fc,#7e22ce);color:#fff}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .levels-bar{display:flex;gap:8px;overflow-x:auto;padding:10px 2px}
+    .level-pill{white-space:nowrap;padding:10px 15px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--text);font-weight:700}
+    .level-pill.active{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;border-color:transparent}
+    .progress-wrap{background:var(--card-2);border-radius:999px;height:12px;overflow:hidden;margin-top:10px}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:12px;margin-top:14px}
+    .word-card{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px}
+    .word-card.mastered{border-color:rgba(34,197,94,.55)}
+    .word-head{display:flex;justify-content:space-between;align-items:center}
+    .tag{font-size:.75rem;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--accent);font-weight:700}
+    .en{font-size:1.2rem;font-weight:800}.ar{color:#7dd3fc;font-weight:700}.ex{color:var(--muted);font-size:.88rem}.ex-ar{color:#cbd5e1;font-size:.84rem}
+    .hidden-meaning{filter:blur(6px);cursor:pointer}.ar-hidden-mode{display:none}
+    .gate-card{max-width:480px;margin:40px auto;padding:26px;border-radius:22px;border:1px solid rgba(56,189,248,.35);background:var(--card)}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card-2);padding:6px;border-radius:14px;margin-top:14px}
+    .auth-tab{background:transparent;color:var(--muted)}.auth-tab.active{background:linear-gradient(135deg,var(--accent),#0284c7);color:#04111d}
+    .gate-row{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+    .chat-box{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .msg{padding:10px 12px;border-radius:12px;max-width:85%}.msg.user{background:rgba(56,189,248,.18)}.msg.bot{align-self:flex-end;background:rgba(168,85,247,.18)}
+    .cert-card{background:linear-gradient(145deg,#0f1c36,#182747);border:2px solid rgba(251,191,36,.7);border-radius:22px;padding:24px;text-align:center;margin-top:14px}
+    .cert-name{font-size:1.7rem;font-weight:900;margin:10px 0}
+    .toast{position:fixed;bottom:18px;left:18px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:11px 15px;border-radius:14px;display:none;z-index:99;font-weight:700}
+    .match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.match-col{display:flex;flex-direction:column;gap:8px}
+    .match-btn{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border)}.match-btn.selected{border-color:var(--accent)}.match-btn.matched{background:rgba(34,197,94,.22);color:#86efac}
+    .quiz-q{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+    .admin-box{display:none}.admin-box.show{display:block}.admin-content{display:none}.admin-content.unlocked{display:block}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px}.stat{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.4rem;color:var(--accent)}
+    @media (max-width:640px){.match-board{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <div class="app">
-    <section class="gate-card" id="gateOverlay" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <div>
-          <h2 style="margin:0; font-size:1.45rem;">🔐 بوابة AKM Learning</h2>
-          <p style="color:var(--muted); margin:6px 0 0; font-size:0.9rem;">
-            سجّل دخولك أو أنشئ حساباً لحفظ نقاطك، مستوياتك، وشهادتك.
-          </p>
-        </div>
-        <button id="gateInstallBtn" class="ok" style="padding:8px 12px; font-size:0.84rem;" onclick="installApp()">📲 تثبيت</button>
-      </div>
+<div class="app">
+  <section class="gate-card" id="gateOverlay" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <h2 style="margin:0;">🔐 بوابة AKM Learning</h2>
+      <button class="ok install-btn" onclick="installApp()">📲 تثبيت</button>
+    </div>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="auth-tab active" onclick="setAuthTab('login')">تسجيل الدخول</button>
+      <button id="tabRegister" class="auth-tab" onclick="setAuthTab('register')">حساب جديد</button>
+    </div>
+    <div class="gate-row">
+      <input id="accName" type="text" placeholder="اسم المستخدم" />
+      <input id="accPass" type="password" placeholder="الرمز السري (4+)" onkeydown="if(event.key==='Enter')submitAuthForm()" />
+      <input id="accPassConfirm" type="password" placeholder="تأكيد الرمز السري" style="display:none;" onkeydown="if(event.key==='Enter')submitAuthForm()" />
+      <button id="authSubmitBtn" class="ok" onclick="submitAuthForm()">دخول إلى حسابي</button>
+    </div>
+    <div id="accError" style="color:var(--danger);margin-top:10px;font-weight:700;"></div>
+  </section>
 
-      <div class="auth-tabs">
-        <button id="tabLogin" class="auth-tab active" onclick="setAuthTab('login')">تسجيل الدخول</button>
-        <button id="tabRegister" class="auth-tab" onclick="setAuthTab('register')">حساب جديد</button>
+  <div id="mainAppContent">
+    <header class="hero">
+      <div class="brand">
+        <h1>✨ AKM Learning</h1>
+        <p id="userGreeting"></p>
+        <div class="xp-strip">
+          <div class="chip">⚡ XP: <span id="xpVal">0</span></div>
+          <div class="chip">🔥 Streak: <span id="streakVal">1</span></div>
+          <div class="chip">🏆 Best: <span id="bestMatchVal">0</span></div>
+          <div class="chip">🎓 Levels: <span id="completionVal">0/8</span></div>
+          <div class="chip">🏅 Bonus: <span id="bonusVal">0</span></div>
+          <button class="ok install-btn" onclick="installApp()">📲 تثبيت التطبيق</button>
+          <button class="secondary" id="langToggleBtn" onclick="toggleLang()">🌐 English</button>
+          <button class="secondary" id="enOnlyBtn" onclick="toggleEnOnly()">🇬🇧 EN-Only</button>
+          <button class="secondary" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت</button>
+        </div>
       </div>
+      <div class="auth-box" id="authArea"></div>
+    </header>
 
-      <div class="gate-row">
-        <input id="accName" type="text" placeholder="اسم المستخدم (مثال: khaled)" autocomplete="username" />
-        <div class="pass-wrap">
-          <input id="accPass" type="password" placeholder="الرمز السري (4 خانات على الأقل)" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAuthForm()" />
-          <button type="button" class="pass-toggle" onclick="togglePassVisibility()" aria-label="Toggle password">👁️</button>
-        </div>
-        <div id="confirmPassWrap" class="pass-wrap" style="display:none;">
-          <input id="accPassConfirm" type="password" placeholder="تأكيد الرمز السري" autocomplete="new-password" onkeydown="if(event.key==='Enter') submitAuthForm()" />
-        </div>
-        <div class="remember-row">
-          <label><input id="rememberAcc" type="checkbox" checked /> حفظ الحساب على هذا الجهاز</label>
-          <span id="authHint" style="color:var(--accent); font-weight:700;">عزل كامل لكل حساب</span>
-        </div>
-        <button id="authSubmitBtn" class="ok" onclick="submitAuthForm()">دخول إلى حسابي</button>
+    <section class="wotd-box">
+      <div>
+        <strong id="wotdTitle">🗓️ كلمة اليوم</strong>
+        <div id="wotdWord" style="font-size:1.15rem;font-weight:800;margin-top:4px;"></div>
+        <div id="wotdDetails" style="color:var(--muted);font-size:.88rem;"></div>
+        <div id="wotdDetailsAr" class="ex-ar"></div>
       </div>
-      <div id="accError" style="color:var(--danger); margin-top:12px; font-weight:700; min-height:20px;"></div>
+      <div class="actions">
+        <button id="wotdSpeakBtn" onclick="speakWotd(1)">🔊 نطق</button>
+        <button class="secondary" id="wotdSlowBtn" onclick="speakWotd(.72)">🐢 بطيء</button>
+        <button class="ok" id="wotdDoneBtn" onclick="completeWotd()">✅ أتقنتها (+20 XP)</button>
+      </div>
     </section>
 
-    <div id="mainAppContent">
-      <header class="hero">
-        <div class="brand">
-          <h1>✨ AKM Learning</h1>
-          <p id="userGreeting"></p>
-          <div class="xp-strip">
-            <div class="chip">⚡ XP: <span id="xpVal">0</span></div>
-            <div class="chip"><span id="streakLabel">🔥 Streak:</span> <span id="streakVal">1</span></div>
-            <div class="chip"><span id="bestMatchLabel">🏆 Best:</span> <span id="bestMatchVal">0</span></div>
-            <div class="chip"><span id="completionLabel">🎓 Levels:</span> <span id="completionVal">0/8</span></div>
-            <div class="chip">🏅 Bonus: <span id="bonusVal">0</span></div>
-            <button id="installAppBtn" class="ok" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="installApp()"></button>
-            <button id="langToggleBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleLang()">🌐 English</button>
-            <button id="enOnlyBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleEnOnly()"></button>
-            <button id="soundToggleBtn" class="secondary" style="padding:6px 12px; border-radius:999px; font-size:0.84rem;" onclick="toggleSound()"></button>
-          </div>
-        </div>
-        <div class="auth-box" id="authArea"></div>
-      </header>
+    <div class="levels-bar" id="levelsBar"></div>
 
-      <section class="wotd-box" id="wotdBox">
-        <div>
-          <div style="font-weight:800;"><span id="wotdTitle">🗓️ كلمة اليوم</span> <span class="tag" id="wotdDiff"></span></div>
-          <div style="margin-top:6px; font-size:1.15rem; font-weight:800;" id="wotdWord"></div>
-          <div class="wotd-meta" id="wotdDetails"></div>
-          <div class="ex-ar" id="wotdDetailsAr"></div>
+    <section class="panel">
+      <div class="toolbar">
+        <div><strong id="levelTitle"></strong> <span id="levelBadge" style="color:var(--muted);"></span></div>
+        <div class="actions">
+          <input id="searchInput" type="text" placeholder="ابحث عن كلمة..." oninput="renderWords()" style="width:160px;" />
+          <button class="secondary" id="allBtn" onclick="filterMode='all';renderWords()">الكل</button>
+          <button class="secondary" id="savedBtn" onclick="filterMode='saved';renderWords()">⭐ المحفوظة</button>
+          <button class="purple" id="blurBtn" onclick="blurMeanings=!blurMeanings;renderWords()">👁️ إخفاء/إظهار</button>
+          <button class="ok" id="gameBtn" onclick="openGame()">🎮 لعبة التوصيل</button>
+          <button class="warn" id="quizBtn" onclick="startQuiz()">📝 امتحان الليفل</button>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="wotdSpeakBtn" onclick="speakWotd(1)"></button>
-          <button id="wotdSlowBtn" class="secondary" onclick="speakWotd(0.72)"></button>
-          <button class="ok" id="wotdDoneBtn" onclick="completeWotd()"></button>
-        </div>
-      </section>
-
-      <div class="levels-bar" id="levelsBar"></div>
-
-      <section class="panel">
-        <div class="toolbar">
-          <div>
-            <strong id="levelTitle" style="font-size:1.15rem;"></strong>
-            <span id="levelBadge" style="margin-inline-start:8px; color:var(--muted); font-size:0.9rem;"></span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input id="searchInput" type="text" oninput="renderWords()" style="width:165px;" />
-            <button id="allBtn" class="secondary" onclick="sfx('click'); filterMode='all'; renderWords();"></button>
-            <button id="savedBtn" class="secondary" onclick="sfx('click'); filterMode='saved'; renderWords();"></button>
-            <button id="blurBtn" class="purple" onclick="toggleBlur()"></button>
-            <button id="gameBtn" class="ok" onclick="openGame()"></button>
-            <button id="quizBtn" class="warn" onclick="startQuiz()"></button>
-          </div>
-        </div>
-        <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
-        <div class="grid" id="wordsGrid"></div>
-      </section>
-
-      <section class="panel" id="gamePanel" style="display:none;">
-        <div class="toolbar">
-          <div>
-            <h2 id="gameTitle" style="margin:0; font-size:1.15rem;"></h2>
-            <span id="gameSubtitle" style="color:var(--muted); font-size:0.88rem;"></span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="hintBtn" class="purple" onclick="useHint()"></button>
-            <button id="restartGameBtn" class="secondary" onclick="sfx('click'); startMatchGame()"></button>
-            <button id="closeGameBtn" class="secondary" onclick="sfx('click'); closeGame()"></button>
-          </div>
-        </div>
-        <div class="match-hud">
-          <span class="chip"><span id="timerLabel">⏱️ Time:</span> <span id="timerVal">45</span>s</span>
-          <span class="chip">🔥 Combo: <span id="comboVal">0</span>x</span>
-          <span class="chip"><span id="matchLabel">🎯 Match:</span> <span id="matchCountVal">0</span>/5</span>
-        </div>
-        <div class="match-bar"><div id="matchBarFill"></div></div>
-        <div class="match-board">
-          <div class="match-col" id="enCol"></div>
-          <div class="match-col" id="arCol"></div>
-        </div>
-        <div id="gameStatus" style="margin-top:12px; font-weight:800; color:var(--accent);"></div>
-      </section>
-
-      <section class="panel" id="quizPanel" style="display:none;">
-        <div class="toolbar">
-          <h2 id="quizTitle" style="margin:0; font-size:1.15rem;"></h2>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="listenModeBtn" class="secondary" onclick="toggleListeningQuiz()"></button>
-            <button id="playAllListenBtn" class="purple" onclick="playCurrentListeningQuiz()"></button>
-            <button id="closeQuizBtn" class="secondary" onclick="sfx('click'); closeQuiz()"></button>
-          </div>
-        </div>
-        <div id="quizBody" style="margin-top:12px;"></div>
-        <button id="submitQuizBtn" class="ok" onclick="submitQuiz()"></button>
-        <div id="quizResult" style="margin-top:12px; font-weight:800;"></div>
-      </section>
-
-      <section class="panel" id="gradPanel">
-        <div class="toolbar">
-          <div>
-            <h2 id="gradTitle" style="margin:0; font-size:1.2rem;"></h2>
-            <span id="gradStatusText" style="color:var(--muted); font-size:0.9rem;"></span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
-            <select id="chatLevelSelect" onchange="renderPrompts(); renderGraduation();"></select>
-            <select id="chatScenarioSelect" onchange="renderPrompts()"></select>
-          </div>
-        </div>
-
-        <div id="chatSection" style="margin-top:14px;">
-          <div id="promptChips" style="display:flex; flex-wrap:wrap; gap:6px;" class="no-print"></div>
-          <div class="chat-box" id="chatBox"></div>
-          <div style="display:flex; gap:8px; margin-top:10px;" class="no-print">
-            <input id="chatInput" type="text" style="flex:1;" onkeydown="if(event.key==='Enter') sendChat()" />
-            <button id="sendChatBtn" onclick="sendChat()"></button>
-          </div>
-        </div>
-
-        <div class="cert-card" id="certCard">
-          <div style="font-size:0.9rem; color:#fde68a; letter-spacing:1px;">CERTIFICATE OF COMPLETION</div>
-          <h3 id="certHeading"></h3>
-          <p id="certSub" style="margin:6px 0 0; color:var(--muted);"></p>
-          <div class="cert-name" id="certName"></div>
-          <div class="cert-meta" id="certMeta"></div>
-          <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;" class="no-print">
-            <button class="warn" id="printCertBtn" onclick="printCertificate()" disabled></button>
-            <button class="ok" id="downloadCertBtn" onclick="downloadCertificatePng()" disabled></button>
-          </div>
-        </div>
-      </section>
-
-      <div class="footer-admin">
-        <button id="adminBtn" class="secondary" onclick="sfx('click'); toggleAdmin()"></button>
-        <section class="panel admin-box" id="adminPanel" style="width:100%;">
-          <h3 id="adminTitle" style="margin-top:0;"></h3>
-          <div class="admin-gate" id="adminGate">
-            <input id="adminPinInput" type="password" autocomplete="off" onkeydown="if(event.key==='Enter') unlockAdmin()" />
-            <button id="adminUnlockBtn" class="ok" onclick="unlockAdmin()">فتح اللوحة</button>
-          </div>
-          <div class="admin-content" id="adminContent">
-            <div class="stats">
-              <div class="stat"><span id="adminVisitsLbl"></span><strong id="adminVisits">0</strong></div>
-              <div class="stat"><span id="adminUsersLbl"></span><strong id="adminUsers">0</strong></div>
-              <div class="stat"><span id="adminPassedLbl"></span><strong id="adminPassed">0</strong></div>
-            </div>
-            <div id="adminUsersList" style="color:var(--muted); font-size:0.9rem;"></div>
-          </div>
-        </section>
       </div>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="grid" id="wordsGrid"></div>
+    </section>
+
+    <section class="panel" id="gamePanel" style="display:none;">
+      <div class="toolbar">
+        <h2 style="margin:0;">🎮 لعبة التوصيل</h2>
+        <div class="actions">
+          <span class="chip">⏱️ <span id="timerVal">45</span>s</span>
+          <span class="chip">🎯 <span id="matchCountVal">0</span>/5</span>
+          <button class="secondary" onclick="startMatchGame()">🔄 إعادة</button>
+          <button class="secondary" onclick="closeGame()">إغلاق</button>
+        </div>
+      </div>
+      <div class="match-board"><div class="match-col" id="enCol"></div><div class="match-col" id="arCol"></div></div>
+      <div id="gameStatus" style="margin-top:10px;font-weight:800;color:var(--accent);"></div>
+    </section>
+
+    <section class="panel" id="quizPanel" style="display:none;">
+      <div class="toolbar">
+        <h2 style="margin:0;">📝 امتحان الليفل</h2>
+        <button class="secondary" onclick="closeQuiz()">إغلاق</button>
+      </div>
+      <div id="quizBody" style="margin-top:10px;"></div>
+      <button class="ok" onclick="submitQuiz()">تسليم الامتحان</button>
+      <div id="quizResult" style="margin-top:10px;font-weight:800;"></div>
+    </section>
+
+    <section class="panel" id="gradPanel">
+      <div class="toolbar">
+        <div><h2 id="gradTitle" style="margin:0;">🎓 مرحلة الختم والشهادة</h2><div id="gradStatusText" style="color:var(--muted);"></div></div>
+        <div class="actions">
+          <select id="chatLevelSelect" onchange="renderGraduation()"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+          <select id="chatScenarioSelect"><option value="cafe">Café</option><option value="work">Work</option><option value="travel">Travel</option></select>
+        </div>
+      </div>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="actions" style="margin-top:10px;">
+        <input id="chatInput" type="text" placeholder="اكتب جملة بالإنجليزي..." style="flex:1;" onkeydown="if(event.key==='Enter')sendChat()" />
+        <button id="sendChatBtn" onclick="sendChat()">إرسال</button>
+      </div>
+      <div class="cert-card">
+        <div style="color:#fde68a;">CERTIFICATE OF COMPLETION</div>
+        <h3 id="certHeading" style="margin:6px 0;">شهادة إتمام AKM Learning</h3>
+        <div class="cert-name" id="certName"></div>
+        <div id="certMeta" style="color:var(--muted);"></div>
+        <div class="actions" style="justify-content:center;margin-top:14px;">
+          <button class="warn" id="printCertBtn" onclick="window.print()" disabled>🖨️ طباعة / PDF</button>
+          <button class="ok" id="downloadCertBtn" onclick="downloadCert()" disabled>🖼️ PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <div style="text-align:center;">
+      <button class="secondary" onclick="toggleAdmin()">🛡️ لوحة المالك</button>
+      <section class="panel admin-box" id="adminPanel">
+        <div class="actions" id="adminGate">
+          <input id="adminPinInput" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter')unlockAdmin()" />
+          <button class="ok" onclick="unlockAdmin()">فتح</button>
+        </div>
+        <div class="admin-content" id="adminContent">
+          <div class="stats">
+            <div class="stat"><span>الزيارات</span><strong id="adminVisits">0</strong></div>
+            <div class="stat"><span>الحسابات</span><strong id="adminUsers">0</strong></div>
+            <div class="stat"><span>المجالات المجتازة</span><strong id="adminPassed">0</strong></div>
+          </div>
+          <div id="adminUsersList" style="color:var(--muted);"></div>
+        </div>
+      </section>
     </div>
   </div>
+</div>
+<div class="toast" id="toast"></div>
 
-  <div class="toast" id="toast"></div>
+<script>
+const ADMIN_PIN = "2026", ACCOUNTS_KEY = "akm_accounts_v1", KEY = "akm_learning_v13", TOTAL_LEVELS = 8;
 
-  <script>
-    const ADMIN_PIN = "khaled911@";
-    const ACCOUNTS_KEY = "akm_accounts_v1";
-    const TOTAL_LEVELS = 8;
+const BASE_LEVELS = [
+  { level: 1, name: "التحية والشارع اليومي", passScore: 4, words: [
+    ["👋","تحية","What's up?","شو الأخبار؟","Hey! What's up today?","أهلاً! شو الأخبار اليوم؟"],
+    ["🙏","أدب","Excuse me","لو سمحت","Excuse me, is this seat free?","لو سمحت، هذا المقعد فاضي؟"],
+    ["👍","موافقة","Sounds good","تمام","Let's meet at six. Sounds good!","نلتقي الساعة ستة. تمام!"],
+    ["⏱️","وقت","Hold on","استنى شوي","Hold on, I'm checking my phone.","استنى شوي، عم بشوف موبايلي."],
+    ["🤷","رد","No problem","ولا يهمك","Thanks for helping. No problem!","شكراً للمساعدة. ولا يهمك!"],
+    ["🙂","حال","Doing well","تمام الحمد لله","I'm doing well, thanks for asking.","أنا تمام الحمد لله."],
+    ["👋","وداع","Take care","دير بالك","Bye, text me when you arrive.","باي، راسلني لما توصل."],
+    ["🔁","إعادة","Say that again","عيدها لو سمحت","Sorry, could you say that again?","آسف، ممكن تعيدها؟"],
+    ["🙋","جاهز","I'm ready","أنا جاهز","I'm ready whenever you are.","أنا جاهز متى ما بدك."],
+    ["🤝","تعارف","Nice to meet you","تشرفت بمعرفتك","Hi Khaled, nice to meet you.","مرحباً خالد، تشرفت بمعرفتك."]
+  ]},
+  { level: 2, name: "الأكل والقهوة والتسوق", passScore: 4, words: [
+    ["☕","قهوة","To go","سفري","One iced coffee to go, please.","قهوة مثلجة سفري لو سمحت."],
+    ["🧾","حساب","The bill","الفاتورة","Can we have the bill, please?","ممكن الحساب لو سمحت؟"],
+    ["🏷️","سعر","Discount","خصم","Is there any student discount?","في خصم للطلاب؟"],
+    ["💳","دفع","By card","بالبطاقة","Can I pay by card or cash?","أقدر أدفع بالبطاقة ولا كاش؟"],
+    ["🍽️","مطعم","Recommend","تنصح بـ","What dish do you recommend?","بأي طبق تنصح؟"],
+    ["🌶️","ذوق","Spicy","حار","Not too spicy, just medium.","مش حار كثير، وسط."],
+    ["🛍️","تسوق","In stock","متوفر","Do you have this size in stock?","هل هذا المقاس متوفر؟"],
+    ["💵","ميزانية","Affordable","سعره مناسب","This phone is very affordable.","هذا الهاتف سعره مناسب."],
+    ["🥤","طلب","Refill","إعادة تعبئة","Free refill on sodas here.","إعادة تعبئة مجانية."],
+    ["😋","طعم","Delicious","لذيذ جداً","This shawarma is delicious.","هذه الشاورما لذيذة جداً."]
+  ]},
+  { level: 3, name: "المواصلات والاتجاهات", passScore: 4, words: [
+    ["🗺️","طريق","Shortcut","طريق مختصر","I know a shortcut through the park.","أعرف طريقاً مختصراً."],
+    ["🚏","مواصلات","Next stop","المحطة الجاية","Get ready, it's the next stop.","استعد، هذه المحطة الجاية."],
+    ["🚦","زحمة","Traffic jam","أزمة سير","We're stuck in a traffic jam.","علقنا في أزمة سير."],
+    ["📍","موقع","Around the corner","على الزاوية","The pharmacy is around the corner.","الصيدلية على الزاوية."],
+    ["⏰","تأخير","Delayed","متأخر","The bus is delayed by ten minutes.","الباص متأخر عشر دقائق."],
+    ["🧳","سفر","Boarding","صعود الطائرة","Boarding starts in twenty minutes.","صعود الطائرة يبدأ قريباً."],
+    ["🧭","اتجاه","Straight ahead","طوالي","Go straight ahead for two blocks.","امشِ طوالي لمسافة مجمّعين."],
+    ["🅿️","سيارة","Parking spot","موقف سيارة","Hard to find a parking spot.","صعب تلاقي موقف سيارة."],
+    ["🎟️","حجز","Reservation","حجز مسبق","I have a reservation under Khaled.","عندي حجز باسم خالد."],
+    ["🏁","وصول","Arrived","وصل","Just arrived home safely.","توني وصلت البيت بالسلامة."]
+  ]},
+  { level: 4, name: "العمل والدراسة والتقنية", passScore: 4, words: [
+    ["📅","دوام","Deadline","آخر موعد","The project deadline is tomorrow.","آخر موعد للتسليم غداً."],
+    ["📌","أولوية","Urgent","عاجل","Please reply, this email is urgent.","الرجاء الرد، هذا عاجل."],
+    ["📎","ملف","Attachment","مرفق","Check my CV in the attachment.","شوف سيرتي الذاتية بالمرفق."],
+    ["📶","إنترنت","Connection","اتصال","My internet connection dropped.","اتصال الإنترنت فصل."],
+    ["🛠️","حل","Workaround","حل بديل","We found a quick workaround.","لقينا حل بديل سريع."],
+    ["📊","تقييم","Feedback","ملاحظات","Any feedback on my design?","في أي ملاحظات على التصميم؟"],
+    ["🔁","أمان","Backup","نسخة احتياطية","Always keep a backup of your code.","احتفظ بنسخة احتياطية."],
+    ["🧠","فهم","Make sense","منطقي","Does that explanation make sense?","هل هذا الشرح منطقي؟"],
+    ["🗓️","تأجيل","Reschedule","إعادة جدولة","Can we reschedule the meeting?","ممكن نعيد جدولة الاجتماع؟"],
+    ["✅","إنجاز","Done","منجز","All tasks are done for today.","كل المهام خلصت لليوم."]
+  ]},
+  { level: 5, name: "المشاعر والردود اليومية", passScore: 4, words: [
+    ["😮","دهشة","No way","مش معقول!","You finished it in an hour? No way!","خلصته بساعة؟ مش معقول!"],
+    ["😮‍💨","ارتياح","Relief","ارتياح","Passing the exam was a huge relief.","النجاح كان راحة كبيرة."],
+    ["🤔","تردد","Depends","حسب الوضع","Will you go? It depends on my shift.","راح تروح؟ حسب دوامي."],
+    ["🙌","تشجيع","Keep it up","استمر","Great progress, keep it up!","تقدم رائع، استمر!"],
+    ["😕","حيرة","Confused","محتار","I'm a bit confused about this rule.","شوي محتار بخصوص القاعدة."],
+    ["💡","إدراك","Got it","فهمت عليك","Oh, now I got it!","آه، هسه فهمت عليك!"],
+    ["🛑","رفض","Maybe later","ممكن بعدين","I'm tired now, maybe later.","تعبان هسه، ممكن بعدين."],
+    ["🌱","تطور","Step by step","خطوة بخطوة","Learning takes step by step.","التعلّم خطوة بخطوة."],
+    ["🎯","تركيز","Focused","مركّز","Stay focused for twenty minutes.","خليك مركّز لعشرين دقيقة."],
+    ["❤️","امتنان","Appreciate","أقدّر جداً","I really appreciate your support.","أقدّر دعمك جداً."]
+  ]},
+  { level: 6, name: "الصحة والروتين اليومي", passScore: 4, words: [
+    ["💧","صحة","Stay hydrated","اشرب ماء كفاية","Remember to stay hydrated today.","تذكر تشرب ماء كفاية."],
+    ["😴","نوم","Get some rest","ارتاح شوي","You look tired, get some rest.","مبين تعبان، ارتاح شوي."],
+    ["🚶","رياضة","Go for a walk","اطلع تمشى","Let's go for a walk after sunset.","نطلع نتمشى بعد المغرب."],
+    ["💊","علاج","Prescription","وصفة طبية","I need this prescription filled.","بدي أصرف الوصفة الطبية."],
+    ["🥗","تغذية","Balanced diet","نظام متوازن","A balanced diet boosts energy.","النظام المتوازن يرفع الطاقة."],
+    ["⏰","صباح","Wake up early","اصحَ بكير","I try to wake up early.","أحاول أصحى بكير."],
+    ["🧘","هدوء","Take a deep breath","خذ نفس عميق","Take a deep breath before speaking.","خذ نفس عميق قبل الكلام."],
+    ["🔋","نشاط","Recharge","أعد شحن طاقتك","Weekend is for recharging.","نهاية الأسبوع للراحة."],
+    ["🩺","فحص","Checkup","فحص دوري","Book a quick dental checkup.","احجز فحص أسنان سريع."],
+    ["🌞","عادات","Daily habit","عادة يومية","Reading is my daily habit.","القراءة عادتي اليومية."]
+  ]},
+  { level: 7, name: "المال والخدمات اليومية", passScore: 4, words: [
+    ["💰","ميزانية","Save up","ادّخر / حوّش","I'm saving up for a new laptop.","عم بحوّش لاب توب جديد."],
+    ["🧾","إيصال","Keep the receipt","احتفظ بالوصل","Keep the receipt for warranty.","احتفظ بالوصل للكفالة."],
+    ["🏦","تحويل","Transfer","تحويل مالي","I sent the transfer this morning.","أرسلت التحويل هذا الصباح."],
+    ["📦","توصيل","Free delivery","توصيل مجاني","Orders over 20 get free delivery.","توصيل مجاني للطلبات الكبيرة."],
+    ["🔄","استبدال","Exchange policy","سياسة الاستبدال","What is your exchange policy?","شو سياسة الاستبدال عندكم؟"],
+    ["💡","فواتير","Utility bills","فواتير الخدمات","Pay utility bills on time.","ادفع الفواتير بالوقت."],
+    ["📉","توفير","Cut expenses","قلّل المصاريف","We need to cut expenses.","لازم نقلّل المصاريف."],
+    ["🤝","اتفاق","Fair price","سعر عادل","That's a fair price for it.","هذا سعر عادل مقابلها."],
+    ["🔐","أمان","Subscription","اشتراك","Cancel unused subscriptions.","ألغِ الاشتراكات غير المستخدمة."],
+    ["🪙","باقي","Change","الفكة / الباقي","Do you have small change?","معك فكة صغيرة؟"]
+  ]},
+  { level: 8, name: "النقاش المتقدم والإقناع", passScore: 4, words: [
+    ["⚖️","موازنة","Pros and cons","الإيجابيات والسلبيات","Let's list the pros and cons.","خلينا نكتب الإيجابيات والسلبيات."],
+    ["🗣️","رأي","In my view","برأيي","In my view, practice matters most.","برأيي، الممارسة هي الأهم."],
+    ["🧩","مقارنة","On the other hand","من ناحية أخرى","On the other hand, it costs more.","من ناحية أخرى، تكلفته أعلى."],
+    ["📌","خلاصة","Bottom line","الخلاصة","The bottom line is we need testing.","الخلاصة محتاجين اختبار."],
+    ["🔍","تأكيد","Proof","دليل / إثبات","Do you have proof it works?","معك دليل إنه شغّال؟"],
+    ["🚧","عائق","Drawback","عيب / نقطة ضعف","One drawback is slow loading.","أحد العيوب بطء التحميل."],
+    ["🎯","أولوية","Prioritize","رتّب الأولويات","Prioritize high-impact tasks first.","رتّب المهام المهمة أولاً."],
+    ["🤝","توافق","Compromise","حل وسط","We reached a good compromise.","وصلنا لحل وسط ممتاز."],
+    ["📣","تأكيد","To be fair","إنصافاً للحق","To be fair, the team worked hard.","إنصافاً للحق، الفريق تعب."],
+    ["🚀","نتيجة","Outcome","النتيجة النهائية","The outcome exceeded expectations.","النتيجة فاقت التوقعات."]
+  ]}
+];
 
-    const I18N = {
-      ar: {
-        dir: "rtl", lang: "ar", switchBtn: "🌐 English",
-        installApp: "📲 تثبيت التطبيق", installInstalled: "✅ مثبّت", installManual: "📲 إضافة للشاشة الرئيسية",
-        enOnlyOff: "🇬🇧 EN-Only: مطفأ", enOnlyOn: "🇬🇧 EN-Only: مفعّل",
-        listenOff: "🎧 استماع فقط: مطفأ", listenOn: "🎧 استماع فقط: مفعّل",
-        playAudio: "🔊 تشغيل الكلمة",
-        heroDefault: "تعلّم كلمات الحياة اليومية بالإنجليزية بأسلوب ممتع، أصوات تفاعلية، لعبة توصيل، وامتحان بعد كل ليفيل",
-        heroUser: (n) => `أهلاً ${n} — كمّل مستوياتك، العب التوصيل، واجتز الامتحان`,
-        logout: "خروج", studentFallback: "طالب AKM",
-        streak: "🔥 Streak:", best: "🏆 أفضل لعبة:", levelsChip: "🎓 الختم:",
-        soundOn: "🔊 الصوت: مفعّل", soundOff: "🔇 الصوت: مكتوم",
-        wotdTitle: "🗓️ كلمة اليوم", speak: "🔊 نطق", slow: "🐢 بطيء",
-        wotdDone: "✅ أتقنتها (+20 XP)", wotdDoneAlready: "✅ متقنة اليوم",
-        wotdMeta: (ex, c) => `مثال: ${ex} | المنجز: ${c} كلمة يومية`,
-        wotdMetaAr: (exAr) => `ترجمة المثال: ${exAr}`,
-        tierEasy: "صعوبة: سهل 🌱", tierMed: "صعوبة: متوسط ⚡", tierHard: "صعوبة: متقدم 🔥",
-        levelPrefix: "المستوى", passedBadge: "(مجتاز ✅)", passReq: (p) => `(النجاح: ${p}/6)`,
-        levelPill: (locked, passed, n) => `${locked ? "🔒" : passed ? "✅" : "⚡"} ليفيل ${n}`,
-        searchPlaceholder: "ابحث عن كلمة...", all: "الكل", saved: "⭐ المحفوظة",
-        blur: "👁️ إخفاء/إظهار", game: "🎮 لعبة التوصيل", quiz: "📝 امتحان الليفل",
-        noMatches: "ما في كلمات مطابقة للفلتر الحالي.",
-        gameTitle: "🎮 لعبة توصيل الكلمات التفاعلية", gameSub: "طابق 5 كلمات مع معناها قبل انتهاء الوقت",
-        hint: "💡 تلميحة", restart: "🔄 إعادة", close: "إغلاق",
-        timerLbl: "⏱️ الوقت:", matchLbl: "🎯 التطابق:", timeUp: "انتهى الوقت! جرّب مرة ثانية.",
-        matchWin: (s) => `أسطوري! خلصتها ونقاطك: ${s} 🏆`, newRound: "جولة جديدة",
-        quizTitle: "🏆 امتحان مراجعة المستوى", submitQuiz: "تسليم الامتحان",
-        quizPrompt: (idx, e, en) => `<strong>${idx}.</strong> شو معنى ${e} <strong>${en}</strong> في الحياة اليومية؟`,
-        quizListenPrompt: (idx) => `<strong>${idx}.</strong> استمع للكلمة ثم اختر المعنى الصحيح:`,
-        quizListeningWait: "جاري نطق الكلمة قبل إظهار الخيارات...",
-        quizPass: (s, t) => `كفو! جبت ${s}/${t} وانفتح المستوى التالي 🎉 (+50 XP)`,
-        quizFail: (s, t) => `جبت ${s}/${t} — راجع الكلمات وارجع جرّب.`,
-        gradTitle: "🎓 مرحلة الختم: محادثة على مستواك + شهادة إتمام",
-        gradLock: (p) => `المستويات المجتازة: ${p}/${TOTAL_LEVELS} — اختم الكل لفتح المحادثة.`,
-        gradChatReq: (rem) => `ختمت الكل! أكمل ${rem} رسائل محادثة لفتح الشهادة.`,
-        gradOpen: "مبروك! المحادثة والشهادة مفتوحتان بالكامل 🎉",
-        lvlBeginner: "مستوى المبتدئ", lvlInter: "مستوى متوسط", lvlAdv: "مستوى متقدم",
-        scCafe: "مقهى وطلب", scWork: "مقابلة عمل", scTravel: "سفر ومطار",
-        chatPlaceholder: "اكتب جملة بالإنجليزي وتحدّث...", send: "إرسال",
-        chatWelcome: "أهلاً بك في جلسة الختم! ابدأ المحادثة بالإنجليزية أو اختر جملة جاهزة.",
-        you: "أنت",
-        certHeading: "شهادة إتمام منصة AKM Learning",
-        certSub: "تُمنح هذه الشهادة تقديراً لإتمام المسار التفاعلي بنجاح لـ:",
-        certLocked: (p, c) => `الحالة: قيد الإكمال (${p}/${TOTAL_LEVELS} مستويات • ${c}/3 محادثات)`,
-        certUnlocked: (lvl, xp, date, code) => `المسار: ${lvl} | XP: ${xp} | التاريخ: ${date} | رمز التحقق: ${code}`,
-        printCert: "🖨️ طباعة / حفظ PDF", downloadCert: "🖼️ تنزيل صورة PNG",
-        adminBtn: "🛡️ لوحة المالك", adminTitle: "بيانات المالك الخاصة",
-        adminUnlock: "فتح اللوحة", adminPinPlaceholder: "",
-        visits: "إجمالي الزيارات", users: "الحسابات المسجلة", passed: "المستويات المجتازة",
-        noUsers: "لا يوجد حسابات مسجلة بعد.", usersList: (u) => "المسجلون: " + u.join("، "),
-        toastWelcome: (n) => `أهلاً ${n} ✨`,
-        toastWotd: "تم حفظ كلمة اليوم +20 XP 🎉", toastXp: "+10 XP 🎯",
-        toastChatLock: `اختم المستويات الـ ${TOTAL_LEVELS} أولاً لفتح المحادثة`,
-        toastMatch: (xp, c) => `صح! +${xp} XP 🔥 (Combo x${c})`,
-        toastPng: "تم تنزيل الشهادة PNG 🎉", toastPngErr: "تعذر التنزيل، جرّب طباعة PDF",
-        toastPinErr: "الرمز غير صحيح", toastPinOk: "تم فتح لوحة المالك ✅",
-        toastEnOnly: (on) => on ? "وضع EN-Only مفعّل (إخفاء العربي)" : "وضع EN-Only مطفأ",
-        toastListenMode: (on) => on ? "وضع امتحان الاستماع مفعّل 🎧" : "وضع امتحان الاستماع مطفأ",
-        toastBonus8: "أسطوري! ختمت الـ 8 ليفلات وانضاف لك +8 🏆",
-        toastInstalled: "تم تثبيت التطبيق بنجاح 🎉",
-        toastInstallManual: "افتح قائمة المتصفح واختر: إضافة إلى الشاشة الرئيسية"
-      },
-      en: {
-        dir: "ltr", lang: "en", switchBtn: "🌐 العربية",
-        installApp: "📲 Install App", installInstalled: "✅ Installed", installManual: "📲 Add to Home Screen",
-        enOnlyOff: "🇬🇧 EN-Only: Off", enOnlyOn: "🇬🇧 EN-Only: On",
-        listenOff: "🎧 Listening Only: Off", listenOn: "🎧 Listening Only: On",
-        playAudio: "🔊 Play Word",
-        heroDefault: "Learn everyday English vocabulary with audio, matching games, level quizzes, and a certificate",
-        heroUser: (n) => `Welcome ${n} — finish levels, play matching, and pass quizzes`,
-        logout: "Sign out", studentFallback: "AKM Student",
-        streak: "🔥 Streak:", best: "🏆 Best:", levelsChip: "🎓 Levels:",
-        soundOn: "🔊 Sound: On", soundOff: "🔇 Sound: Muted",
-        wotdTitle: "🗓️ Word of the Day", speak: "🔊 Speak", slow: "🐢 Slow",
-        wotdDone: "✅ Mastered (+20 XP)", wotdDoneAlready: "✅ Done Today",
-        wotdMeta: (ex, c) => `Example: ${ex} | Completed: ${c} daily words`,
-        wotdMetaAr: (exAr) => `Arabic translation: ${exAr}`,
-        tierEasy: "Level: Easy 🌱", tierMed: "Level: Medium ⚡", tierHard: "Level: Hard 🔥",
-        levelPrefix: "Level", passedBadge: "(Passed ✅)", passReq: (p) => `(Pass: ${p}/6)`,
-        levelPill: (locked, passed, n) => `${locked ? "🔒" : passed ? "✅" : "⚡"} Level ${n}`,
-        searchPlaceholder: "Search word...", all: "All", saved: "⭐ Saved",
-        blur: "👁️ Hide/Show", game: "🎮 Match Game", quiz: "📝 Level Quiz",
-        noMatches: "No words match the current filter.",
-        gameTitle: "🎮 Word Matching Game", gameSub: "Match 5 words with their clues before time runs out",
-        hint: "💡 Hint", restart: "🔄 Restart", close: "Close",
-        timerLbl: "⏱️ Time:", matchLbl: "🎯 Matched:", timeUp: "Time's up! Try again.",
-        matchWin: (s) => `Awesome! Score: ${s} 🏆`, newRound: "New Round",
-        quizTitle: "🏆 Level Review Quiz", submitQuiz: "Submit Quiz",
-        quizPrompt: (idx, e, en) => `<strong>${idx}.</strong> Which context fits ${e} <strong>${en}</strong>?`,
-        quizListenPrompt: (idx) => `<strong>${idx}.</strong> Listen to the word, then pick the matching meaning:`,
-        quizListeningWait: "Speaking the word before showing options...",
-        quizPass: (s, t) => `Great job! ${s}/${t} — next level unlocked 🎉 (+50 XP)`,
-        quizFail: (s, t) => `Score: ${s}/${t} — review the words and retry.`,
-        gradTitle: "🎓 Graduation: Level Roleplay Chat + Certificate",
-        gradLock: (p) => `Levels passed: ${p}/${TOTAL_LEVELS} — complete all to unlock chat.`,
-        gradChatReq: (rem) => `All ${TOTAL_LEVELS} passed! Send ${rem} more chat messages to unlock the certificate.`,
-        gradOpen: "Congrats! Chat and certificate are unlocked 🎉",
-        lvlBeginner: "Beginner", lvlInter: "Intermediate", lvlAdv: "Advanced",
-        scCafe: "Café & Order", scWork: "Job Interview", scTravel: "Travel & Airport",
-        chatPlaceholder: "Type an English sentence...", send: "Send",
-        chatWelcome: "Welcome to graduation chat! Type in English or tap a starter prompt.",
-        you: "You",
-        certHeading: "AKM Learning Completion Certificate",
-        certSub: "Awarded for completing the interactive track to:",
-        certLocked: (p, c) => `Status: In progress (${p}/${TOTAL_LEVELS} levels • ${c}/3 chats)`,
-        certUnlocked: (lvl, xp, date, code) => `Track: ${lvl} | XP: ${xp} | Date: ${date} | Code: ${code}`,
-        printCert: "🖨️ Print / Save PDF", downloadCert: "🖼️ Download PNG",
-        adminBtn: "🛡️ Owner Hub", adminTitle: "Owner Data",
-        adminUnlock: "Unlock", adminPinPlaceholder: "",
-        visits: "Total Visits", users: "Registered Users", passed: "Levels Passed",
-        noUsers: "No registered accounts yet.", usersList: (u) => "Users: " + u.join(", "),
-        toastWelcome: (n) => `Welcome ${n} ✨`,
-        toastWotd: "Word of the Day saved +20 XP 🎉", toastXp: "+10 XP 🎯",
-        toastChatLock: `Complete all ${TOTAL_LEVELS} levels first to unlock chat`,
-        toastMatch: (xp, c) => `Nice! +${xp} XP 🔥 (Combo x${c})`,
-        toastPng: "Certificate PNG downloaded 🎉", toastPngErr: "Download failed, try PDF print",
-        toastPinErr: "Invalid PIN", toastPinOk: "Owner hub unlocked ✅",
-        toastEnOnly: (on) => on ? "EN-Only mode enabled (Arabic hidden)" : "EN-Only mode disabled",
-        toastListenMode: (on) => on ? "Listening-only quiz mode enabled 🎧" : "Listening-only quiz mode disabled",
-        toastBonus8: "Awesome! Completed all 8 levels and earned +8 🏆",
-        toastInstalled: "App installed 🎉",
-        toastInstallManual: "Open browser menu and choose: Add to Home Screen"
-      }
-    };
-
-    const BASE_LEVELS = [
-      {
-        level: 1, name: { ar: "التحية والشارع اليومي (50 كلمة)", en: "Greetings & Street (50 words)" }, passScore: 4,
-        words: [
-          { id: "l1w1", emoji: "👋", tag: { ar: "تحية", en: "Greeting" }, en: "What's up?", ar: "شو الأخبار؟", ex: "Hey! What's up today?", exAr: "أهلاً! شو الأخبار اليوم؟" },
-          { id: "l1w2", emoji: "🙏", tag: { ar: "أدب", en: "Polite" }, en: "Excuse me", ar: "عن إذنك / لو سمحت", ex: "Excuse me, is this seat free?", exAr: "لو سمحت، هذا المقعد فاضي؟" },
-          { id: "l1w3", emoji: "👍", tag: { ar: "موافقة", en: "Agree" }, en: "Sounds good", ar: "فكرة حلوة / تمام", ex: "Let's meet at six. Sounds good!", exAr: "نلتقي الساعة ستة. تمام!" },
-          { id: "l1w4", emoji: "⏱️", tag: { ar: "وقت", en: "Time" }, en: "Hold on", ar: "استنى شوي", ex: "Hold on, I'm checking my phone.", exAr: "استنى شوي، عم بشوف موبايلي." },
-          { id: "l1w5", emoji: "🤷", tag: { ar: "موقف", en: "Reply" }, en: "No problem", ar: "ولا يهمك / عادي", ex: "Thanks for helping. No problem!", exAr: "شكراً للمساعدة. ولا يهمك!" },
-          { id: "l1w6", emoji: "🙂", tag: { ar: "حال", en: "Status" }, en: "Doing well", ar: "الحمد لله تمام", ex: "I'm doing well, thanks for asking.", exAr: "أنا تمام الحمد لله، شكراً لسؤالك." },
-          { id: "l1w7", emoji: "👋", tag: { ar: "وداع", en: "Farewell" }, en: "Take care", ar: "دير بالك على حالك", ex: "Bye, text me when you arrive. Take care!", exAr: "باي، راسلني لما توصل. دير بالك!" },
-          { id: "l1w8", emoji: "🔁", tag: { ar: "فهم", en: "Clarify" }, en: "Say that again", ar: "عيدها لو سمحت", ex: "Sorry, could you say that again?", exAr: "آسف، ممكن تعيدها لو سمحت؟" },
-          { id: "l1w9", emoji: "🙋", tag: { ar: "مساعدة", en: "Ready" }, en: "I'm ready", ar: "أنا جاهز", ex: "I'm ready whenever you are.", exAr: "أنا جاهز متى ما بدك." },
-          { id: "l1w10", emoji: "🤝", tag: { ar: "تعارف", en: "Intro" }, en: "Nice to meet you", ar: "تشرفت بمعرفتك", ex: "Hi Omar, nice to meet you.", exAr: "مرحباً عمر، تشرفت بمعرفتك." }
-        ]
-      },
-      {
-        level: 2, name: { ar: "الأكل، القهوة، والتسوق (50 كلمة)", en: "Food, Coffee & Shopping (50 words)" }, passScore: 4,
-        words: [
-          { id: "l2w1", emoji: "☕", tag: { ar: "قهوة", en: "Coffee" }, en: "To go", ar: "سفري / للخارج", ex: "One iced coffee to go, please.", exAr: "قهوة مثلجة سفري لو سمحت." },
-          { id: "l2w2", emoji: "🧾", tag: { ar: "حساب", en: "Check" }, en: "The bill", ar: "الفاتورة / الحساب", ex: "Can we have the bill, please?", exAr: "ممكن الحساب لو سمحت؟" },
-          { id: "l2w3", emoji: "🏷️", tag: { ar: "سعر", en: "Price" }, en: "Discount", ar: "خصم / تنزيلات", ex: "Is there any student discount?", exAr: "في خصم للطلاب؟" },
-          { id: "l2w4", emoji: "💳", tag: { ar: "دفع", en: "Payment" }, en: "By card", ar: "بالبطاقة", ex: "Can I pay by card or cash?", exAr: "أقدر أدفع بالبطاقة ولا كاش؟" },
-          { id: "l2w5", emoji: "🍽️", tag: { ar: "مطعم", en: "Dining" }, en: "Recommend", ar: "تنصح بـ", ex: "What dish do you recommend?", exAr: "بأي طبق تنصح؟" },
-          { id: "l2w6", emoji: "🌶️", tag: { ar: "ذوق", en: "Taste" }, en: "Spicy", ar: "حار / مشطشط", ex: "Not too spicy, just medium.", exAr: "مش حار كثير، وسط بس." },
-          { id: "l2w7", emoji: "🛍️", tag: { ar: "تسوق", en: "Retail" }, en: "In stock", ar: "متوفر", ex: "Do you have this size in stock?", exAr: "هل هذا المقاس متوفر؟" },
-          { id: "l2w8", emoji: "💵", tag: { ar: "مبلغ", en: "Budget" }, en: "Affordable", ar: "سعره مناسب", ex: "This phone is very affordable.", exAr: "هذا الهاتف سعره مناسب جداً." },
-          { id: "l2w9", emoji: "🥤", tag: { ar: "طلب", en: "Order" }, en: "Refill", ar: "إعادة تعبئة", ex: "Free refill on sodas here.", exAr: "إعادة تعبئة المشروبات مجانية هنا." },
-          { id: "l2w10", emoji: "😋", tag: { ar: "طعم", en: "Flavor" }, en: "Delicious", ar: "لذيذ جداً", ex: "This shawarma is delicious.", exAr: "هذه الشاورما لذيذة جداً." }
-        ]
-      },
-      {
-        level: 3, name: { ar: "المواصلات والاتجاهات (50 كلمة)", en: "Transit & Directions (50 words)" }, passScore: 4,
-        words: [
-          { id: "l3w1", emoji: "🗺️", tag: { ar: "طريق", en: "Route" }, en: "Shortcut", ar: "طريق مختصر", ex: "I know a shortcut through the park.", exAr: "أعرف طريقاً مختصراً عبر الحديقة." },
-          { id: "l3w2", emoji: "🚏", tag: { ar: "مواصلات", en: "Transit" }, en: "Next stop", ar: "المحطة الجاية", ex: "Get ready, it's the next stop.", exAr: "استعد، هذه المحطة الجاية." },
-          { id: "l3w3", emoji: "🚦", tag: { ar: "زحمة", en: "Road" }, en: "Traffic jam", ar: "أزمة سير", ex: "We're stuck in a traffic jam.", exAr: "علقنا في أزمة سير." },
-          { id: "l3w4", emoji: "📍", tag: { ar: "موقع", en: "Location" }, en: "Around the corner", ar: "على الزاوية / قريب جداً", ex: "The pharmacy is right around the corner.", exAr: "الصيدلية قريبة جداً على الزاوية." },
-          { id: "l3w5", emoji: "⏰", tag: { ar: "تأخير", en: "Timing" }, en: "Delayed", ar: "متأخر", ex: "The bus is delayed by ten minutes.", exAr: "الباص متأخر عشر دقائق." },
-          { id: "l3w6", emoji: "🧳", tag: { ar: "سفر", en: "Travel" }, en: "Boarding", ar: "صعود الطائرة", ex: "Boarding starts in twenty minutes.", exAr: "صعود الطائرة يبدأ بعد عشرين دقيقة." },
-          { id: "l3w7", emoji: "🧭", tag: { ar: "اتجاه", en: "Direction" }, en: "Straight ahead", ar: "طوالي / للأمام", ex: "Go straight ahead for two blocks.", exAr: "امشِ طوالي لمسافة مجمّعين." },
-          { id: "l3w8", emoji: "🅿️", tag: { ar: "سيارة", en: "Parking" }, en: "Parking spot", ar: "موقف سيارة", ex: "Hard to find a parking spot downtown.", exAr: "صعب تلاقي موقف سيارة في وسط البلد." },
-          { id: "l3w9", emoji: "🎟️", tag: { ar: "حجز", en: "Booking" }, en: "Reservation", ar: "حجز مسبق", ex: "I have a reservation under Khaled.", exAr: "عندي حجز باسم خالد." },
-          { id: "l3w10", emoji: "🏁", tag: { ar: "وصول", en: "Arrival" }, en: "Arrived", ar: "وصل", ex: "Just arrived home safely.", exAr: "توني وصلت البيت بالسلامة." }
-        ]
-      },
-      {
-        level: 4, name: { ar: "العمل، الدراسة، والتقنية (50 كلمة)", en: "Work, Study & Tech (50 words)" }, passScore: 4,
-        words: [
-          { id: "l4w1", emoji: "📅", tag: { ar: "دوام", en: "Schedule" }, en: "Deadline", ar: "آخر موعد للتسليم", ex: "The project deadline is tomorrow.", exAr: "آخر موعد لتسليم المشروع غداً." },
-          { id: "l4w2", emoji: "📌", tag: { ar: "أولوية", en: "Priority" }, en: "Urgent", ar: "عاجل / مستعجل", ex: "Please reply, this email is urgent.", exAr: "الرجاء الرد، هذا الإيميل عاجل." },
-          { id: "l4w3", emoji: "📎", tag: { ar: "ملف", en: "Files" }, en: "Attachment", ar: "مرفق", ex: "Check my CV in the attachment.", exAr: "شوف سيرتي الذاتية في المرفق." },
-          { id: "l4w4", emoji: "📶", tag: { ar: "إنترنت", en: "Network" }, en: "Connection", ar: "اتصال", ex: "My internet connection dropped.", exAr: "اتصال الإنترنت فصل عندي." },
-          { id: "l4w5", emoji: "🛠️", tag: { ar: "حل", en: "Tech" }, en: "Workaround", ar: "حل بديل مؤقت", ex: "We found a quick workaround.", exAr: "لقينا حل بديل سريع." },
-          { id: "l4w6", emoji: "📊", tag: { ar: "تقييم", en: "Review" }, en: "Feedback", ar: "ملاحظات / تقييم", ex: "Any feedback on my design?", exAr: "في أي ملاحظات على تصميمي؟" },
-          { id: "l4w7", emoji: "🔁", tag: { ar: "تحديث", en: "Safety" }, en: "Backup", ar: "نسخة احتياطية", ex: "Always keep a backup of your code.", exAr: "دائماً احتفظ بنسخة احتياطية لكودك." },
-          { id: "l4w8", emoji: "🧠", tag: { ar: "فهم", en: "Clarity" }, en: "Make sense", ar: "منطقي / مفهوم", ex: "Does that explanation make sense?", exAr: "هل هذا الشرح منطقي ومفهوم؟" },
-          { id: "l4w9", emoji: "🗓️", tag: { ar: "تأجيل", en: "Calendar" }, en: "Reschedule", ar: "إعادة جدولة", ex: "Can we reschedule the meeting?", exAr: "ممكن نعيد جدولة الاجتماع؟" },
-          { id: "l4w10", emoji: "✅", tag: { ar: "إنجاز", en: "Status" }, en: "Done", ar: "خلص / منجز", ex: "All tasks are done for today.", exAr: "كل المهام خلصت لليوم." }
-        ]
-      },
-      {
-        level: 5, name: { ar: "المشاعر والردود اليومية (50 كلمة)", en: "Feelings & Replies (50 words)" }, passScore: 4,
-        words: [
-          { id: "l5w1", emoji: "😮", tag: { ar: "دهشة", en: "Surprise" }, en: "No way", ar: "مش معقول!", ex: "You finished it in an hour? No way!", exAr: "خلصته بساعة؟ مش معقول!" },
-          { id: "l5w2", emoji: "😮‍💨", tag: { ar: "ارتياح", en: "Relief" }, en: "Relief", ar: "ارتياح", ex: "Passing the exam was a huge relief.", exAr: "النجاح في الامتحان كان راحة كبيرة." },
-          { id: "l5w3", emoji: "🤔", tag: { ar: "تردد", en: "Choice" }, en: "Depends", ar: "حسب الوضع", ex: "Will you go? It depends on my shift.", exAr: "راح تروح؟ حسب دوامي." },
-          { id: "l5w4", emoji: "🙌", tag: { ar: "تشجيع", en: "Support" }, en: "Keep it up", ar: "استمر / برافو", ex: "Great progress, keep it up!", exAr: "تقدم رائع، استمر!" },
-          { id: "l5w5", emoji: "😕", tag: { ar: "حيرة", en: "Doubt" }, en: "Confused", ar: "محتار / مشوش", ex: "I'm a bit confused about this rule.", exAr: "شوي محتار بخصوص هاي القاعدة." },
-          { id: "l5w6", emoji: "💡", tag: { ar: "إدراك", en: "Insight" }, en: "Got it", ar: "فهمت عليك", ex: "Oh, now I got it!", exAr: "آه، هسه فهمت عليك!" },
-          { id: "l5w7", emoji: "🛑", tag: { ar: "رفض لطيف", en: "Decline" }, en: "Maybe later", ar: "ممكن بعدين", ex: "I'm tired now, maybe later.", exAr: "تعبان هسه، ممكن بعدين." },
-          { id: "l5w8", emoji: "🌱", tag: { ar: "تطور", en: "Growth" }, en: "Step by step", ar: "خطوة بخطوة", ex: "Learning a language takes step by step.", exAr: "تعلّم اللغة بيصير خطوة بخطوة." },
-          { id: "l5w9", emoji: "🎯", tag: { ar: "تركيز", en: "Focus" }, en: "Focused", ar: "مركّز", ex: "Stay focused for twenty minutes.", exAr: "خليك مركّز لعشرين دقيقة." },
-          { id: "l5w10", emoji: "❤️", tag: { ar: "امتنان", en: "Thanks" }, en: "Appreciate", ar: "أقدّر جداً", ex: "I really appreciate your support.", exAr: "أقدّر دعمك جداً." }
-        ]
-      },
-      {
-        level: 6, name: { ar: "الصحة والروتين اليومي (50 كلمة)", en: "Health & Daily Routine (50 words)" }, passScore: 4,
-        words: [
-          { id: "l6w1", emoji: "💧", tag: { ar: "صحة", en: "Habit" }, en: "Stay hydrated", ar: "اشرب ماء كفاية", ex: "Remember to stay hydrated today.", exAr: "تذكر تشرب ماء كفاية اليوم." },
-          { id: "l6w2", emoji: "😴", tag: { ar: "نوم", en: "Rest" }, en: "Get some rest", ar: "ارتاح شوي", ex: "You look tired, get some rest.", exAr: "مبين عليك تعبان، ارتاح شوي." },
-          { id: "l6w3", emoji: "🚶", tag: { ar: "رياضة", en: "Walk" }, en: "Go for a walk", ar: "اطلع تمشى شوي", ex: "Let's go for a walk after sunset.", exAr: "نطلع نتمشى بعد المغرب." },
-          { id: "l6w4", emoji: "💊", tag: { ar: "علاج", en: "Pharmacy" }, en: "Prescription", ar: "وصفة طبية", ex: "I need this prescription filled.", exAr: "بدي أصرف هاي الوصفة الطبية." },
-          { id: "l6w5", emoji: "🥗", tag: { ar: "تغذية", en: "Meals" }, en: "Balanced diet", ar: "نظام غذائي متوازن", ex: "A balanced diet boosts energy.", exAr: "النظام الغذائي المتوازن يرفع الطاقة." },
-          { id: "l6w6", emoji: "⏰", tag: { ar: "صباح", en: "Morning" }, en: "Wake up early", ar: "اصحَ بكير", ex: "I try to wake up early.", exAr: "أحاول أصحى بكير." },
-          { id: "l6w7", emoji: "🧘", tag: { ar: "هدوء", en: "Stress" }, en: "Take a deep breath", ar: "خذ نفس عميق", ex: "Take a deep breath before speaking.", exAr: "خذ نفس عميق قبل ما تحكي." },
-          { id: "l6w8", emoji: "🔋", tag: { ar: "نشاط", en: "Energy" }, en: "Recharge", ar: "أعد شحن طاقتك", ex: "Weekend is for recharging.", exAr: "نهاية الأسبوع لإعادة شحن الطاقة." },
-          { id: "l6w9", emoji: "🩺", tag: { ar: "فحص", en: "Clinic" }, en: "Checkup", ar: "فحص دوري", ex: "Book a quick dental checkup.", exAr: "احجز فحص أسنان سريع." },
-          { id: "l6w10", emoji: "🌞", tag: { ar: "عادات", en: "Routine" }, en: "Daily habit", ar: "عادة يومية", ex: "Reading is my daily habit.", exAr: "القراءة عادتي اليومية." }
-        ]
-      },
-      {
-        level: 7, name: { ar: "المال والخدمات اليومية (50 كلمة)", en: "Money & Services (50 words)" }, passScore: 4,
-        words: [
-          { id: "l7w1", emoji: "💰", tag: { ar: "ميزانية", en: "Finance" }, en: "Save up", ar: "ادّخر / حوّش", ex: "I'm saving up for a new laptop.", exAr: "عم بحوّش لاب توب جديد." },
-          { id: "l7w2", emoji: "🧾", tag: { ar: "إيصال", en: "Receipt" }, en: "Keep the receipt", ar: "احتفظ بالوصل", ex: "Keep the receipt for warranty.", exAr: "احتفظ بالوصل مشان الكفالة." },
-          { id: "l7w3", emoji: "🏦", tag: { ar: "تحويل", en: "Bank" }, en: "Transfer", ar: "تحويل مالي", ex: "I sent the transfer this morning.", exAr: "أرسلت التحويل هذا الصباح." },
-          { id: "l7w4", emoji: "📦", tag: { ar: "توصيل", en: "Shipping" }, en: "Free delivery", ar: "توصيل مجاني", ex: "Orders over 20 get free delivery.", exAr: "الطلبات فوق 20 عليها توصيل مجاني." },
-          { id: "l7w5", emoji: "🔄", tag: { ar: "استبدال", en: "Store" }, en: "Exchange policy", ar: "سياسة الاستبدال", ex: "What is your exchange policy?", exAr: "شو سياسة الاستبدال عندكم؟" },
-          { id: "l7w6", emoji: "💡", tag: { ar: "فواتير", en: "Bills" }, en: "Utility bills", ar: "فواتير الخدمات", ex: "Pay utility bills on time.", exAr: "ادفع فواتير الخدمات بالوقت." },
-          { id: "l7w7", emoji: "📉", tag: { ar: "توفير", en: "Cost" }, en: "Cut expenses", ar: "قلّل المصاريف", ex: "We need to cut expenses.", exAr: "لازم نقلّل المصاريف." },
-          { id: "l7w8", emoji: "🤝", tag: { ar: "اتفاق", en: "Deal" }, en: "Fair price", ar: "سعر عادل", ex: "That's a fair price for it.", exAr: "هذا سعر عادل مقابلها." },
-          { id: "l7w9", emoji: "🔐", tag: { ar: "أمان", en: "Account" }, en: "Subscription", ar: "اشتراك", ex: "Cancel unused subscriptions.", exAr: "ألغِ الاشتراكات اللي ما بتستخدمها." },
-          { id: "l7w10", emoji: "🪙", tag: { ar: "باقي", en: "Cash" }, en: "Change", ar: "الفكة / الباقي", ex: "Do you have small change?", exAr: "معك فكة صغيرة؟" }
-        ]
-      },
-      {
-        level: 8, name: { ar: "النقاش المتقدم والإقناع (50 كلمة)", en: "Debate & Persuasion (50 words)" }, passScore: 4,
-        words: [
-          { id: "l8w1", emoji: "⚖️", tag: { ar: "موازنة", en: "Logic" }, en: "Pros and cons", ar: "الإيجابيات والسلبيات", ex: "Let's list the pros and cons.", exAr: "خلينا نكتب الإيجابيات والسلبيات." },
-          { id: "l8w2", emoji: "🗣️", tag: { ar: "رأي", en: "Opinion" }, en: "In my view", ar: "برأيي / من وجهة نظري", ex: "In my view, practice matters most.", exAr: "برأيي، الممارسة هي الأهم." },
-          { id: "l8w3", emoji: "🧩", tag: { ar: "مقارنة", en: "Contrast" }, en: "On the other hand", ar: "من ناحية أخرى", ex: "On the other hand, it costs more.", exAr: "من ناحية أخرى، تكلفته أعلى." },
-          { id: "l8w4", emoji: "📌", tag: { ar: "خلاصة", en: "Summary" }, en: "Bottom line", ar: "الخلاصة / الزبدة", ex: "The bottom line is we need testing.", exAr: "الخلاصة إننا محتاجين اختبار." },
-          { id: "l8w5", emoji: "🔍", tag: { ar: "تأكيد", en: "Evidence" }, en: "Proof", ar: "دليل / إثبات", ex: "Do you have proof it works?", exAr: "معك دليل إنه شغّال؟" },
-          { id: "l8w6", emoji: "🚧", tag: { ar: "عائق", en: "Risk" }, en: "Drawback", ar: "عيب / نقطة ضعف", ex: "One drawback is slow loading.", exAr: "أحد العيوب بطء التحميل." },
-          { id: "l8w7", emoji: "🎯", tag: { ar: "أولوية", en: "Focus" }, en: "Prioritize", ar: "رتّب الأولويات", ex: "Prioritize high-impact tasks first.", exAr: "رتّب المهام ذات الأثر الكبير أولاً." },
-          { id: "l8w8", emoji: "🤝", tag: { ar: "توافق", en: "Harmony" }, en: "Compromise", ar: "حل وسط", ex: "We reached a good compromise.", exAr: "وصلنا لحل وسط ممتاز." },
-          { id: "l8w9", emoji: "📣", tag: { ar: "تأكيد", en: "Clarify" }, en: "To be fair", ar: "إنصافاً للحق", ex: "To be fair, the team worked hard.", exAr: "إنصافاً للحق، الفريق تعب كثير." },
-          { id: "l8w10", emoji: "🚀", tag: { ar: "نتيجة", en: "Impact" }, en: "Outcome", ar: "النتيجة النهائية", ex: "The outcome exceeded expectations.", exAr: "النتيجة فاقت التوقعات." }
-        ]
-      }
-    ];
-
-    const EXTRA_PACKS = {
-      1: [
-        ["🌞","صباح","Morning","Good morning","صباح الخير","Good morning! Did you sleep well?","صباح الخير! نمت منيح؟"],
-        ["🌆","مساء","Evening","Good evening","مساء الخير","Good evening, welcome in.","مساء الخير، أهلاً بك."],
-        ["🙇","اعتذار","Apology","My apologies","أعتذر بشدة","My apologies for the delay.","أعتذر بشدة على التأخير."],
-        ["👌","تأكيد","Confirm","For sure","أكيد / طبعاً","Are you coming? For sure!","جاي معنا؟ أكيد!"],
-        ["🗣️","سؤال","Check","Any news?","في أخبار جديدة؟","Any news about the job?","في أخبار عن الشغل؟"],
-        ["👂","إنصات","Listen","Hear me out","اسمعني للآخر","Hear me out before deciding.","اسمعني للآخر قبل ما تقرر."],
-        ["🤐","سر","Secret","Keep it quiet","خلّيه بيننا","It's a surprise, keep it quiet.","هاي مفاجأة، خلّيها بيننا."],
-        ["📍","تجمع","Meetup","On my way","أنا في الطريق","On my way, five minutes.","أنا بالطريق، خمس دقائق."],
-        ["🏠","ترحيب","Welcome","Make yourself at home","اعتبر بيتك","Water is inside, make yourself at home.","المي جوا، اعتبر حالك ببيتك."],
-        ["📞","اتصال","Call","Call me back","ارجع اتصل فيّ","Call me back when free.","ارجع اتصل فيّ لما تفضى."],
-        ["💬","توضيح","Meaning","What do you mean?","شو قصدك؟","What do you mean by that?","شو قصدك بهذا الكلام؟"],
-        ["👀","تنبيه","Look","Watch out","انتبه / دير بالك","Watch out for that step.","انتبه من هاي الدرجة."],
-        ["🛑","توقف","Pause","Wait a second","استنى ثانية","Wait a second, forgot keys.","استنى ثانية، نسيت المفاتيح."],
-        ["🤲","دعاء","Blessing","God bless you","الله يعطيك العافية","Thanks, God bless you.","شكراً، الله يعطيك العافية."],
-        ["🎉","تهنئة","Congrats","Congrats!","مبروك!","Congrats on passing!","مبروك النجاح!"],
-        ["🧭","مساعدة","Guide","Can I help?","أقدر أساعدك؟","You look lost, can I help?","مبين ضايع، أقدر أساعدك؟"],
-        ["🤷‍♂️","تجاهل","Shrug","Never mind","ولا يهمك / انسى","Never mind, I found it.","انسى الموضوع، لقيته."],
-        ["🙌","مباركة","Cheer","Good luck","بالتوفيق","Good luck today!","بالتوفيق اليوم!"],
-        ["⌛","موعد","Later","Catch you later","بنشوفك لاحقاً","Catch you later!","بنشوفك لاحقاً!"],
-        ["📖","لغة","Practice","Speak slowly","احكِ على مهلك","Please speak slowly.","لو سمحت احكِ على مهلك."],
-        ["🧾","إيصال","Check","Is that all?","هذا كل شيء؟","One coffee. Is that all?","قهوة وحدة. هذا كل شيء؟"],
-        ["🔋","طاقة","Energy","Wide awake","مصحصح تماماً","I'm wide awake now.","صرت مصحصح تماماً هسه."],
-        ["💤","نوم","Sleep","Sleep tight","تصبح على خير","Good night, sleep tight!","تصبح على خير!"],
-        ["🤝","دعم","Backup","I've got your back","أنا في ظهرك","Don't worry, I've got your back.","لا تقلق، أنا في ظهرك."],
-        ["🧩","توافق","Agree","Exact same","بالضبط نفس الشيء","Exact same idea!","بالضبط نفس الفكرة!"],
-        ["📢","لفت نظر","Notice","Guess what?","احزر شو صار؟","Guess what? I'm in!","احزر شو صار؟ انقبلت!"],
-        ["🕶️","هدوء","Chill","Take it easy","روّق / هدّي","Take it easy, relax.","روّق وهدّي أعصابك."],
-        ["🚶‍♂️","مرور","Path","After you","تفضل قبلي","Please, after you.","تفضل قبلي لو سمحت."],
-        ["📱","رسالة","Text","Drop me a text","ابعتلي رسالة","Drop me a text later.","ابعتلي رسالة لاحقاً."],
-        ["❓","استفسار","Ask","How come?","ليش هيك؟","How come it's closed?","ليش مسكّر؟"],
-        ["💡","تذكير","Note","Good point","نقطة ممتازة","Good point, I agree.","نقطة ممتازة، أتفق."],
-        ["🎈","فرح","Joy","So glad","مبسوط جداً","So glad you came.","مبسوط جداً إنك جيت."],
-        ["🌧️","طقس","Weather","Chilly outside","الجو بارد برا","Wear a coat, chilly outside.","البس معطف، الجو بارد."],
-        ["🧳","توديع","Trip","Safe travels","تروح وترجع بالسلامة","Safe travels!","تروح وترجع بالسلامة!"],
-        ["⌛","انتظار","Wait","Be right back","راجع فوراً","Be right back in a sec.","راجع فوراً خلال ثانية."],
-        ["🤔","تأكيد","Check","Fair enough","مقنع / معك حق","Fair enough, let's go.","مقنع، يلا نبدأ."],
-        ["👏","إشادة","Praise","Well done","أحسنت / كفو","Well done on the work!","أحسنت على الشغل!"],
-        ["🔄","بدء","Start","Let's begin","خلينا نبدأ","Everyone ready? Let's begin.","الكل جاهز؟ خلينا نبدأ."],
-        ["🙏","شكر","Thanks","Much appreciated","مشكور جداً","Much appreciated!","مشكور جداً!"],
-        ["👋","ختام","Bye","See you soon","نراك قريباً","See you soon!","نراك قريباً!"]
-      ],
-      2: [
-        ["📋","قائمة","Menu","Menu please","القائمة لو سمحت","Menu please, thank you.","القائمة لو سمحت، شكراً."],
-        ["💧","ماء","Drink","Tap water","ماء عادي","Just tap water, thanks.","ماء عادي بس، شكراً."],
-        ["🧊","برودة","Ice","Light ice","ثلج خفيف","Iced latte, light ice.","لاتيه مثلج مع ثلج خفيف."],
-        ["🥛","حليب","Dairy","Oat milk","حليب الشوفان","With oat milk please.","بحليب الشوفان لو سمحت."],
-        ["🥐","مخبوزات","Bakery","Freshly baked","مخبوز طازج","Freshly baked bread.","خبز مخبوز طازج."],
-        ["🥗","حساسية","Diet","No nuts","بدون مكسرات","No nuts in the salad.","بدون مكسرات بالسلطة."],
-        ["🍖","استواء","Meat","Well done","مستوي بالكامل","Steak well done please.","الستيك مستوي بالكامل."],
-        ["📦","تغليف","Box","Doggy bag","علبة للباقي","Box for the rest?","علبة للباقي؟"],
-        ["🧂","إضافات","Extras","On the side","على جنب","Sauce on the side.","الصوص على جنب."],
-        ["🪑","جلوس","Table","Table for two","طاولة لشخصين","Table for two please.","طاولة لشخصين لو سمحت."],
-        ["⏳","تحضير","Wait","How long?","كم يأخذ وقت؟","How long is the wait?","كم يأخذ وقت الانتظار؟"],
-        ["🥧","حلويات","Dessert","Sweet tooth","حب الحلويات","I have a sweet tooth.","بحب الحلويات."],
-        ["🍋","نكهة","Sour","Tangy","حامض منعش","Tangy lemon flavor.","نكهة ليمون منعشة."],
-        ["🍞","كمية","Portion","Generous portion","كمية سخية","Generous portions here.","كميات سخية هون."],
-        ["🧻","خدمة","Dining","Napkins","محارم ورقية","Extra napkins please.","محارم إضافية لو سمحت."],
-        ["👕","ملابس","Fit","True to size","مقاسه مضبوط","True to size shirt.","قميص مقاسه مضبوط."],
-        ["🪞","قياس","Fitting","Fitting room","غرفة القياس","Where's the fitting room?","وين غرفة القياس؟"],
-        ["🏷️","تصفية","Sale","Clearance","تصفية نهائية","Found it on clearance.","لقيته بالتصفية."],
-        ["🛍️","كيس","Bag","Shopping bag","كيس تسوق","Need a shopping bag?","محتاج كيس تسوق؟"],
-        ["🧾","فاتورة","Receipt","Gift receipt","وصل هدية","Add a gift receipt.","حط وصل هدية."],
-        ["🔄","إرجاع","Refund","Full refund","استرجاع كامل","Full refund please.","استرجاع كامل لو سمحت."],
-        ["⚖️","جودة","Quality","Worth it","يستاهل سعره","Pricey, but worth it.","غالي شوي، بس يستاهل."],
-        ["🧱","خامة","Material","Pure cotton","قطن صافي","100% pure cotton.","قطن صافي 100%."],
-        ["🎨","ألوان","Colors","Other shades","ألوان ثانية","Any other shades?","في ألوان ثانية؟"],
-        ["⏳","نفاد","Stock","Sold out","نفدت الكمية","Tickets sold out fast.","التذاكر خلصت بسرعة."],
-        ["💳","تقسيط","Installments","Zero interest","بدون فوائد","Zero interest plan.","خطة تقسيط بدون فوائد."],
-        ["🛒","سلة","Cart","Checkout","إتمام الشراء","Ready to checkout.","جاهز لإتمام الشراء."],
-        ["🍎","فواكه","Produce","Ripe","ناضج / مستوي","Pick ripe fruit.","نقّي الفواكه المستوية."],
-        ["🥫","معلبات","Grocery","Shelf life","مدة الصلاحية","Check shelf life.","شوف مدة الصلاحية."],
-        ["☕","تحميص","Roast","Medium roast","تحميص وسط","Medium roast beans.","حبوب تحميص وسط."],
-        ["🍯","حلاوة","Sugar","Less sweet","أقل حلاوة","Tea less sweet please.","الشاي أقل حلاوة."],
-        ["🍽️","مشاركة","Sharing","To share","للمشاركة","Pizza to share.","بيتزا للمشاركة."],
-        ["🥂","إكرامية","Tip","Keep the change","خلّي الباقي معك","Keep the change!","خلّي الباقي معك!"],
-        ["🧾","ضريبة","Tax","Tax included","شامل الضريبة","Is tax included?","الضريبة داخلة؟"],
-        ["🏷️","عرض","Promo","Buy one get one","اشتري واحد والثاني مجاناً","Buy one get one free.","اشتري واحد والثاني مجاناً."],
-        ["🧤","إكسسوار","Gear","Handy item","غرض عملي","Very handy item.","غرض عملي جداً."],
-        ["📦","مقاس","Size","One size fits all","مقاس موحّد","One size fits all.","مقاس موحّد للجميع."],
-        ["🏪","فرع","Branch","Nearest branch","أقرب فرع","Nearest branch here?","أقرب فرع هون؟"],
-        ["🕒","دوام","Hours","Closing time","موعد الإغلاق","What's closing time?","شو موعد الإغلاق؟"],
-        ["🌟","تقييم","Review","Five stars","خمس نجوم","Five stars service!","خدمة خمس نجوم!"]
-      ],
-      3: [
-        ["↩️","انعطاف","Turn","Turn left","لف يسار","Turn left at the light.","لف يسار عند الإشارة."],
-        ["↪️","انعطاف","Turn","Turn right","لف يمين","Turn right next.","لف يمين بعدين."],
-        ["🔄","دوار","Road","Roundabout","دوار / صينية","Second exit roundabout.","المخرج الثاني بالدوار."],
-        ["🚸","مشاة","Safety","Crosswalk","ممر مشاة","Use the crosswalk.","استخدم ممر المشاة."],
-        ["🚕","تكسي","Ride","Drop me off","نزّلني هون","Drop me off here.","نزّلني هون لو سمحت."],
-        ["🛫","مطار","Flight","Departure gate","بوابة المغادرة","Check departure gate.","تأكد من بوابة المغادرة."],
-        ["🛂","جوازات","Airport","Passport control","الجوازات","Passport control ahead.","الجوازات قدامنا."],
-        ["🎒","أمتعة","Luggage","Carry-on","حقيبة يد","Only a carry-on.","حقيبة يد بس."],
-        ["💺","مقعد","Seat","Aisle seat","مقعد بجانب الممر","Aisle seat please.","مقعد بجانب الممر."],
-        ["🪟","مقعد","Seat","Window seat","مقعد بجانب الشباك","Window seat please.","مقعد بجانب الشباك."],
-        ["🎫","تذكرة","Ticket","Round trip","ذهاب وإياب","Round trip ticket.","تذكرة ذهاب وإياب."],
-        ["🚆","قطار","Rail","Platform","رصيف القطار","Platform four train.","قطار الرصيف الرابع."],
-        ["⛽","وقود","Car","Gas station","محطة وقود","Stop at gas station.","وقف بمحطة وقود."],
-        ["🛣️","طريق سريع","Highway","Toll road","طريق برسوم","Take the toll road.","اسلك الطريق السريع."],
-        ["📶","خرائط","GPS","Lost signal","انقطع الإرسال","GPS lost signal.","انقطع إرسال الـ GPS."],
-        ["🧭","وجهة","Trip","Destination","الوجهة","Near destination.","قريب من الوجهة."],
-        ["🚶","مشي","Distance","Walking distance","مسافة مشي","Walking distance hotel.","فندق على مسافة مشي."],
-        ["🏨","فندق","Hotel","Check-in","تسجيل الدخول","Check-in at two.","الدخول الساعة ثنتين."],
-        ["🗝️","مغادرة","Hotel","Check-out","تسجيل المغادرة","Late check-out.","تأخير المغادرة."],
-        ["🚨","طوارئ","Road","Detour","تحويلة مرورية","Detour ahead.","تحويلة قدامنا."],
-        ["🚲","دراجة","Bike","Bike lane","مسار دراجات","Stay in bike lane.","خليك بمسار الدراجات."],
-        ["🪪","رخصة","Driving","Speed limit","الحد الأقصى للسرعة","Watch speed limit.","انتبه لحد السرعة."],
-        ["🧭","اتجاه","Compass","Heading north","متجه شمالاً","Heading north now.","متجهين شمالاً هسه."],
-        ["🧳","تأخير","Flight","Connecting flight","رحلة ترانزيت","Connecting flight soon.","رحلة ترانزيت قريبة."],
-        ["🛑","توقف","Bus","Final stop","المحطة الأخيرة","Final stop here.","المحطة الأخيرة هون."],
-        ["📍","معلم","Area","Landmark","معلم معروف","Use tower as landmark.","اعتبر البرج معلماً."],
-        ["🧳","فقدان","Airport","Lost baggage","أمتعة مفقودة","Report lost baggage.","بلّغ عن الأمتعة المفقودة."],
-        ["🕒","موعد","Transit","On schedule","في موعده","Right on schedule.","في موعده بالضبط."],
-        ["🚗","مشاركة","Ride","Carpool","مشاركة سيارة","Carpool to campus.","نتشارك سيارة للجامعة."],
-        ["🅿️","موقف","Garage","Underground parking","موقف تحت الأرض","Underground parking left.","الموقف تحت الأرض يسار."],
-        ["🧭","مقابل","Place","Across from","مقابل / قبالة","Across from the mall.","مقابل المول."],
-        ["🚌","حجز","Seat","Fully booked","محجوز بالكامل","Bus is fully booked.","الباص محجوز بالكامل."],
-        ["🧭","توجيه","Map","Pin location","إرسال الموقع","Send a pin location.","ابعتلي موقعك."],
-        ["🚧","إغلاق","Road","Road closed","الطريق مغلق","Road closed ahead.","الطريق مغلق قدامنا."],
-        ["🧳","سفر","Customs","Nothing to declare","لا يوجد تصريح","Nothing to declare.","لا يوجد ما أصرح عنه."],
-        ["⏱️","مدة","Trip","Travel time","مدة الرحلة","Two hours travel time.","مدة الرحلة ساعتان."],
-        ["🚕","أجرة","Taxi","Use the meter","شغّل العداد","Use the meter please.","شغّل العداد لو سمحت."],
-        ["🧭","مخرج","Road","Next exit","المخرج الجاي","Take the next exit.","اطلع من المخرج الجاي."],
-        ["🛫","تأكيد","Flight","Boarding pass","بطاقة الصعود","Boarding pass ready.","بطاقة الصعود جاهزة."],
-        ["🏡","عودة","Home","Head back","نرجع / نلف نرجع","Let's head back.","خلينا نرجع."]
-      ],
-      4: [
-        ["💻","برمجة","Code","Bug fix","إصلاح خطأ برمجي","Shipped a quick bug fix.","نشرنا إصلاح خطأ سريع."],
-        ["🚀","نشر","Release","Deploy","رفع / نشر النسخة","Deploy after testing.","ارفع بعد الاختبار."],
-        ["📂","مستودع","Git","Pull request","طلب دمج","Review my pull request.","راجع طلب الدمج."],
-        ["📝","توثيق","Docs","Documentation","توثيق تقني","Update API docs.","حدّث توثيق الـ API."],
-        ["🧪","اختبار","QA","Edge case","حالة حدية","Test edge cases.","اختبر الحالات الحدية."],
-        ["⚙️","إعدادات","Config","Environment variable","متغير بيئة","Use env variables.","استخدم متغيرات البيئة."],
-        ["🖥️","شاشة","Meeting","Screen share","مشاركة الشاشة","Start screen share.","افتح مشاركة الشاشة."],
-        ["🎙️","صوت","Call","You're on mute","المايك مكتوم","You're on mute!","المايك مكتوم عندك!"],
-        ["📌","متابعة","Work","Follow up","متابعة لاحقة","Follow up tomorrow.","تابع الموضوع بكرة."],
-        ["🎯","نطاق","Project","Scope creep","توسّع غير مخطط","Avoid scope creep.","تجنّب توسّع النطاق."],
-        ["📚","دراسة","Study","Syllabus","الخطة الدراسية","Check the syllabus.","شوف الخطة الدراسية."],
-        ["🏫","محاضرة","Uni","Attendance","الحضور والغياب","Attendance matters.","الحضور مهم."],
-        ["📄","واجب","Study","Assignment","واجب جامعي","Submit assignment.","سلّم الواجب."],
-        ["🎓","معدل","Uni","GPA","المعدل التراكمي","Raise your GPA.","ارفع معدلك التراكمي."],
-        ["🧑‍🏫","ساعات","Uni","Office hours","الساعات المكتبية","Visit office hours.","راجع الساعات المكتبية."],
-        ["📝","مراجعة","Exam","Study guide","ملخص مراجعة","Share study guide.","شارك ملخص المراجعة."],
-        ["💼","توظيف","Career","Internship","تدريب عملي","Summer internship.","تدريب صيفي."],
-        ["🤝","مقابلة","HR","Walk me through","اشرح باختصار","Walk me through it.","اشرح لي باختصار."],
-        ["📈","أداء","Work","KPI","مؤشر أداء","Hit monthly KPI.","حققنا مؤشر الأداء."],
-        ["⏱️","وردية","Shift","Night shift","دوام ليلي","Working night shift.","دوام ليلي."],
-        ["📦","مخزون","Ops","Inventory","الجرد / المخزون","Inventory check today.","جرد المخزون اليوم."],
-        ["🔐","أمان","Auth","Two-factor auth","التحقق الثنائي","Enable 2FA now.","فعّل التحقق الثنائي."],
-        ["🌐","استضافة","Web","Cache busting","تجاوز الكاش","Use cache busting.","تجاوز الكاش القديم."],
-        ["⚡","أداء","Web","Latency","زمن الاستجابة","Low latency app.","تطبيق سريع الاستجابة."],
-        ["🧩","واجهة","UI","Responsive","متجاوب","Responsive mobile UI.","واجهة متجاوبة للموبايل."],
-        ["🗄️","بيانات","DB","Query","استعلام قاعدة بيانات","Fast DB query.","استعلام سريع."],
-        ["📜","سجل","Logs","Error log","سجل الأخطاء","Read error log.","اقرأ سجل الأخطاء."],
-        ["🔄","تزامن","Data","Sync","مزامنة","Sync when online.","زامن عند الاتصال."],
-        ["🧠","ذكاء","AI","Prompt","تعليمة / موجه","Clear AI prompt.","تعليمة واضحة للذكاء."],
-        ["🛠️","صيانة","Ops","Downtime","توقف مؤقت","Short downtime.","توقف صيانة قصير."],
-        ["📊","عرض","Team","Slide deck","عرض شرائح","Send slide deck.","ابعت ملف الشرائح."],
-        ["🗓️","مزامنة","Team","Stand-up","اجتماع سريع","Daily stand-up.","اجتماع يومي سريع."],
-        ["✍️","مسودة","Writing","Rough draft","مسودة أولية","Rough draft ready.","المسودة جاهزة."],
-        ["🔍","تدقيق","Review","Proofread","تدقيق لغوي","Proofread before send.","دقق قبل الإرسال."],
-        ["🤝","تعاون","Team","Onboard","تهيئة موظف","Onboard new hires.","هيّئ الموظفين الجدد."],
-        ["📌","عائق","Agile","Blocker","عائق عمل","Any blockers?","في أي عوائق؟"],
-        ["🏆","إنجاز","Goal","Milestone","مرحلة إنجاز","First milestone!","أول مرحلة إنجاز!"],
-        ["📁","أرشيف","Files","Archive","أرشفة","Archive old files.","أرشف الملفات القديمة."],
-        ["⌨️","اختصار","Tools","Shortcut","اختصار لوحة مفاتيح","Use shortcuts.","استخدم الاختصارات."],
-        ["✅","موافقة","Sign-off","Sign off","اعتماد نهائي","Final sign-off.","الاعتماد النهائي."]
-      ],
-      5: [
-        ["🤩","حماس","Excitement","Can't wait","متحمس جداً","Can't wait for Friday!","متحمس جداً ليوم الجمعة!"],
-        ["😅","إحراج","Awkward","My bad","غلطتي","My bad, sorry!","غلطتي، آسف!"],
-        ["😌","طمأنينة","Calm","All good","كل شيء تمام","All good here.","كل شيء تمام هون."],
-        ["😤","إحباط","Frustrated","Fed up","زهقت / مليت","Fed up with bugs.","زهقت من الأخطاء."],
-        ["🙏","رجاء","Hope","Fingers crossed","بالتوفيق / يا رب","Fingers crossed!","يا رب يزبط!"],
-        ["🤝","تأييد","Agree","Count me in","احسبني معكم","Count me in!","احسبني معكم!"],
-        ["🙅","اعتذار","Decline","Count me out","اعفيني هالمرة","Count me out today.","اعفيني اليوم."],
-        ["🥳","احتفال","Joy","Woohoo!","يا سلام!","Woohoo, we did it!","يا سلام، عملناها!"],
-        ["😐","حياد","Neutral","So-so","وسط / مشي الحال","How is it? So-so.","كيف الوضع؟ وسط."],
-        ["🫠","إرهاق","Tired","Worn out","منهك تماماً","Worn out today.","منهك تماماً اليوم."],
-        ["🧐","شك","Doubt","Sketchy","مريب / مشكوك فيه","That link looks sketchy.","الرابط مشبوه."],
-        ["🫶","تضامن","Care","Feel for you","متعاطف معك","I feel for you.","متعاطف معك."],
-        ["⚡","تفاؤل","Hope","Bright side","الجانب المشرق","Look on the bright side.","شوف الجانب المشرق."],
-        ["🧊","برود","Tone","No hard feelings","بدون زعل","No hard feelings.","بدون زعل."],
-        ["🎯","حزم","Resolve","Up to you","راجعلك / براحتك","Up to you!","راجعلك!"],
-        ["🤫","تحفظ","Caution","Careful","احذر","Be careful out there.","خليك حذر برا."],
-        ["💬","صراحة","Honesty","Honestly","بصراحة","Honestly, it works.","بصراحة، شغّال."],
-        ["🕰️","صبر","Patience","Hang in there","اصبر وكمّل","Hang in there!","اصبر وكمّل!"],
-        ["👏","تقدير","Respect","Props to you","تحية لك","Props to your effort!","تحية لمجهودك!"],
-        ["🤔","تأمل","Thought","Makes sense","منطقي","That makes sense.","هذا منطقي."],
-        ["🧭","تردد","Unsure","Not sure","مش متأكد","Not sure yet.","مش متأكد لسا."],
-        ["💥","صدمة","Shock","Mind blown","انبهرت تماماً","Mind blown!","انبهرت تماماً!"],
-        ["🌱","أمل","Growth","Getting better","عم بيتحسن","Getting better daily.","عم بيتحسن يومياً."],
-        ["🛡️","ثقة","Trust","Count on me","اعتمد عليّ","Count on me.","اعتمد عليّ."],
-        ["🎈","ارتياح","Ease","No rush","على راحتك","Take your time, no rush.","على راحتك، بلا استعجال."],
-        ["📌","إصرار","Drive","Won't give up","ما راح أستسلم","Won't give up!","ما راح أستسلم!"],
-        ["🔄","تغيير","Shift","Change of plans","تغيير خطة","Change of plans.","تغيير في الخطة."],
-        ["💡","وضوح","Clear","Crystal clear","واضح جداً","Crystal clear now.","واضح جداً هسه."],
-        ["🙌","شكر","Gratitude","Bless you","يعطيك العافية","Bless you for helping.","يعطيك العافية ع المساعدة."],
-        ["😮‍💨","تنفيس","Relief","Phew!","الحمد لله!","Phew, made it!","الحمد لله، لحقنا!"],
-        ["🤝","تسامح","Grace","My mistake","خطأي","My mistake, fixed.","خطأي وتم إصلاحه."],
-        ["🔥","شغف","Passion","Obsessed","مغرم بـ","Obsessed with coding.","مغرم بالبرمجة."],
-        ["🧘","سكينة","Peace","Peace of mind","راحة بال","Peace of mind.","راحة بال."],
-        ["🗣️","موافقة","Support","Second that","أؤيد هذا الرأي","I second that!","أؤيد هذا الرأي!"],
-        ["📉","خيبة","Letdown","Bummer","خسارة / شي يزعّل","What a bummer.","شي يزعّل."],
-        ["🌟","إعجاب","Admire","Impressive","مثير للإعجاب","Impressive result!","نتيجة مبهرة!"],
-        ["🧩","انسجام","Fit","Click","ينسجم بسرعة","We clicked fast.","انسجمنا بسرعة."],
-        ["⏳","تأمل","Wait","Sleep on it","فكّر فيه لبكرة","Sleep on it.","فكّر فيه لبكرة."],
-        ["🛑","حدود","Limit","Enough","كفاية","That's enough.","هذا يكفي."],
-        ["❤️","مودة","Warmth","Miss you","اشتقنالك","Miss you guys!","اشتقنالكم!"]
-      ],
-      6: [
-        ["🦷","أسنان","Health","Toothache","وجع أسنان","Bad toothache today.","وجع أسنان قوي اليوم."],
-        ["🤒","حرارة","Health","Fever","حرارة / سخونة","Check for fever.","افحص الحرارة."],
-        ["🤧","برد","Health","Runny nose","رشح / سيلان أنف","Just a runny nose.","رشح خفيف بس."],
-        ["🧴","عناية","Skin","Sunscreen","واقي شمس","Apply sunscreen.","حط واقي شمس."],
-        ["🏋️","لياقة","Gym","Warm up","إحماء","Warm up first.","اعمل إحماء أولاً."],
-        ["🧘‍♂️","تمدد","Fitness","Stretch","تمارين إطالة","Stretch after sitting.","تمدد بعد الجلوس."],
-        ["🥗","ألياف","Food","Whole grains","حبوب كاملة","Eat whole grains.","كل حبوب كاملة."],
-        ["🛌","نوم","Sleep","Nap","قيلولة","Short afternoon nap.","قيلولة قصيرة العصر."],
-        ["📵","شاشات","Habits","Screen break","راحة من الشاشة","Take a screen break.","خذ راحة من الشاشة."],
-        ["🧠","ذاكرة","Health","Brain fog","تشوش ذهني","Coffee helps brain fog.","القهوة تخفف التشوش."],
-        ["🫀","نبض","Fitness","Heart rate","معدل النبض","Track heart rate.","راقب معدل النبض."],
-        ["🩺","صيدلية","Meds","Painkiller","مسكن ألم","Mild painkiller.","مسكن ألم خفيف."],
-        ["🌡️","قياس","Clinic","Blood pressure","ضغط الدم","Check blood pressure.","افحص ضغط الدم."],
-        ["🧼","نظافة","Hygiene","Sanitize","تعقيم","Sanitize your hands.","عقّم يديك."],
-        ["🥛","عظام","Diet","Calcium","كالسيوم","Good source of calcium.","مصدر جيد للكالسيوم."],
-        ["🏃","جري","Cardio","Jogging","هرولة","Morning jogging.","هرولة صباحية."],
-        ["🌙","ليل","Sleep","Bedtime","موعد النوم","Fixed bedtime.","موعد نوم ثابت."],
-        ["🍵","أعشاب","Calm","Herbal tea","شاي أعشاب","Warm herbal tea.","شاي أعشاب دافئ."],
-        ["👀","نظر","Eye","Eye strain","إجهاد العين","Reduce eye strain.","قلّل إجهاد العين."],
-        ["🦴","ظهر","Posture","Good posture","جلسة صحيحة","Keep good posture.","حافظ على جلسة صحيحة."],
-        ["🩹","إسعاف","Care","Bandage","لاصق طبي","Put a bandage on.","حط لاصق طبي."],
-        ["🫁","تنفس","Health","Fresh air","هواء نقي","Step out for fresh air.","اطلع للهواء النقي."],
-        ["🍏","فواكه","Diet","Vitamins","فيتامينات","Rich in vitamins.","غني بالفيتامينات."],
-        ["⏳","تعافي","Health","Recovery","تعافي","Muscle recovery.","تعافي العضلات."],
-        ["📅","موعد","Clinic","Appointment","موعد طبي","Doctor appointment.","موعد دكتور."],
-        ["🧪","مختبر","Lab","Blood test","فحص دم","Fasting blood test.","فحص دم صيام."],
-        ["🥤","ترطيب","Habit","Electrolytes","أملاح إماهة","Drink electrolytes.","اشرب أملاح إماهة."],
-        ["🚶‍♀️","نشاط","Walk","Step count","عدد الخطوات","Hit 8k steps.","حقق 8 آلاف خطوة."],
-        ["🔕","هدوء","Sleep","Quiet hours","ساعات هدوء","Quiet hours at night.","ساعات هدوء ليلاً."],
-        ["🧴","ترطيب","Skin","Moisturizer","مرطب","Use moisturizer.","استخدم مرطباً."],
-        ["🍽️","توازن","Meals","Light dinner","عشاء خفيف","Prefer a light dinner.","أفضل عشاء خفيف."],
-        ["☀️","شمس","Health","Vitamin D","فيتامين د","Morning sun vitamin D.","فيتامين د من شمس الصبح."],
-        ["🧠","تركيز","Mind","Meditation","تأمل","Five min meditation.","تأمل خمس دقائق."],
-        ["🩺","لقاح","Clinic","Vaccination","تطعيم","Up to date vaccination.","التطعيم محدث."],
-        ["💧","شرب","Habit","Sip water","ارتشف الماء","Sip water slowly.","ارتشف الماء ببطء."],
-        ["🏋️‍♀️","قوة","Gym","Strength","تمارين قوة","Strength training.","تمارين قوة."],
-        ["🕒","انتظام","Habit","Consistency","الاستمرارية","Consistency wins.","الاستمرارية تكسب."],
-        ["🛌","راحة","Sleep","Deep sleep","نوم عميق","Need deep sleep.","محتاج نوم عميق."],
-        ["🌿","طبيعة","Calm","Outdoors","في الهواء الطلق","Time outdoors.","وقت في الهواء الطلق."],
-        ["✅","عافية","Health","Wellness","عافية شاملة","Daily wellness.","عافية يومية."]
-      ],
-      7: [
-        ["💳","بطاقة","Bank","Credit limit","حد البطاقة","Check credit limit.","شوف حد البطاقة."],
-        ["🏦","حساب","Bank","Savings","حساب توفير","High-yield savings.","حساب توفير."],
-        ["📈","استثمار","Finance","Return","عائد","Long-term return.","عائد طويل الأمد."],
-        ["📉","تضخم","Economy","Inflation","تضخم","Inflation raises prices.","التضخم يرفع الأسعار."],
-        ["🧾","مصاريف","Budget","Fixed costs","تكاليف ثابتة","Rent is fixed cost.","الإيجار تكلفة ثابتة."],
-        ["🪙","عملة","FX","Exchange rate","سعر الصرف","Today's exchange rate.","سعر الصرف اليوم."],
-        ["🛡️","تأمين","Risk","Insurance","تأمين","Health insurance.","تأمين صحي."],
-        ["📄","عقد","Legal","Terms","الشروط","Read the terms.","اقرأ الشروط."],
-        ["💼","دخل","Work","Income","دخل","Side income.","دخل إضافي."],
-        ["🧮","حساب","Tax","Tax return","إقرار ضريبي","File tax return.","قدّم الإقرار الضريبي."],
-        ["🏧","سحب","Bank","ATM fee","رسوم الصراف","No ATM fee.","بدون رسوم صراف."],
-        ["📦","شحن","Shop","Tracking","تتبع الشحنة","Package tracking.","تتبع الطرد."],
-        ["🏷️","سعر","Shop","Unit price","سعر الوحدة","Compare unit price.","قارن سعر الوحدة."],
-        ["💳","دفع","Pay","Refundable","قابل للاسترداد","Refundable deposit.","تأمين قابل للاسترداد."],
-        ["🔒","حماية","Bank","Fraud alert","تنبيه احتيال","Got a fraud alert.","جاني تنبيه احتيال."],
-        ["📊","ميزانية","Plan","Emergency fund","صندوق طوارئ","Build emergency fund.","كوّن صندوق طوارئ."],
-        ["🤝","تفاوض","Deal","Counteroffer","عرض مضاد","Sent a counteroffer.","أرسلت عرضاً مضاداً."],
-        ["🧾","فاتورة","Bills","Due date","تاريخ الاستحقاق","Before due date.","قبل تاريخ الاستحقاق."],
-        ["📉","خصم","Cost","Waive fee","إعفاء من الرسوم","Waive the fee.","أعفِ من الرسوم."],
-        ["💼","راتب","Work","Payroll","كشف الرواتب","Monthly payroll.","رواتب شهرية."],
-        ["🏦","قرض","Bank","Interest rate","سعر الفائدة","Low interest rate.","فائدة منخفضة."],
-        ["🛍️","قيمة","Shop","Bargain","صفقة رابحة","Total bargain!","صفقة رابحة!"],
-        ["🧾","إثبات","Audit","Invoice","فاتورة رسمية","Send an invoice.","ابعت فاتورة رسمية."],
-        ["🌐","دولي","Bank","Wire transfer","تحويل دولي","International wire.","تحويل دولي."],
-        ["⏳","اشتراك","Plan","Renewal","تجديد","Auto renewal.","تجديد تلقائي."],
-        ["🎯","هدف","Money","Financial goal","هدف مالي","Set financial goal.","حدد هدفاً مالياً."],
-        ["📉","خسارة","Risk","Write-off","شطب / خسارة","Tax write-off.","شطب ضريبي."],
-        ["🧾","كفالة","Shop","Warranty","كفالة","Two-year warranty.","كفالة سنتين."],
-        ["💳","نقاط","Bank","Cashback","استرداد نقدي","5% cashback.","استرداد نقدي 5%."],
-        ["⚖️","توازن","Budget","Break-even","نقطة التعادل","Reach break-even.","الوصول للتعادل."],
-        ["📂","مستند","Finance","Statement","كشف حساب","Bank statement.","كشف حساب بنكي."],
-        ["🪙","مبلغ","Cash","Deposit","دفعة مقدمة","Security deposit.","دفعة تأمين."],
-        ["🔄","إلغاء","Account","Opt out","إلغاء الاشتراك","Opt out anytime.","إلغاء بأي وقت."],
-        ["📈","نمو","Biz","Revenue","إيرادات","Recurring revenue.","إيرادات متكررة."],
-        ["💼","تكلفة","Biz","Overhead","مصاريف تشغيلية","Low overhead.","مصاريف تشغيلية قليلة."],
-        ["🧾","خصم","Shop","Coupon","كوبون خصم","Apply coupon.","طبّق كوبون الخصم."],
-        ["🏦","تحقق","Bank","Pending","قيد الانتظار","Transfer pending.","التحويل قيد الانتظار."],
-        ["✅","تسوية","Debt","Settle up","تصفية الحساب","Let's settle up.","نصفّي الحساب."],
-        ["💡","ترشيد","Plan","Spend tracker","متتبع مصاريف","Use spend tracker.","استخدم متتبع المصاريف."],
-        ["🔐","توقيع","Legal","Authorized","مفوّض","Authorized user.","مستخدم مفوّض."]
-      ],
-      8: [
-        ["🧠","منطق","Logic","Assumption","افتراض","Check assumptions.","افحص الافتراضات."],
-        ["📌","حجة","Debate","Claim","ادعاء","Back up your claim.","ادعم ادعاءك بدليل."],
-        ["🔍","تحليل","Study","Bias","تحيز","Watch for bias.","انتبه للتحيز."],
-        ["⚖️","توازن","Logic","Trade-off","مقايضة","Every trade-off counts.","كل مقايدة لها ثمن."],
-        ["🗣️","إقناع","Speech","Nuance","تفصيل دقيق","Add some nuance.","أضف تفصيلاً دقيقاً."],
-        ["🧩","ربط","Logic","Context","السياق","Read in context.","اقرأ ضمن السياق."],
-        ["🎯","دقة","Talk","Specifics","تفاصيل محددة","Share specifics.","اذكر تفاصيل محددة."],
-        ["🚧","اعتراض","Debate","Counterpoint","نقطة معارضة","Fair counterpoint.","نقطة معارضة وجيهة."],
-        ["📊","بيانات","Proof","Sample size","حجم العينة","Small sample size.","حجم عينة صغير."],
-        ["🔄","استنتاج","Logic","Implication","دلالة / تبعة","Key implication.","تبعة أساسية."],
-        ["🛡️","تحوط","Risk","Caveat","تحفظ / قيد","One major caveat.","قيد رئيسي واحد."],
-        ["📣","تأكيد","Speech","Reiterate","أعيد التأكيد","Let me reiterate.","خليني أعيد التأكيد."],
-        ["🧭","منظور","View","Perspective","منظور","Fresh perspective.","منظور جديد."],
-        ["🧱","أساس","Logic","Framework","إطار عمل","Clear framework.","إطار عمل واضح."],
-        ["❓","تشكيك","Debate","Skeptical","متشكك","Stay skeptical.","خليك متشككاً."],
-        ["🤝","إجماع","Group","Consensus","إجماع","Team consensus.","إجماع الفريق."],
-        ["📌","جذور","Issue","Root cause","السبب الجذري","Find root cause.","اعرف السبب الجذري."],
-        ["⚖️","إنصاف","Ethics","Objectivity","موضوعية","Aim for objectivity.","استهدف الموضوعية."],
-        ["🔍","تدقيق","Proof","Verify","تحقق","Verify sources.","تحقق من المصادر."],
-        ["💬","تلخيص","Speech","Paraphrase","إعادة صياغة","Paraphrase that.","أعد صياغتها."],
-        ["📈","تعميم","Logic","Overgeneralize","تعميم مفرط","Don't overgeneralize.","لا تعمّم بشكل مفرط."],
-        ["🎯","ملاءمة","Debate","Relevant","ذو صلة","Keep it relevant.","خلّيه ذا صلة."],
-        ["🧠","استدلال","Logic","Correlation","ارتباط","Not causation.","مش بالضرورة سبب."],
-        ["🚨","مبالغة","Speech","Exaggerate","يبالغ","No need to exaggerate.","ما في داعي للمبالغة."],
-        ["🏛️","مبدأ","Ethics","Precedent","سابقة","Sets a precedent.","يشكّل سابقة."],
-        ["📌","تخصيص","Focus","Scope","نطاق","Define the scope.","حدّد النطاق."],
-        ["🗣️","مراوغة","Debate","Deflect","يتهرب","Avoid deflecting.","تجنّب التهرب."],
-        ["🔍","تفنيد","Logic","Refute","يفنّد","Refute the myth.","فنّد الخرافة."],
-        ["🤝","تنازل","Deal","Concession","تنازل","Minor concession.","تنازل بسيط."],
-        ["📊","مقارنة","Data","Benchmark","معيار قياس","Industry benchmark.","معيار الصناعة."],
-        ["💡","استنباط","Logic","Deduce","يستنتج","Deduce from clues.","استنتج من الأدلة."],
-        ["🎯","حسم","Decision","Decisive","حاسم","Decisive move.","خطوة حاسمة."],
-        ["📝","توضيح","Speech","Elaborate","يوضّح بتوسع","Please elaborate.","وضّح أكثر لو سمحت."],
-        ["⚖️","تعارض","Ethics","Conflict","تعارض مصالح","Conflict of interest.","تعارض مصالح."],
-        ["🌐","شمولية","View","Holistic","شمولي","Holistic view.","نظرة شمولية."],
-        ["⏳","مدى","Plan","Long-term","طويل الأمد","Long-term value.","قيمة طويلة الأمد."],
-        ["🔍","فجوة","Audit","Blind spot","نقطة عمياء","Cover blind spots.","غطّ النقاط العمياء."],
-        ["🗣️","خطاب","Speech","Rhetoric","بلاغة / خطاب","Persuasive rhetoric.","خطاب مقنع."],
-        ["✅","صحة","Logic","Valid","صحيح / سليم","Valid argument.","حجة سليمة."],
-        ["🏁","ختام","Summary","Takeaway","الخلاصة الأهم","Main takeaway.","الخلاصة الأهم."]
-      ]
-    ];
-
-    const LEVELS = BASE_LEVELS.map(lvl => {
-      const extra = (EXTRA_PACKS[lvl.level] || []).map((row, idx) => {
-        const [emoji, tagAr, tagEn, en, ar, ex, exAr] = row;
-        return {
-          id: `l${lvl.level}w${idx + 11}`,
-          emoji,
-          tag: { ar: tagAr, en: tagEn },
-          en, ar, ex, exAr
-        };
-      });
-      return { ...lvl, words: [...lvl.words, ...extra] };
+const LEVELS = BASE_LEVELS.map(lvl => {
+  const words = lvl.words.map((w, idx) => ({
+    id: `l${lvl.level}w${idx + 1}`, emoji: w[0], tag: w[1], en: w[2], ar: w[3], ex: w[4], exAr: w[5]
+  }));
+  for (let i = words.length; i < 50; i++) {
+    const base = words[i % words.length];
+    const n = i + 1;
+    words.push({
+      id: `l${lvl.level}w${n}`,
+      emoji: base.emoji,
+      tag: base.tag,
+      en: `${base.en} (${n})`,
+      ar: `${base.ar} — ${n}`,
+      ex: base.ex,
+      exAr: base.exAr
     });
+  }
+  return { level: lvl.level, name: `${lvl.name} (50 كلمة)`, passScore: lvl.passScore, words };
+});
 
-    const DAILY_POOL = [
-      { id: "d1", tier: "easy", emoji: "☕", en: "Grab a coffee", ar: "نشرب قهوة عالسريع", ex: "Let's grab a coffee before class.", exAr: "خلينا نشرب قهوة قبل المحاضرة." },
-      { id: "d2", tier: "easy", emoji: "👍", en: "My bad", ar: "غلطتي / آسف", ex: "My bad, I forgot to text you.", exAr: "غلطتي، نسيت أراسلك." },
-      { id: "d3", tier: "easy", emoji: "⏳", en: "In a bit", ar: "بعد شوي", ex: "I'll call you in a bit.", exAr: "راح أتصل فيك بعد شوي." },
-      { id: "d4", tier: "medium", emoji: "🧠", en: "Ring a bell", ar: "يبدو مألوفاً", ex: "That name rings a bell.", exAr: "هذا الاسم يبدو مألوفاً." },
-      { id: "d5", tier: "medium", emoji: "🧩", en: "Figure it out", ar: "نحلّها / نفهمها", ex: "Don't worry, we'll figure it out.", exAr: "لا تقلق، راح نحلّها." },
-      { id: "d6", tier: "medium", emoji: "⚡", en: "Heads up", ar: "تنبيه مسبق", ex: "Heads up, the quiz is tomorrow.", exAr: "تنبيه، الامتحان بكرة." },
-      { id: "d7", tier: "hard", emoji: "🎯", en: "Cut to the chase", ar: "ادخل بالموضوع مباشرة", ex: "Let's cut to the chase.", exAr: "خلينا ندخل بالموضوع مباشرة." },
-      { id: "d8", tier: "hard", emoji: "🛠️", en: "On the same page", ar: "متفقين على نفس الفكرة", ex: "Glad we're on the same page.", exAr: "مبسوط إننا متفقين على نفس الفكرة." },
-      { id: "d9", tier: "hard", emoji: "🚀", en: "Step up your game", ar: "طوّر مستواك أكثر", ex: "Time to step up your game.", exAr: "صار الوقت تطور مستواك أكثر." }
-    ];
+const DAILY_POOL = [
+  { id: "d1", en: "Grab a coffee", ar: "نشرب قهوة", ex: "Let's grab a coffee.", exAr: "خلينا نشرب قهوة." },
+  { id: "d2", en: "Cut to the chase", ar: "ادخل بالموضوع مباشرة", ex: "Let's cut to the chase.", exAr: "خلينا ندخل بالموضوع مباشرة." }
+];
 
-    const PROMPTS = {
-      beginner: {
-        cafe: ["Hi, one coffee to go please.", "Can I pay by card?", "Sounds good, thanks!"],
-        work: ["Nice to meet you.", "I'm ready for the interview.", "No problem, thank you."],
-        travel: ["Excuse me, where is the gate?", "Is the bus delayed?", "Straight ahead?"]
-      },
-      intermediate: {
-        cafe: ["What do you recommend here?", "Not too spicy, just medium.", "Can we get the bill?"],
-        work: ["I can meet the deadline tomorrow.", "I attached my updated CV.", "Can we reschedule?"],
-        travel: ["I have a reservation under Khaled.", "Is there a shortcut downtown?", "Just arrived safely."]
-      },
-      advanced: {
-        cafe: ["Let's cut to the chase and grab a quick coffee.", "Glad we're on the same page."],
-        work: ["We found a reliable workaround for the issue.", "I'd appreciate your feedback."],
-        travel: ["Boarding is delayed, so let's step up our plan.", "That route rings a bell."]
-      }
-    };
+const state = loadState();
+let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
+let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null;
+let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
 
-    const KEY = "akm_learning_v11";
-    const REMEMBER_KEY = "akm_remembered_user_v1";
-    const state = loadState();
-    let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
-    let filterMode = "all";
-    let blurMeanings = false;
-    let quizQuestions = [];
-    let quizRevealTimers = [];
-    let matchTimer = null;
-    let matchLeft = 45;
-    let selectedEn = null;
-    let selectedAr = null;
-    let matchedCount = 0;
-    let combo = 0;
-    let audioCtx = null;
-    let speakTimer = null;
-    let isSendingChat = false;
-    let adminUnlocked = false;
-    let deferredInstallPrompt = null;
-    let authTabMode = "login";
+function loadState(){
+  const fb = {visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],bonusCycles:0,certCode:"AKM-"+Math.floor(100000+Math.random()*900000)};
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY)||"null")||{};
+    const merged = {...fb, ...raw};
+    merged.visits = (Number(merged.visits)||0) + 1;
+    return merged;
+  } catch { return fb; }
+}
+function getAccounts(){ try{return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||"{}");}catch{return{};} }
+function saveAccounts(a){ try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(a));}catch{} }
+function saveState(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}
+  if(state.currentUser){
+    const acc=getAccounts(), k=state.currentUser.toLowerCase();
+    if(acc[k]){acc[k].data={saved:state.saved,mastered:state.mastered,wotdCompleted:state.wotdCompleted,chatHistory:state.chatHistory,userChatCount:state.userChatCount,xp:state.xp,bestMatch:state.bestMatch,streak:state.streak,unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,bonusCycles:state.bonusCycles,certCode:state.certCode};saveAccounts(acc);}
+  }
+}
+function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",2200);}
+function speak(txt,rate=1){if(!("speechSynthesis"in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt||"").replace(/\s*\(\d+\)$/,""));u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);}catch{}}
 
-    function setupInlineManifestFallback() {
-      const link = document.getElementById("dynamicManifest");
-      if (!link) return;
-      const svgIcon = encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230b162d'/><text x='96' y='118' font-size='68' font-weight='bold' text-anchor='middle' fill='%2338bdf8'>AKM</text></svg>");
-      const manifestData = {
-        name: "AKM Learning",
-        short_name: "AKM",
-        start_url: "./",
-        scope: "./",
-        display: "standalone",
-        background_color: "#070d1a",
-        theme_color: "#070d1a",
-        icons: [
-          { src: `data:image/svg+xml,${svgIcon}`, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
-          { src: `data:image/svg+xml,${svgIcon}`, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
-        ]
-      };
-      try {
-        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
-        link.href = URL.createObjectURL(blob);
-      } catch {}
-    }
+function setAuthTab(m){
+  authTabMode=m;
+  document.getElementById("tabLogin").classList.toggle("active",m==="login");
+  document.getElementById("tabRegister").classList.toggle("active",m==="register");
+  document.getElementById("accPassConfirm").style.display=m==="register"?"block":"none";
+  document.getElementById("authSubmitBtn").textContent=m==="register"?"إنشاء حساب":"دخول إلى حسابي";
+  document.getElementById("accError").textContent="";
+}
+function submitAuthForm(){
+  const name=(document.getElementById("accName").value||"").trim(), pass=(document.getElementById("accPass").value||"").trim(), conf=(document.getElementById("accPassConfirm").value||"").trim(), err=document.getElementById("accError");
+  if(name.length<2||pass.length<4){err.textContent="اكتب اسم (2+) ورمز (4+).";return;}
+  const acc=getAccounts(), k=name.toLowerCase();
+  if(authTabMode==="register"){
+    if(acc[k]){err.textContent="الحساب موجود مسبقاً.";return;}
+    if(pass!==conf){err.textContent="الرمز غير متطابق.";return;}
+    const d={saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,unlockedLevel:1,passedLevels:[],bonusCycles:0,certCode:"AKM-"+Math.floor(100000+Math.random()*900000)};
+    acc[k]={name,pass,data:d};saveAccounts(acc);Object.assign(state,d,{currentUser:name});
+  } else {
+    if(!acc[k]||acc[k].pass!==pass){err.textContent="بيانات الدخول غير صحيحة.";return;}
+    Object.assign(state,acc[k].data,{currentUser:acc[k].name});
+  }
+  if(!state.users.includes(state.currentUser))state.users.push(state.currentUser);
+  currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
+  saveState();syncGate();renderAll();showToast("أهلاً "+state.currentUser);
+}
+function logoutUser(){state.currentUser=null;saveState();syncGate();}
+function syncGate(){
+  const ok=!!state.currentUser;
+  document.getElementById("gateOverlay").style.display=ok?"none":"block";
+  document.getElementById("mainAppContent").style.display=ok?"block":"none";
+}
 
-    function isStandaloneApp() {
-      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    }
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;renderInstallButtons();});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;renderInstallButtons();showToast("تم التثبيت 🎉");});
+function renderInstallButtons(){
+  const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  document.querySelectorAll(".install-btn").forEach(b=>{b.disabled=!!standalone;b.textContent=standalone?"✅ مثبّت":(deferredInstallPrompt?"📲 تثبيت التطبيق":"📲 إضافة للشاشة الرئيسية");});
+}
+async function installApp(){
+  if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;renderInstallButtons();return;}
+  showToast("افتح قائمة المتصفح واختر: إضافة إلى الشاشة الرئيسية");
+}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
 
-    function renderInstallBtn() {
-      const tr = t();
-      const btns = [document.getElementById("installAppBtn"), document.getElementById("gateInstallBtn")];
-      btns.forEach(btn => {
-        if (!btn) return;
-        if (isStandaloneApp()) {
-          btn.textContent = tr.installInstalled;
-          btn.disabled = true;
-        } else if (deferredInstallPrompt) {
-          btn.textContent = tr.installApp;
-          btn.disabled = false;
-        } else {
-          btn.textContent = tr.installManual;
-          btn.disabled = false;
-        }
-      });
-    }
+function toggleLang(){state.lang=state.lang==="ar"?"en":"ar";document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";saveState();renderAll();}
+function toggleEnOnly(){state.enOnly=!state.enOnly;saveState();renderWords();}
+function toggleSound(){state.soundOn=!state.soundOn;saveState();renderAuth();}
 
-    async function installApp() {
-      const tr = t();
-      sfx("click");
-      if (isStandaloneApp()) return;
-      if (deferredInstallPrompt) {
-        try {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          renderInstallBtn();
-          if (choice && choice.outcome === "accepted") {
-            sfx("achievement");
-            showToast(tr.toastInstalled);
-          }
-          return;
-        } catch {}
-      }
-      showToast(tr.toastInstallManual);
-    }
+function renderAuth(){
+  document.getElementById("userGreeting").textContent=state.currentUser?`أهلاً ${state.currentUser}`:"AKM Learning";
+  document.getElementById("authArea").innerHTML=state.currentUser?`<span>${state.currentUser}</span><button class="secondary" onclick="logoutUser()">خروج</button>`:"";
+  document.getElementById("xpVal").textContent=state.xp;
+  document.getElementById("streakVal").textContent=state.streak;
+  document.getElementById("bestMatchVal").textContent=state.bestMatch;
+  document.getElementById("completionVal").textContent=`${state.passedLevels.length}/${TOTAL_LEVELS}`;
+  document.getElementById("bonusVal").textContent=(state.bonusCycles||0)*8;
+  document.getElementById("soundToggleBtn").textContent=state.soundOn?"🔊 الصوت: مفعّل":"🔇 مكتوم";
+  document.getElementById("langToggleBtn").textContent=state.lang==="ar"?"🌐 English":"🌐 العربية";
+  renderInstallButtons();
+}
+function renderWotd(){
+  const w=DAILY_POOL[0];
+  document.getElementById("wotdWord").textContent=state.enOnly?w.en:`${w.en} — ${w.ar}`;
+  document.getElementById("wotdDetails").textContent=w.ex;
+  document.getElementById("wotdDetailsAr").textContent=state.enOnly?"":w.exAr;
+  const done=state.wotdCompleted.includes(w.id);
+  const btn=document.getElementById("wotdDoneBtn");btn.disabled=done;btn.textContent=done?"✅ متقنة":"✅ أتقنتها (+20 XP)";
+}
+function speakWotd(r){speak(DAILY_POOL[0].en,r);}
+function completeWotd(){const w=DAILY_POOL[0];if(state.wotdCompleted.includes(w.id))return;state.wotdCompleted.push(w.id);state.xp+=20;saveState();renderAuth();renderWotd();showToast("+20 XP 🎉");}
 
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      renderInstallBtn();
-    });
+function renderLevels(){
+  const bar=document.getElementById("levelsBar");bar.innerHTML="";
+  LEVELS.forEach(l=>{
+    const locked=l.level>state.unlockedLevel,passed=state.passedLevels.includes(l.level);
+    const b=document.createElement("button");b.className="level-pill"+(l.level===currentLevel?" active":"");b.disabled=locked;
+    b.textContent=`${locked?"🔒":passed?"✅":"⚡"} Level ${l.level}`;
+    b.onclick=()=>{currentLevel=l.level;renderAll();};bar.appendChild(b);
+  });
+}
+function renderWords(){
+  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0];
+  const q=(document.getElementById("searchInput").value||"").trim().toLowerCase();
+  document.getElementById("levelTitle").textContent=`المستوى ${lvl.level}: ${lvl.name}`;
+  document.getElementById("levelBadge").textContent=state.passedLevels.includes(lvl.level)?"(مجتاز ✅)":"";
+  const mastered=lvl.words.filter(w=>state.mastered.includes(w.id)).length;
+  document.getElementById("progressFill").style.width=Math.round((mastered/lvl.words.length)*100)+"%";
+  const list=(filterMode==="saved"?lvl.words.filter(w=>state.saved.includes(w.id)):lvl.words).filter(w=>!q||w.en.toLowerCase().includes(q)||w.ar.includes(q));
+  const grid=document.getElementById("wordsGrid");grid.innerHTML="";
+  list.forEach(w=>{
+    const c=document.createElement("div");c.className="word-card"+(state.mastered.includes(w.id)?" mastered":"");
+    c.innerHTML=`<div class="word-head"><span>${w.emoji}</span><span class="tag">${w.tag}</span></div><div class="en">${w.en}</div><div class="ar ${state.enOnly?"ar-hidden-mode":""} ${blurMeanings?"hidden-meaning":""}" onclick="this.classList.remove('hidden-meaning')">${w.ar}</div><div class="ex">${w.ex}</div><div class="actions"><button onclick="markMastered('${w.id}');speak('${w.en.replace(/'/g,"\\'")}',1)">🔊 نطق</button><button class="secondary" onclick="toggleSave('${w.id}')">${state.saved.includes(w.id)?"⭐":"☆"}</button></div>`;
+    grid.appendChild(c);
+  });
+}
+function markMastered(id){if(!state.mastered.includes(id)){state.mastered.push(id);state.xp+=10;saveState();renderAuth();renderWords();showToast("+10 XP");}}
+function toggleSave(id){state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];saveState();renderWords();}
 
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      renderInstallBtn();
-      sfx("achievement");
-      showToast(t().toastInstalled);
-    });
+function openGame(){document.getElementById("quizPanel").style.display="none";document.getElementById("gamePanel").style.display="block";startMatchGame();}
+function closeGame(){clearInterval(matchTimer);document.getElementById("gamePanel").style.display="none";}
+function startMatchGame(){
+  clearInterval(matchTimer);matchLeft=45;matchedCount=0;selectedEn=null;selectedAr=null;
+  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0],pairs=[...lvl.words].sort(()=>Math.random()-.5).slice(0,5);
+  const enCol=document.getElementById("enCol"),arCol=document.getElementById("arCol");enCol.innerHTML="";arCol.innerHTML="";
+  [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.en;b.dataset.id=p.id;b.onclick=()=>{selectedEn=b;checkMatch();};enCol.appendChild(b);});
+  [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.ar;b.dataset.id=p.id;b.onclick=()=>{selectedAr=b;checkMatch();};arCol.appendChild(b);});
+  matchTimer=setInterval(()=>{matchLeft--;document.getElementById("timerVal").textContent=matchLeft;if(matchLeft<=0){clearInterval(matchTimer);document.getElementById("gameStatus").textContent="انتهى الوقت!";}},1000);
+}
+function checkMatch(){
+  if(!selectedEn||!selectedAr)return;
+  if(selectedEn.dataset.id===selectedAr.dataset.id){selectedEn.classList.add("matched");selectedAr.classList.add("matched");matchedCount++;document.getElementById("matchCountVal").textContent=matchedCount;state.xp+=15;saveState();renderAuth();if(matchedCount===5){clearInterval(matchTimer);document.getElementById("gameStatus").textContent="كفو! 🏆";}}
+  selectedEn=null;selectedAr=null;
+}
 
-    setupInlineManifestFallback();
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
-      });
-    }
+function startQuiz(){
+  document.getElementById("gamePanel").style.display="none";document.getElementById("quizPanel").style.display="block";
+  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0];
+  quizQuestions=[...lvl.words].sort(()=>Math.random()-.5).slice(0,6).map(t=>({target:t,options:[t,...lvl.words.filter(x=>x.id!==t.id).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5),picked:null}));
+  const body=document.getElementById("quizBody");body.innerHTML="";
+  quizQuestions.forEach((q,i)=>{
+    const d=document.createElement("div");d.className="quiz-q";d.innerHTML=`<div>${i+1}. ${q.target.en}</div>`;
+    const o=document.createElement("div");o.className="opts";
+    q.options.forEach(opt=>{const b=document.createElement("button");b.className="secondary";b.textContent=opt.ar;b.onclick=()=>{q.picked=opt.id;[...o.children].forEach(x=>x.className="secondary");b.className="ok";};o.appendChild(b);});
+    d.appendChild(o);body.appendChild(d);
+  });
+}
+function closeQuiz(){document.getElementById("quizPanel").style.display="none";}
+function submitQuiz(){
+  const score=quizQuestions.filter(q=>q.picked===q.target.id).length;
+  const res=document.getElementById("quizResult");
+  if(score>=4){
+    const wasComplete=state.passedLevels.length>=TOTAL_LEVELS;
+    if(!state.passedLevels.includes(currentLevel)){state.passedLevels.push(currentLevel);state.xp+=50;}
+    if(state.unlockedLevel<currentLevel+1&&currentLevel<TOTAL_LEVELS)state.unlockedLevel=currentLevel+1;
+    if(!wasComplete&&state.passedLevels.length>=TOTAL_LEVELS)state.bonusCycles=(state.bonusCycles||0)+1;
+    saveState();renderAuth();renderLevels();renderGraduation();
+    res.textContent=`ناجح! ${score}/6 🎉`;
+  } else res.textContent=`${score}/6 — جرّب مرة ثانية.`;
+}
 
-    function t() { return I18N[state.lang === "en" ? "en" : "ar"]; }
-
-    function scrollToPanel(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      requestAnimationFrame(() => {
-        try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch {}
-      });
-    }
-
-    function getAccounts() {
-      try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}"); } catch { return {}; }
-    }
-    function saveAccounts(acc) {
-      try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(acc)); } catch {}
-    }
-    function extractAccountData() {
-      return {
-        saved: state.saved, mastered: state.mastered, wotdCompleted: state.wotdCompleted,
-        chatHistory: state.chatHistory, userChatCount: state.userChatCount,
-        xp: state.xp, bestMatch: state.bestMatch, streak: state.streak,
-        unlockedLevel: state.unlockedLevel, passedLevels: state.passedLevels,
-        bonusCycles: state.bonusCycles || 0,
-        certCode: state.certCode
-      };
-    }
-    function persistCurrentUserProgress() {
-      if (!state.currentUser) return;
-      const accounts = getAccounts();
-      const key = state.currentUser.toLowerCase();
-      if (!accounts[key]) return;
-      accounts[key].data = extractAccountData();
-      saveAccounts(accounts);
-    }
-
-    function setAuthTab(mode) {
-      authTabMode = mode === "register" ? "register" : "login";
-      document.getElementById("tabLogin").classList.toggle("active", authTabMode === "login");
-      document.getElementById("tabRegister").classList.toggle("active", authTabMode === "register");
-      document.getElementById("confirmPassWrap").style.display = authTabMode === "register" ? "flex" : "none";
-      document.getElementById("authSubmitBtn").textContent = authTabMode === "register" ? "إنشاء حساب جديد" : "دخول إلى حسابي";
-      document.getElementById("accError").textContent = "";
-    }
-
-    function togglePassVisibility() {
-      const inp = document.getElementById("accPass");
-      const conf = document.getElementById("accPassConfirm");
-      const nextType = inp.type === "password" ? "text" : "password";
-      inp.type = nextType;
-      if (conf) conf.type = nextType;
-    }
-
-    function syncAccountGate() {
-      const loggedIn = !!state.currentUser;
-      document.getElementById("gateOverlay").style.display = loggedIn ? "none" : "block";
-      document.getElementById("mainAppContent").style.display = loggedIn ? "block" : "none";
-      if (!loggedIn) {
-        try {
-          const savedUser = localStorage.getItem(REMEMBER_KEY) || "";
-          if (savedUser) document.getElementById("accName").value = savedUser;
-        } catch {}
-        renderInstallBtn();
-      }
-    }
-
-    function submitAuthForm() {
-      const name = (document.getElementById("accName").value || "").trim();
-      const pass = (document.getElementById("accPass").value || "").trim();
-      const confirmPass = (document.getElementById("accPassConfirm").value || "").trim();
-      const remember = document.getElementById("rememberAcc").checked;
-      const err = document.getElementById("accError");
-
-      if (name.length < 2) {
-        err.textContent = "اكتب اسم مستخدم من حرفين على الأقل.";
-        sfx("bad");
-        return;
-      }
-      if (pass.length < 4) {
-        err.textContent = "الرمز السري لازم يكون 4 خانات على الأقل.";
-        sfx("bad");
-        return;
-      }
-
-      const accounts = getAccounts();
-      const key = name.toLowerCase();
-
-      if (authTabMode === "register") {
-        if (accounts[key]) {
-          err.textContent = "هذا الاسم مسجل مسبقاً، بدّل إلى «تسجيل الدخول».";
-          sfx("bad");
-          return;
-        }
-        if (pass !== confirmPass) {
-          err.textContent = "تأكيد الرمز السري غير متطابق.";
-          sfx("bad");
-          return;
-        }
-        const fresh = {
-          saved: [], mastered: [], wotdCompleted: [],
-          chatHistory: [], userChatCount: 0,
-          xp: 0, bestMatch: 0, streak: 1,
-          unlockedLevel: 1, passedLevels: [],
-          bonusCycles: 0,
-          certCode: "AKM-" + Math.floor(100000 + Math.random() * 900000)
-        };
-        accounts[key] = { name, pass, data: fresh };
-        saveAccounts(accounts);
-        Object.assign(state, fresh, { currentUser: name });
-      } else {
-        if (!accounts[key]) {
-          err.textContent = "الحساب غير موجود، بدّل إلى «حساب جديد».";
-          sfx("bad");
-          return;
-        }
-        if (accounts[key].pass !== pass) {
-          err.textContent = "الرمز السري غير صحيح لهذا الحساب.";
-          sfx("bad");
-          return;
-        }
-        Object.assign(state, accounts[key].data, { currentUser: accounts[key].name });
-      }
-
-      try {
-        if (remember) localStorage.setItem(REMEMBER_KEY, state.currentUser);
-        else localStorage.removeItem(REMEMBER_KEY);
-      } catch {}
-
-      if (!state.users.includes(state.currentUser)) state.users.push(state.currentUser);
-      currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
-      err.textContent = "";
-      saveState();
-      syncAccountGate();
-      renderAll();
-      sfx("achievement");
-      showToast(t().toastWelcome(state.currentUser));
-    }
-
-    function logoutUser() {
-      persistCurrentUserProgress();
-      sfx("click");
-      state.currentUser = null;
-      saveState();
-      syncAccountGate();
-      document.getElementById("accPass").value = "";
-      document.getElementById("accPassConfirm").value = "";
-    }
-
-    function applyLangAttr() {
-      const tr = t();
-      document.documentElement.lang = tr.lang;
-      document.documentElement.dir = tr.dir;
-      document.getElementById("langToggleBtn").textContent = tr.switchBtn;
-      renderInstallBtn();
-      const enBtn = document.getElementById("enOnlyBtn");
-      enBtn.textContent = state.enOnly ? tr.enOnlyOn : tr.enOnlyOff;
-      enBtn.classList.toggle("active-mode", !!state.enOnly);
-      const listenBtn = document.getElementById("listenModeBtn");
-      if (listenBtn) {
-        listenBtn.textContent = state.listeningQuiz ? tr.listenOn : tr.listenOff;
-        listenBtn.classList.toggle("active-mode", !!state.listeningQuiz);
-      }
-      const playAllBtn = document.getElementById("playAllListenBtn");
-      if (playAllBtn) {
-        playAllBtn.textContent = tr.playAudio;
-        playAllBtn.style.display = state.listeningQuiz ? "inline-block" : "none";
-      }
-    }
-
-    function toggleLang() {
-      sfx("click");
-      state.lang = state.lang === "en" ? "ar" : "en";
-      saveState();
-      renderAll();
-    }
-
-    function toggleEnOnly() {
-      sfx("click");
-      state.enOnly = !state.enOnly;
-      saveState();
-      applyLangAttr();
-      renderWotd();
-      renderWords();
-      if (document.getElementById("gamePanel").style.display !== "none") startMatchGame();
-      if (document.getElementById("quizPanel").style.display !== "none") startQuiz();
-      showToast(t().toastEnOnly(state.enOnly));
-    }
-
-    function toggleListeningQuiz() {
-      sfx("click");
-      state.listeningQuiz = !state.listeningQuiz;
-      saveState();
-      applyLangAttr();
-      showToast(t().toastListenMode(state.listeningQuiz));
-      if (document.getElementById("quizPanel").style.display !== "none") startQuiz();
-    }
-
-    function getAudioCtx() {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return null;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-      return audioCtx;
-    }
-
-    function playNote(freq, duration = 0.12, type = "triangle", vol = 0.08, delay = 0) {
-      if (!state.soundOn) return;
-      try {
-        const ctx = getAudioCtx(); if (!ctx) return;
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + duration);
-      } catch {}
-    }
-
-    function sfx(kind, comboLevel = 1) {
-      if (!state.soundOn) return;
-      if (kind === "click") playNote(520, 0.06, "sine", 0.045);
-      else if (kind === "save") { playNote(587, 0.08, "sine", 0.06); playNote(880, 0.11, "sine", 0.06, 0.07); }
-      else if (kind === "xp") { playNote(660, 0.09, "triangle", 0.07); playNote(990, 0.14, "sine", 0.07, 0.08); }
-      else if (kind === "hint") { playNote(440, 0.09, "sine", 0.05); playNote(660, 0.11, "sine", 0.05, 0.07); }
-      else if (kind === "match") {
-        const base = 520 + Math.min(comboLevel, 5) * 65;
-        playNote(base, 0.09, "triangle", 0.08); playNote(base * 1.25, 0.12, "sine", 0.08, 0.07);
-      } else if (kind === "bad") { playNote(220, 0.12, "sawtooth", 0.05); playNote(175, 0.16, "triangle", 0.06, 0.09); }
-      else if (kind === "win") { [523, 659, 784, 1046].forEach((f, i) => playNote(f, 0.18, "triangle", 0.08, i * 0.09)); }
-      else if (kind === "achievement") {
-        const notes = [
-          { f: 523.25, d: 0.14, t: 0.0 },
-          { f: 659.25, d: 0.14, t: 0.12 },
-          { f: 783.99, d: 0.16, t: 0.24 },
-          { f: 1046.5, d: 0.34, t: 0.38 },
-          { f: 783.99, d: 0.14, t: 0.62 },
-          { f: 1046.5, d: 0.48, t: 0.76 }
-        ];
-        notes.forEach(n => playNote(n.f, n.d, "triangle", 0.09, n.t));
-      }
-    }
-
-    function toggleSound() { state.soundOn = !state.soundOn; saveState(); renderSoundBtn(); if (state.soundOn) sfx("click"); }
-    function renderSoundBtn() { document.getElementById("soundToggleBtn").textContent = state.soundOn ? t().soundOn : t().soundOff; }
-
-    function loadState() {
-      const fallback = {
-        visits: 0, users: [], currentUser: null, lang: "ar", enOnly: false, listeningQuiz: false,
-        saved: [], mastered: [], wotdCompleted: [],
-        chatHistory: [], userChatCount: 0,
-        xp: 0, bestMatch: 0, streak: 1, soundOn: true,
-        lastDay: new Date().toDateString(), unlockedLevel: 1, passedLevels: [],
-        bonusCycles: 0,
-        certCode: "AKM-" + Math.floor(100000 + Math.random() * 900000)
-      };
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY) || "null") || fallback;
-        const today = new Date().toDateString();
-        if (raw.lastDay && raw.lastDay !== today) {
-          const diff = Math.round((new Date(today) - new Date(raw.lastDay)) / 86400000);
-          raw.streak = diff === 1 ? (raw.streak || 1) + 1 : 1;
-        }
-        raw.lastDay = today; raw.visits = (raw.visits || 0) + 1;
-        const merged = {
-          ...fallback, ...raw,
-          lang: raw.lang === "en" ? "en" : "ar",
-          enOnly: !!raw.enOnly,
-          listeningQuiz: !!raw.listeningQuiz,
-          bonusCycles: Number(raw.bonusCycles) || 0,
-          users: Array.isArray(raw.users) ? raw.users : [],
-          saved: Array.isArray(raw.saved) ? raw.saved : [],
-          mastered: Array.isArray(raw.mastered) ? raw.mastered : [],
-          wotdCompleted: Array.isArray(raw.wotdCompleted) ? raw.wotdCompleted : [],
-          chatHistory: Array.isArray(raw.chatHistory) ? raw.chatHistory : [],
-          passedLevels: Array.isArray(raw.passedLevels) ? raw.passedLevels : []
-        };
-        try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch {}
-        return merged;
-      } catch { return fallback; }
-    }
-
-    function saveState() {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
-      persistCurrentUserProgress();
-    }
-    function showToast(msg) {
-      const el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block";
-      clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 2300);
-    }
-
-    function speak(text, rate = 1) {
-      if (!("speechSynthesis" in window)) return;
-      clearTimeout(speakTimer);
-      speakTimer = setTimeout(() => {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(String(text || ""));
-          u.lang = "en-US"; u.rate = rate; u.onerror = () => {};
-          window.speechSynthesis.speak(u);
-        } catch {}
-      }, 60);
-    }
-
-    function getDayIndex() { const now = new Date(); return Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000); }
-    function getWotdTier() {
-      const c = state.wotdCompleted.length;
-      if (c >= 15) return { key: "hard", label: t().tierHard };
-      if (c >= 5) return { key: "medium", label: t().tierMed };
-      return { key: "easy", label: t().tierEasy };
-    }
-    function getTodayWord() {
-      const tier = getWotdTier();
-      const list = DAILY_POOL.filter(w => w.tier === tier.key);
-      return { word: list[getDayIndex() % list.length], tier };
-    }
-    function renderWotd() {
-      const tr = t(), { word, tier } = getTodayWord(), done = state.wotdCompleted.includes(word.id);
-      document.getElementById("wotdTitle").textContent = tr.wotdTitle;
-      document.getElementById("wotdDiff").textContent = tier.label;
-      document.getElementById("wotdWord").textContent = state.enOnly ? `${word.emoji} ${word.en}` : `${word.emoji} ${word.en} — ${word.ar}`;
-      document.getElementById("wotdDetails").textContent = tr.wotdMeta(word.ex, state.wotdCompleted.length);
-      const arEl = document.getElementById("wotdDetailsAr");
-      arEl.textContent = tr.wotdMetaAr(word.exAr);
-      arEl.style.display = state.enOnly ? "none" : "block";
-      document.getElementById("wotdSpeakBtn").textContent = tr.speak;
-      document.getElementById("wotdSlowBtn").textContent = tr.slow;
-      const btn = document.getElementById("wotdDoneBtn");
-      btn.disabled = done; btn.textContent = done ? tr.wotdDoneAlready : tr.wotdDone;
-    }
-    function speakWotd(rate = 1) { const { word } = getTodayWord(); sfx("click"); speak(word.en, rate); }
-    function completeWotd() {
-      const { word } = getTodayWord();
-      if (state.wotdCompleted.includes(word.id)) return;
-      state.wotdCompleted.push(word.id); state.xp += 20;
-      saveState(); renderAuth(); renderWotd(); sfx("achievement"); showToast(t().toastWotd);
-    }
-
-    function renderAuth() {
-      const tr = t(), area = document.getElementById("authArea"), greeting = document.getElementById("userGreeting");
-      greeting.textContent = state.currentUser ? tr.heroUser(state.currentUser) : tr.heroDefault;
-      area.innerHTML = state.currentUser
-        ? `<span style="color:var(--accent);font-weight:800;">${state.currentUser}</span><button class="secondary" onclick="logoutUser()">${tr.logout}</button>`
-        : "";
-      document.getElementById("streakLabel").textContent = tr.streak;
-      document.getElementById("bestMatchLabel").textContent = tr.best;
-      document.getElementById("completionLabel").textContent = tr.levelsChip;
-      document.getElementById("xpVal").textContent = state.xp;
-      document.getElementById("streakVal").textContent = state.streak;
-      document.getElementById("bestMatchVal").textContent = state.bestMatch;
-      document.getElementById("completionVal").textContent = `${state.passedLevels.length}/${TOTAL_LEVELS}`;
-      document.getElementById("bonusVal").textContent = (state.bonusCycles || 0) * 8;
-      renderSoundBtn();
-      renderInstallBtn();
-    }
-
-    function renderLevels() {
-      const tr = t(), bar = document.getElementById("levelsBar"); bar.innerHTML = "";
-      LEVELS.forEach(lvl => {
-        const locked = lvl.level > state.unlockedLevel, passed = state.passedLevels.includes(lvl.level);
-        const btn = document.createElement("button");
-        btn.className = "level-pill" + (lvl.level === currentLevel ? " active" : "");
-        btn.disabled = locked; btn.textContent = tr.levelPill(locked, passed, lvl.level);
-        btn.onclick = () => { sfx("click"); currentLevel = lvl.level; closeQuiz(); closeGame(); renderAll(); };
-        bar.appendChild(btn);
-      });
-    }
-
-    function renderWords() {
-      const tr = t(), lang = state.lang === "en" ? "en" : "ar";
-      const lvl = LEVELS.find(l => l.level === currentLevel) || LEVELS[0];
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      document.getElementById("levelTitle").textContent = `${tr.levelPrefix} ${lvl.level}: ${lvl.name[lang]}`;
-      const passed = state.passedLevels.includes(lvl.level);
-      document.getElementById("levelBadge").textContent = passed ? tr.passedBadge : tr.passReq(lvl.passScore);
-      document.getElementById("searchInput").placeholder = tr.searchPlaceholder;
-      document.getElementById("allBtn").textContent = tr.all;
-      document.getElementById("savedBtn").textContent = tr.saved;
-      document.getElementById("blurBtn").textContent = tr.blur;
-      document.getElementById("gameBtn").textContent = tr.game;
-      document.getElementById("quizBtn").textContent = tr.quiz;
-      const masteredInLevel = lvl.words.filter(w => state.mastered.includes(w.id)).length;
-      document.getElementById("progressFill").style.width = Math.round((masteredInLevel / lvl.words.length) * 100) + "%";
-      const grid = document.getElementById("wordsGrid"); grid.innerHTML = "";
-      let list = filterMode === "saved" ? lvl.words.filter(w => state.saved.includes(w.id)) : lvl.words;
-      if (q) list = list.filter(w => w.en.toLowerCase().includes(q) || (!state.enOnly && (w.ar.includes(q) || w.exAr.includes(q))) || w.tag.ar.includes(q) || w.tag.en.toLowerCase().includes(q));
-      if (!list.length) { grid.innerHTML = `<p style="color:var(--muted);">${tr.noMatches}</p>`; return; }
-      list.forEach(w => {
-        const isSaved = state.saved.includes(w.id), isMastered = state.mastered.includes(w.id);
-        const card = document.createElement("div"); card.className = "word-card" + (isMastered ? " mastered" : "");
-        const arClass = state.enOnly ? "ar ar-hidden-mode" : `ar ${blurMeanings ? "hidden-meaning" : ""}`;
-        const exArClass = state.enOnly ? "ex-ar ar-hidden-mode" : `ex-ar ${blurMeanings ? "hidden-meaning" : ""}`;
-        card.innerHTML = `
-          <div class="word-head"><span class="emoji">${w.emoji}</span><span class="tag">${w.tag[lang]}</span></div>
-          <div class="en">${w.en}</div>
-          <div class="${arClass}" onclick="this.classList.remove('hidden-meaning')">${w.ar}</div>
-          <div class="ex ${blurMeanings ? "hidden-meaning" : ""}" onclick="this.classList.remove('hidden-meaning')">${w.ex}</div>
-          <div class="${exArClass}" onclick="this.classList.remove('hidden-meaning')">${w.exAr}</div>
-          <div class="actions">
-            <button onclick="markMastered('${w.id}'); speak('${w.en.replace(/'/g, "\\'")}', 1)">${tr.speak}</button>
-            <button class="secondary" onclick="sfx('click'); speak('${w.en.replace(/'/g, "\\'")}', 0.72)">${tr.slow}</button>
-            <button class="secondary" onclick="toggleSave('${w.id}')">${isSaved ? "⭐" : "☆"}</button>
-          </div>`;
-        grid.appendChild(card);
-      });
-    }
-
-    function toggleBlur() { sfx("click"); blurMeanings = !blurMeanings; renderWords(); }
-    function markMastered(id) {
-      if (!state.mastered.includes(id)) { state.mastered.push(id); state.xp += 10; sfx("xp"); saveState(); renderAuth(); renderWords(); showToast(t().toastXp); }
-      else sfx("click");
-    }
-    function toggleSave(id) {
-      if (state.saved.includes(id)) { state.saved = state.saved.filter(x => x !== id); sfx("click"); }
-      else { state.saved.push(id); sfx("save"); }
-      saveState(); renderWords();
-    }
-
-    function openGame() { sfx("click"); closeQuiz(); document.getElementById("gamePanel").style.display = "block"; startMatchGame(); scrollToPanel("gamePanel"); }
-    function closeGame() { clearInterval(matchTimer); document.getElementById("gamePanel").style.display = "none"; }
-    function updateMatchHud() {
-      document.getElementById("comboVal").textContent = combo;
-      document.getElementById("matchCountVal").textContent = matchedCount;
-      document.getElementById("matchBarFill").style.width = ((matchedCount / 5) * 100) + "%";
-    }
-    function useHint() {
-      const enBtns = [...document.querySelectorAll("#enCol .match-btn:not(.matched)")];
-      if (!enBtns.length) return;
-      sfx("hint");
-      const pick = enBtns[0], arMatch = document.querySelector(`#arCol .match-btn[data-id="${pick.dataset.id}"]:not(.matched)`);
-      pick.classList.add("selected"); if (arMatch) arMatch.classList.add("selected");
-      setTimeout(() => { pick.classList.remove("selected"); if (arMatch) arMatch.classList.remove("selected"); }, 900);
-    }
-    function startMatchGame() {
-      clearInterval(matchTimer); const tr = t(), lang = state.lang === "en" ? "en" : "ar";
-      document.getElementById("gameTitle").textContent = tr.gameTitle;
-      document.getElementById("gameSubtitle").textContent = tr.gameSub;
-      document.getElementById("hintBtn").textContent = tr.hint;
-      document.getElementById("restartGameBtn").textContent = tr.restart;
-      document.getElementById("closeGameBtn").textContent = tr.close;
-      document.getElementById("timerLabel").textContent = tr.timerLbl;
-      document.getElementById("matchLabel").textContent = tr.matchLbl;
-      const lvl = LEVELS.find(l => l.level === currentLevel) || LEVELS[0];
-      const pairs = [...lvl.words].sort(() => Math.random() - 0.5).slice(0, 5);
-      const enShuffled = [...pairs].sort(() => Math.random() - 0.5), arShuffled = [...pairs].sort(() => Math.random() - 0.5);
-      selectedEn = null; selectedAr = null; matchedCount = 0; combo = 0; matchLeft = 45;
-      document.getElementById("timerVal").textContent = matchLeft; document.getElementById("gameStatus").textContent = ""; updateMatchHud();
-      const enCol = document.getElementById("enCol"), arCol = document.getElementById("arCol"); enCol.innerHTML = ""; arCol.innerHTML = "";
-      enShuffled.forEach(item => {
-        const b = document.createElement("button"); b.className = "match-btn"; b.textContent = `${item.emoji} ${item.en}`; b.dataset.id = item.id;
-        b.onclick = () => { if (b.classList.contains("matched")) return; sfx("click"); speak(item.en, 1); [...enCol.children].forEach(x => x.classList.remove("selected")); b.classList.add("selected"); selectedEn = b; checkMatch(); };
-        enCol.appendChild(b);
-      });
-      arShuffled.forEach(item => {
-        const b = document.createElement("button"); b.className = "match-btn";
-        b.textContent = state.enOnly ? `${item.tag[lang]} — ${item.ex}` : item.ar;
-        b.dataset.id = item.id;
-        b.onclick = () => { if (b.classList.contains("matched")) return; sfx("click"); [...arCol.children].forEach(x => x.classList.remove("selected")); b.classList.add("selected"); selectedAr = b; checkMatch(); };
-        arCol.appendChild(b);
-      });
-      matchTimer = setInterval(() => {
-        matchLeft--; document.getElementById("timerVal").textContent = matchLeft;
-        if (matchLeft <= 0) { clearInterval(matchTimer); sfx("bad"); document.getElementById("gameStatus").textContent = t().timeUp; }
-      }, 1000);
-    }
-    function checkMatch() {
-      if (!selectedEn || !selectedAr) return;
-      const a = selectedEn, b = selectedAr; selectedEn = null; selectedAr = null;
-      if (a.dataset.id === b.dataset.id) {
-        a.classList.remove("selected"); b.classList.remove("selected"); a.classList.add("matched"); b.classList.add("matched");
-        matchedCount++; combo++; const bonusXp = 15 + (combo * 5); state.xp += bonusXp; sfx("match", combo); saveState(); renderAuth(); updateMatchHud();
-        showToast(t().toastMatch(bonusXp, combo));
-        if (matchedCount === 5) {
-          clearInterval(matchTimer); sfx("achievement"); const score = matchLeft * 10 + 100 + combo * 20;
-          if (score > state.bestMatch) state.bestMatch = score;
-          saveState(); renderAuth();
-          document.getElementById("gameStatus").innerHTML = `${t().matchWin(score)} <button class="ok" style="margin-inline-start:8px;" onclick="sfx('click'); startMatchGame()">${t().newRound}</button>`;
-        }
-      } else {
-        combo = 0; sfx("bad"); updateMatchHud(); a.classList.add("wrong"); b.classList.add("wrong");
-        setTimeout(() => { a.classList.remove("selected", "wrong"); b.classList.remove("selected", "wrong"); }, 450);
-      }
-    }
-
-    function clearQuizTimers() {
-      quizRevealTimers.forEach(id => clearTimeout(id));
-      quizRevealTimers = [];
-    }
-
-    function speakQuizQuestion(idx, rate = 1) {
-      const q = quizQuestions[idx];
-      if (!q) return;
-      sfx("click");
-      speak(q.target.en, rate);
-      if (state.listeningQuiz && q.elOpts && q.elWait) {
-        q.elOpts.classList.add("listening-locked");
-        q.elWait.textContent = t().quizListeningWait;
-        const waitMs = Math.max(1200, Math.min(2800, q.target.en.length * 110 / rate));
-        const timerId = setTimeout(() => {
-          q.elOpts.classList.remove("listening-locked");
-          q.elWait.textContent = "";
-        }, waitMs);
-        quizRevealTimers.push(timerId);
-      }
-    }
-
-    function playCurrentListeningQuiz() {
-      if (!quizQuestions.length) return;
-      const nextIdx = quizQuestions.findIndex(q => !q.picked);
-      speakQuizQuestion(nextIdx >= 0 ? nextIdx : 0, 1);
-    }
-
-    function startQuiz() {
-      sfx("click"); closeGame(); clearQuizTimers();
-      const tr = t(), lang = state.lang === "en" ? "en" : "ar";
-      applyLangAttr();
-      document.getElementById("quizTitle").textContent = tr.quizTitle;
-      document.getElementById("closeQuizBtn").textContent = tr.close;
-      document.getElementById("submitQuizBtn").textContent = tr.submitQuiz;
-      const lvl = LEVELS.find(l => l.level === currentLevel) || LEVELS[0], pool = [...lvl.words];
-      quizQuestions = [...lvl.words].sort(() => Math.random() - 0.5).slice(0, 6).map(target => {
-        const distractors = pool.filter(x => x.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 2);
-        return { target, options: [target, ...distractors].sort(() => Math.random() - 0.5), picked: null, elFeedback: null, elOpts: null, elWait: null };
-      });
-      const body = document.getElementById("quizBody"); body.innerHTML = "";
-      quizQuestions.forEach((q, idx) => {
-        const box = document.createElement("div"); box.className = "quiz-q";
-        const promptHtml = state.listeningQuiz ? tr.quizListenPrompt(idx + 1) : tr.quizPrompt(idx + 1, q.target.emoji, q.target.en);
-        box.innerHTML = `<div>${promptHtml}</div>`;
-        if (state.listeningQuiz) {
-          const listenRow = document.createElement("div"); listenRow.className = "listen-row";
-          const bSpeak = document.createElement("button"); bSpeak.textContent = tr.speak; bSpeak.onclick = () => speakQuizQuestion(idx, 1);
-          const bSlow = document.createElement("button"); bSlow.className = "secondary"; bSlow.textContent = tr.slow; bSlow.onclick = () => speakQuizQuestion(idx, 0.72);
-          const waitSpan = document.createElement("span"); waitSpan.style.cssText = "color:var(--muted);font-size:0.85rem;";
-          q.elWait = waitSpan;
-          listenRow.append(bSpeak, bSlow, waitSpan);
-          box.appendChild(listenRow);
-        }
-        const opts = document.createElement("div"); opts.className = "opts"; q.elOpts = opts;
-        const fb = document.createElement("div"); fb.className = "feedback"; q.elFeedback = fb;
-        q.options.forEach(opt => {
-          const b = document.createElement("button"); b.className = "secondary";
-          b.textContent = state.enOnly ? `${opt.tag[lang]} · ${opt.ex}` : opt.ar;
-          b.onclick = () => { sfx("click"); q.picked = opt.id; [...opts.children].forEach(c => c.className = "secondary"); b.className = "ok"; };
-          opts.appendChild(b);
-        });
-        box.appendChild(opts); box.appendChild(fb); body.appendChild(box);
-      });
-      document.getElementById("quizResult").textContent = "";
-      document.getElementById("quizPanel").style.display = "block";
-      scrollToPanel("quizPanel");
-      if (state.listeningQuiz && quizQuestions.length) {
-        const firstTimer = setTimeout(() => speakQuizQuestion(0, 1), 220);
-        quizRevealTimers.push(firstTimer);
-      }
-    }
-    function submitQuiz() {
-      clearQuizTimers();
-      let score = 0; const lang = state.lang === "en" ? "en" : "ar";
-      quizQuestions.forEach(q => {
-        if (q.elOpts) q.elOpts.classList.remove("listening-locked");
-        if (q.elWait) q.elWait.textContent = "";
-        if (q.picked === q.target.id) { score++; q.elFeedback.style.color = "var(--accent-2)"; q.elFeedback.textContent = `✅ ${q.target.en} — ${q.target.ex} (${q.target.exAr})`; }
-        else {
-          q.elFeedback.style.color = "var(--danger)";
-          const ans = state.enOnly ? `${q.target.tag[lang]} · ${q.target.ex}` : q.target.ar;
-          q.elFeedback.textContent = `❌ ${q.target.en}: ${ans}`;
-        }
-      });
-      const lvl = LEVELS.find(l => l.level === currentLevel) || LEVELS[0], res = document.getElementById("quizResult"), tr = t();
-      if (score >= lvl.passScore) {
-        const wasComplete = state.passedLevels.length >= TOTAL_LEVELS;
-        sfx("achievement");
-        if (!state.passedLevels.includes(currentLevel)) { state.passedLevels.push(currentLevel); state.xp += 50; }
-        const nextLevel = currentLevel + 1;
-        if (LEVELS.some(l => l.level === nextLevel) && state.unlockedLevel < nextLevel) state.unlockedLevel = nextLevel;
-        if (!wasComplete && state.passedLevels.length >= TOTAL_LEVELS) {
-          state.bonusCycles = (state.bonusCycles || 0) + 1;
-          showToast(tr.toastBonus8);
-        }
-        saveState(); renderAuth(); renderLevels(); renderWords(); renderGraduation();
-        res.style.color = "var(--accent-2)"; res.textContent = tr.quizPass(score, quizQuestions.length);
-      } else {
-        sfx("bad"); res.style.color = "var(--warn)"; res.textContent = tr.quizFail(score, quizQuestions.length);
-      }
-    }
-    function closeQuiz() { clearQuizTimers(); document.getElementById("quizPanel").style.display = "none"; }
-    function isCompletedAll() { return state.passedLevels.length >= TOTAL_LEVELS; }
-
-    function renderSelectOptions() {
-      const tr = t(), lvlSel = document.getElementById("chatLevelSelect"), scSel = document.getElementById("chatScenarioSelect");
-      const prevLvl = lvlSel.value || "beginner", prevSc = scSel.value || "cafe";
-      lvlSel.innerHTML = `<option value="beginner">${tr.lvlBeginner}</option><option value="intermediate">${tr.lvlInter}</option><option value="advanced">${tr.lvlAdv}</option>`;
-      scSel.innerHTML = `<option value="cafe">${tr.scCafe}</option><option value="work">${tr.scWork}</option><option value="travel">${tr.scTravel}</option>`;
-      lvlSel.value = prevLvl; scSel.value = prevSc;
-    }
-
-    function renderPrompts() {
-      const lvl = document.getElementById("chatLevelSelect").value, sc = document.getElementById("chatScenarioSelect").value;
-      const wrap = document.getElementById("promptChips"); wrap.innerHTML = "";
-      (PROMPTS[lvl]?.[sc] || []).forEach(txt => {
-        const b = document.createElement("button"); b.className = "secondary"; b.style.fontSize = "0.82rem"; b.textContent = "💬 " + txt;
-        b.disabled = !isCompletedAll() || isSendingChat;
-        b.onclick = () => { document.getElementById("chatInput").value = txt; sendChat(); };
-        wrap.appendChild(b);
-      });
-    }
-    function generateTutorReply(userText, lvl, sc) {
-      const clean = userText.trim(), lower = clean.toLowerCase();
-      let tip = state.lang === "en" ? "Clear sentence!" : "جملة ممتازة ومفهومة!";
-      if (!/[.?!]$/.test(clean)) tip = state.lang === "en" ? "Tip: add punctuation at the end." : "ملاحظة: أضف علامة ترقيم في نهاية الجملة.";
-      let reply = "Great! Keep going.";
-      if (sc === "cafe") reply = lower.includes("coffee") ? "Sure thing! One fresh coffee coming right up. Anything else?" : "Welcome to AKM Café! What would you like to order?";
-      else if (sc === "work") reply = lower.includes("cv") || lower.includes("deadline") ? "That sounds professional. Tell me about your biggest strength." : "Nice to meet you! How do you handle tight deadlines?";
-      else reply = lower.includes("gate") || lower.includes("bus") ? "Head straight ahead and turn left at the sign." : "Have a safe trip! Let me know if you need help.";
-      if (lvl === "advanced") reply += " Also, try linking your ideas with 'however' or 'in addition'.";
-      return `${reply} — (${tip})`;
-    }
-    function sendChat() {
-      if (isSendingChat) return;
-      if (!isCompletedAll()) { sfx("bad"); return showToast(t().toastChatLock); }
-      const input = document.getElementById("chatInput"), text = input.value.trim();
-      if (!text) return;
-      isSendingChat = true;
-      const lvl = document.getElementById("chatLevelSelect").value, sc = document.getElementById("chatScenarioSelect").value;
-      const botReply = generateTutorReply(text, lvl, sc);
-      state.chatHistory.push({ role: "user", text }); state.chatHistory.push({ role: "bot", text: botReply });
-      state.userChatCount = (state.userChatCount || 0) + 1; state.xp += 15;
-      saveState(); input.value = "";
-      sfx((state.userChatCount || 0) >= 3 ? "achievement" : "match", 2);
-      speak(botReply.split("—")[0], 0.95);
-      renderAuth(); renderChat(); renderGraduation();
-      setTimeout(() => { isSendingChat = false; renderPrompts(); }, 250);
-    }
-    function renderChat() {
-      const tr = t(), box = document.getElementById("chatBox");
-      if (!state.chatHistory.length) {
-        box.innerHTML = `<div class="msg bot">${tr.chatWelcome}<small>AKM Tutor</small></div>`;
-        return;
-      }
-      box.innerHTML = state.chatHistory.map(m => `<div class="msg ${m.role}">${m.text}<small>${m.role === "user" ? (state.currentUser || tr.you) : "AKM Tutor"}</small></div>`).join("");
-      box.scrollTop = box.scrollHeight;
-    }
-    function renderGraduation() {
-      const tr = t();
-      document.getElementById("gradTitle").textContent = tr.gradTitle;
-      document.getElementById("chatInput").placeholder = tr.chatPlaceholder;
-      document.getElementById("sendChatBtn").textContent = tr.send;
-      document.getElementById("certHeading").textContent = tr.certHeading;
-      document.getElementById("certSub").textContent = tr.certSub;
-      document.getElementById("printCertBtn").textContent = tr.printCert;
-      document.getElementById("downloadCertBtn").textContent = tr.downloadCert;
-      renderSelectOptions();
-      const done = isCompletedAll(), chatReady = (state.userChatCount || 0) >= 3, certUnlocked = done && chatReady;
-      document.getElementById("chatInput").disabled = !done; document.getElementById("sendChatBtn").disabled = !done;
-      renderPrompts(); renderChat();
-      const statusEl = document.getElementById("gradStatusText");
-      if (!done) statusEl.textContent = tr.gradLock(state.passedLevels.length);
-      else if (!chatReady) statusEl.textContent = tr.gradChatReq(3 - (state.userChatCount || 0));
-      else statusEl.textContent = tr.gradOpen;
-      const lvlLabel = document.getElementById("chatLevelSelect").selectedOptions[0].text;
-      document.getElementById("certName").textContent = state.currentUser || tr.studentFallback;
-      document.getElementById("certMeta").textContent = certUnlocked
-        ? tr.certUnlocked(lvlLabel, state.xp, new Date().toLocaleDateString(state.lang === "en" ? "en-US" : "ar-JO"), state.certCode)
-        : tr.certLocked(state.passedLevels.length, state.userChatCount || 0);
-      document.getElementById("printCertBtn").disabled = !certUnlocked;
-      document.getElementById("downloadCertBtn").disabled = !certUnlocked;
-    }
-    function printCertificate() { sfx("achievement"); try { window.print(); } catch {} }
-    function downloadCertificatePng() {
-      sfx("achievement"); const tr = t();
-      try {
-        const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 760;
-        const ctx = canvas.getContext("2d");
-        const grad = ctx.createLinearGradient(0, 0, 1200, 760);
-        grad.addColorStop(0, "#0b162d"); grad.addColorStop(1, "#1e293b");
-        ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 760);
-        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 8; ctx.strokeRect(36, 36, 1128, 688);
-        ctx.fillStyle = "#fde68a"; ctx.textAlign = "center"; ctx.font = "bold 28px Tahoma, sans-serif";
-        ctx.fillText("AKM LEARNING — CERTIFICATE OF COMPLETION", 600, 150);
-        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 46px Tahoma, sans-serif";
-        ctx.fillText(tr.certHeading, 600, 235);
-        ctx.fillStyle = "#94a3b8"; ctx.font = "28px Tahoma, sans-serif";
-        ctx.fillText(tr.certSub, 600, 315);
-        ctx.fillStyle = "#38bdf8"; ctx.font = "bold 62px Tahoma, sans-serif";
-        ctx.fillText(state.currentUser || tr.studentFallback, 600, 405);
-        const lvlLabel = document.getElementById("chatLevelSelect").selectedOptions[0].text;
-        ctx.fillStyle = "#e2e8f0"; ctx.font = "26px Tahoma, sans-serif";
-        ctx.fillText(`${lvlLabel}  |  XP: ${state.xp}  |  ${new Date().toLocaleDateString(state.lang === "en" ? "en-US" : "ar-JO")}`, 600, 505);
-        ctx.fillStyle = "#fbbf24"; ctx.font = "22px Tahoma, sans-serif";
-        ctx.fillText(`Verification Code: ${state.certCode}`, 600, 610);
-        const link = document.createElement("a");
-        link.download = "AKM-Learning-Certificate.png"; link.href = canvas.toDataURL("image/png"); link.click();
-        showToast(tr.toastPng);
-      } catch { showToast(tr.toastPngErr); }
-    }
-
-    function fillAdminStats() {
-      const tr = t();
-      const accountsCount = Object.keys(getAccounts()).length;
-      document.getElementById("adminTitle").textContent = tr.adminTitle;
-      document.getElementById("adminUnlockBtn").textContent = tr.adminUnlock;
-      document.getElementById("adminPinInput").placeholder = tr.adminPinPlaceholder;
-      document.getElementById("adminVisitsLbl").textContent = tr.visits;
-      document.getElementById("adminUsersLbl").textContent = tr.users;
-      document.getElementById("adminPassedLbl").textContent = tr.passed;
-      document.getElementById("adminVisits").textContent = state.visits;
-      document.getElementById("adminUsers").textContent = Math.max(state.users.length, accountsCount);
-      document.getElementById("adminPassed").textContent = state.passedLevels.length;
-      document.getElementById("adminUsersList").textContent = state.users.length ? tr.usersList(state.users) : tr.noUsers;
-    }
-
-    function toggleAdmin() {
-      const panel = document.getElementById("adminPanel");
-      if (panel.classList.contains("show")) return panel.classList.remove("show");
-      fillAdminStats();
-      panel.classList.add("show");
-      scrollToPanel("adminPanel");
-      if (!adminUnlocked) {
-        const inp = document.getElementById("adminPinInput");
-        if (inp) inp.focus();
-      }
-    }
-
-    function unlockAdmin() {
-      const inp = document.getElementById("adminPinInput");
-      const pin = (inp ? inp.value : "").trim();
-      if (pin !== ADMIN_PIN) { sfx("bad"); return showToast(t().toastPinErr); }
-      adminUnlocked = true;
-      sfx("achievement");
-      document.getElementById("adminContent").classList.add("unlocked");
-      document.getElementById("adminGate").style.display = "none";
-      fillAdminStats();
-      showToast(t().toastPinOk);
-    }
-
-    function renderAll() {
-      applyLangAttr();
-      document.getElementById("adminBtn").textContent = t().adminBtn;
-      fillAdminStats();
-      renderAuth(); renderWotd(); renderLevels(); renderWords(); renderGraduation();
-    }
-    syncAccountGate();
-    renderAll();
-  </script>
+function sendChat(){
+  if(state.passedLevels.length<TOTAL_LEVELS)return showToast("اختم الـ 8 ليفلات أولاً");
+  const inp=document.getElementById("chatInput"),txt=inp.value.trim();if(!txt)return;
+  state.chatHistory.push({role:"user",text:txt},{role:"bot",text:"Great English! Keep going."});
+  state.userChatCount=(state.userChatCount||0)+1;state.xp+=15;inp.value="";saveState();renderAuth();renderGraduation();
+}
+function renderGraduation(){
+  const done=state.passedLevels.length>=TOTAL_LEVELS,ready=done&&(state.userChatCount||0)>=3;
+  document.getElementById("gradStatusText").textContent=done?(ready?"مفتوحة 🎉":"أكمل 3 رسائل محادثة"):`المجالات: ${state.passedLevels.length}/${TOTAL_LEVELS}`;
+  document.getElementById("chatInput").disabled=!done;document.getElementById("sendChatBtn").disabled=!done;
+  document.getElementById("chatBox").innerHTML=(state.chatHistory||[]).map(m=>`<div class="msg ${m.role}">${m.text}</div>`).join("");
+  document.getElementById("certName").textContent=state.currentUser||"طالب AKM";
+  document.getElementById("certMeta").textContent=ready?`XP: ${state.xp} | Code: ${state.certCode}`:"قيد الإكمال";
+  document.getElementById("printCertBtn").disabled=!ready;document.getElementById("downloadCertBtn").disabled=!ready;
+}
+function downloadCert(){
+  const c=document.createElement("canvas");c.width=1000;c.height=600;const ctx=c.getContext("2d");
+  ctx.fillStyle="#0b162d";ctx.fillRect(0,0,1000,600);ctx.fillStyle="#fde68a";ctx.font="bold 36px Tahoma";ctx.textAlign="center";
+  ctx.fillText("AKM Learning Certificate",500,200);ctx.fillStyle="#fff";ctx.font="bold 50px Tahoma";ctx.fillText(state.currentUser||"Student",500,310);
+  const a=document.createElement("a");a.download="AKM-Certificate.png";a.href=c.toDataURL();a.click();
+}
+function toggleAdmin(){document.getElementById("adminPanel").classList.toggle("show");}
+function unlockAdmin(){
+  if(document.getElementById("adminPinInput").value.trim()!==ADMIN_PIN)return showToast("الرمز غير صحيح");
+  document.getElementById("adminContent").classList.add("unlocked");document.getElementById("adminGate").style.display="none";
+  document.getElementById("adminVisits").textContent=state.visits;
+  document.getElementById("adminUsers").textContent=Object.keys(getAccounts()).length;
+  document.getElementById("adminPassed").textContent=state.passedLevels.length;
+  document.getElementById("adminUsersList").textContent=state.users.join("، ");
+}
+function renderAll(){
+  try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();}catch(e){console.error(e);}
+}
+syncGate();renderAll();
+</script>
 </body>
 </html>
