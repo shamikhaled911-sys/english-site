@@ -19,7 +19,9 @@
     *{box-sizing:border-box}
     body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--text);min-height:100vh;padding:18px;background:radial-gradient(circle at 12% 10%,rgba(56,189,248,.18),transparent 36%),radial-gradient(circle at 88% 18%,rgba(168,85,247,.18),transparent 38%),linear-gradient(180deg,#060b16,var(--bg))}
     .app{max-width:1040px;margin:0 auto}
-    .hero,.panel,.wotd-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+    .hero,.panel,.wotd-box,.announce-bar{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+    .announce-bar{display:none;border-color:rgba(251,191,36,.55);background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(56,189,248,.12));font-weight:700;text-align:center}
+    .announce-bar.show{display:block}
     .hero{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
     .brand h1{margin:0;font-size:1.6rem}.brand p{margin:5px 0 0;color:var(--muted)}
     .xp-strip,.toolbar,.auth-box,.actions,.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -73,6 +75,20 @@
     @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
     @keyframes floatEmojis{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
+    .maintenance-screen{
+      position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;
+      background:radial-gradient(circle at 50% 25%,rgba(245,158,11,.22),rgba(4,9,18,.98) 72%);
+      backdrop-filter:blur(12px);
+    }
+    .maintenance-screen.show{display:flex}
+    .maintenance-card{
+      max-width:540px;width:100%;text-align:center;padding:34px 26px;border-radius:26px;
+      background:linear-gradient(145deg,#121c33,#1c243b);border:1px solid rgba(251,191,36,.55);
+      box-shadow:0 24px 60px rgba(0,0,0,.65);
+    }
+    .maintenance-admin-box{margin-top:16px;background:rgba(7,13,26,.85);border:1px solid var(--border);border-radius:16px;padding:14px;display:none;text-align:start}
+    .maintenance-admin-box.show{display:block}
+
     .chat-box{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:12px}
     .msg{padding:10px 12px;border-radius:12px;max-width:85%}.msg.user{background:rgba(56,189,248,.18)}.msg.bot{align-self:flex-end;background:rgba(168,85,247,.18)}
 
@@ -95,7 +111,7 @@
     .status-pill.done{background:rgba(34,197,94,.18);color:#86efac}
     .status-pill.rej{background:rgba(239,68,68,.18);color:#fca5a5}
 
-    .toast{position:fixed;bottom:18px;left:18px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:11px 15px;border-radius:14px;display:none;z-index:99;font-weight:700}
+    .toast{position:fixed;bottom:18px;left:18px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:11px 15px;border-radius:14px;display:none;z-index:400;font-weight:700}
     .match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.match-col{display:flex;flex-direction:column;gap:8px}
     .match-btn{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border)}.match-btn.selected{border-color:var(--accent)}.match-btn.matched{background:rgba(34,197,94,.22);color:#86efac}
     .quiz-q{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
@@ -110,6 +126,26 @@
   </style>
 </head>
 <body>
+<div class="maintenance-screen" id="maintenanceScreen">
+  <div class="maintenance-card">
+    <div style="font-size:2.7rem;">🛠️⏳🔧</div>
+    <h2 style="margin:12px 0 6px;color:#fde68a;">جاري حل المشكلة</h2>
+    <p id="maintenanceMsgText" style="color:var(--muted);line-height:1.8;margin:0 0 18px;">
+      الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى. سنعود قريباً.
+    </p>
+    <div class="actions" style="justify-content:center;">
+      <button class="secondary" id="maintMusicBtn" onclick="toggleMaintMusicQuick()">🎵 كتم موسيقى الانتظار</button>
+      <button class="warn" onclick="toggleMaintAdminGate()">🛡️ دخول الإدارة (PIN)</button>
+    </div>
+    <div class="maintenance-admin-box" id="maintAdminBox">
+      <div class="actions">
+        <input id="maintPinInput" type="password" placeholder="أدخل PIN الإدارة" onkeydown="if(event.key==='Enter')unlockFromMaintenance()" style="flex:1;" />
+        <button class="ok" onclick="unlockFromMaintenance()">فتح الدورة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="welcome-splash" id="welcomeSplash">
   <div class="welcome-card" id="welcomeCardBox">
     <div class="welcome-emojis" id="welcomeEmojis">🎉✨🚀🎓</div>
@@ -124,6 +160,8 @@
 </div>
 
 <div class="app">
+  <div class="announce-bar" id="announceBar"></div>
+
   <section class="gate-card" id="gateOverlay" style="display:none;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
       <h2 style="margin:0;">🔐 بوابة AKM Learning</h2>
@@ -157,6 +195,7 @@
           <button class="secondary" id="langToggleBtn" onclick="toggleLang()">🌐 English</button>
           <button class="secondary" id="enOnlyBtn" onclick="toggleEnOnly()">🇬🇧 EN-Only</button>
           <button class="secondary" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت</button>
+          <button class="purple" onclick="jumpToSection('suggestionsPanel')">💬 الاقتراحات</button>
         </div>
       </div>
       <div class="auth-box" id="authArea"></div>
@@ -178,7 +217,7 @@
 
     <div class="levels-bar" id="levelsBar"></div>
 
-    <section class="panel">
+    <section class="panel" id="wordsPanel">
       <div class="toolbar">
         <div><strong id="levelTitle"></strong> <span id="levelBadge" style="color:var(--muted);"></span></div>
         <div class="actions">
@@ -188,6 +227,7 @@
           <button class="purple" id="blurBtn" onclick="blurMeanings=!blurMeanings;renderWords()">👁️ إخفاء/إظهار</button>
           <button class="ok" id="gameBtn" onclick="openGame()">🎮 لعبة التوصيل</button>
           <button class="warn" id="quizBtn" onclick="startQuiz()">📝 امتحان الليفل</button>
+          <button class="secondary" onclick="jumpToSection('gradPanel')">🎓 الشهادة</button>
         </div>
       </div>
       <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
@@ -279,7 +319,7 @@
     </section>
 
     <div style="text-align:center;">
-      <button class="secondary" onclick="toggleAdmin()">🛡️ لوحة الإدارة</button>
+      <button class="secondary" id="adminToggleBtn" onclick="toggleAdmin()">🛡️ لوحة الإدارة</button>
       <section class="panel admin-box" id="adminPanel">
         <div class="actions" id="adminGate">
           <input id="adminPinInput" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter')unlockAdmin()" />
@@ -298,6 +338,20 @@
             <div class="stat"><span>الحسابات</span><strong id="adminUsers">0</strong></div>
             <div class="stat"><span>المستويات المجتازة</span><strong id="adminPassed">0</strong></div>
             <div class="stat"><span>الاقتراحات</span><strong id="adminSuggestionsCount">0</strong></div>
+          </div>
+
+          <div class="admin-controls">
+            <strong>🚧 إغلاق الدورة / شاشة حل المشكلة + إعلان عام:</strong>
+            <div class="actions">
+              <button class="danger" id="adminMaintToggleBtn" onclick="adminToggleMaintenance()">🚧 إغلاق الدورة (جاري حل المشكلة)</button>
+              <input id="adminMaintMsg" type="text" placeholder="رسالة شاشة حل المشكلة..." style="flex:1;" />
+              <button class="ok" onclick="adminSaveMaintenanceMsg()">حفظ الرسالة</button>
+            </div>
+            <div class="actions">
+              <input id="adminAnnouncementInput" type="text" placeholder="إشعار عام يظهر أعلى الصفحة للطلاب..." style="flex:1;" />
+              <button class="warn" onclick="adminSaveAnnouncement()">نشر الإشعار</button>
+              <button class="secondary" onclick="adminClearAnnouncement()">إخفاء</button>
+            </div>
           </div>
 
           <div class="admin-controls">
@@ -332,10 +386,11 @@
             </div>
 
             <div class="admin-controls" style="margin-top:4px;">
-              <strong>🎵 التحكم بالموسيقى والأزرار (لابتوب + تلفون):</strong>
+              <strong>🎵 التحكم بالموسيقى والأزرار (Welcome + التهنئة + الانتظار):</strong>
               <div class="actions">
                 <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminWelcomeMusic" /> موسيقى Welcome</label>
                 <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradMusic" /> موسيقى التهنئة</label>
+                <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminMaintMusic" /> موسيقى الانتظار</label>
                 <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradSplashAuto" /> شاشة تهنئة تلقائية</label>
                 <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowInstallBtn" /> زر التثبيت</label>
                 <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> قسم الاقتراحات</label>
@@ -350,6 +405,7 @@
                   <option value="ambient">لحن Welcome: هادئ (Ambient)</option>
                   <option value="piano">لحن Welcome: بيانو دافئ</option>
                   <option value="celebration">لحن Welcome: احتفالي</option>
+                  <option value="wait">لحن Welcome: انتظار هادئ</option>
                   <option value="custom">لحن Welcome: ملف/رابط مخصص</option>
                 </select>
                 <input id="adminWelcomeUrl" type="url" placeholder="رابط MP3/WAV لـ Welcome..." style="flex:1;" />
@@ -361,6 +417,7 @@
                   <option value="celebration">لحن التهنئة: احتفالي</option>
                   <option value="piano">لحن التهنئة: بيانو دافئ</option>
                   <option value="ambient">لحن التهنئة: هادئ (Ambient)</option>
+                  <option value="wait">لحن التهنئة: انتظار هادئ</option>
                   <option value="custom">لحن التهنئة: ملف/رابط مخصص</option>
                 </select>
                 <input id="adminGradUrl" type="url" placeholder="رابط MP3/WAV للتهنئة..." style="flex:1;" />
@@ -368,9 +425,22 @@
                 <input id="gradFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'graduation')" />
               </div>
               <div class="actions">
+                <select id="adminMaintTrack">
+                  <option value="wait">لحن الانتظار: انتظار هادئ</option>
+                  <option value="ambient">لحن الانتظار: هادئ (Ambient)</option>
+                  <option value="piano">لحن الانتظار: بيانو دافئ</option>
+                  <option value="celebration">لحن الانتظار: احتفالي</option>
+                  <option value="custom">لحن الانتظار: ملف/رابط مخصص</option>
+                </select>
+                <input id="adminMaintUrl" type="url" placeholder="رابط MP3/WAV للانتظار..." style="flex:1;" />
+                <button class="secondary" onclick="document.getElementById('maintFilePick').click()">📁 رفع ملف</button>
+                <input id="maintFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'maintenance')" />
+              </div>
+              <div class="actions">
                 <button class="ok" onclick="adminSaveMediaAndButtons()">حفظ الموسيقى والأزرار</button>
                 <button class="secondary" onclick="previewWelcomeMusic()">🎵 تجربة Welcome</button>
                 <button class="purple" onclick="showGraduationSplash(state.currentUser||'خالد')">🎉 تجربة التهنئة</button>
+                <button class="warn" onclick="startAmbientMusic('maintenance')">⏳ تجربة الانتظار</button>
                 <button class="danger" onclick="stopAmbientMusic()">⏹️ إيقاف الموسيقى</button>
               </div>
             </div>
@@ -384,6 +454,7 @@
               <button class="secondary" onclick="adminExportBackup()">📤 تصدير JSON</button>
               <button class="secondary" onclick="document.getElementById('adminImportFile').click()">📥 استيراد JSON</button>
               <input id="adminImportFile" type="file" accept="application/json" style="display:none;" onchange="adminImportBackup(event)" />
+              <button class="secondary" onclick="adminResetUiDefaults()">♻️ استعادة افتراضي الواجهة</button>
               <button class="danger" onclick="adminWipeAllAccounts()">🗑️ مسح كل الحسابات</button>
             </div>
           </div>
@@ -399,7 +470,10 @@
           </div>
 
           <div class="admin-controls">
-            <strong>📜 سجل عمليات الإدارة (Audit Log):</strong>
+            <div class="toolbar">
+              <strong>📜 سجل عمليات الإدارة (Audit Log):</strong>
+              <button class="danger" onclick="adminClearAuditLog()">🗑️ مسح السجل</button>
+            </div>
             <div class="audit-list" id="adminAuditList"></div>
           </div>
 
@@ -540,10 +614,8 @@ const LEVELS = BASE_LEVELS.map(lvl => {
     const base = words[i % words.length];
     const n = i + 1;
     words.push({
-      id: `l${lvl.level}w${n}`,
-      emoji: base.emoji, tag: base.tag,
-      en: `${base.en} (${n})`, ar: `${base.ar} — ${n}`,
-      ex: base.ex, exAr: base.exAr
+      id: `l${lvl.level}w${n}`, emoji: base.emoji, tag: base.tag,
+      en: `${base.en} (${n})`, ar: `${base.ar} — ${n}`, ex: base.ex, exAr: base.exAr
     });
   }
   return { level: lvl.level, name: `${lvl.name} (50 كلمة)`, passScore: lvl.passScore, words };
@@ -554,7 +626,8 @@ const DEFAULT_WOTD = { id: "d1", en: "Grab a coffee", ar: "نشرب قهوة", e
 const MUSIC_PRESETS = {
   ambient: { chord: [220.0, 261.63, 329.63, 493.88], melody: [329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 440.0, 392.0], wave: "sine", tempo: 620 },
   piano: { chord: [261.63, 329.63, 392.0, 493.88], melody: [523.25, 493.88, 392.0, 440.0, 392.0, 329.63, 392.0, 523.25], wave: "triangle", tempo: 540 },
-  celebration: { chord: [261.63, 329.63, 392.0, 523.25], melody: [523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 783.99], wave: "triangle", tempo: 460 }
+  celebration: { chord: [261.63, 329.63, 392.0, 523.25], melody: [523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 783.99], wave: "triangle", tempo: 460 },
+  wait: { chord: [196.0, 246.94, 293.66, 392.0], melody: [392.0, 329.63, 293.66, 329.63, 392.0, 493.88, 392.0, 293.66], wave: "sine", tempo: 780 }
 };
 
 const state = loadState();
@@ -562,6 +635,12 @@ let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
 let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null, audioCtx = null, welcomeTimer = null, musicLoopTimer = null, splashMode = "welcome";
 let masterMusicGain = null, musicNodes = [], customAudioEl = null;
 let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
+
+function jumpToSection(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 async function ensureAudioCtx(){
   state.soundOn = true;
@@ -626,10 +705,12 @@ async function startAmbientMusic(kind="welcome"){
   if(!state.soundOn) return;
   if(kind === "welcome" && !state.welcomeMusicEnabled) return;
   if(kind === "graduation" && !state.gradMusicEnabled) return;
+  if(kind === "maintenance" && !state.maintMusicEnabled) return;
 
   const vol = Math.min(1, Math.max(0.2, Number(state.musicVolume) || 0.65));
-  const track = kind === "graduation" ? (state.gradTrack || "celebration") : (state.welcomeTrack || "ambient");
-  const customUrl = kind === "graduation" ? (state.gradMusicUrl || "").trim() : (state.welcomeMusicUrl || "").trim();
+  let track = state.welcomeTrack || "ambient", customUrl = (state.welcomeMusicUrl || "").trim();
+  if(kind === "graduation"){ track = state.gradTrack || "celebration"; customUrl = (state.gradMusicUrl || "").trim(); }
+  if(kind === "maintenance"){ track = state.maintTrack || "wait"; customUrl = (state.maintMusicUrl || "").trim(); }
 
   if(track === "custom" && customUrl){
     try{
@@ -680,16 +761,16 @@ function pickLocalMusic(ev, kind){
   if(!f) return;
   const url = URL.createObjectURL(f);
   if(kind === "graduation"){
-    state.gradMusicUrl = url;
-    state.gradTrack = "custom";
-    document.getElementById("adminGradUrl").value = url;
-    document.getElementById("adminGradTrack").value = "custom";
+    state.gradMusicUrl = url; state.gradTrack = "custom";
+    document.getElementById("adminGradUrl").value = url; document.getElementById("adminGradTrack").value = "custom";
     showGraduationSplash(state.currentUser || "خالد");
+  } else if(kind === "maintenance"){
+    state.maintMusicUrl = url; state.maintTrack = "custom";
+    document.getElementById("adminMaintUrl").value = url; document.getElementById("adminMaintTrack").value = "custom";
+    if(state.maintenanceMode) startAmbientMusic("maintenance");
   } else {
-    state.welcomeMusicUrl = url;
-    state.welcomeTrack = "custom";
-    document.getElementById("adminWelcomeUrl").value = url;
-    document.getElementById("adminWelcomeTrack").value = "custom";
+    state.welcomeMusicUrl = url; state.welcomeTrack = "custom";
+    document.getElementById("adminWelcomeUrl").value = url; document.getElementById("adminWelcomeTrack").value = "custom";
     showWelcomeSplash(state.currentUser || "خالد");
   }
   saveState();
@@ -717,7 +798,16 @@ function setupStandaloneAppManifest(){
 setupStandaloneAppManifest();
 
 function loadState(){
-  const fb = { visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),splashEnabled:true,splashSeconds:5,welcomeMusicEnabled:true,gradMusicEnabled:true,gradSplashAuto:true,showInstallBtn:true,showSuggestions:true,musicVolume:0.65,gradCelebrated:false,welcomeTrack:"ambient",gradTrack:"celebration",welcomeMusicUrl:"",gradMusicUrl:"",customWotd:null,suggestions:[],auditLog:[] };
+  const fb = {
+    visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],wotdCompleted:[],
+    chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],
+    bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),
+    splashEnabled:true,splashSeconds:5,welcomeMusicEnabled:true,gradMusicEnabled:true,maintMusicEnabled:true,gradSplashAuto:true,
+    showInstallBtn:true,showSuggestions:true,musicVolume:0.65,gradCelebrated:false,
+    welcomeTrack:"ambient",gradTrack:"celebration",maintTrack:"wait",welcomeMusicUrl:"",gradMusicUrl:"",maintMusicUrl:"",
+    maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى. سنعود قريباً.",announcementText:"",
+    customWotd:null,suggestions:[],auditLog:[]
+  };
   try{
     const raw = JSON.parse(localStorage.getItem(KEY)||"null")||{};
     const merged = {...fb, ...raw};
@@ -726,10 +816,14 @@ function loadState(){
     merged.splashSeconds = Math.min(15, Math.max(1, Number(raw.splashSeconds) || 5));
     merged.welcomeMusicEnabled = raw.welcomeMusicEnabled === undefined ? true : !!raw.welcomeMusicEnabled;
     merged.gradMusicEnabled = raw.gradMusicEnabled === undefined ? true : !!raw.gradMusicEnabled;
+    merged.maintMusicEnabled = raw.maintMusicEnabled === undefined ? true : !!raw.maintMusicEnabled;
     merged.gradSplashAuto = raw.gradSplashAuto === undefined ? true : !!raw.gradSplashAuto;
     merged.showInstallBtn = raw.showInstallBtn === undefined ? true : !!raw.showInstallBtn;
     merged.showSuggestions = raw.showSuggestions === undefined ? true : !!raw.showSuggestions;
     merged.musicVolume = Number(raw.musicVolume) || 0.65;
+    merged.maintenanceMode = !!raw.maintenanceMode;
+    merged.maintenanceMsg = raw.maintenanceMsg || fb.maintenanceMsg;
+    merged.announcementText = raw.announcementText || "";
     merged.suggestions = Array.isArray(raw.suggestions) ? raw.suggestions : [];
     merged.auditLog = Array.isArray(raw.auditLog) ? raw.auditLog : [];
     merged.visits = (Number(merged.visits)||0) + 1;
@@ -753,8 +847,36 @@ function showToast(m){const el=document.getElementById("toast");el.textContent=m
 function speak(txt,rate=1){if(!("speechSynthesis"in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt||"").replace(/\s*\(\d+\)$/,""));u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);}catch{}}
 function speakExample(encodedText,rate=1){speak(decodeURIComponent(encodedText||""),rate);}
 
+function syncMaintenanceUI(){
+  const screen = document.getElementById("maintenanceScreen");
+  document.getElementById("maintenanceMsgText").textContent = state.maintenanceMsg || "الدورة مغلقة مؤقتاً للصيانة.";
+  screen.classList.toggle("show", !!state.maintenanceMode);
+  if(state.maintenanceMode){
+    startAmbientMusic("maintenance");
+    document.getElementById("maintMusicBtn").textContent = "🎵 كتم موسيقى الانتظار";
+  } else if(splashMode === "maintenance"){
+    stopAmbientMusic();
+  }
+  const ann = document.getElementById("announceBar");
+  ann.textContent = state.announcementText ? `📢 ${state.announcementText}` : "";
+  ann.classList.toggle("show", !!state.announcementText);
+}
+function toggleMaintMusicQuick(){
+  if(musicLoopTimer || customAudioEl){ stopAmbientMusic(); document.getElementById("maintMusicBtn").textContent="🎵 تشغيل موسيقى الانتظار"; }
+  else { startAmbientMusic("maintenance"); document.getElementById("maintMusicBtn").textContent="🎵 كتم موسيقى الانتظار"; }
+}
+function toggleMaintAdminGate(){ document.getElementById("maintAdminBox").classList.toggle("show"); }
+function unlockFromMaintenance(){
+  if(document.getElementById("maintPinInput").value.trim() !== ADMIN_PIN){ playSfx("err"); return showToast("الرمز غير صحيح"); }
+  state.maintenanceMode = false;
+  document.getElementById("maintPinInput").value = "";
+  document.getElementById("maintAdminBox").classList.remove("show");
+  addAuditLog("إلغاء إغلاق الدورة من شاشة الصيانة");
+  saveState(); syncMaintenanceUI(); refreshAdminPanel(); playSfx("login"); showToast("تم فتح الدورة ✅");
+}
+
 function showWelcomeSplash(username){
-  if(!state.splashEnabled) return;
+  if(!state.splashEnabled || state.maintenanceMode) return;
   splashMode = "welcome"; clearTimeout(welcomeTimer);
   const sec = Math.min(15, Math.max(1, Number(state.splashSeconds) || 5)), fillSec = Math.max(0.4, sec - 0.1);
   const splash=document.getElementById("welcomeSplash"), card=document.getElementById("welcomeCardBox"), fill=document.getElementById("welcomeFill");
@@ -770,6 +892,7 @@ function showWelcomeSplash(username){
   welcomeTimer=setTimeout(finishWelcomeSplash,sec*1000);
 }
 function showGraduationSplash(username){
+  if(state.maintenanceMode) return;
   splashMode = "graduation"; clearTimeout(welcomeTimer);
   const sec = Math.min(15, Math.max(3, Number(state.splashSeconds) || 5)), fillSec = Math.max(0.4, sec - 0.1);
   const splash=document.getElementById("welcomeSplash"), card=document.getElementById("welcomeCardBox"), fill=document.getElementById("welcomeFill");
@@ -784,7 +907,7 @@ function showGraduationSplash(username){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ fill.style.transition=`width ${fillSec}s linear`; fill.style.width="100%"; }));
   welcomeTimer=setTimeout(finishWelcomeSplash,sec*1000);
 }
-function finishWelcomeSplash(){ clearTimeout(welcomeTimer); stopAmbientMusic(); document.getElementById("welcomeSplash").classList.remove("show"); if(splashMode === "graduation") document.getElementById("gradPanel")?.scrollIntoView({behavior:"smooth"}); }
+function finishWelcomeSplash(){ clearTimeout(welcomeTimer); stopAmbientMusic(); document.getElementById("welcomeSplash").classList.remove("show"); if(splashMode === "graduation") jumpToSection("gradPanel"); }
 function toggleSplashMusicQuick(){ if(musicLoopTimer || customAudioEl){ stopAmbientMusic(); document.getElementById("welcomeMuteBtn").textContent="🎵 تشغيل الموسيقى"; } else { startAmbientMusic(splashMode); document.getElementById("welcomeMuteBtn").textContent="🎵 كتم الموسيقى"; } }
 function previewWelcomeMusic(){ showWelcomeSplash(state.currentUser || "خالد"); }
 
@@ -826,17 +949,17 @@ function renderWotd(){ const w=getActiveWotd(); document.getElementById("wotdWor
 function speakWotd(r){speak(getActiveWotd().en,r);}
 function completeWotd(){const w=getActiveWotd();if(state.wotdCompleted.includes(w.id))return;state.wotdCompleted.push(w.id);state.xp+=20;saveState();renderAuth();renderWotd();playSfx("xp");showToast("+20 XP 🎉");}
 
-function renderLevels(){ const bar=document.getElementById("levelsBar");bar.innerHTML=""; LEVELS.forEach(l=>{ const locked=l.level>state.unlockedLevel,passed=state.passedLevels.includes(l.level); const b=document.createElement("button");b.className="level-pill"+(l.level===currentLevel?" active":"");b.disabled=locked; b.textContent=`${locked?"🔒":passed?"✅":"⚡"} Level ${l.level}`; b.onclick=()=>{currentLevel=l.level;renderAll();};bar.appendChild(b); }); }
+function renderLevels(){ const bar=document.getElementById("levelsBar");bar.innerHTML=""; LEVELS.forEach(l=>{ const locked=l.level>state.unlockedLevel,passed=state.passedLevels.includes(l.level); const b=document.createElement("button");b.className="level-pill"+(l.level===currentLevel?" active":"");b.disabled=locked; b.textContent=`${locked?"🔒":passed?"✅":"⚡"} Level ${l.level}`; b.onclick=()=>{currentLevel=l.level;renderAll();jumpToSection("wordsPanel");};bar.appendChild(b); }); }
 function renderWords(){ const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0]; const q=(document.getElementById("searchInput").value||"").trim().toLowerCase(); document.getElementById("levelTitle").textContent=`المستوى ${lvl.level}: ${lvl.name}`; document.getElementById("levelBadge").textContent=state.passedLevels.includes(lvl.level)?"(مجتاز ✅)":""; const mastered=lvl.words.filter(w=>state.mastered.includes(w.id)).length; document.getElementById("progressFill").style.width=Math.round((mastered/lvl.words.length)*100)+"%"; const list=(filterMode==="saved"?lvl.words.filter(w=>state.saved.includes(w.id)):lvl.words).filter(w=>!q||w.en.toLowerCase().includes(q)||w.ar.includes(q)||w.ex.toLowerCase().includes(q)||w.exAr.includes(q)); const grid=document.getElementById("wordsGrid");grid.innerHTML=""; list.forEach(w=>{ const c=document.createElement("div");c.className="word-card"+(state.mastered.includes(w.id)?" mastered":""); const hideAr = state.enOnly ? "ar-hidden-mode" : (blurMeanings ? "hidden-meaning" : ""); const safeEx = encodeURIComponent(w.ex); c.innerHTML=`<div class="word-head"><span>${w.emoji}</span><span class="tag">${w.tag}</span></div><div class="en">${w.en}</div><div class="ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.ar}</div><div class="ex">${w.ex}</div><div class="ex-ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.exAr}</div><div class="actions"><button onclick="markMastered('${w.id}');speak('${w.en.replace(/'/g,"\\'")}',1)">🔊 نطق</button><button class="secondary" onclick="speakExample('${safeEx}',1)">💬 مثال</button><button class="secondary" onclick="speakExample('${safeEx}',.72)">🐢</button><button class="secondary" onclick="toggleSave('${w.id}')">${state.saved.includes(w.id)?"⭐":"☆"}</button></div>`; grid.appendChild(c); }); }
 function markMastered(id){ if(!state.mastered.includes(id)){ state.mastered.push(id);state.xp+=10;saveState();renderAuth();renderWords(); playSfx("xp");showToast("+10 XP ✨"); } }
 function toggleSave(id){state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];saveState();renderWords();}
 
-function openGame(){document.getElementById("quizPanel").style.display="none";document.getElementById("gamePanel").style.display="block";startMatchGame();}
+function openGame(){document.getElementById("quizPanel").style.display="none";document.getElementById("gamePanel").style.display="block";startMatchGame();jumpToSection("gamePanel");}
 function closeGame(){clearInterval(matchTimer);document.getElementById("gamePanel").style.display="none";}
 function startMatchGame(){ clearInterval(matchTimer);matchLeft=45;matchedCount=0;selectedEn=null;selectedAr=null; const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0],pairs=[...lvl.words].sort(()=>Math.random()-.5).slice(0,5); const enCol=document.getElementById("enCol"),arCol=document.getElementById("arCol");enCol.innerHTML="";arCol.innerHTML=""; [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.en;b.dataset.id=p.id;b.onclick=()=>{selectedEn=b;checkMatch();};enCol.appendChild(b);}); [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.ar;b.dataset.id=p.id;b.onclick=()=>{selectedAr=b;checkMatch();};arCol.appendChild(b);}); matchTimer=setInterval(()=>{matchLeft--;document.getElementById("timerVal").textContent=matchLeft;if(matchLeft<=0){clearInterval(matchTimer);document.getElementById("gameStatus").textContent="انتهى الوقت!";}},1000); }
 function checkMatch(){ if(!selectedEn||!selectedAr)return; if(selectedEn.dataset.id===selectedAr.dataset.id){ selectedEn.classList.add("matched");selectedAr.classList.add("matched");matchedCount++; document.getElementById("matchCountVal").textContent=matchedCount; state.xp+=15;if(matchedCount>state.bestMatch)state.bestMatch=matchedCount; saveState();renderAuth();playSfx("xp"); if(matchedCount===5){clearInterval(matchTimer);playSfx("win");document.getElementById("gameStatus").textContent="كفو! 🏆";} } else { playSfx("err"); } selectedEn=null;selectedAr=null; }
 
-function startQuiz(){ document.getElementById("gamePanel").style.display="none";document.getElementById("quizPanel").style.display="block"; const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0]; quizQuestions=[...lvl.words].sort(()=>Math.random()-.5).slice(0,6).map(t=>({target:t,options:[t,...lvl.words.filter(x=>x.id!==t.id).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5),picked:null})); const body=document.getElementById("quizBody");body.innerHTML=""; quizQuestions.forEach((q,i)=>{ const d=document.createElement("div");d.className="quiz-q";d.innerHTML=`<div>${i+1}. ${q.target.en}</div>`; const o=document.createElement("div");o.className="opts"; q.options.forEach(opt=>{const b=document.createElement("button");b.className="secondary";b.textContent=opt.ar;b.onclick=()=>{q.picked=opt.id;[...o.children].forEach(x=>x.className="secondary");b.className="ok";};o.appendChild(b);}); d.appendChild(o);body.appendChild(d); }); }
+function startQuiz(){ document.getElementById("gamePanel").style.display="none";document.getElementById("quizPanel").style.display="block"; const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0]; quizQuestions=[...lvl.words].sort(()=>Math.random()-.5).slice(0,6).map(t=>({target:t,options:[t,...lvl.words.filter(x=>x.id!==t.id).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5),picked:null})); const body=document.getElementById("quizBody");body.innerHTML=""; quizQuestions.forEach((q,i)=>{ const d=document.createElement("div");d.className="quiz-q";d.innerHTML=`<div>${i+1}. ${q.target.en}</div>`; const o=document.createElement("div");o.className="opts"; q.options.forEach(opt=>{const b=document.createElement("button");b.className="secondary";b.textContent=opt.ar;b.onclick=()=>{q.picked=opt.id;[...o.children].forEach(x=>x.className="secondary");b.className="ok";};o.appendChild(b);}); d.appendChild(o);body.appendChild(d); }); jumpToSection("quizPanel"); }
 function closeQuiz(){document.getElementById("quizPanel").style.display="none";}
 function submitQuiz(){ const score=quizQuestions.filter(q=>q.picked===q.target.id).length; const res=document.getElementById("quizResult"); if(score>=4){ const wasComplete=state.passedLevels.length>=TOTAL_LEVELS; if(!state.passedLevels.includes(currentLevel)){state.passedLevels.push(currentLevel);state.xp+=50;} if(state.unlockedLevel<currentLevel+1&&currentLevel<TOTAL_LEVELS)state.unlockedLevel=currentLevel+1; const nowComplete=state.passedLevels.length>=TOTAL_LEVELS; if(!wasComplete && nowComplete){ state.bonusCycles=(state.bonusCycles||0)+1; if(state.gradSplashAuto && !state.gradCelebrated){ state.gradCelebrated=true; saveState();renderAuth();renderLevels();renderGraduation(); showGraduationSplash(state.currentUser||"خالد"); } } saveState();renderAuth();renderLevels();renderGraduation(); playSfx("win");res.textContent=`ناجح! ${score}/6 🎉`; } else { playSfx("err");res.textContent=`${score}/6 — جرّب مرة ثانية.`; } }
 
@@ -850,15 +973,19 @@ function downloadCert(isPreview=false){ if(!isPreview && !isCourseComplete()) re
 function submitSuggestion(){ const inp=document.getElementById("suggestionText"); const text=(inp.value||"").trim(); const type=document.getElementById("suggestionType").value; if(text.length<3){playSfx("err");return showToast("اكتب اقتراحاً واضحاً أولاً");} state.suggestions.unshift({ id:"s_"+Date.now(), user:state.currentUser||"زائر", type, text, status:"pending", date:new Date().toLocaleDateString("ar-JO") }); inp.value=""; saveState();renderSuggestions();refreshAdminPanel();playSfx("xp");showToast("تم إرسال اقتراحك 💬"); }
 function renderSuggestions(){ const el=document.getElementById("publicSuggestionsList"); if(!state.suggestions.length){el.innerHTML='<div style="color:var(--muted);font-size:.9rem;">لا توجد اقتراحات بعد — كن أول من يشارك.</div>';return;} el.innerHTML=state.suggestions.slice(0,8).map(s=>{ const cls=s.status==="done"?"done":(s.status==="rejected"?"rej":""); const label=s.status==="done"?"تم التنفيذ":(s.status==="rejected"?"مرفوض":"قيد المراجعة"); return `<div class="feedback-item"><div><strong>${s.user}</strong> <span class="tag">${s.type}</span><div style="margin-top:4px;">${s.text}</div></div><span class="status-pill ${cls}">${label}</span></div>`; }).join(""); }
 
-function toggleAdmin(){document.getElementById("adminPanel").classList.toggle("show");}
+function toggleAdmin(){ const p=document.getElementById("adminPanel"); p.classList.toggle("show"); if(p.classList.contains("show")) jumpToSection("adminPanel"); }
 function unlockAdmin(){ if(document.getElementById("adminPinInput").value.trim()!==ADMIN_PIN){playSfx("err");return showToast("الرمز غير صحيح");} document.getElementById("adminContent").classList.add("unlocked");document.getElementById("adminGate").style.display="none"; refreshAdminPanel();playSfx("login"); }
 function lockAdminSession(){ document.getElementById("adminContent").classList.remove("unlocked"); document.getElementById("adminGate").style.display="flex"; document.getElementById("adminPinInput").value=""; showToast("تم قفل جلسة الإدارة"); }
+
 function refreshAdminPanel(){
   const acc=getAccounts();
   document.getElementById("adminVisits").textContent=state.visits;
   document.getElementById("adminUsers").textContent=Object.keys(acc).length;
   document.getElementById("adminPassed").textContent=state.passedLevels.length;
   document.getElementById("adminSuggestionsCount").textContent=state.suggestions.length;
+  document.getElementById("adminMaintToggleBtn").textContent=state.maintenanceMode?"✅ إلغاء الإغلاق (فتح الدورة)":"🚧 إغلاق الدورة (جاري حل المشكلة)";
+  document.getElementById("adminMaintMsg").value=state.maintenanceMsg||"";
+  document.getElementById("adminAnnouncementInput").value=state.announcementText||"";
   document.getElementById("adminTargetLevel").value=String(currentLevel);
   document.getElementById("adminCustomXp").value=String(state.xp||0);
   document.getElementById("adminCustomName").value=state.customCertName||"";
@@ -867,13 +994,16 @@ function refreshAdminPanel(){
   document.getElementById("adminSplashEnabled").checked=!!state.splashEnabled;
   document.getElementById("adminWelcomeMusic").checked=!!state.welcomeMusicEnabled;
   document.getElementById("adminGradMusic").checked=!!state.gradMusicEnabled;
+  document.getElementById("adminMaintMusic").checked=!!state.maintMusicEnabled;
   document.getElementById("adminGradSplashAuto").checked=!!state.gradSplashAuto;
   document.getElementById("adminShowInstallBtn").checked=!!state.showInstallBtn;
   document.getElementById("adminShowSuggestions").checked=!!state.showSuggestions;
   document.getElementById("adminWelcomeTrack").value=state.welcomeTrack||"ambient";
   document.getElementById("adminGradTrack").value=state.gradTrack||"celebration";
+  document.getElementById("adminMaintTrack").value=state.maintTrack||"wait";
   document.getElementById("adminWelcomeUrl").value=state.welcomeMusicUrl||"";
   document.getElementById("adminGradUrl").value=state.gradMusicUrl||"";
+  document.getElementById("adminMaintUrl").value=state.maintMusicUrl||"";
   const volSel=document.getElementById("adminMusicVolume"), curVol=Number(state.musicVolume)||0.65;
   volSel.value=curVol<=0.45?"0.35":(curVol>=0.85?"0.95":"0.65");
   const w=getActiveWotd(); document.getElementById("adminWotdEn").value=w.en; document.getElementById("adminWotdAr").value=w.ar;
@@ -889,9 +1019,59 @@ function refreshAdminPanel(){
   sEl.innerHTML = !state.suggestions.length ? "لا توجد اقتراحات حالياً." : state.suggestions.map(s=>`<div class="feedback-item"><div><strong>${s.user}</strong> <span class="tag">${s.type}</span> <span style="color:var(--muted);font-size:.8rem;">${s.date}</span><div style="margin-top:4px;">${s.text}</div></div><div class="actions"><button class="ok" onclick="adminSetSuggestionStatus('${s.id}','done')">تنفيذ</button><button class="secondary" onclick="adminSetSuggestionStatus('${s.id}','rejected')">رفض</button><button class="danger" onclick="adminDeleteSuggestion('${s.id}')">حذف</button></div></div>`).join("");
 
   const aEl=document.getElementById("adminAuditList");
-  aEl.innerHTML = !(state.auditLog||[]).length ? '<div style="color:var(--muted);font-size:.88rem;">لا توجد عمليات مسجلة بعد.</div>' : state.auditLog.slice(0,10).map(a=>`<div class="audit-item"><span>${a.action}</span><span style="color:var(--muted);font-size:.82rem;">${a.time}</span></div>`).join("");
+  aEl.innerHTML = !(state.auditLog||[]).length ? '<div style="color:var(--muted);font-size:.88rem;">لا توجد عمليات مسجلة بعد.</div>' : state.auditLog.slice(0,12).map(a=>`<div class="audit-item"><span>${a.action}</span><span style="color:var(--muted);font-size:.82rem;">${a.time}</span></div>`).join("");
 }
-function adminSaveMediaAndButtons(){ state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked; state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked; state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked; state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked; state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked; state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65; state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient"; state.gradTrack=document.getElementById("adminGradTrack").value||"celebration"; state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim(); state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim(); addAuditLog("تحديث إعدادات الموسيقى والأزرار"); saveState();renderInstallButtons();refreshAdminPanel();playSfx("xp");showToast("تم حفظ إعدادات الموسيقى والأزرار"); }
+
+function adminToggleMaintenance(){
+  state.maintenanceMode = !state.maintenanceMode;
+  addAuditLog(state.maintenanceMode ? "إغلاق الدورة (شاشة حل المشكلة)" : "فتح الدورة للجميع");
+  saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast(state.maintenanceMode ? "تم إغلاق الدورة 🚧" : "تم فتح الدورة ✅");
+}
+function adminSaveMaintenanceMsg(){
+  const msg = (document.getElementById("adminMaintMsg").value || "").trim();
+  if(msg) state.maintenanceMsg = msg;
+  addAuditLog("تحديث رسالة شاشة حل المشكلة");
+  saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم حفظ رسالة الصيانة");
+}
+function adminSaveAnnouncement(){
+  state.announcementText = (document.getElementById("adminAnnouncementInput").value || "").trim();
+  addAuditLog("نشر إشعار عام");
+  saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم نشر الإشعار");
+}
+function adminClearAnnouncement(){
+  state.announcementText = "";
+  addAuditLog("إخفاء الإشعار العام");
+  saveState(); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم إخفاء الإشعار");
+}
+function adminClearAuditLog(){
+  if(!confirm("تأكيد مسح سجل عمليات الإدارة بالكامل؟")) return;
+  state.auditLog = [];
+  saveState(); refreshAdminPanel(); showToast("تم مسح سجل العمليات 🗑️");
+}
+function adminResetUiDefaults(){
+  state.welcomeMusicEnabled=true; state.gradMusicEnabled=true; state.maintMusicEnabled=true;
+  state.gradSplashAuto=true; state.showInstallBtn=true; state.showSuggestions=true;
+  state.musicVolume=0.65; state.welcomeTrack="ambient"; state.gradTrack="celebration"; state.maintTrack="wait";
+  addAuditLog("استعادة افتراضي الواجهة والموسيقى");
+  saveState(); renderInstallButtons(); refreshAdminPanel(); showToast("تمت استعادة الإعدادات الافتراضية");
+}
+function adminSaveMediaAndButtons(){
+  state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked;
+  state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked;
+  state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked;
+  state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked;
+  state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked;
+  state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked;
+  state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65;
+  state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient";
+  state.gradTrack=document.getElementById("adminGradTrack").value||"celebration";
+  state.maintTrack=document.getElementById("adminMaintTrack").value||"wait";
+  state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim();
+  state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim();
+  state.maintMusicUrl=(document.getElementById("adminMaintUrl").value||"").trim();
+  addAuditLog("تحديث إعدادات الموسيقى والأزرار");
+  saveState(); renderInstallButtons(); refreshAdminPanel(); playSfx("xp"); showToast("تم حفظ إعدادات الموسيقى والأزرار");
+}
 function adminUnlockAllLevels(){ const wasComplete=state.passedLevels.length>=TOTAL_LEVELS; state.unlockedLevel=TOTAL_LEVELS;state.passedLevels=[1,2,3,4,5,6,7,8];state.bonusCycles=Math.max(1,state.bonusCycles||0); addAuditLog("فتح جميع المراحل (8/8)");saveState();renderAll();refreshAdminPanel();playSfx("win");showToast("تم فتح جميع المراحل الـ 8"); if(!wasComplete && state.gradSplashAuto) showGraduationSplash(state.currentUser||"خالد"); }
 function adminResetLevels(){ state.unlockedLevel=1;state.passedLevels=[];state.gradCelebrated=false;currentLevel=1; addAuditLog("قفل المراحل إلى 1/8");saveState();renderAll();refreshAdminPanel();showToast("تمت إعادة المراحل إلى 1/8"); }
 function adminSetCurrentLevel(){ const lvl=Math.min(TOTAL_LEVELS,Math.max(1,Number(document.getElementById("adminTargetLevel").value)||1)); state.unlockedLevel=Math.max(state.unlockedLevel||1,lvl);currentLevel=lvl; addAuditLog(`تعيين المستوى الحالي إلى ${lvl}`);saveState();renderAll();refreshAdminPanel();showToast(`تم الانتقال إلى Level ${lvl}`); }
@@ -910,10 +1090,10 @@ function adminDeleteUser(k){ const acc=getAccounts(); if(!acc[k])return; const n
 function adminSetSuggestionStatus(id,status){ const item=state.suggestions.find(x=>x.id===id); if(!item)return; item.status=status;addAuditLog(`تحديث حالة اقتراح (${status})`);saveState();renderSuggestions();refreshAdminPanel(); }
 function adminDeleteSuggestion(id){ state.suggestions=state.suggestions.filter(x=>x.id!==id); addAuditLog("حذف اقتراح");saveState();renderSuggestions();refreshAdminPanel(); }
 function adminExportBackup(){ const payload={accounts:getAccounts(),state}; const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}); const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="akm-backup.json";a.click(); addAuditLog("تصدير نسخة احتياطية JSON");saveState();refreshAdminPanel(); }
-function adminImportBackup(ev){ const file=ev.target.files && ev.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=()=>{ try{ const parsed=JSON.parse(reader.result); if(parsed.accounts)saveAccounts(parsed.accounts); if(parsed.state)Object.assign(state,parsed.state); addAuditLog("استيراد نسخة احتياطية JSON");saveState();syncGate();renderAll();refreshAdminPanel();playSfx("win");showToast("تم استيراد النسخة الاحتياطية"); }catch{playSfx("err");showToast("ملف JSON غير صالح");} }; reader.readAsText(file); }
+function adminImportBackup(ev){ const file=ev.target.files && ev.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=()=>{ try{ const parsed=JSON.parse(reader.result); if(parsed.accounts)saveAccounts(parsed.accounts); if(parsed.state)Object.assign(state,parsed.state); addAuditLog("استيراد نسخة احتياطية JSON");saveState();syncMaintenanceUI();syncGate();renderAll();refreshAdminPanel();playSfx("win");showToast("تم استيراد النسخة الاحتياطية"); }catch{playSfx("err");showToast("ملف JSON غير صالح");} }; reader.readAsText(file); }
 function adminWipeAllAccounts(){ if(!confirm("تأكيد مسح جميع الحسابات؟"))return; localStorage.removeItem(ACCOUNTS_KEY);state.users=[];state.currentUser=null; addAuditLog("مسح جميع الحسابات");saveState();syncGate();refreshAdminPanel();showToast("تم مسح جميع الحسابات"); }
 
-function renderAll(){ try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();renderSuggestions();}catch(e){console.error(e);} }
+function renderAll(){ try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();renderSuggestions();syncMaintenanceUI();}catch(e){console.error(e);} }
 syncGate();renderAll();
 </script>
 </body>
