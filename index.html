@@ -857,16 +857,21 @@ async function checkCurrentUserRemoteStatus(){
     if(!res.ok) return;
     const u = await res.json();
     if(!u) return;
+
+    const acc = getAccounts();
     if(u.deleted){
-      const acc = getAccounts();
       if(acc[k]){ delete acc[k]; saveAccounts(acc); }
       logoutUser();
       showToast("تم حذف حسابك من الإدارة");
       return;
     }
+
+    if(acc[k]){
+      acc[k].disabled = !!u.disabled;
+      saveAccounts(acc);
+    }
+
     if(u.disabled){
-      const acc = getAccounts();
-      if(acc[k]){ acc[k].disabled = true; saveAccounts(acc); }
       logoutUser();
       showToast("تم تجميد حسابك من الإدارة");
     }
@@ -1329,9 +1334,10 @@ function adminSwitchToUser(k){ const acc=getAccounts(); if(!acc[k])return; Objec
 function adminMaxUser(k){ const acc=getAccounts(); if(!acc[k])return; acc[k].data={...(acc[k].data||{}),unlockedLevel:TOTAL_LEVELS,passedLevels:[1,2,3,4,5,6,7,8],certUnlockedByAdmin:true,xp:Math.max(1000,(acc[k].data||{}).xp||0)}; saveAccounts(acc); syncUserProfileToFirebase(acc[k]); if(state.currentUser && sanitizeUserKey(state.currentUser)===k){Object.assign(state,acc[k].data);renderAll();} addAuditLog(`ترقية حساب ${acc[k].name} إلى 8/8 + شهادة`);saveState(false);refreshAdminPanel();playSfx("win");showToast("تم إكمال حساب "+acc[k].name); if(state.gradSplashAuto) showGraduationSplash(acc[k].name); }
 function adminResetUserPass(k){ const acc=getAccounts(); if(!acc[k])return; const next=prompt(`أدخل رمزاً سرياً جديداً لحساب ${acc[k].name} (4+ أحرف):`); if(!next || next.trim().length<4)return showToast("الرمز قصير أو ملغى"); acc[k].pass=next.trim();saveAccounts(acc); addAuditLog(`تغيير رمز حساب ${acc[k].name}`);saveState(false);refreshAdminPanel();showToast("تم تحديث الرمز السري"); }
 async function adminToggleDisableUser(k){
-  const acc=getAccounts();
+  const acc = getAccounts();
   let nextDisabled = true;
   let name = k;
+
   if(acc[k]){
     acc[k].disabled = !acc[k].disabled;
     nextDisabled = acc[k].disabled;
@@ -1342,10 +1348,18 @@ async function adminToggleDisableUser(k){
     nextDisabled = !remoteUsersCache[k].disabled;
     name = remoteUsersCache[k].name || k;
     remoteUsersCache[k].disabled = nextDisabled;
-    await fetch(`${FIREBASE_DB_URL}/users/${k}/disabled.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(nextDisabled) }).catch(()=>{});
+    await fetch(`${FIREBASE_DB_URL}/users/${k}.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ disabled: nextDisabled, deleted: false, updatedAt: new Date().toISOString() })
+    }).catch(()=>{});
   }
-  addAuditLog(`${nextDisabled?"تجميد":"فك تجميد"} حساب ${name}`);
-  saveState(false);refreshAdminPanel();showToast(nextDisabled?"تم تجميد الحساب ✅":"تم فك التجميد ✅");
+
+  await fetchRemoteUsers();
+  addAuditLog(`${nextDisabled ? "تجميد" : "فك تجميد"} حساب ${name}`);
+  saveState(false);
+  refreshAdminPanel();
+  showToast(nextDisabled ? "تم تجميد الحساب ✅" : "تم فك التجميد ✅");
 }
 async function adminDeleteUser(k){
   const acc=getAccounts();
