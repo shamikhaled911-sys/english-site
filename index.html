@@ -778,10 +778,12 @@ async function syncUserProfileToFirebase(accEntry){
   const key = sanitizeUserKey(accEntry.name);
   if(!key) return;
   const d = accEntry.data || {};
+  const existingRemote = remoteUsersCache[key] || {};
+  const disabledFlag = typeof existingRemote.disabled === "boolean" ? existingRemote.disabled : !!accEntry.disabled;
   const payload = {
     name: accEntry.name,
     deleted: false,
-    disabled: !!accEntry.disabled,
+    disabled: disabledFlag,
     xp: d.xp || 0,
     unlockedLevel: d.unlockedLevel || 1,
     passedCount: (d.passedLevels || []).length,
@@ -789,7 +791,7 @@ async function syncUserProfileToFirebase(accEntry){
   };
   try{
     await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
-      method: "PUT",
+      method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
@@ -816,7 +818,8 @@ async function fetchRemoteUsers(){
     const cleaned = {};
     if(data && typeof data === "object"){
       Object.entries(data).forEach(([k, v]) => {
-        if(v && !v.deleted) cleaned[k] = v;
+        const cleanKey = sanitizeUserKey(k);
+        if(v && !v.deleted && cleanKey) cleaned[cleanKey] = { ...v, disabled: !!v.disabled };
       });
     }
     remoteUsersCache = cleaned;
@@ -1165,20 +1168,30 @@ async function submitAuthForm(){
   const acc=getAccounts(), k=sanitizeUserKey(name);
   let remoteU = null;
   try{ const r = await fetch(`${FIREBASE_DB_URL}/users/${k}.json?t=${Date.now()}`, { cache:"no-store" }); if(r.ok) remoteU = await r.json(); }catch{}
-  if(remoteU && remoteU.deleted){ playSfx("err"); err.textContent="هذا الحساب محذوف من الإدارة."; return; }
-  if(remoteU && remoteU.disabled){ playSfx("err"); err.textContent="هذا الحساب مجمّد من الإدارة."; return; }
+
+  const isDeletedRemote = !!(remoteU && remoteU.deleted);
+  if(isDeletedRemote){ playSfx("err"); err.textContent="هذا الحساب محذوف من الإدارة."; return; }
+
+  const localEntry = acc[k] || Object.values(acc).find(x => sanitizeUserKey(x && x.name) === k);
+  const isDisabledEffective = (remoteU && typeof remoteU.disabled === "boolean")
+    ? remoteU.disabled
+    : !!(localEntry && localEntry.disabled);
+
+  if(isDisabledEffective){ playSfx("err"); err.textContent="هذا الحساب مجمّد من الإدارة."; return; }
 
   if(authTabMode==="register"){
-    if(acc[k]){playSfx("err");err.textContent="الحساب موجود مسبقاً.";return;}
+    if(localEntry){playSfx("err");err.textContent="الحساب موجود مسبقاً.";return;}
     if(pass!==conf){playSfx("err");err.textContent="الرمز غير متطابق.";return;}
     const d={saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),gradCelebrated:false};
     acc[k]={name,pass,disabled:false,data:d};saveAccounts(acc);Object.assign(state,d,{currentUser:name});
     await syncUserProfileToFirebase(acc[k]);
   } else {
-    if(!acc[k]||acc[k].pass!==pass){playSfx("err");err.textContent="بيانات الدخول غير صحيحة.";return;}
-    if(acc[k].disabled){playSfx("err");err.textContent="هذا الحساب مجمّد من الإدارة.";return;}
-    Object.assign(state,acc[k].data,{currentUser:acc[k].name});
-    await syncUserProfileToFirebase(acc[k]);
+    if(!localEntry||localEntry.pass!==pass){playSfx("err");err.textContent="بيانات الدخول غير صحيحة.";return;}
+    localEntry.disabled = false;
+    acc[k] = localEntry;
+    saveAccounts(acc);
+    Object.assign(state,localEntry.data,{currentUser:localEntry.name});
+    await syncUserProfileToFirebase(localEntry);
   }
   if(!state.users.includes(state.currentUser))state.users.push(state.currentUser);
   currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
@@ -1255,7 +1268,12 @@ function adminRevokeAdminRole(name){
 
 function refreshAdminPanel(){
   const acc=getAccounts();
-  const mergedKeys = Array.from(new Set([...Object.keys(acc), ...Object.keys(remoteUsersCache || {})]));
+  const normalizedAcc = {};
+  Object.entries(acc).forEach(([k, v]) => {
+    const cleanKey = sanitizeUserKey((v && v.name) || k);
+    if(cleanKey) normalizedAcc[cleanKey] = v;
+  });
+  const mergedKeys = Array.from(new Set([...Object.keys(normalizedAcc), ...Object.keys(remoteUsersCache || {})]));
   document.getElementById("adminVisits").textContent=state.visits;
   document.getElementById("adminUsers").textContent=mergedKeys.length;
   document.getElementById("adminPassed").textContent=state.passedLevels.length;
@@ -1293,12 +1311,12 @@ function refreshAdminPanel(){
 
   const listEl=document.getElementById("adminUsersList");
   listEl.innerHTML = !mergedKeys.length ? "لا يوجد حسابات مسجلة بعد." : mergedKeys.map(k=>{
-    const localU=acc[k], remoteU=(remoteUsersCache||{})[k];
+    const localU=normalizedAcc[k], remoteU=(remoteUsersCache||{})[k];
     const name = (localU && localU.name) || (remoteU && remoteU.name) || k;
     const d = (localU && localU.data) || {};
     const passed = localU ? (d.passedLevels||[]).length : (remoteU && remoteU.passedCount) || 0;
     const xp = localU ? (d.xp||0) : (remoteU && remoteU.xp) || 0;
-    const dis = localU ? !!localU.disabled : !!(remoteU && remoteU.disabled);
+    const dis = remoteU && typeof remoteU.disabled === "boolean" ? remoteU.disabled : !!(localU && localU.disabled);
     const badgeDevice = localU ? "" : '<span class="status-pill">جهاز آخر</span>';
     return `<div class="admin-user-row"><div><strong>${name}</strong> ${badgeDevice} ${dis?'<span class="status-pill rej">مجمّد</span>':""} <span style="color:var(--muted);">• ${passed}/8 مراحل • ${xp} XP</span></div><div class="actions">${localU?`<button class="secondary" onclick="adminSwitchToUser('${k}')">دخول</button><button class="ok" onclick="adminMaxUser('${k}')">8/8 + شهادة</button><button class="secondary" onclick="adminResetUserPass('${k}')">تغيير الرمز</button>`:""}<button class="warn" onclick="adminToggleDisableUser('${k}')">${dis?"فك التجميد":"تجميد"}</button><button class="danger" onclick="adminDeleteUser('${k}')">حذف</button></div></div>`;
   }).join("");
@@ -1349,7 +1367,7 @@ async function adminClearAnnouncement(){
     showToast("تم إخفاء الإشعار محلياً");
   }
 }
-function adminClearAuditLog(){ if(!confirm("تأكيد مسح سجل عمليات الإدارة بالكامل؟")) return; state.auditLog = []; saveState(false); refreshAdminPanel(); showToast("تم مسح سجل العمليات 🗑️"); }
+function adminClearAuditLog(){ if(!confirm("تأكيد مسح سجل عمليات الإدارة بالكامل؟")) return; state.auditLog = []; saveState(false); refreshAdminPanel(); showToast("تم مسح السجل 🗑️"); }
 function adminResetUiDefaults(){ state.welcomeMusicEnabled=true; state.gradMusicEnabled=true; state.maintMusicEnabled=true; state.gradSplashAuto=true; state.showInstallBtn=true; state.showSuggestions=true; state.musicVolume=0.65; state.welcomeTrack="ambient"; state.gradTrack="celebration"; state.maintTrack="wait"; addAuditLog("استعادة افتراضي الواجهة والموسيقى"); saveState(false); renderInstallButtons(); refreshAdminPanel(); showToast("تمت استعادة الإعدادات الافتراضية"); }
 function adminSaveMediaAndButtons(){ state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked; state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked; state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked; state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked; state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked; state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked; state.allowAdminShortcut=!!document.getElementById("adminAllowShortcut").checked; state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65; state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient"; state.gradTrack=document.getElementById("adminGradTrack").value||"celebration"; state.maintTrack=document.getElementById("adminMaintTrack").value||"wait"; state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim(); state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim(); state.maintMusicUrl=(document.getElementById("adminMaintUrl").value||"").trim(); addAuditLog("تحديث إعدادات الموسيقى والأزرار"); saveState(false); renderInstallButtons(); syncAdminVisibility(); refreshAdminPanel(); playSfx("xp"); showToast("تم حفظ إعدادات الموسيقى والأزرار"); }
 function adminUnlockAllLevels(){ const wasComplete=state.passedLevels.length>=TOTAL_LEVELS; state.unlockedLevel=TOTAL_LEVELS;state.passedLevels=[1,2,3,4,5,6,7,8];state.bonusCycles=Math.max(1,state.bonusCycles||0); addAuditLog("فتح جميع المراحل (8/8)");saveState();renderAll();refreshAdminPanel();playSfx("win");showToast("تم فتح جميع المراحل الـ 8"); if(!wasComplete && state.gradSplashAuto) showGraduationSplash(state.currentUser||"خالد"); }
@@ -1363,28 +1381,40 @@ function adminApplyCertMeta(){ state.customCertName=(document.getElementById("ad
 function adminSaveSplashSettings(){ state.splashSeconds=Math.min(15,Math.max(1,Number(document.getElementById("adminSplashSec").value)||5)); state.splashEnabled=!!document.getElementById("adminSplashEnabled").checked; addAuditLog(`إعداد Welcome: ${state.splashEnabled?state.splashSeconds+"s":"معطّل"}`); saveState(false);refreshAdminPanel();showToast("تم حفظ إعدادات شاشة الترحيب"); }
 function adminSaveWotd(){ const en=(document.getElementById("adminWotdEn").value||"").trim(); const ar=(document.getElementById("adminWotdAr").value||"").trim(); if(!en||!ar)return showToast("أدخل الكلمة والمعنى"); state.customWotd={id:"custom_"+Date.now(),en,ar,ex:`Example: ${en}.`,exAr:`مثال: ${ar}.`}; addAuditLog(`تحديث كلمة اليوم إلى ${en}`);saveState(false);pushRemoteConfig(false);renderWotd();refreshAdminPanel();showToast("تم تحديث كلمة اليوم وبثها"); }
 function adminResetAutoWotd(){ state.customWotd=null; addAuditLog("العودة إلى كلمة اليوم التلقائية"); saveState(false);pushRemoteConfig(false);renderWotd();refreshAdminPanel();showToast("تم تفعيل التحديث التلقائي لكلمة اليوم 🗓️"); }
-function adminSwitchToUser(k){ const acc=getAccounts(); if(!acc[k])return; Object.assign(state,acc[k].data,{currentUser:acc[k].name}); currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS); addAuditLog(`الدخول إلى حساب ${acc[k].name}`);saveState(false);syncGate();renderAll();refreshAdminPanel();showToast("تم التبديل إلى "+acc[k].name); }
-function adminMaxUser(k){ const acc=getAccounts(); if(!acc[k])return; acc[k].data={...(acc[k].data||{}),unlockedLevel:TOTAL_LEVELS,passedLevels:[1,2,3,4,5,6,7,8],certUnlockedByAdmin:true,xp:Math.max(1000,(acc[k].data||{}).xp||0)}; saveAccounts(acc); syncUserProfileToFirebase(acc[k]); if(state.currentUser && sanitizeUserKey(state.currentUser)===k){Object.assign(state,acc[k].data);renderAll();} addAuditLog(`ترقية حساب ${acc[k].name} إلى 8/8 + شهادة`);saveState(false);refreshAdminPanel();playSfx("win");showToast("تم إكمال حساب "+acc[k].name); if(state.gradSplashAuto) showGraduationSplash(acc[k].name); }
-function adminResetUserPass(k){ const acc=getAccounts(); if(!acc[k])return; const next=prompt(`أدخل رمزاً سرياً جديداً لحساب ${acc[k].name} (4+ أحرف):`); if(!next || next.trim().length<4)return showToast("الرمز قصير أو ملغى"); acc[k].pass=next.trim();saveAccounts(acc); addAuditLog(`تغيير رمز حساب ${acc[k].name}`);saveState(false);refreshAdminPanel();showToast("تم تحديث الرمز السري"); }
+function adminSwitchToUser(k){ const acc=getAccounts(), key=sanitizeUserKey(k); const entry=acc[key]||acc[k]; if(!entry)return; Object.assign(state,entry.data,{currentUser:entry.name}); currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS); addAuditLog(`الدخول إلى حساب ${entry.name}`);saveState(false);syncGate();renderAll();refreshAdminPanel();showToast("تم التبديل إلى "+entry.name); }
+function adminMaxUser(k){ const acc=getAccounts(), key=sanitizeUserKey(k); const entry=acc[key]||acc[k]; if(!entry)return; entry.data={...(entry.data||{}),unlockedLevel:TOTAL_LEVELS,passedLevels:[1,2,3,4,5,6,7,8],certUnlockedByAdmin:true,xp:Math.max(1000,(entry.data||{}).xp||0)}; acc[key]=entry; saveAccounts(acc); syncUserProfileToFirebase(entry); if(state.currentUser && sanitizeUserKey(state.currentUser)===key){Object.assign(state,entry.data);renderAll();} addAuditLog(`ترقية حساب ${entry.name} إلى 8/8 + شهادة`);saveState(false);refreshAdminPanel();playSfx("win");showToast("تم إكمال حساب "+entry.name); if(state.gradSplashAuto) showGraduationSplash(entry.name); }
+function adminResetUserPass(k){ const acc=getAccounts(), key=sanitizeUserKey(k); const entry=acc[key]||acc[k]; if(!entry)return; const next=prompt(`أدخل رمزاً سرياً جديداً لحساب ${entry.name} (4+ أحرف):`); if(!next || next.trim().length<4)return showToast("الرمز قصير أو ملغى"); entry.pass=next.trim(); acc[key]=entry; saveAccounts(acc); addAuditLog(`تغيير رمز حساب ${entry.name}`);saveState(false);refreshAdminPanel();showToast("تم تحديث الرمز السري"); }
 async function adminToggleDisableUser(k){
+  const key = sanitizeUserKey(k);
   const acc = getAccounts();
-  const currentDis = acc[k] ? !!acc[k].disabled : !!(remoteUsersCache[k] && remoteUsersCache[k].disabled);
+  const matchedKey = Object.keys(acc).find(x => sanitizeUserKey(x) === key) || key;
+  const entry = acc[matchedKey];
+  const remoteEntry = remoteUsersCache[key] || remoteUsersCache[k];
+  const currentDis = remoteEntry && typeof remoteEntry.disabled === "boolean"
+    ? remoteEntry.disabled
+    : !!(entry && entry.disabled);
   const nextDisabled = !currentDis;
-  const name = (acc[k] && acc[k].name) || (remoteUsersCache[k] && remoteUsersCache[k].name) || k;
+  const name = (entry && entry.name) || (remoteEntry && remoteEntry.name) || k;
 
-  if(acc[k]){
-    acc[k].disabled = nextDisabled;
+  if(entry){
+    entry.disabled = nextDisabled;
+    acc[matchedKey] = entry;
     saveAccounts(acc);
   }
-  if(remoteUsersCache[k]){
-    remoteUsersCache[k].disabled = nextDisabled;
-  }
+
+  remoteUsersCache[key] = {
+    ...(remoteEntry || {}),
+    name,
+    deleted: false,
+    disabled: nextDisabled,
+    updatedAt: new Date().toISOString()
+  };
 
   try{
-    await fetch(`${FIREBASE_DB_URL}/users/${k}.json`, {
-      method: "PATCH",
+    await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
+      method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, disabled: nextDisabled, deleted: false, updatedAt: new Date().toISOString() })
+      body: JSON.stringify(remoteUsersCache[key])
     });
   }catch{}
 
@@ -1395,13 +1425,15 @@ async function adminToggleDisableUser(k){
   showToast(nextDisabled ? "تم تجميد الحساب ✅" : "تم فك التجميد ✅");
 }
 async function adminDeleteUser(k){
+  const key = sanitizeUserKey(k);
   const acc=getAccounts();
-  const name = (acc[k] && acc[k].name) || (remoteUsersCache[k] && remoteUsersCache[k].name) || k;
-  if(acc[k]){ delete acc[k]; saveAccounts(acc); }
-  delete remoteUsersCache[k];
+  const matchedKey = Object.keys(acc).find(x => sanitizeUserKey(x) === key) || key;
+  const name = (acc[matchedKey] && acc[matchedKey].name) || (remoteUsersCache[key] && remoteUsersCache[key].name) || k;
+  if(acc[matchedKey]){ delete acc[matchedKey]; saveAccounts(acc); }
+  delete remoteUsersCache[key];
   await markUserDeletedInFirebase(name);
-  state.users=state.users.filter(x=>sanitizeUserKey(x)!==k);
-  if(state.currentUser && sanitizeUserKey(state.currentUser)===k){state.currentUser=null;syncGate();}
+  state.users=state.users.filter(x=>sanitizeUserKey(x)!==key);
+  if(state.currentUser && sanitizeUserKey(state.currentUser)===key){state.currentUser=null;syncGate();}
   addAuditLog(`حذف حساب ${name}`);saveState(false);refreshAdminPanel();showToast("تم حذف "+name);
 }
 function adminSetSuggestionStatus(id,status){ const item=state.suggestions.find(x=>x.id===id); if(!item)return; item.status=status;addAuditLog(`تحديث حالة اقتراح (${status})`);saveState(false);renderSuggestions();refreshAdminPanel(); }
