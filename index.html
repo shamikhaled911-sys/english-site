@@ -26,8 +26,9 @@
     .xp-strip{margin-top:12px}
     .chip{background:var(--card-2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700}
     .chip span{color:var(--accent)}
-    input,select,button{border-radius:12px;border:1px solid var(--border);padding:10px 13px;font-size:.92rem;font-family:inherit}
-    input,select{background:var(--card-2);color:var(--text)}
+    input,select,textarea,button{border-radius:12px;border:1px solid var(--border);padding:10px 13px;font-size:.92rem;font-family:inherit}
+    input,select,textarea{background:var(--card-2);color:var(--text)}
+    textarea{width:100%;min-height:76px;resize:vertical}
     button{cursor:pointer;background:linear-gradient(135deg,var(--accent),#0284c7);color:#04111d;font-weight:800;border:none}
     button.secondary{background:var(--card-2);color:var(--text);border:1px solid var(--border);font-weight:600}
     button.ok{background:linear-gradient(135deg,#4ade80,#16a34a);color:#052e16}
@@ -90,12 +91,18 @@
     .cert-lock-badge{background:rgba(15,23,42,.92);border:1px solid rgba(251,191,36,.65);color:#fde68a;padding:12px 20px;border-radius:16px;font-weight:800;font-size:.96rem}
     .cert-wrap:not(.cert-locked-state) .cert-lock-overlay{display:none}
 
+    .feedback-list,.audit-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+    .feedback-item,.audit-item{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+    .status-pill{font-size:.76rem;padding:3px 9px;border-radius:999px;font-weight:700;background:rgba(56,189,248,.16);color:var(--accent)}
+    .status-pill.done{background:rgba(34,197,94,.18);color:#86efac}
+    .status-pill.rej{background:rgba(239,68,68,.18);color:#fca5a5}
+
     .toast{position:fixed;bottom:18px;left:18px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:11px 15px;border-radius:14px;display:none;z-index:99;font-weight:700}
     .match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.match-col{display:flex;flex-direction:column;gap:8px}
     .match-btn{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border)}.match-btn.selected{border-color:var(--accent)}.match-btn.matched{background:rgba(34,197,94,.22);color:#86efac}
     .quiz-q{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
     .admin-box{display:none;text-align:start}.admin-box.show{display:block}.admin-content{display:none}.admin-content.unlocked{display:block}
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px}.stat{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.4rem;color:var(--accent)}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px}.stat{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.4rem;color:var(--accent)}
     .admin-controls{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:12px;display:flex;flex-direction:column;gap:10px}
     .admin-users-table{display:flex;flex-direction:column;gap:8px;margin-top:8px}
     .admin-user-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:rgba(7,13,26,.7);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
@@ -247,6 +254,28 @@
       </div>
     </section>
 
+    <section class="panel" id="suggestionsPanel">
+      <div class="toolbar">
+        <div>
+          <h2 style="margin:0;">💬 اقتراحات وملاحظات المتدربين</h2>
+          <div style="color:var(--muted);font-size:.9rem;">شاركنا اقتراحك لتحسين الدورة أو الصوت أو الشهادة.</div>
+        </div>
+        <select id="suggestionType">
+          <option value="محتوى وكلمات">محتوى وكلمات</option>
+          <option value="النطق والصوت">النطق والصوت</option>
+          <option value="الشهادة والتصميم">الشهادة والتصميم</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+      </div>
+      <div style="margin-top:10px;">
+        <textarea id="suggestionText" placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea>
+      </div>
+      <div class="actions" style="margin-top:10px;">
+        <button class="ok" onclick="submitSuggestion()">إرسال الاقتراح</button>
+      </div>
+      <div class="feedback-list" id="publicSuggestionsList"></div>
+    </section>
+
     <div style="text-align:center;">
       <button class="secondary" onclick="toggleAdmin()">🛡️ لوحة الإدارة</button>
       <section class="panel admin-box" id="adminPanel">
@@ -255,10 +284,15 @@
           <button class="ok" onclick="unlockAdmin()">فتح</button>
         </div>
         <div class="admin-content" id="adminContent">
+          <div class="toolbar">
+            <strong>🛡️ صلاحيات الإدارة الكاملة</strong>
+            <button class="secondary" onclick="lockAdminSession()">🔒 قفل الإدارة الآن</button>
+          </div>
           <div class="stats">
             <div class="stat"><span>الزيارات</span><strong id="adminVisits">0</strong></div>
             <div class="stat"><span>الحسابات</span><strong id="adminUsers">0</strong></div>
             <div class="stat"><span>المستويات المجتازة</span><strong id="adminPassed">0</strong></div>
+            <div class="stat"><span>الاقتراحات</span><strong id="adminSuggestionsCount">0</strong></div>
           </div>
 
           <div class="admin-controls">
@@ -272,9 +306,29 @@
               <button class="secondary" onclick="adminResetProgress()">🔄 تصفير تقدم الحالي</button>
             </div>
             <div class="actions">
+              <select id="adminTargetLevel">
+                <option value="1">تعيين المستوى: 1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option>
+              </select>
+              <button class="secondary" onclick="adminSetCurrentLevel()">تطبيق المستوى</button>
+              <input id="adminCustomXp" type="number" placeholder="قيمة XP مخصصة" style="width:155px;" />
+              <button class="secondary" onclick="adminSetCustomXp()">تعيين XP</button>
+            </div>
+            <div class="actions">
               <input id="adminCustomName" type="text" placeholder="اسم مخصص للشهادة..." style="flex:1;" />
               <input id="adminCustomCode" type="text" placeholder="رمز التحقق..." style="width:170px;" />
               <button class="ok" onclick="adminApplyCertMeta()">حفظ بيانات الشهادة</button>
+            </div>
+            <div class="actions">
+              <input id="adminSplashSec" type="number" min="1" max="15" placeholder="مدة Welcome (ثواني)" style="width:185px;" />
+              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminSplashEnabled" /> تفعيل Welcome</label>
+              <button class="secondary" onclick="adminSaveSplashSettings()">حفظ إعدادات Welcome</button>
+            </div>
+            <div class="actions">
+              <input id="adminWotdEn" type="text" placeholder="كلمة اليوم (EN)..." style="flex:1;" />
+              <input id="adminWotdAr" type="text" placeholder="المعنى (AR)..." style="flex:1;" />
+              <button class="ok" onclick="adminSaveWotd()">تحديث كلمة اليوم</button>
             </div>
             <div class="actions">
               <button class="secondary" onclick="adminExportBackup()">📤 تصدير JSON</button>
@@ -287,6 +341,16 @@
           <div class="admin-controls">
             <strong>👥 إدارة الحسابات المسجلة:</strong>
             <div class="admin-users-table" id="adminUsersList"></div>
+          </div>
+
+          <div class="admin-controls">
+            <strong>💬 إدارة اقتراحات المتدربين:</strong>
+            <div class="feedback-list" id="adminSuggestionsList"></div>
+          </div>
+
+          <div class="admin-controls">
+            <strong>📜 سجل عمليات الإدارة (Audit Log):</strong>
+            <div class="audit-list" id="adminAuditList"></div>
           </div>
 
           <div class="admin-cert-preview">
@@ -435,10 +499,7 @@ const LEVELS = BASE_LEVELS.map(lvl => {
   return { level: lvl.level, name: `${lvl.name} (50 كلمة)`, passScore: lvl.passScore, words };
 });
 
-const DAILY_POOL = [
-  { id: "d1", en: "Grab a coffee", ar: "نشرب قهوة", ex: "Let's grab a coffee.", exAr: "خلينا نشرب قهوة." },
-  { id: "d2", en: "Cut to the chase", ar: "ادخل بالموضوع مباشرة", ex: "Let's cut to the chase.", exAr: "خلينا ندخل بالموضوع مباشرة." }
-];
+const DEFAULT_WOTD = { id: "d1", en: "Grab a coffee", ar: "نشرب قهوة", ex: "Let's grab a coffee.", exAr: "خلينا نشرب قهوة." };
 
 const state = loadState();
 let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
@@ -510,11 +571,20 @@ function setupStandaloneAppManifest(){
 setupStandaloneAppManifest();
 
 function loadState(){
-  const fb = {visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000)};
+  const fb = {
+    visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],wotdCompleted:[],
+    chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],
+    bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),
+    splashEnabled:true,splashSeconds:5,customWotd:null,suggestions:[],auditLog:[]
+  };
   try {
     const raw = JSON.parse(localStorage.getItem(KEY)||"null")||{};
     const merged = {...fb, ...raw};
     merged.soundOn = raw.soundOn === undefined ? true : !!raw.soundOn;
+    merged.splashEnabled = raw.splashEnabled === undefined ? true : !!raw.splashEnabled;
+    merged.splashSeconds = Math.min(15, Math.max(1, Number(raw.splashSeconds) || 5));
+    merged.suggestions = Array.isArray(raw.suggestions) ? raw.suggestions : [];
+    merged.auditLog = Array.isArray(raw.auditLog) ? raw.auditLog : [];
     merged.visits = (Number(merged.visits)||0) + 1;
     return merged;
   } catch { return fb; }
@@ -525,25 +595,40 @@ function saveState(){
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}
   if(state.currentUser){
     const acc=getAccounts(), k=state.currentUser.toLowerCase();
-    if(acc[k]){acc[k].data={saved:state.saved,mastered:state.mastered,wotdCompleted:state.wotdCompleted,chatHistory:state.chatHistory,userChatCount:state.userChatCount,xp:state.xp,bestMatch:state.bestMatch,streak:state.streak,unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,bonusCycles:state.bonusCycles,certUnlockedByAdmin:state.certUnlockedByAdmin,customCertName:state.customCertName,certCode:state.certCode};saveAccounts(acc);}
+    if(acc[k]){
+      acc[k].data={
+        saved:state.saved,mastered:state.mastered,wotdCompleted:state.wotdCompleted,chatHistory:state.chatHistory,
+        userChatCount:state.userChatCount,xp:state.xp,bestMatch:state.bestMatch,streak:state.streak,
+        unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,bonusCycles:state.bonusCycles,
+        certUnlockedByAdmin:state.certUnlockedByAdmin,customCertName:state.customCertName,certCode:state.certCode
+      };
+      saveAccounts(acc);
+    }
   }
+}
+function addAuditLog(action){
+  const time = new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit"});
+  state.auditLog = [{id:Date.now()+"_"+Math.random().toString(36).slice(2,6),action,time},...(state.auditLog||[])].slice(0,30);
 }
 function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",3000);}
 function speak(txt,rate=1){if(!("speechSynthesis"in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt||"").replace(/\s*\(\d+\)$/,""));u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);}catch{}}
 function speakExample(encodedText,rate=1){speak(decodeURIComponent(encodedText||""),rate);}
 
 function showWelcomeSplash(username){
+  if(!state.splashEnabled) return;
   clearTimeout(welcomeTimer);
+  const sec = Math.min(15, Math.max(1, Number(state.splashSeconds) || 5));
+  const fillSec = Math.max(0.4, sec - 0.1);
   const splash=document.getElementById("welcomeSplash");
   const fill=document.getElementById("welcomeFill");
-  document.getElementById("welcomeUserText").textContent=`أهلاً ${username} 👋 جاري الدخول إلى الدورة...`;
+  document.getElementById("welcomeUserText").textContent=`أهلاً ${username} 👋 جاري الدخول إلى الدورة (${sec} ثوانٍ)...`;
   fill.style.transition="none"; fill.style.width="0%";
   splash.classList.add("show");
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    fill.style.transition="width 4.9s linear";
+    fill.style.transition=`width ${fillSec}s linear`;
     fill.style.width="100%";
   }));
-  welcomeTimer=setTimeout(finishWelcomeSplash,5000);
+  welcomeTimer=setTimeout(finishWelcomeSplash,sec*1000);
 }
 function finishWelcomeSplash(){
   clearTimeout(welcomeTimer);
@@ -566,9 +651,10 @@ function submitAuthForm(){
     if(acc[k]){playSfx("err");err.textContent="الحساب موجود مسبقاً.";return;}
     if(pass!==conf){playSfx("err");err.textContent="الرمز غير متطابق.";return;}
     const d={saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000)};
-    acc[k]={name,pass,data:d};saveAccounts(acc);Object.assign(state,d,{currentUser:name});
+    acc[k]={name,pass,disabled:false,data:d};saveAccounts(acc);Object.assign(state,d,{currentUser:name});
   } else {
     if(!acc[k]||acc[k].pass!==pass){playSfx("err");err.textContent="بيانات الدخول غير صحيحة.";return;}
+    if(acc[k].disabled){playSfx("err");err.textContent="هذا الحساب مجمّد من الإدارة.";return;}
     Object.assign(state,acc[k].data,{currentUser:acc[k].name});
   }
   if(!state.users.includes(state.currentUser))state.users.push(state.currentUser);
@@ -609,6 +695,7 @@ function toggleLang(){state.lang=state.lang==="ar"?"en":"ar";document.documentEl
 function toggleEnOnly(){state.enOnly=!state.enOnly;saveState();renderWords();renderWotd();}
 function toggleSound(){state.soundOn=!state.soundOn;saveState();renderAuth();if(state.soundOn)playSfx("xp");showToast(state.soundOn?"🔊 الصوت مفعّل":"🔇 الصوت مكتوم");}
 
+function getActiveWotd(){ return state.customWotd || DEFAULT_WOTD; }
 function renderAuth(){
   document.getElementById("userGreeting").textContent=state.currentUser?`أهلاً ${state.currentUser}`:"AKM Learning";
   document.getElementById("authArea").innerHTML=state.currentUser?`<span>${state.currentUser}</span><button class="secondary" onclick="logoutUser()">خروج</button>`:"";
@@ -622,15 +709,15 @@ function renderAuth(){
   renderInstallButtons();
 }
 function renderWotd(){
-  const w=DAILY_POOL[0];
+  const w=getActiveWotd();
   document.getElementById("wotdWord").textContent=state.enOnly?w.en:`${w.en} — ${w.ar}`;
   document.getElementById("wotdDetails").textContent=w.ex;
   document.getElementById("wotdDetailsAr").textContent=state.enOnly?"":`ترجمة المثال: ${w.exAr}`;
   const done=state.wotdCompleted.includes(w.id);
   const btn=document.getElementById("wotdDoneBtn");btn.disabled=done;btn.textContent=done?"✅ متقنة":"✅ أتقنتها (+20 XP)";
 }
-function speakWotd(r){speak(DAILY_POOL[0].en,r);}
-function completeWotd(){const w=DAILY_POOL[0];if(state.wotdCompleted.includes(w.id))return;state.wotdCompleted.push(w.id);state.xp+=20;saveState();renderAuth();renderWotd();playSfx("xp");showToast("+20 XP 🎉");}
+function speakWotd(r){speak(getActiveWotd().en,r);}
+function completeWotd(){const w=getActiveWotd();if(state.wotdCompleted.includes(w.id))return;state.wotdCompleted.push(w.id);state.xp+=20;saveState();renderAuth();renderWotd();playSfx("xp");showToast("+20 XP 🎉");}
 
 function renderLevels(){
   const bar=document.getElementById("levelsBar");bar.innerHTML="";
@@ -726,7 +813,7 @@ function submitQuiz(){
 }
 
 function sendChat(){
-  if(state.passedLevels.length<TOTAL_LEVELS)return showToast("اختم الـ 8 ليفلات أولاً");
+  if(state.passedLevels.length<TOTAL_LEVELS && !state.certUnlockedByAdmin)return showToast("اختم الـ 8 ليفلات أولاً");
   const inp=document.getElementById("chatInput"),txt=inp.value.trim();if(!txt)return;
   state.chatHistory.push({role:"user",text:txt},{role:"bot",text:"Great English! Keep going."});
   state.userChatCount=(state.userChatCount||0)+1;state.xp+=15;inp.value="";saveState();renderAuth();renderGraduation();playSfx("xp");
@@ -784,20 +871,62 @@ function downloadCert(isPreview=false){
   const a=document.createElement("a");a.download=isPreview?"AKM-Certificate-Preview.png":"AKM-Certificate.png";a.href=c.toDataURL();a.click();playSfx("win");
 }
 
+function submitSuggestion(){
+  const inp=document.getElementById("suggestionText");
+  const text=(inp.value||"").trim();
+  const type=document.getElementById("suggestionType").value;
+  if(text.length<3){playSfx("err");return showToast("اكتب اقتراحاً واضحاً أولاً");}
+  state.suggestions.unshift({
+    id:"s_"+Date.now(),
+    user:state.currentUser||"زائر",
+    type,
+    text,
+    status:"pending",
+    date:new Date().toLocaleDateString("ar-JO")
+  });
+  inp.value="";
+  saveState();renderSuggestions();refreshAdminPanel();playSfx("xp");showToast("تم إرسال اقتراحك 💬");
+}
+function renderSuggestions(){
+  const el=document.getElementById("publicSuggestionsList");
+  if(!state.suggestions.length){el.innerHTML='<div style="color:var(--muted);font-size:.9rem;">لا توجد اقتراحات بعد — كن أول من يشارك.</div>';return;}
+  el.innerHTML=state.suggestions.slice(0,8).map(s=>{
+    const cls=s.status==="done"?"done":(s.status==="rejected"?"rej":"");
+    const label=s.status==="done"?"تم التنفيذ":(s.status==="rejected"?"مرفوض":"قيد المراجعة");
+    return `<div class="feedback-item">
+      <div><strong>${s.user}</strong> <span class="tag">${s.type}</span><div style="margin-top:4px;">${s.text}</div></div>
+      <span class="status-pill ${cls}">${label}</span>
+    </div>`;
+  }).join("");
+}
+
 function toggleAdmin(){document.getElementById("adminPanel").classList.toggle("show");}
 function unlockAdmin(){
   if(document.getElementById("adminPinInput").value.trim()!==ADMIN_PIN){playSfx("err");return showToast("الرمز غير صحيح");}
   document.getElementById("adminContent").classList.add("unlocked");document.getElementById("adminGate").style.display="none";
-  refreshAdminPanel();
-  playSfx("login");
+  refreshAdminPanel();playSfx("login");
+}
+function lockAdminSession(){
+  document.getElementById("adminContent").classList.remove("unlocked");
+  document.getElementById("adminGate").style.display="flex";
+  document.getElementById("adminPinInput").value="";
+  showToast("تم قفل جلسة الإدارة");
 }
 function refreshAdminPanel(){
   const acc=getAccounts();
   document.getElementById("adminVisits").textContent=state.visits;
   document.getElementById("adminUsers").textContent=Object.keys(acc).length;
   document.getElementById("adminPassed").textContent=state.passedLevels.length;
+  document.getElementById("adminSuggestionsCount").textContent=state.suggestions.length;
+  document.getElementById("adminTargetLevel").value=String(currentLevel);
+  document.getElementById("adminCustomXp").value=String(state.xp||0);
   document.getElementById("adminCustomName").value=state.customCertName||"";
   document.getElementById("adminCustomCode").value=state.certCode||"";
+  document.getElementById("adminSplashSec").value=String(state.splashSeconds||5);
+  document.getElementById("adminSplashEnabled").checked=!!state.splashEnabled;
+  const w=getActiveWotd();
+  document.getElementById("adminWotdEn").value=w.en;
+  document.getElementById("adminWotdAr").value=w.ar;
   document.getElementById("adminCertToggleBtn").textContent=state.certUnlockedByAdmin?"🔒 قفل الشهادة":"🔓 فتح الشهادة";
   document.getElementById("adminCertName").textContent=getCertDisplayName();
   document.getElementById("adminCertMeta").textContent=`المسار: ${state.passedLevels.length}/8 مستويات • XP: ${state.xp} • رمز التحقق: ${state.certCode}`;
@@ -805,62 +934,119 @@ function refreshAdminPanel(){
 
   const listEl=document.getElementById("adminUsersList");
   const keys=Object.keys(acc);
-  if(!keys.length){ listEl.textContent="لا يوجد حسابات مسجلة بعد."; return; }
-  listEl.innerHTML=keys.map(k=>{
-    const u=acc[k], d=u.data||{};
-    const passed=(d.passedLevels||[]).length, xp=d.xp||0;
-    return `<div class="admin-user-row">
-      <div><strong>${u.name}</strong> <span style="color:var(--muted);">• ${passed}/8 مراحل • ${xp} XP</span></div>
-      <div class="actions">
-        <button class="secondary" onclick="adminSwitchToUser('${k}')">دخول</button>
-        <button class="ok" onclick="adminMaxUser('${k}')">8/8 + شهادة</button>
-        <button class="danger" onclick="adminDeleteUser('${k}')">حذف</button>
+  if(!keys.length){ listEl.textContent="لا يوجد حسابات مسجلة بعد."; }
+  else {
+    listEl.innerHTML=keys.map(k=>{
+      const u=acc[k], d=u.data||{};
+      const passed=(d.passedLevels||[]).length, xp=d.xp||0;
+      const dis=!!u.disabled;
+      return `<div class="admin-user-row">
+        <div><strong>${u.name}</strong> ${dis?'<span class="status-pill rej">مجمّد</span>':""} <span style="color:var(--muted);">• ${passed}/8 مراحل • ${xp} XP</span></div>
+        <div class="actions">
+          <button class="secondary" onclick="adminSwitchToUser('${k}')">دخول</button>
+          <button class="ok" onclick="adminMaxUser('${k}')">8/8 + شهادة</button>
+          <button class="secondary" onclick="adminResetUserPass('${k}')">تغيير الرمز</button>
+          <button class="warn" onclick="adminToggleDisableUser('${k}')">${dis?"فك التجميد":"تجميد"}</button>
+          <button class="danger" onclick="adminDeleteUser('${k}')">حذف</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  const sEl=document.getElementById("adminSuggestionsList");
+  if(!state.suggestions.length){ sEl.textContent="لا توجد اقتراحات حالياً."; }
+  else {
+    sEl.innerHTML=state.suggestions.map(s=>`
+      <div class="feedback-item">
+        <div><strong>${s.user}</strong> <span class="tag">${s.type}</span> <span style="color:var(--muted);font-size:.8rem;">${s.date}</span><div style="margin-top:4px;">${s.text}</div></div>
+        <div class="actions">
+          <button class="ok" onclick="adminSetSuggestionStatus('${s.id}','done')">تنفيذ</button>
+          <button class="secondary" onclick="adminSetSuggestionStatus('${s.id}','rejected')">رفض</button>
+          <button class="danger" onclick="adminDeleteSuggestion('${s.id}')">حذف</button>
+        </div>
       </div>
-    </div>`;
-  }).join("");
+    `).join("");
+  }
+
+  const aEl=document.getElementById("adminAuditList");
+  aEl.innerHTML=(state.auditLog||[]).length
+    ? state.auditLog.slice(0,10).map(a=>`<div class="audit-item"><span>${a.action}</span><span style="color:var(--muted);font-size:.82rem;">${a.time}</span></div>`).join("")
+    : '<div style="color:var(--muted);font-size:.88rem;">لا توجد عمليات مسجلة بعد.</div>';
 }
 function adminUnlockAllLevels(){
-  state.unlockedLevel=TOTAL_LEVELS;
-  state.passedLevels=[1,2,3,4,5,6,7,8];
-  state.bonusCycles=Math.max(1,state.bonusCycles||0);
-  saveState();renderAll();refreshAdminPanel();playSfx("win");showToast("تم فتح جميع المراحل الـ 8");
+  state.unlockedLevel=TOTAL_LEVELS;state.passedLevels=[1,2,3,4,5,6,7,8];state.bonusCycles=Math.max(1,state.bonusCycles||0);
+  addAuditLog("فتح جميع المراحل (8/8)");saveState();renderAll();refreshAdminPanel();playSfx("win");showToast("تم فتح جميع المراحل الـ 8");
 }
 function adminResetLevels(){
   state.unlockedLevel=1;state.passedLevels=[];currentLevel=1;
-  saveState();renderAll();refreshAdminPanel();showToast("تمت إعادة المراحل إلى 1/8");
+  addAuditLog("قفل المراحل إلى 1/8");saveState();renderAll();refreshAdminPanel();showToast("تمت إعادة المراحل إلى 1/8");
+}
+function adminSetCurrentLevel(){
+  const lvl=Math.min(TOTAL_LEVELS,Math.max(1,Number(document.getElementById("adminTargetLevel").value)||1));
+  state.unlockedLevel=Math.max(state.unlockedLevel||1,lvl);currentLevel=lvl;
+  addAuditLog(`تعيين المستوى الحالي إلى ${lvl}`);saveState();renderAll();refreshAdminPanel();showToast(`تم الانتقال إلى Level ${lvl}`);
+}
+function adminSetCustomXp(){
+  const val=Math.max(0,Number(document.getElementById("adminCustomXp").value)||0);
+  state.xp=val;addAuditLog(`تعيين XP إلى ${val}`);saveState();renderAuth();refreshAdminPanel();showToast(`XP = ${val}`);
 }
 function adminToggleCertOverride(){
   state.certUnlockedByAdmin=!state.certUnlockedByAdmin;
+  addAuditLog(state.certUnlockedByAdmin?"فتح الشهادة للمستخدم":"قفل الشهادة للمستخدم");
   saveState();renderGraduation();refreshAdminPanel();playSfx("xp");
-  showToast(state.certUnlockedByAdmin?"تم فتح الشهادة للمستخدم":"تم قفل الشهادة للمستخدم");
 }
 function adminAddXp(pts){
-  state.xp=(state.xp||0)+pts;
+  state.xp=(state.xp||0)+pts;addAuditLog(`إضافة +${pts} XP`);
   saveState();renderAuth();refreshAdminPanel();playSfx("xp");showToast(`+${pts} XP`);
 }
 function adminResetProgress(){
   state.saved=[];state.mastered=[];state.wotdCompleted=[];state.chatHistory=[];state.userChatCount=0;
   state.xp=0;state.bestMatch=0;state.unlockedLevel=1;state.passedLevels=[];state.bonusCycles=0;state.certUnlockedByAdmin=false;
-  currentLevel=1;saveState();renderAll();refreshAdminPanel();showToast("تم تصفير تقدم المستخدم الحالي");
+  currentLevel=1;addAuditLog("تصفير تقدم المستخدم الحالي");saveState();renderAll();refreshAdminPanel();showToast("تم تصفير تقدم المستخدم الحالي");
 }
 function adminApplyCertMeta(){
   state.customCertName=(document.getElementById("adminCustomName").value||"").trim();
   const code=(document.getElementById("adminCustomCode").value||"").trim();
   if(code)state.certCode=code;
-  saveState();renderGraduation();refreshAdminPanel();playSfx("xp");showToast("تم حفظ بيانات الشهادة");
+  addAuditLog("تحديث بيانات الشهادة");saveState();renderGraduation();refreshAdminPanel();playSfx("xp");showToast("تم حفظ بيانات الشهادة");
+}
+function adminSaveSplashSettings(){
+  state.splashSeconds=Math.min(15,Math.max(1,Number(document.getElementById("adminSplashSec").value)||5));
+  state.splashEnabled=!!document.getElementById("adminSplashEnabled").checked;
+  addAuditLog(`إعداد Welcome: ${state.splashEnabled?state.splashSeconds+"s":"معطّل"}`);
+  saveState();refreshAdminPanel();showToast("تم حفظ إعدادات شاشة الترحيب");
+}
+function adminSaveWotd(){
+  const en=(document.getElementById("adminWotdEn").value||"").trim();
+  const ar=(document.getElementById("adminWotdAr").value||"").trim();
+  if(!en||!ar)return showToast("أدخل الكلمة والمعنى");
+  state.customWotd={id:"custom_"+Date.now(),en,ar,ex:`Example: ${en}.`,exAr:`مثال: ${ar}.`};
+  addAuditLog(`تحديث كلمة اليوم إلى ${en}`);saveState();renderWotd();refreshAdminPanel();showToast("تم تحديث كلمة اليوم");
 }
 function adminSwitchToUser(k){
   const acc=getAccounts(); if(!acc[k])return;
   Object.assign(state,acc[k].data,{currentUser:acc[k].name});
   currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
-  saveState();syncGate();renderAll();refreshAdminPanel();showToast("تم التبديل إلى "+acc[k].name);
+  addAuditLog(`الدخول إلى حساب ${acc[k].name}`);saveState();syncGate();renderAll();refreshAdminPanel();showToast("تم التبديل إلى "+acc[k].name);
 }
 function adminMaxUser(k){
   const acc=getAccounts(); if(!acc[k])return;
   acc[k].data={...(acc[k].data||{}),unlockedLevel:TOTAL_LEVELS,passedLevels:[1,2,3,4,5,6,7,8],certUnlockedByAdmin:true,xp:Math.max(1000,(acc[k].data||{}).xp||0)};
   saveAccounts(acc);
   if(state.currentUser && state.currentUser.toLowerCase()===k){Object.assign(state,acc[k].data);renderAll();}
-  refreshAdminPanel();playSfx("win");showToast("تم إكمال حساب "+acc[k].name);
+  addAuditLog(`ترقية حساب ${acc[k].name} إلى 8/8 + شهادة`);saveState();refreshAdminPanel();playSfx("win");showToast("تم إكمال حساب "+acc[k].name);
+}
+function adminResetUserPass(k){
+  const acc=getAccounts(); if(!acc[k])return;
+  const next=prompt(`أدخل رمزاً سرياً جديداً لحساب ${acc[k].name} (4+ أحرف):`);
+  if(!next || next.trim().length<4)return showToast("الرمز قصير أو ملغى");
+  acc[k].pass=next.trim();saveAccounts(acc);
+  addAuditLog(`تغيير رمز حساب ${acc[k].name}`);saveState();refreshAdminPanel();showToast("تم تحديث الرمز السري");
+}
+function adminToggleDisableUser(k){
+  const acc=getAccounts(); if(!acc[k])return;
+  acc[k].disabled=!acc[k].disabled;saveAccounts(acc);
+  addAuditLog(`${acc[k].disabled?"تجميد":"فك تجميد"} حساب ${acc[k].name}`);saveState();refreshAdminPanel();
 }
 function adminDeleteUser(k){
   const acc=getAccounts(); if(!acc[k])return;
@@ -868,12 +1054,21 @@ function adminDeleteUser(k){
   delete acc[k]; saveAccounts(acc);
   state.users=state.users.filter(x=>x.toLowerCase()!==k);
   if(state.currentUser && state.currentUser.toLowerCase()===k){state.currentUser=null;syncGate();}
-  saveState();refreshAdminPanel();showToast("تم حذف "+name);
+  addAuditLog(`حذف حساب ${name}`);saveState();refreshAdminPanel();showToast("تم حذف "+name);
+}
+function adminSetSuggestionStatus(id,status){
+  const item=state.suggestions.find(x=>x.id===id); if(!item)return;
+  item.status=status;addAuditLog(`تحديث حالة اقتراح (${status})`);saveState();renderSuggestions();refreshAdminPanel();
+}
+function adminDeleteSuggestion(id){
+  state.suggestions=state.suggestions.filter(x=>x.id!==id);
+  addAuditLog("حذف اقتراح");saveState();renderSuggestions();refreshAdminPanel();
 }
 function adminExportBackup(){
   const payload={accounts:getAccounts(),state};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="akm-backup.json";a.click();
+  addAuditLog("تصدير نسخة احتياطية JSON");saveState();refreshAdminPanel();
 }
 function adminImportBackup(ev){
   const file=ev.target.files && ev.target.files[0]; if(!file)return;
@@ -883,7 +1078,7 @@ function adminImportBackup(ev){
       const parsed=JSON.parse(reader.result);
       if(parsed.accounts)saveAccounts(parsed.accounts);
       if(parsed.state)Object.assign(state,parsed.state);
-      saveState();syncGate();renderAll();refreshAdminPanel();playSfx("win");showToast("تم استيراد النسخة الاحتياطية");
+      addAuditLog("استيراد نسخة احتياطية JSON");saveState();syncGate();renderAll();refreshAdminPanel();playSfx("win");showToast("تم استيراد النسخة الاحتياطية");
     }catch{playSfx("err");showToast("ملف JSON غير صالح");}
   };
   reader.readAsText(file);
@@ -891,11 +1086,11 @@ function adminImportBackup(ev){
 function adminWipeAllAccounts(){
   if(!confirm("تأكيد مسح جميع الحسابات؟"))return;
   localStorage.removeItem(ACCOUNTS_KEY);state.users=[];state.currentUser=null;
-  saveState();syncGate();refreshAdminPanel();showToast("تم مسح جميع الحسابات");
+  addAuditLog("مسح جميع الحسابات");saveState();syncGate();refreshAdminPanel();showToast("تم مسح جميع الحسابات");
 }
 
 function renderAll(){
-  try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();}catch(e){console.error(e);}
+  try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();renderSuggestions();}catch(e){console.error(e);}
 }
 syncGate();renderAll();
 </script>
