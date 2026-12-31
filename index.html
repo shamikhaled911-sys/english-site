@@ -17,22 +17,22 @@
       --accent-3:#a855f7; --warn:#f59e0b; --danger:#ef4444; --border:rgba(148,163,184,.22);
     }
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--text);min-height:100vh;padding:18px;background:radial-gradient(circle at 12% 10%,rgba(56,189,248,.18),transparent 36%),radial-gradient(circle at 88% 18%,rgba(168,85,247,.18),transparent 38%),linear-gradient(180deg,#060b16,var(--bg))}
-    .app{max-width:1040px;margin:0 auto}
-    .hero,.panel,.wotd-box,.announce-bar{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:14px}
-    .announce-bar{display:none;position:sticky;top:10px;z-index:180;border-color:rgba(251,191,36,.75);background:linear-gradient(135deg,rgba(245,158,11,.24),rgba(56,189,248,.18));font-weight:800;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--text);min-height:100vh;padding:16px;background:radial-gradient(circle at 12% 10%,rgba(56,189,248,.18),transparent 36%),radial-gradient(circle at 88% 18%,rgba(168,85,247,.18),transparent 38%),linear-gradient(180deg,#060b16,var(--bg))}
+    .app{max-width:1060px;margin:0 auto}
+    .hero,.panel,.wotd-box,.announce-bar{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 18px;margin-bottom:12px}
+    .announce-bar{display:none;position:sticky;top:8px;z-index:180;border-color:rgba(251,191,36,.75);background:linear-gradient(135deg,rgba(245,158,11,.24),rgba(56,189,248,.18));font-weight:800;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
     .announce-bar.show{display:block}
-    .top-alert{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:450;display:none;background:linear-gradient(135deg,#fbbf24,#d97706);color:#1f1300;font-weight:900;padding:12px 20px;border-radius:999px;box-shadow:0 14px 35px rgba(0,0,0,.6);cursor:pointer;max-width:92vw;text-align:center}
+    .top-alert{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:450;display:none;background:linear-gradient(135deg,#fbbf24,#d97706);color:#1f1300;font-weight:900;padding:11px 18px;border-radius:999px;box-shadow:0 14px 35px rgba(0,0,0,.6);cursor:pointer;max-width:92vw;text-align:center}
     .top-alert.show{display:block;animation:popIn .25s ease}
-    .hero{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-    .brand h1{margin:0;font-size:1.6rem}.brand p{margin:5px 0 0;color:var(--muted)}
-    .xp-strip,.toolbar,.auth-box,.actions,.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-    .xp-strip{margin-top:12px}
-    .chip{background:var(--card-2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700}
+    .hero{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+    .brand h1{margin:0;font-size:1.45rem}.brand p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
+    .xp-strip,.toolbar,.auth-box,.actions,.opts{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+    .xp-strip{margin-top:8px}
+    .chip{background:var(--card-2);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:700}
     .chip span{color:var(--accent)}
-    input,select,textarea,button{border-radius:12px;border:1px solid var(--border);padding:10px 13px;font-size:.92rem;font-family:inherit}
+    input,select,textarea,button{border-radius:11px;border:1px solid var(--border);padding:8px 12px;font-size:.88rem;font-family:inherit}
     input,select,textarea{background:var(--card-2);color:var(--text)}
-    textarea{width:100%;min-height:76px;resize:vertical}
+    textarea{width:100%;min-height:68px;resize:vertical}
     button{cursor:pointer;background:linear-gradient(135deg,var(--accent),#0284c7);color:#04111d;font-weight:800;border:none}
     button.secondary{background:var(--card-2);color:var(--text);border:1px solid var(--border);font-weight:600}
     button.ok{background:linear-gradient(135deg,#4ade80,#16a34a);color:#052e16}
@@ -40,87 +40,102 @@
     button.purple{background:linear-gradient(135deg,#c084fc,#7e22ce);color:#fff}
     button.danger{background:linear-gradient(135deg,#f87171,#dc2626);color:#fff}
     button:disabled{opacity:.45;cursor:not-allowed}
-    .levels-bar{display:flex;gap:8px;overflow-x:auto;padding:10px 2px}
-    .level-pill{white-space:nowrap;padding:10px 15px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--text);font-weight:700}
-    .level-pill.active{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;border-color:transparent}
-    .progress-wrap{background:var(--card-2);border-radius:999px;height:12px;overflow:hidden;margin-top:10px}
+
+    .nav-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+    .nav-tab{background:var(--card);color:var(--text);border:1px solid var(--border);font-weight:700;padding:8px 14px}
+    .nav-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;border-color:transparent}
+
+    .levels-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+    @media (max-width:860px){.levels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .level-box{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:12px;text-align:start;display:flex;flex-direction:column;gap:6px;transition:.18s ease}
+    .level-box.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(56,189,248,.28)}
+    .level-box.passed{border-color:rgba(34,197,94,.55)}
+    .level-box.locked{opacity:.58;cursor:not-allowed}
+    .level-box-top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:.98rem}
+    .level-box-name{color:var(--muted);font-size:.78rem;line-height:1.35}
+    .level-mini-bar{height:6px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}
+    .level-mini-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    .level-meta-row{display:flex;justify-content:space-between;font-size:.74rem;color:#cbd5e1}
+
+    .sub-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .sub-tab{background:var(--card-2);color:var(--text);border:1px solid var(--border);padding:7px 12px;font-size:.84rem}
+    .sub-tab.active{background:linear-gradient(135deg,#22c55e,#15803d);color:#052e16;border-color:transparent;font-weight:800}
+
+    .progress-wrap{background:var(--card-2);border-radius:999px;height:9px;overflow:hidden;margin-top:8px}
     .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:12px;margin-top:14px}
-    .word-card{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px;margin-top:12px}
+    .word-card{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
     .word-card.mastered{border-color:rgba(34,197,94,.55)}
     .word-head{display:flex;justify-content:space-between;align-items:center}
-    .tag{font-size:.75rem;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--accent);font-weight:700}
-    .en{font-size:1.2rem;font-weight:800}.ar{color:#7dd3fc;font-weight:700}.ex{color:var(--muted);font-size:.88rem}.ex-ar{color:#e2e8f0;font-size:.86rem}
+    .tag{font-size:.73rem;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--accent);font-weight:700}
+    .en{font-size:1.12rem;font-weight:800}.ar{color:#7dd3fc;font-weight:700}.ex{color:var(--muted);font-size:.84rem}.ex-ar{color:#e2e8f0;font-size:.82rem}
     .hidden-meaning{filter:blur(6px);cursor:pointer}.ar-hidden-mode{display:none}
-    .gate-card{max-width:480px;margin:40px auto;padding:26px;border-radius:22px;border:1px solid rgba(56,189,248,.35);background:var(--card)}
-    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card-2);padding:6px;border-radius:14px;margin-top:14px}
+    .gate-card{max-width:460px;margin:36px auto;padding:24px;border-radius:20px;border:1px solid rgba(56,189,248,.35);background:var(--card)}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card-2);padding:5px;border-radius:13px;margin-top:12px}
     .auth-tab{background:transparent;color:var(--muted)}.auth-tab.active{background:linear-gradient(135deg,var(--accent),#0284c7);color:#04111d}
-    .gate-row{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+    .gate-row{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 
     .welcome-splash{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 35%,rgba(56,189,248,.26),rgba(6,11,22,.96) 70%);backdrop-filter:blur(10px)}
     .welcome-splash.show{display:flex}
-    .welcome-card{max-width:470px;width:100%;text-align:center;padding:34px 26px;border-radius:26px;background:linear-gradient(145deg,#0d1b36,#16294d);border:1px solid rgba(56,189,248,.48);box-shadow:0 24px 60px rgba(0,0,0,.55);animation:popIn .38s ease}
+    .welcome-card{max-width:460px;width:100%;text-align:center;padding:30px 24px;border-radius:24px;background:linear-gradient(145deg,#0d1b36,#16294d);border:1px solid rgba(56,189,248,.48);box-shadow:0 24px 60px rgba(0,0,0,.55);animation:popIn .35s ease}
     .welcome-card.grad-theme{background:linear-gradient(145deg,#1b1436,#2c1d4f);border-color:rgba(251,191,36,.65)}
-    .welcome-emojis{font-size:2.4rem;letter-spacing:8px;animation:floatEmojis 1.8s ease-in-out infinite}
-    .welcome-title{margin:14px 0 6px;font-size:1.75rem;font-weight:900;background:linear-gradient(90deg,#38bdf8,#fde68a,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .welcome-sub{color:var(--muted);margin:0 0 18px;font-size:.98rem}
-    .welcome-bar{height:6px;border-radius:999px;background:rgba(148,163,184,.2);overflow:hidden;margin-bottom:16px}
+    .welcome-emojis{font-size:2.2rem;letter-spacing:7px;animation:floatEmojis 1.8s ease-in-out infinite}
+    .welcome-title{margin:12px 0 6px;font-size:1.65rem;font-weight:900;background:linear-gradient(90deg,#38bdf8,#fde68a,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .welcome-sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+    .welcome-bar{height:6px;border-radius:999px;background:rgba(148,163,184,.2);overflow:hidden;margin-bottom:14px}
     .welcome-fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#22c55e,#fbbf24);transition:width 4.9s linear}
     @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
     @keyframes floatEmojis{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
     .maintenance-screen{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 25%,rgba(245,158,11,.22),rgba(4,9,18,.98) 72%);backdrop-filter:blur(12px)}
     .maintenance-screen.show{display:flex}
-    .maintenance-card{max-width:540px;width:100%;text-align:center;padding:34px 26px;border-radius:26px;background:linear-gradient(145deg,#121c33,#1c243b);border:1px solid rgba(251,191,36,.55);box-shadow:0 24px 60px rgba(0,0,0,.65)}
-    .maintenance-admin-box{margin-top:16px;background:rgba(7,13,26,.85);border:1px solid var(--border);border-radius:16px;padding:14px;display:none;text-align:start}
+    .maintenance-card{max-width:520px;width:100%;text-align:center;padding:30px 24px;border-radius:24px;background:linear-gradient(145deg,#121c33,#1c243b);border:1px solid rgba(251,191,36,.55)}
+    .maintenance-admin-box{margin-top:14px;background:rgba(7,13,26,.85);border:1px solid var(--border);border-radius:14px;padding:12px;display:none;text-align:start}
     .maintenance-admin-box.show{display:block}
 
-    .chat-box{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:12px}
-    .msg{padding:10px 12px;border-radius:12px;max-width:85%}.msg.user{background:rgba(56,189,248,.18)}.msg.bot{align-self:flex-end;background:rgba(168,85,247,.18)}
+    .chat-box{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:12px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-top:10px}
+    .msg{padding:8px 12px;border-radius:11px;max-width:85%;font-size:.9rem}.msg.user{background:rgba(56,189,248,.18)}.msg.bot{align-self:flex-end;background:rgba(168,85,247,.18)}
 
-    .cert-wrap{position:relative;margin-top:14px}
-    .cert-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 55%),linear-gradient(145deg,#091326,#11203d 55%,#091326);border:2px solid rgba(251,191,36,.88);border-radius:24px;padding:30px 24px;text-align:center;box-shadow:inset 0 0 0 6px rgba(11,20,38,.92),inset 0 0 0 8px rgba(251,191,36,.38),0 18px 40px rgba(0,0,0,.45)}
-    .cert-ribbon{display:inline-block;padding:5px 18px;border-radius:999px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.55);color:#fde68a;font-size:.82rem;letter-spacing:1.2px;font-weight:800}
-    .cert-body{max-width:650px;margin:10px auto 0;color:#e2e8f0;font-size:.98rem;line-height:1.85}
-    .cert-name{font-size:2rem;font-weight:900;margin:12px 0;background:linear-gradient(90deg,#fef08a,#f59e0b,#fef9c3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .cert-footer{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:14px;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(251,191,36,.38)}
-    .cert-seal{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fde68a,#d97706);color:#1f1300;font-weight:900;font-size:.82rem;box-shadow:0 0 22px rgba(251,191,36,.35)}
-
-    .cert-locked-state .cert-card{filter:blur(8px) saturate(.6);pointer-events:none;user-select:none}
-    .cert-lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(6,11,22,.56);border-radius:24px;padding:20px;text-align:center;z-index:5;cursor:not-allowed;user-select:none}
-    .cert-lock-badge{background:rgba(15,23,42,.92);border:1px solid rgba(251,191,36,.65);color:#fde68a;padding:12px 20px;border-radius:16px;font-weight:800;font-size:.96rem}
+    .cert-wrap{position:relative;margin-top:12px}
+    .cert-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 55%),linear-gradient(145deg,#091326,#11203d 55%,#091326);border:2px solid rgba(251,191,36,.88);border-radius:22px;padding:24px 20px;text-align:center}
+    .cert-ribbon{display:inline-block;padding:4px 16px;border-radius:999px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.55);color:#fde68a;font-size:.8rem;font-weight:800}
+    .cert-body{max-width:640px;margin:8px auto 0;color:#e2e8f0;font-size:.94rem;line-height:1.75}
+    .cert-name{font-size:1.85rem;font-weight:900;margin:10px 0;background:linear-gradient(90deg,#fef08a,#f59e0b,#fef9c3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .cert-footer{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(251,191,36,.38)}
+    .cert-seal{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fde68a,#d97706);color:#1f1300;font-weight:900;font-size:.8rem}
+    .cert-locked-state .cert-card{filter:blur(7px) saturate(.6);pointer-events:none;user-select:none}
+    .cert-lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(6,11,22,.56);border-radius:22px;padding:18px;text-align:center;z-index:5;cursor:not-allowed}
+    .cert-lock-badge{background:rgba(15,23,42,.92);border:1px solid rgba(251,191,36,.65);color:#fde68a;padding:10px 18px;border-radius:14px;font-weight:800}
     .cert-wrap:not(.cert-locked-state) .cert-lock-overlay{display:none}
 
-    .feedback-list,.audit-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-    .feedback-item,.audit-item{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
-    .status-pill{font-size:.76rem;padding:3px 9px;border-radius:999px;font-weight:700;background:rgba(56,189,248,.16);color:var(--accent)}
+    .feedback-list,.audit-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+    .feedback-item,.audit-item{background:var(--card-2);border:1px solid var(--border);border-radius:11px;padding:9px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;font-size:.88rem}
+    .status-pill{font-size:.73rem;padding:2px 8px;border-radius:999px;font-weight:700;background:rgba(56,189,248,.16);color:var(--accent)}
     .status-pill.done{background:rgba(34,197,94,.18);color:#86efac}
     .status-pill.rej{background:rgba(239,68,68,.18);color:#fca5a5}
 
-    .toast{position:fixed;bottom:18px;left:18px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:11px 15px;border-radius:14px;display:none;z-index:400;font-weight:700}
-    .match-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.match-col{display:flex;flex-direction:column;gap:8px}
+    .toast{position:fixed;bottom:16px;left:16px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:10px 14px;border-radius:12px;display:none;z-index:400;font-weight:700;font-size:.88rem}
+    .match-board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.match-col{display:flex;flex-direction:column;gap:7px}
     .match-btn{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border)}.match-btn.selected{border-color:var(--accent)}.match-btn.matched{background:rgba(34,197,94,.22);color:#86efac}
-    .quiz-q{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
-    .admin-box{display:none;text-align:start;margin-bottom:14px}.admin-box.show{display:block}.admin-content{display:none}.admin-content.unlocked{display:block}
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px}.stat{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.4rem;color:var(--accent)}
-    .admin-controls{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:12px;display:flex;flex-direction:column;gap:10px}
-    .admin-users-table{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-    .admin-user-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:rgba(7,13,26,.7);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
-    .admin-cert-preview{margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
+    .quiz-q{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px}
+    .admin-box{display:none;text-align:start;margin-bottom:12px}.admin-box.show{display:block}.admin-content{display:none}.admin-content.unlocked{display:block}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}.stat{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:10px}.stat strong{display:block;font-size:1.25rem;color:var(--accent)}
+    .admin-controls{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:12px;margin-top:10px;display:flex;flex-direction:column;gap:8px}
+    .admin-users-table{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+    .admin-user-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:rgba(7,13,26,.72);border:1px solid var(--border);border-radius:11px;padding:9px 12px;font-size:.88rem}
+    .admin-cert-preview{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
     .ui-hidden{display:none !important}
     @media (max-width:640px){.match-board{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-<div class="top-alert" id="topAlertBanner" onclick="this.classList.remove('show');jumpToSection('announceBar');"></div>
+<div class="top-alert" id="topAlertBanner" onclick="this.classList.remove('show');switchMainSection('levels');"></div>
 
 <div class="maintenance-screen" id="maintenanceScreen">
   <div class="maintenance-card">
-    <div style="font-size:2.7rem;">🛠️⏳🔧</div>
-    <h2 style="margin:12px 0 6px;color:#fde68a;">جاري حل المشكلة</h2>
-    <p id="maintenanceMsgText" style="color:var(--muted);line-height:1.8;margin:0 0 18px;">
-      الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى. سنعود قريباً.
-    </p>
+    <div style="font-size:2.5rem;">🛠️⏳🔧</div>
+    <h2 style="margin:10px 0 6px;color:#fde68a;">جاري حل المشكلة</h2>
+    <p id="maintenanceMsgText" style="color:var(--muted);line-height:1.7;margin:0 0 16px;">الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى.</p>
     <div class="actions" style="justify-content:center;">
       <button class="secondary" id="maintMusicBtn" onclick="toggleMaintMusicQuick()">🎵 كتم موسيقى الانتظار</button>
       <button class="warn ui-hidden" id="maintAdminBtn" onclick="toggleMaintAdminGate()">🛡️ دخول الإدارة (PIN)</button>
@@ -165,7 +180,7 @@
       <input id="accPassConfirm" type="password" placeholder="تأكيد الرمز السري" style="display:none;" onkeydown="if(event.key==='Enter')submitAuthForm()" />
       <button id="authSubmitBtn" class="ok" onclick="submitAuthForm()">دخول إلى حسابي</button>
     </div>
-    <div id="accError" style="color:var(--danger);margin-top:10px;font-weight:700;"></div>
+    <div id="accError" style="color:var(--danger);margin-top:8px;font-weight:700;"></div>
   </section>
 
   <div id="mainAppContent">
@@ -184,11 +199,17 @@
           <button class="secondary" id="langToggleBtn" onclick="toggleLang()">🌐 English</button>
           <button class="secondary" id="enOnlyBtn" onclick="toggleEnOnly()">🇬🇧 EN-Only</button>
           <button class="secondary" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت</button>
-          <button class="purple ui-hidden" id="suggestionsNavBtn" onclick="jumpToSection('suggestionsPanel')">💬 الاقتراحات</button>
         </div>
       </div>
       <div class="auth-box" id="authArea"></div>
     </header>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" id="navLevels" onclick="switchMainSection('levels')">📦 المراحل (1-8)</button>
+      <button class="nav-tab" id="navWotd" onclick="switchMainSection('wotd')">🗓️ كلمة اليوم</button>
+      <button class="nav-tab" id="navCert" onclick="switchMainSection('cert')">🎓 الشهادة</button>
+      <button class="nav-tab ui-hidden" id="suggestionsNavBtn" onclick="switchMainSection('suggestions')">💬 الاقتراحات</button>
+    </nav>
 
     <section class="panel admin-box" id="adminPanel">
       <div class="actions" id="adminGate">
@@ -197,287 +218,254 @@
       </div>
       <div class="admin-content" id="adminContent">
         <div class="toolbar">
-          <strong>🛡️ صلاحيات الإدارة الكاملة</strong>
+          <strong>🛡️ لوحة الإدارة المقسمة</strong>
           <div class="actions">
             <span class="chip" id="syncStatusChip">📡 Sync: --</span>
-            <button class="warn" onclick="testLaptopAudioNow()">🔊 اختبار صوت اللابتوب</button>
-            <button class="secondary" onclick="lockAdminSession()">🔒 قفل الإدارة الآن</button>
+            <button class="warn" onclick="testLaptopAudioNow()">🔊 اختبار الصوت</button>
+            <button class="secondary" onclick="lockAdminSession()">🔒 قفل</button>
           </div>
         </div>
+        <div class="sub-tabs" style="margin-bottom:8px;">
+          <button class="sub-tab active" id="admTabBroadcast" onclick="switchAdminTab('broadcast')">📡 البث والصيانة</button>
+          <button class="sub-tab" id="admTabUsers" onclick="switchAdminTab('users')">👥 الطلاب والـ XP</button>
+          <button class="sub-tab" id="admTabArchive" onclick="switchAdminTab('archive')">🗄️ أرشيف المحذوفات</button>
+          <button class="sub-tab" id="admTabMedia" onclick="switchAdminTab('media')">🎛️ المحتوى والموسيقى</button>
+          <button class="sub-tab" id="admTabAudit" onclick="switchAdminTab('audit')">📜 الاقتراحات والسجل</button>
+        </div>
+
         <div class="stats">
           <div class="stat"><span>الزيارات</span><strong id="adminVisits">0</strong></div>
-          <div class="stat"><span>الحسابات (المزامنة)</span><strong id="adminUsers">0</strong></div>
-          <div class="stat"><span>المستويات المجتازة</span><strong id="adminPassed">0</strong></div>
+          <div class="stat"><span>الحسابات النشطة</span><strong id="adminUsers">0</strong></div>
+          <div class="stat"><span>الأرشيف المحذوف</span><strong id="adminArchiveCount">0</strong></div>
           <div class="stat"><span>الاقتراحات</span><strong id="adminSuggestionsCount">0</strong></div>
         </div>
 
-        <div class="admin-controls">
-          <strong>📡 بث ومزامنة فورية للطلاب (Firebase Realtime Database):</strong>
-          <div style="color:var(--muted);font-size:.86rem;">
-            تتم مزامنة الحسابات (بدون كلمات السر) والتقدّم عبر Firebase لتظهر عندك حتى لو سجّل الطالب من جهاز آخر.
-          </div>
+        <div id="admSecBroadcast" class="admin-controls">
+          <strong>📡 بث ومزامنة فورية (Firebase):</strong>
           <div class="actions">
-            <button class="danger" id="adminMaintToggleBtn" onclick="adminToggleMaintenance()">🚧 إغلاق الدورة (جاري حل المشكلة)</button>
+            <button class="danger" id="adminMaintToggleBtn" onclick="adminToggleMaintenance()">🚧 إغلاق الدورة</button>
             <input id="adminMaintMsg" type="text" placeholder="رسالة شاشة حل المشكلة..." style="flex:1;" />
             <button class="ok" onclick="adminSaveMaintenanceMsg()">حفظ الرسالة</button>
           </div>
           <div class="actions">
-            <input id="adminAnnouncementInput" type="text" placeholder="إشعار عام يظهر أعلى الصفحة للطلاب..." style="flex:1;" />
+            <input id="adminAnnouncementInput" type="text" placeholder="إشعار عام أعلى الصفحة..." style="flex:1;" />
             <button class="warn" onclick="adminSaveAnnouncement()">نشر الإشعار</button>
             <button class="secondary" onclick="adminClearAnnouncement()">إخفاء</button>
           </div>
           <div class="actions">
-            <button class="purple" onclick="pushRemoteConfig(true)">🚀 بث فوري الآن</button>
+            <button class="purple" onclick="pushRemoteConfig(true)">🚀 بث فوري</button>
             <button class="secondary" onclick="copyBroadcastConfigJson()">📋 نسخ JSON</button>
-            <button class="secondary" onclick="syncRemoteConfig(true)">🔄 فحص التحديثات الآن</button>
+            <button class="secondary" onclick="syncRemoteConfig(true)">🔄 مزامنة</button>
           </div>
-        </div>
-
-        <div class="admin-controls">
-          <strong>🔐 صلاحيات الوصول للوحة الإدارة والاقتراحات:</strong>
           <div class="actions">
-            <input id="adminGrantUserInput" type="text" placeholder="اسم مستخدم لمنحه صلاحية الإدارة..." style="flex:1;" />
+            <input id="adminGrantUserInput" type="text" placeholder="منح صلاحية إدارة لمستخدم..." style="flex:1;" />
             <button class="ok" onclick="adminGrantAdminRole()">منح صلاحية</button>
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminAllowShortcut" /> السماح بـ Ctrl+Shift+A / #admin</label>
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminAllowShortcut" /> Ctrl+Shift+A / #admin</label>
           </div>
           <div id="adminRolesList" class="actions"></div>
         </div>
 
-        <div class="admin-controls">
-          <strong>🎛️ تحكم كامل بالمستخدم الحالي والشهادة:</strong>
+        <div id="admSecUsers" class="admin-controls ui-hidden">
+          <div class="toolbar">
+            <strong>👥 متابعة الطلاب (الليفل + XP):</strong>
+            <div class="actions">
+              <input id="adminUserSearch" type="text" placeholder="بحث باسم الطالب..." oninput="refreshAdminPanel()" style="width:170px;" />
+              <select id="adminUserSort" onchange="refreshAdminPanel()">
+                <option value="xp">ترتيب: الأعلى XP</option>
+                <option value="level">ترتيب: الأعلى ليفل</option>
+                <option value="name">ترتيب: الاسم</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-users-table" id="adminUsersList"></div>
+        </div>
+
+        <div id="admSecArchive" class="admin-controls ui-hidden">
+          <div class="toolbar">
+            <strong>🗄️ سجل الحسابات المحذوفة (قابل للاسترجاع):</strong>
+            <button class="danger" onclick="adminClearArchiveConfirm()">🗑️ تفريغ الأرشيف نهائياً</button>
+          </div>
+          <div class="admin-users-table" id="adminArchiveList"></div>
+        </div>
+
+        <div id="admSecMedia" class="admin-controls ui-hidden">
+          <strong>🎛️ التحكم بالمستخدم الحالي والشهادة والموسيقى:</strong>
           <div class="actions">
-            <button class="ok" onclick="adminUnlockAllLevels()">🔓 فتح كل المراحل (8/8)</button>
-            <button class="secondary" onclick="adminResetLevels()">🔒 قفل المراحل (1/8)</button>
+            <button class="ok" onclick="adminUnlockAllLevels()">🔓 فتح 8/8</button>
+            <button class="secondary" onclick="adminResetLevels()">🔒 قفل 1/8</button>
             <button class="purple" id="adminCertToggleBtn" onclick="adminToggleCertOverride()">🏅 فتح/قفل الشهادة</button>
             <button class="warn" onclick="adminAddXp(100)">+100 XP</button>
-            <button class="warn" onclick="adminAddXp(500)">+500 XP</button>
-            <button class="secondary" onclick="adminResetProgress()">🔄 تصفير تقدم الحالي</button>
+            <button class="secondary" onclick="adminResetProgress()">🔄 تصفير الحالي</button>
           </div>
           <div class="actions">
             <select id="adminTargetLevel">
-              <option value="1">تعيين المستوى: 1</option><option value="2">2</option><option value="3">3</option>
-              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-              <option value="7">7</option><option value="8">8</option>
+              <option value="1">ليفل 1</option><option value="2">ليفل 2</option><option value="3">ليفل 3</option><option value="4">ليفل 4</option>
+              <option value="5">ليفل 5</option><option value="6">ليفل 6</option><option value="7">ليفل 7</option><option value="8">ليفل 8</option>
             </select>
-            <button class="secondary" onclick="adminSetCurrentLevel()">تطبيق المستوى</button>
-            <input id="adminCustomXp" type="number" placeholder="قيمة XP مخصصة" style="width:155px;" />
+            <button class="secondary" onclick="adminSetCurrentLevel()">تطبيق الليفل</button>
+            <input id="adminCustomXp" type="number" placeholder="XP مخصص" style="width:130px;" />
             <button class="secondary" onclick="adminSetCustomXp()">تعيين XP</button>
           </div>
           <div class="actions">
             <input id="adminCustomName" type="text" placeholder="اسم مخصص للشهادة..." style="flex:1;" />
-            <input id="adminCustomCode" type="text" placeholder="رمز التحقق..." style="width:170px;" />
-            <button class="ok" onclick="adminApplyCertMeta()">حفظ بيانات الشهادة</button>
+            <input id="adminCustomCode" type="text" placeholder="رمز التحقق..." style="width:150px;" />
+            <button class="ok" onclick="adminApplyCertMeta()">حفظ الشهادة</button>
           </div>
           <div class="actions">
-            <input id="adminSplashSec" type="number" min="1" max="15" placeholder="مدة Welcome (ثواني)" style="width:185px;" />
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminSplashEnabled" /> تفعيل Welcome</label>
-            <button class="secondary" onclick="adminSaveSplashSettings()">حفظ إعدادات Welcome</button>
+            <input id="adminSplashSec" type="number" min="1" max="15" placeholder="ثواني Welcome" style="width:140px;" />
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminSplashEnabled" /> Welcome</label>
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminWelcomeMusic" /> موسيقى Welcome</label>
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradMusic" /> موسيقى التهنئة</label>
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminMaintMusic" /> موسيقى الانتظار</label>
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradSplashAuto" /> تهنئة تلقائية</label>
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowInstallBtn" /> زر التثبيت</label>
+            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> الاقتراحات</label>
+            <select id="adminMusicVolume">
+              <option value="0.35">هادئ</option><option value="0.65">متوسط</option><option value="0.95">عالي</option>
+            </select>
+            <button class="ok" onclick="adminSaveMediaAndButtons()">حفظ</button>
           </div>
-
-          <div class="admin-controls" style="margin-top:4px;">
-            <strong>🎵 التحكم بالموسيقى والأزرار (Welcome + التهنئة + الانتظار):</strong>
-            <div class="actions">
-              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminWelcomeMusic" /> موسيقى Welcome</label>
-              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradMusic" /> موسيقى التهنئة</label>
-              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminMaintMusic" /> موسيقى الانتظار</label>
-              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradSplashAuto" /> شاشة تهنئة تلقائية</label>
-              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowInstallBtn" /> زر التثبيت</label>
-              <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> إظهار الاقتراحات للمدراء</label>
-              <select id="adminMusicVolume">
-                <option value="0.35">صوت موسيقى: هادئ</option>
-                <option value="0.65">صوت موسيقى: متوسط</option>
-                <option value="0.95">صوت موسيقى: عالي</option>
-              </select>
-            </div>
-            <div class="actions">
-              <select id="adminWelcomeTrack">
-                <option value="ambient">لحن Welcome: هادئ (Ambient)</option>
-                <option value="piano">لحن Welcome: بيانو دافئ</option>
-                <option value="celebration">لحن Welcome: احتفالي</option>
-                <option value="wait">لحن Welcome: انتظار هادئ</option>
-                <option value="custom">لحن Welcome: ملف/رابط مخصص</option>
-              </select>
-              <input id="adminWelcomeUrl" type="url" placeholder="رابط MP3/WAV لـ Welcome..." style="flex:1;" />
-              <button class="secondary" onclick="document.getElementById('welcomeFilePick').click()">📁 رفع ملف</button>
-              <input id="welcomeFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'welcome')" />
-            </div>
-            <div class="actions">
-              <select id="adminGradTrack">
-                <option value="celebration">لحن التهنئة: احتفالي</option>
-                <option value="piano">لحن التهنئة: بيانو دافئ</option>
-                <option value="ambient">لحن التهنئة: هادئ (Ambient)</option>
-                <option value="wait">لحن التهنئة: انتظار هادئ</option>
-                <option value="custom">لحن التهنئة: ملف/رابط مخصص</option>
-              </select>
-              <input id="adminGradUrl" type="url" placeholder="رابط MP3/WAV للتهنئة..." style="flex:1;" />
-              <button class="secondary" onclick="document.getElementById('gradFilePick').click()">📁 رفع ملف</button>
-              <input id="gradFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'graduation')" />
-            </div>
-            <div class="actions">
-              <select id="adminMaintTrack">
-                <option value="wait">لحن الانتظار: انتظار هادئ</option>
-                <option value="ambient">لحن الانتظار: هادئ (Ambient)</option>
-                <option value="piano">لحن الانتظار: بيانو دافئ</option>
-                <option value="celebration">لحن الانتظار: احتفالي</option>
-                <option value="custom">لحن الانتظار: ملف/رابط مخصص</option>
-              </select>
-              <input id="adminMaintUrl" type="url" placeholder="رابط MP3/WAV للانتظار..." style="flex:1;" />
-              <button class="secondary" onclick="document.getElementById('maintFilePick').click()">📁 رفع ملف</button>
-              <input id="maintFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'maintenance')" />
-            </div>
-            <div class="actions">
-              <button class="ok" onclick="adminSaveMediaAndButtons()">حفظ الموسيقى والأزرار</button>
-              <button class="secondary" onclick="previewWelcomeMusic()">🎵 تجربة Welcome</button>
-              <button class="purple" onclick="showGraduationSplash(state.currentUser||'خالد')">🎉 تجربة التهنئة</button>
-              <button class="warn" onclick="startAmbientMusic('maintenance')">⏳ تجربة الانتظار</button>
-              <button class="danger" onclick="stopAmbientMusic()">⏹️ إيقاف الموسيقى</button>
-            </div>
-          </div>
-
           <div class="actions">
-            <input id="adminWotdEn" type="text" placeholder="كلمة اليوم (EN)..." style="flex:1;" />
-            <input id="adminWotdAr" type="text" placeholder="المعنى (AR)..." style="flex:1;" />
-            <button class="ok" onclick="adminSaveWotd()">تحديث كلمة اليوم</button>
+            <select id="adminWelcomeTrack"><option value="ambient">Welcome: هادئ</option><option value="piano">بيانو</option><option value="celebration">احتفالي</option><option value="wait">انتظار</option><option value="custom">مخصص</option></select>
+            <input id="adminWelcomeUrl" type="url" placeholder="رابط MP3 Welcome..." style="flex:1;" />
+            <button class="secondary" onclick="document.getElementById('welcomeFilePick').click()">📁</button>
+            <input id="welcomeFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'welcome')" />
+            <button class="secondary" onclick="previewWelcomeMusic()">🎵</button>
+            <button class="danger" onclick="stopAmbientMusic()">⏹️</button>
+          </div>
+          <div class="actions">
+            <input id="adminWotdEn" type="text" placeholder="كلمة اليوم EN..." style="flex:1;" />
+            <input id="adminWotdAr" type="text" placeholder="المعنى AR..." style="flex:1;" />
+            <button class="ok" onclick="adminSaveWotd()">تحديث</button>
             <button class="secondary" onclick="adminResetAutoWotd()">🗓️ تلقائي</button>
           </div>
           <div class="actions">
             <button class="secondary" onclick="adminExportBackup()">📤 تصدير JSON</button>
             <button class="secondary" onclick="document.getElementById('adminImportFile').click()">📥 استيراد JSON</button>
             <input id="adminImportFile" type="file" accept="application/json" style="display:none;" onchange="adminImportBackup(event)" />
-            <button class="secondary" onclick="adminResetUiDefaults()">♻️ استعادة افتراضي الواجهة</button>
             <button class="danger" onclick="adminWipeAllAccounts()">🗑️ مسح كل الحسابات</button>
+          </div>
+          <div class="admin-cert-preview">
+            <strong>🏅 معاينة الشهادة:</strong>
+            <div class="cert-card">
+              <div class="cert-ribbon">OFFICIAL PREVIEW</div>
+              <div class="cert-name" id="adminCertName">خَالِد أَيْمَن الشَّامِي</div>
+              <div id="adminCertMeta" style="color:#fde68a;font-weight:700;"></div>
+              <div id="adminCertDate" style="color:var(--muted);font-size:.82rem;"></div>
+              <div class="actions" style="justify-content:center;margin-top:12px;">
+                <button class="warn" onclick="window.print()">🖨️ طباعة</button>
+                <button class="ok" onclick="downloadCert(true)">🖼️ PNG</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="admin-controls">
-          <strong>👥 إدارة الحسابات المسجلة (المحلية + المزامنة من Firebase):</strong>
-          <div class="admin-users-table" id="adminUsersList"></div>
-        </div>
-
-        <div class="admin-controls">
-          <strong>💬 إدارة اقتراحات المتدربين:</strong>
+        <div id="admSecAudit" class="admin-controls ui-hidden">
+          <strong>💬 اقتراحات المتدربين:</strong>
           <div class="feedback-list" id="adminSuggestionsList"></div>
-        </div>
-
-        <div class="admin-controls">
-          <div class="toolbar">
-            <strong>📜 سجل عمليات الإدارة (Audit Log):</strong>
+          <div class="toolbar" style="margin-top:8px;">
+            <strong>📜 سجل العمليات:</strong>
             <button class="danger" onclick="adminClearAuditLog()">🗑️ مسح السجل</button>
           </div>
           <div class="audit-list" id="adminAuditList"></div>
         </div>
-
-        <div class="admin-cert-preview">
-          <strong>🏅 معاينة الشهادة الرسمية (للإدارة فقط):</strong>
-          <div class="cert-card">
-            <div class="cert-ribbon">شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • OFFICIAL PREVIEW</div>
-            <h3 style="margin:12px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
-            <div class="cert-body">تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:</div>
-            <div class="cert-name" id="adminCertName">خَالِد أَيْمَن الشَّامِي</div>
-            <div class="cert-body">بَعْدَ اجْتِيَازِ الدَّوْرَةِ وَإِكْمَالِ المَرَاحِلِ الثَّمَانِيَةِ بِنَجَاحٍ، يَحْصُلُ عَلَى شَهَادَةِ تَقْدِيرٍ تَكْرِيمًا لِجُهُودِهِ وَتَفَوُّقِهِ.</div>
-            <div id="adminCertMeta" style="color:#fde68a;margin-top:8px;font-weight:700;">المسار: 8/8 مستويات • رمز التحقق: AKM-PREVIEW</div>
-            <div class="cert-footer">
-              <div><div style="color:#fde68a;font-weight:700;">الاعتماد والتوقيع</div><div style="color:var(--muted);font-size:.82rem;">إدارة AKM Academy</div></div>
-              <div class="cert-seal">AKM<br/>★</div>
-              <div><div style="color:#fde68a;font-weight:700;">تَارِيخُ الإِصْدَارِ</div><div id="adminCertDate" style="color:var(--muted);font-size:.82rem;"></div></div>
-            </div>
-            <div class="actions" style="justify-content:center;margin-top:18px;">
-              <button class="warn" onclick="window.print()">🖨️ طباعة / PDF</button>
-              <button class="ok" onclick="downloadCert(true)">🖼️ تنزيل PNG</button>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="wotd-box">
+    <div id="sectionLevels">
+      <div class="levels-grid" id="levelsGrid"></div>
+
+      <section class="panel" id="activeLevelPanel">
+        <div class="toolbar">
+          <div><strong id="levelTitle"></strong> <span id="levelBadge" style="color:var(--muted);"></span></div>
+          <div class="actions">
+            <input id="searchInput" type="text" placeholder="ابحث..." oninput="renderWords()" style="width:140px;" />
+            <button class="secondary" onclick="filterMode='all';renderWords()">الكل</button>
+            <button class="secondary" onclick="filterMode='saved';renderWords()">⭐ المحفوظة</button>
+            <button class="purple" onclick="blurMeanings=!blurMeanings;renderWords()">👁️ إخفاء/إظهار</button>
+          </div>
+        </div>
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="tabWords" onclick="switchLevelTab('words')">📖 الكلمات</button>
+          <button class="sub-tab" id="tabGame" onclick="switchLevelTab('game')">🎮 اللعبة</button>
+          <button class="sub-tab" id="tabQuiz" onclick="switchLevelTab('quiz')">📝 الامتحان</button>
+          <button class="sub-tab" id="tabMistakes" onclick="switchLevelTab('mistakes')">🎯 أخطائي (<span id="mistakesCountBadge">0</span>)</button>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div id="levelWordsView">
+          <div class="grid" id="wordsGrid"></div>
+        </div>
+
+        <div id="levelGameView" style="display:none;margin-top:10px;">
+          <div class="toolbar">
+            <strong>🎮 لعبة التوصيل — ليفل <span id="gameLevelNum">1</span></strong>
+            <div class="actions">
+              <span class="chip">⏱️ <span id="timerVal">45</span>s</span>
+              <span class="chip">🎯 <span id="matchCountVal">0</span>/5</span>
+              <button class="secondary" onclick="startMatchGame()">🔄 إعادة</button>
+            </div>
+          </div>
+          <div class="match-board"><div class="match-col" id="enCol"></div><div class="match-col" id="arCol"></div></div>
+          <div id="gameStatus" style="margin-top:10px;font-weight:800;color:var(--accent);"></div>
+        </div>
+
+        <div id="levelQuizView" style="display:none;margin-top:10px;">
+          <div id="quizBody"></div>
+          <button class="ok" onclick="submitQuiz()">تسليم الامتحان</button>
+          <div id="quizResult" style="margin-top:10px;font-weight:800;"></div>
+        </div>
+
+        <div id="levelMistakesView" style="display:none;margin-top:10px;">
+          <div style="color:var(--muted);font-size:.88rem;margin-bottom:8px;">العبارات اللي غلطت فيها في هذا الليفل لتثبيتها:</div>
+          <div class="grid" id="mistakesGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="wotd-box" id="sectionWotd" style="display:none;">
       <div>
         <strong id="wotdTitle">🗓️ كلمة اليوم</strong>
-        <div id="wotdWord" style="font-size:1.15rem;font-weight:800;margin-top:4px;"></div>
-        <div id="wotdDetails" style="color:var(--muted);font-size:.88rem;"></div>
+        <div id="wotdWord" style="font-size:1.12rem;font-weight:800;margin-top:4px;"></div>
+        <div id="wotdDetails" style="color:var(--muted);font-size:.86rem;"></div>
         <div id="wotdDetailsAr" class="ex-ar"></div>
       </div>
       <div class="actions">
-        <button id="wotdSpeakBtn" onclick="speakWotd(1)">🔊 نطق</button>
-        <button class="secondary" id="wotdSlowBtn" onclick="speakWotd(.72)">🐢 بطيء</button>
+        <button onclick="speakWotd(1)">🔊 نطق</button>
+        <button class="secondary" onclick="speakWotd(.72)">🐢 بطيء</button>
         <button class="ok" id="wotdDoneBtn" onclick="completeWotd()">✅ أتقنتها (+20 XP)</button>
       </div>
     </section>
 
-    <div class="levels-bar" id="levelsBar"></div>
-
-    <section class="panel" id="wordsPanel">
+    <section class="panel" id="sectionCert" style="display:none;">
       <div class="toolbar">
-        <div><strong id="levelTitle"></strong> <span id="levelBadge" style="color:var(--muted);"></span></div>
+        <div><h2 id="gradTitle" style="margin:0;">🎓 الشهادة والتدريب</h2><div id="gradStatusText" style="color:var(--muted);"></div></div>
         <div class="actions">
-          <input id="searchInput" type="text" placeholder="ابحث عن كلمة..." oninput="renderWords()" style="width:160px;" />
-          <button class="secondary" id="allBtn" onclick="filterMode='all';renderWords()">الكل</button>
-          <button class="secondary" id="savedBtn" onclick="filterMode='saved';renderWords()">⭐ المحفوظة</button>
-          <button class="purple" id="blurBtn" onclick="blurMeanings=!blurMeanings;renderWords()">👁️ إخفاء/إظهار</button>
-          <button class="ok" id="gameBtn" onclick="openGame()">🎮 لعبة التوصيل</button>
-          <button class="warn" id="quizBtn" onclick="startQuiz()">📝 امتحان الليفل</button>
-          <button class="secondary" onclick="jumpToSection('gradPanel')">🎓 الشهادة</button>
-        </div>
-      </div>
-      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="grid" id="wordsGrid"></div>
-    </section>
-
-    <section class="panel" id="gamePanel" style="display:none;">
-      <div class="toolbar">
-        <h2 style="margin:0;">🎮 لعبة التوصيل</h2>
-        <div class="actions">
-          <span class="chip">⏱️ <span id="timerVal">45</span>s</span>
-          <span class="chip">🎯 <span id="matchCountVal">0</span>/5</span>
-          <button class="secondary" onclick="startMatchGame()">🔄 إعادة</button>
-          <button class="secondary" onclick="closeGame()">إغلاق</button>
-        </div>
-      </div>
-      <div class="match-board"><div class="match-col" id="enCol"></div><div class="match-col" id="arCol"></div></div>
-      <div id="gameStatus" style="margin-top:10px;font-weight:800;color:var(--accent);"></div>
-    </section>
-
-    <section class="panel" id="quizPanel" style="display:none;">
-      <div class="toolbar">
-        <h2 style="margin:0;">📝 امتحان الليفل</h2>
-        <button class="secondary" onclick="closeQuiz()">إغلاق</button>
-      </div>
-      <div id="quizBody" style="margin-top:10px;"></div>
-      <button class="ok" onclick="submitQuiz()">تسليم الامتحان</button>
-      <div id="quizResult" style="margin-top:10px;font-weight:800;"></div>
-    </section>
-
-    <section class="panel" id="gradPanel">
-      <div class="toolbar">
-        <div><h2 id="gradTitle" style="margin:0;">🎓 مرحلة الختم والشهادة</h2><div id="gradStatusText" style="color:var(--muted);"></div></div>
-        <div class="actions">
-          <select id="chatLevelSelect" onchange="renderGraduation()"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+          <select id="chatLevelSelect"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
           <select id="chatScenarioSelect"><option value="cafe">Café</option><option value="work">Work</option><option value="travel">Travel</option></select>
         </div>
       </div>
       <div class="chat-box" id="chatBox"></div>
-      <div class="actions" style="margin-top:10px;">
-        <input id="chatInput" type="text" placeholder="اكتب جملة بالإنجليزي..." style="flex:1;" onkeydown="if(event.key==='Enter')sendChat()" />
+      <div class="actions" style="margin-top:8px;">
+        <input id="chatInput" type="text" placeholder="تدريب محادثة إنجليزي (اختياري)..." style="flex:1;" onkeydown="if(event.key==='Enter')sendChat()" />
         <button id="sendChatBtn" onclick="sendChat()">إرسال</button>
       </div>
 
       <div class="cert-wrap cert-locked-state" id="studentCertWrap">
         <div class="cert-lock-overlay" onclick="notifyCertLocked()">
-          <div class="cert-lock-badge">🔒 الشهادة مقفلة — أكمِل جميع المراحل الـ 8 والمحادثة لفتحها وتنزيلها</div>
+          <div class="cert-lock-badge">🔒 الشهادة مقفلة — أكمِل المراحل الـ 8 لفتحها</div>
         </div>
         <div class="cert-card">
-          <div class="cert-ribbon">شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • CERTIFICATE OF APPRECIATION</div>
-          <h3 style="margin:12px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
-          <div class="cert-body">تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:</div>
+          <div class="cert-ribbon">شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ</div>
+          <h3 style="margin:10px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
           <div class="cert-name" id="certName"></div>
-          <div class="cert-body">بَعْدَ اجْتِيَازِ الدَّوْرَةِ وَإِكْمَالِ المَرَاحِلِ الثَّمَانِيَةِ بِنَجَاحٍ، يَحْصُلُ عَلَى شَهَادَةِ تَقْدِيرٍ تَكْرِيمًا لِجُهُودِهِ وَتَفَوُّقِهِ.</div>
-          <div id="certMeta" style="color:#fde68a;margin-top:8px;font-weight:700;"></div>
+          <div id="certMeta" style="color:#fde68a;font-weight:700;"></div>
           <div class="cert-footer">
-            <div><div style="color:#fde68a;font-weight:700;">الاعتماد والتوقيع</div><div style="color:var(--muted);font-size:.82rem;">إدارة AKM Academy</div></div>
+            <div><div style="color:#fde68a;font-weight:700;">الاعتماد</div><div style="color:var(--muted);font-size:.8rem;">إدارة AKM Academy</div></div>
             <div class="cert-seal">AKM<br/>★</div>
-            <div><div style="color:#fde68a;font-weight:700;">تَارِيخُ الإِصْدَارِ</div><div id="certDate" style="color:var(--muted);font-size:.82rem;"></div></div>
+            <div><div style="color:#fde68a;font-weight:700;">التاريخ</div><div id="certDate" style="color:var(--muted);font-size:.8rem;"></div></div>
           </div>
-          <div class="actions" style="justify-content:center;margin-top:18px;">
+          <div class="actions" style="justify-content:center;margin-top:14px;">
             <button class="warn" id="printCertBtn" onclick="window.print()" disabled>🖨️ طباعة / PDF</button>
             <button class="ok" id="downloadCertBtn" onclick="downloadCert(false)" disabled>🖼️ PNG</button>
           </div>
@@ -485,25 +473,16 @@
       </div>
     </section>
 
-    <section class="panel ui-hidden" id="suggestionsPanel">
+    <section class="panel ui-hidden" id="sectionSuggestions">
       <div class="toolbar">
-        <div>
-          <h2 style="margin:0;">💬 اقتراحات وملاحظات المتدربين (للإدارة فقط)</h2>
-          <div style="color:var(--muted);font-size:.9rem;">هذا القسم مخفي عن المتدربين ويظهر لك ولمن تمنحه صلاحية الإدارة فقط.</div>
-        </div>
+        <strong>💬 اقتراحات وملاحظات المتدربين</strong>
         <select id="suggestionType">
-          <option value="محتوى وكلمات">محتوى وكلمات</option>
-          <option value="النطق والصوت">النطق والصوت</option>
-          <option value="الشهادة والتصميم">الشهادة والتصميم</option>
-          <option value="أخرى">أخرى</option>
+          <option value="محتوى وكلمات">محتوى وكلمات</option><option value="النطق والصوت">النطق والصوت</option>
+          <option value="الشهادة والتصميم">الشهادة والتصميم</option><option value="أخرى">أخرى</option>
         </select>
       </div>
-      <div style="margin-top:10px;">
-        <textarea id="suggestionText" placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea>
-      </div>
-      <div class="actions" style="margin-top:10px;">
-        <button class="ok" onclick="submitSuggestion()">إرسال الاقتراح</button>
-      </div>
+      <div style="margin-top:8px;"><textarea id="suggestionText" placeholder="اكتب اقتراحك..."></textarea></div>
+      <div class="actions" style="margin-top:8px;"><button class="ok" onclick="submitSuggestion()">إرسال</button></div>
       <div class="feedback-list" id="publicSuggestionsList"></div>
     </section>
   </div>
@@ -513,6 +492,7 @@
 <script>
 const ADMIN_PIN = "khaled911@";
 const ACCOUNTS_KEY = "akm_accounts_v1";
+const ARCHIVE_KEY = "akm_deleted_archive_v1";
 const KEY = "akm_learning_v26";
 const TOTAL_LEVELS = 8;
 const FIREBASE_DB_URL = "https://akm-learning-default-rtdb.firebaseio.com";
@@ -961,7 +941,7 @@ const LEVELS = BASE_LEVELS.map(lvl => {
   const words = combined.map((w, idx) => ({
     id: `l${lvl.level}w${idx + 1}`, emoji: w[0], tag: w[1], en: w[2], ar: w[3], ex: w[4], exAr: w[5]
   }));
-  return { level: lvl.level, name: `${lvl.name} (${words.length} كلمة)`, passScore: lvl.passScore, words };
+  return { level: lvl.level, name: `${lvl.name} (${words.length})`, passScore: lvl.passScore, words };
 });
 
 const DAILY_WOTD_POOL = [
@@ -970,24 +950,15 @@ const DAILY_WOTD_POOL = [
   { en: "Make sense", ar: "منطقي / مفهوم", ex: "Does that make sense?", exAr: "هل هذا منطقي؟" },
   { en: "Take a break", ar: "خذ استراحة", ex: "You worked hard, take a break.", exAr: "تعبت كثير، خذ استراحة." },
   { en: "On the way", ar: "في الطريق", ex: "I'm on my way now.", exAr: "أنا في طريقي الآن." },
-  { en: "No rush", ar: "على مهلك / بلا استعجال", ex: "Take your time, no rush.", exAr: "خذ وقتك، بلا استعجال." },
-  { en: "Count me in", ar: "احسبني معكم", ex: "Movie night? Count me in!", exAr: "سهرة أفلام؟ احسبني معكم!" },
-  { en: "Sounds good", ar: "تمام / فكرة حلوة", ex: "Meeting at 5? Sounds good.", exAr: "الاجتماع الساعة 5؟ تمام." },
-  { en: "Hold on", ar: "استنى شوي", ex: "Hold on, I'll check.", exAr: "استنى شوي، رح أشوف." },
-  { en: "By the way", ar: "بالمناسبة", ex: "By the way, did you save it?", exAr: "بالمناسبة، هل حفظته؟" }
+  { en: "No rush", ar: "على مهلك / بلا استعجال", ex: "Take your time, no rush.", exAr: "خذ وقتك، بلا استعجال." }
 ];
 
 function getAutoDailyWotd(){
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((now - start) / 86400000);
-  const item = DAILY_WOTD_POOL[dayOfYear % DAILY_WOTD_POOL.length];
-  return { id: `auto_${now.getFullYear()}_${dayOfYear}`, ...item };
+  const now = new Date(), start = new Date(now.getFullYear(), 0, 0);
+  const day = Math.floor((now - start) / 86400000);
+  return { id: `auto_${now.getFullYear()}_${day}`, ...DAILY_WOTD_POOL[day % DAILY_WOTD_POOL.length] };
 }
-
-function getActiveWotd(){
-  return state.customWotd || getAutoDailyWotd();
-}
+function getActiveWotd(){ return state.customWotd || getAutoDailyWotd(); }
 
 const MUSIC_PRESETS = {
   ambient: { chord: [220.0, 261.63, 329.63, 493.88], melody: [329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 440.0, 392.0], wave: "sine", tempo: 620 },
@@ -998,6 +969,7 @@ const MUSIC_PRESETS = {
 
 const state = loadState();
 let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
+let activeLevelTab = "words", activeMainSection = "levels", activeAdminTab = "broadcast";
 let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null, audioCtx = null, welcomeTimer = null, musicLoopTimer = null, splashMode = "welcome", activeMusicKind = null;
 let masterMusicGain = null, musicNodes = [], customAudioEl = null;
 let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
@@ -1005,613 +977,498 @@ let remoteUsersCache = {};
 let lastSeenAnnouncement = (state.announcementText || "").trim();
 let topAlertTimer = null;
 
-function sanitizeUserKey(name){
-  return String(name || "").trim().toLowerCase().replace(/[.#$[\]]/g, "_");
-}
-
-function jumpToSection(id){
-  const el = document.getElementById(id);
-  if(!el) return;
-  el.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function showTopAlert(text){
-  const el = document.getElementById("topAlertBanner");
-  if(!el) return;
-  el.textContent = text;
-  el.classList.add("show");
-  clearTimeout(topAlertTimer);
-  topAlertTimer = setTimeout(() => el.classList.remove("show"), 7000);
-}
-
-function canUserAccessAdmin(){
-  const u = (state.currentUser || "").trim().toLowerCase();
-  if(!u) return false;
-  if(u === "khaled") return true;
-  const roles = (state.adminUsers || []).map(x => String(x).toLowerCase());
-  return roles.includes(u);
-}
-
+function sanitizeUserKey(name){ return String(name || "").trim().toLowerCase().replace(/[.#$[\]]/g, "_"); }
+function showTopAlert(text){ const el=document.getElementById("topAlertBanner"); if(!el)return; el.textContent=text; el.classList.add("show"); clearTimeout(topAlertTimer); topAlertTimer=setTimeout(()=>el.classList.remove("show"),7000); }
+function canUserAccessAdmin(){ const u=(state.currentUser||"").trim().toLowerCase(); if(!u)return false; if(u==="khaled")return true; return (state.adminUsers||[]).map(x=>String(x).toLowerCase()).includes(u); }
 function syncAdminVisibility(){
-  const allowed = canUserAccessAdmin();
-  const hashAdmin = !!state.allowAdminShortcut && window.location.hash === "#admin";
-  document.getElementById("adminToggleBtn").classList.toggle("ui-hidden", !(allowed || hashAdmin));
-  document.getElementById("maintAdminBtn").classList.toggle("ui-hidden", !(allowed || hashAdmin));
-  const showSugg = allowed && !!state.showSuggestions;
-  document.getElementById("suggestionsPanel")?.classList.toggle("ui-hidden", !showSugg);
+  const allowed=canUserAccessAdmin(), hashAdmin=!!state.allowAdminShortcut && window.location.hash==="#admin";
+  document.getElementById("adminToggleBtn").classList.toggle("ui-hidden", !(allowed||hashAdmin));
+  document.getElementById("maintAdminBtn").classList.toggle("ui-hidden", !(allowed||hashAdmin));
+  const showSugg=allowed && !!state.showSuggestions;
   document.getElementById("suggestionsNavBtn")?.classList.toggle("ui-hidden", !showSugg);
-  if(!allowed && !hashAdmin){
-    document.getElementById("adminPanel").classList.remove("show");
-    document.getElementById("maintAdminBox").classList.remove("show");
-  }
+  if(!showSugg && activeMainSection==="suggestions") switchMainSection("levels");
+  if(!allowed && !hashAdmin){ document.getElementById("adminPanel").classList.remove("show"); document.getElementById("maintAdminBox").classList.remove("show"); }
 }
-
 window.addEventListener("hashchange", syncAdminVisibility);
-document.addEventListener("keydown", e => {
-  if(e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a"){
-    if(!state.allowAdminShortcut && !canUserAccessAdmin()) return;
-    document.getElementById("adminPanel").classList.add("show");
-    jumpToSection("adminPanel");
-  }
-});
+document.addEventListener("keydown", e => { if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==="a" && (state.allowAdminShortcut||canUserAccessAdmin())) document.getElementById("adminPanel").classList.add("show"); });
 
-function setSyncStatus(text){
-  const el = document.getElementById("syncStatusChip");
-  if(el) el.textContent = `📡 ${text}`;
+function switchMainSection(sec){
+  activeMainSection = sec;
+  document.getElementById("sectionLevels").style.display = sec==="levels"?"block":"none";
+  document.getElementById("sectionWotd").style.display = sec==="wotd"?"block":"none";
+  document.getElementById("sectionCert").style.display = sec==="cert"?"block":"none";
+  document.getElementById("sectionSuggestions").style.display = sec==="suggestions"?"block":"none";
+  ["levels","wotd","cert","suggestions"].forEach(k=>{
+    const btn = document.getElementById("nav"+k.charAt(0).toUpperCase()+k.slice(1));
+    if(btn) btn.classList.toggle("active", k===sec);
+  });
+  if(sec==="cert") renderGraduation();
+  if(sec==="wotd") renderWotd();
 }
+
+function switchLevelTab(tab){
+  activeLevelTab = tab;
+  clearInterval(matchTimer);
+  document.getElementById("levelWordsView").style.display = tab==="words"?"block":"none";
+  document.getElementById("levelGameView").style.display = tab==="game"?"block":"none";
+  document.getElementById("levelQuizView").style.display = tab==="quiz"?"block":"none";
+  document.getElementById("levelMistakesView").style.display = tab==="mistakes"?"block":"none";
+  ["words","game","quiz","mistakes"].forEach(t=>document.getElementById("tab"+t.charAt(0).toUpperCase()+t.slice(1)).classList.toggle("active",t===tab));
+  if(tab==="game"){ document.getElementById("gameLevelNum").textContent=currentLevel; startMatchGame(); }
+  if(tab==="quiz") startQuiz();
+  if(tab==="mistakes") renderMistakes();
+}
+
+function switchAdminTab(tab){
+  activeAdminTab = tab;
+  const map = { broadcast:"admSecBroadcast", users:"admSecUsers", archive:"admSecArchive", media:"admSecMedia", audit:"admSecAudit" };
+  Object.entries(map).forEach(([k,id])=>document.getElementById(id).classList.toggle("ui-hidden",k!==tab));
+  ["broadcast","users","archive","media","audit"].forEach(k=>{
+    const el=document.getElementById("admTab"+k.charAt(0).toUpperCase()+k.slice(1));
+    if(el) el.classList.toggle("active",k===tab);
+  });
+}
+
+function getArchive(){ try{return JSON.parse(localStorage.getItem(ARCHIVE_KEY)||"[]");}catch{return[];} }
+function saveArchive(arr){ try{localStorage.setItem(ARCHIVE_KEY,JSON.stringify(arr));}catch{} }
+function setSyncStatus(text){ const el=document.getElementById("syncStatusChip"); if(el) el.textContent=`📡 ${text}`; }
 
 function buildBroadcastPayload(){
-  const roles = Array.from(new Set(["khaled", ...(state.adminUsers || []).map(x => String(x).trim().toLowerCase()).filter(Boolean)]));
-  return {
-    version: (Number(state.remoteConfigVersion) || 0) + 1,
-    maintenanceMode: !!state.maintenanceMode,
-    maintenanceMsg: state.maintenanceMsg || "",
-    announcementText: state.announcementText || "",
-    adminUsers: roles,
-    customWotd: state.customWotd || null
-  };
+  const roles = Array.from(new Set(["khaled", ...(state.adminUsers||[]).map(x=>String(x).trim().toLowerCase()).filter(Boolean)]));
+  return { version:(Number(state.remoteConfigVersion)||0)+1, maintenanceMode:!!state.maintenanceMode, maintenanceMsg:state.maintenanceMsg||"", announcementText:state.announcementText||"", adminUsers:roles, customWotd:state.customWotd||null };
 }
 
 function applyRemoteConfig(cfg, sourceLabel="Firebase"){
-  if(!cfg || typeof cfg !== "object") return;
-  if(typeof cfg.maintenanceMode === "boolean") state.maintenanceMode = cfg.maintenanceMode;
-  if(typeof cfg.maintenanceMsg === "string") state.maintenanceMsg = cfg.maintenanceMsg;
-
-  if(typeof cfg.announcementText === "string" && cfg.announcementText.trim() !== ""){
-    const nextAnn = cfg.announcementText.trim();
-    const isNew = nextAnn !== lastSeenAnnouncement;
-    state.announcementText = nextAnn;
-    if(isNew){
-      lastSeenAnnouncement = nextAnn;
-      showTopAlert(`📢 إشعار جديد: ${nextAnn}`);
-      playSfx("xp");
-    }
+  if(!cfg || typeof cfg!=="object") return;
+  if(typeof cfg.maintenanceMode==="boolean") state.maintenanceMode=cfg.maintenanceMode;
+  if(typeof cfg.maintenanceMsg==="string") state.maintenanceMsg=cfg.maintenanceMsg;
+  if(typeof cfg.announcementText==="string" && cfg.announcementText.trim()!==""){
+    const nextAnn=cfg.announcementText.trim(), isNew=nextAnn!==lastSeenAnnouncement;
+    state.announcementText=nextAnn;
+    if(isNew){ lastSeenAnnouncement=nextAnn; showTopAlert(`📢 إشعار جديد: ${nextAnn}`); playSfx("xp"); }
   }
-
   if(Array.isArray(cfg.adminUsers)){
-    const cleaned = Array.from(new Set(["khaled", ...cfg.adminUsers.map(x => String(x).trim().toLowerCase()).filter(Boolean)]));
-    state.adminUsers = cleaned;
-    state.remoteAdminUsers = [...cleaned];
+    state.adminUsers=Array.from(new Set(["khaled",...cfg.adminUsers.map(x=>String(x).trim().toLowerCase()).filter(Boolean)]));
+    state.remoteAdminUsers=[...state.adminUsers];
   }
-
-  if(cfg.customWotd && cfg.customWotd.en && cfg.customWotd.ar) state.customWotd = cfg.customWotd;
-  else if(cfg.customWotd === null) state.customWotd = null;
-
-  if(cfg.version !== undefined) state.remoteConfigVersion = Number(cfg.version) || 0;
+  if(cfg.customWotd && cfg.customWotd.en && cfg.customWotd.ar) state.customWotd=cfg.customWotd;
+  else if(cfg.customWotd===null) state.customWotd=null;
+  if(cfg.version!==undefined) state.remoteConfigVersion=Number(cfg.version)||0;
   saveState(false);
-  const t = new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const t=new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
   setSyncStatus(`${sourceLabel} v${state.remoteConfigVersion} @ ${t}`);
-  syncMaintenanceUI();
-  syncAdminVisibility();
-  renderWotd();
+  syncMaintenanceUI(); syncAdminVisibility(); renderWotd();
 }
 
 async function syncUserProfileToFirebase(accEntry){
   if(!accEntry || !accEntry.name) return;
-  const key = sanitizeUserKey(accEntry.name);
-  if(!key) return;
-  const d = accEntry.data || {};
-  const existingRemote = remoteUsersCache[key] || {};
-  const disabledFlag = typeof existingRemote.disabled === "boolean" ? existingRemote.disabled : !!accEntry.disabled;
-  const payload = {
-    name: accEntry.name,
-    deleted: false,
-    disabled: disabledFlag,
-    xp: d.xp || 0,
-    unlockedLevel: d.unlockedLevel || 1,
-    passedCount: (d.passedLevels || []).length,
-    updatedAt: new Date().toISOString()
-  };
+  const key=sanitizeUserKey(accEntry.name); if(!key) return;
+  const d=accEntry.data||{}, existing=remoteUsersCache[key]||{};
+  const payload={ name:accEntry.name, deleted:false, disabled:typeof existing.disabled==="boolean"?existing.disabled:!!accEntry.disabled, xp:d.xp||0, unlockedLevel:d.unlockedLevel||1, passedCount:Array.from(new Set(d.passedLevels||[])).length, updatedAt:new Date().toISOString() };
+  try{ await fetch(`${FIREBASE_DB_URL}/users/${key}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); }catch{}
+}
+
+async function archiveUserInFirebase(entry){
+  const key=sanitizeUserKey(entry.name); if(!key) return;
   try{
-    await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
+    await fetch(`${FIREBASE_DB_URL}/users/${key}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:entry.name,deleted:true,disabled:true,updatedAt:new Date().toISOString()})});
+    await fetch(`${FIREBASE_DB_URL}/archive/${key}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(entry)});
   }catch{}
 }
 
-async function markUserDeletedInFirebase(name){
-  const key = sanitizeUserKey(name);
-  if(!key) return;
+async function fetchRemoteArchive(){
   try{
-    await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, deleted: true, disabled: true, updatedAt: new Date().toISOString() })
-    });
-  }catch{}
+    const res=await fetch(`${FIREBASE_DB_URL}/archive.json?t=${Date.now()}`,{cache:"no-store"});
+    if(!res.ok) return getArchive();
+    const data=await res.json();
+    if(!data || typeof data!=="object") return getArchive();
+    const local=getArchive(), map={};
+    local.forEach(x=>{ map[sanitizeUserKey(x.name)]=x; });
+    Object.values(data).forEach(x=>{ if(x && x.name) map[sanitizeUserKey(x.name)]=x; });
+    const merged=Object.values(map);
+    saveArchive(merged);
+    return merged;
+  }catch{ return getArchive(); }
 }
 
 async function fetchRemoteUsers(){
   try{
-    const res = await fetch(`${FIREBASE_DB_URL}/users.json?t=${Date.now()}`, { cache: "no-store" });
+    const res=await fetch(`${FIREBASE_DB_URL}/users.json?t=${Date.now()}`,{cache:"no-store"});
     if(!res.ok) return remoteUsersCache;
-    const data = await res.json();
-    const cleaned = {};
-    if(data && typeof data === "object"){
-      Object.entries(data).forEach(([k, v]) => {
-        const cleanKey = sanitizeUserKey(k);
-        if(v && !v.deleted && cleanKey) cleaned[cleanKey] = { ...v, disabled: !!v.disabled };
-      });
+    const data=await res.json(), cleaned={};
+    if(data && typeof data==="object"){
+      Object.entries(data).forEach(([k,v])=>{ const ck=sanitizeUserKey(k); if(v && !v.deleted && ck) cleaned[ck]={...v,disabled:!!v.disabled}; });
     }
-    remoteUsersCache = cleaned;
-    return remoteUsersCache;
-  }catch{
-    return remoteUsersCache;
-  }
+    remoteUsersCache=cleaned; return remoteUsersCache;
+  }catch{ return remoteUsersCache; }
 }
 
 async function pushRemoteConfig(showMsg=false){
-  const payload = buildBroadcastPayload();
+  const payload=buildBroadcastPayload();
   try{
-    const res = await fetch(`${FIREBASE_DB_URL}/config.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    if(!res.ok) throw new Error("HTTP " + res.status);
-    state.remoteConfigVersion = payload.version;
-    lastSeenAnnouncement = (payload.announcementText || "").trim();
-    saveState(false);
-    const t = new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    const res=await fetch(`${FIREBASE_DB_URL}/config.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    if(!res.ok) throw new Error();
+    state.remoteConfigVersion=payload.version; lastSeenAnnouncement=(payload.announcementText||"").trim(); saveState(false);
+    const t=new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     setSyncStatus(`Firebase v${payload.version} @ ${t}`);
-    if(showMsg) showToast("تم البث للطلاب فوراً ✅");
-  }catch{
-    if(showMsg) showToast("تعذر البث إلى Firebase — تحقق من القواعد");
-  }
+    if(showMsg) showToast("تم البث للطلاب ✅");
+  }catch{ if(showMsg) showToast("تعذر البث إلى Firebase"); }
 }
 
 async function checkCurrentUserRemoteStatus(){
   if(!state.currentUser) return;
-  const k = sanitizeUserKey(state.currentUser);
-  if(!k) return;
+  const k=sanitizeUserKey(state.currentUser); if(!k) return;
   try{
-    const res = await fetch(`${FIREBASE_DB_URL}/users/${k}.json?t=${Date.now()}`, { cache: "no-store" });
+    const res=await fetch(`${FIREBASE_DB_URL}/users/${k}.json?t=${Date.now()}`,{cache:"no-store"});
     if(!res.ok) return;
-    const u = await res.json();
-    if(!u) return;
-
-    const acc = getAccounts();
-    if(u.deleted){
-      if(acc[k]){ delete acc[k]; saveAccounts(acc); }
-      logoutUser();
-      showToast("تم حذف حسابك من الإدارة");
-      return;
-    }
-
-    if(acc[k]){
-      acc[k].disabled = !!u.disabled;
-      saveAccounts(acc);
-    }
-
-    if(u.disabled){
-      logoutUser();
-      showToast("تم تجميد حسابك من الإدارة");
-    }
+    const u=await res.json(); if(!u) return;
+    const acc=getAccounts();
+    if(u.deleted){ if(acc[k]){delete acc[k];saveAccounts(acc);} logoutUser(); showToast("تم نقل حسابك إلى الأرشيف"); return; }
+    if(acc[k]){ acc[k].disabled=!!u.disabled; saveAccounts(acc); }
+    if(u.disabled){ logoutUser(); showToast("تم تجميد حسابك"); }
   }catch{}
 }
 
 async function syncRemoteConfig(showMsg=false){
   try{
-    const res = await fetch(`${FIREBASE_DB_URL}/config.json?t=${Date.now()}`, { cache: "no-store" });
+    const res=await fetch(`${FIREBASE_DB_URL}/config.json?t=${Date.now()}`,{cache:"no-store"});
     if(res.ok){
-      const cfg = await res.json();
-      if(cfg && typeof cfg === "object"){
-        applyRemoteConfig(cfg, "Firebase");
+      const cfg=await res.json();
+      if(cfg && typeof cfg==="object"){
+        applyRemoteConfig(cfg,"Firebase");
         await checkCurrentUserRemoteStatus();
         if(document.getElementById("adminContent").classList.contains("unlocked")){
-          await fetchRemoteUsers();
-          refreshAdminPanel();
+          await fetchRemoteUsers(); await fetchRemoteArchive(); refreshAdminPanel();
         }
-        if(showMsg) showToast("تمت مزامنة إعدادات البث ✅");
+        if(showMsg) showToast("تمت المزامنة ✅");
         return;
       }
     }
   }catch{}
   setSyncStatus("فشل الاتصال");
-  if(showMsg) showToast("تعذر قراءة الإعدادات عن بعد");
+  if(showMsg) showToast("تعذر المزامنة");
 }
 
-function copyBroadcastConfigJson(){
-  const txt = JSON.stringify(buildBroadcastPayload(), null, 2);
-  navigator.clipboard?.writeText(txt).then(()=>showToast("تم نسخ JSON 📋")).catch(()=>prompt("انسخ JSON:", txt));
-}
+function copyBroadcastConfigJson(){ const txt=JSON.stringify(buildBroadcastPayload(),null,2); navigator.clipboard?.writeText(txt).then(()=>showToast("تم نسخ JSON 📋")).catch(()=>prompt("JSON:",txt)); }
 
 async function ensureAudioCtx(){
-  state.soundOn = true;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if(!Ctx) return null;
-  if(!audioCtx) audioCtx = new Ctx();
-  if(audioCtx.state === "suspended"){
-    try{ await audioCtx.resume(); }catch{}
-  }
+  state.soundOn=true;
+  const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return null;
+  if(!audioCtx) audioCtx=new Ctx();
+  if(audioCtx.state==="suspended"){ try{await audioCtx.resume();}catch{} }
   return audioCtx;
 }
 async function testLaptopAudioNow(){
-  const ctx = await ensureAudioCtx();
-  if(!ctx) return showToast("المتصفح لا يدعم Web Audio");
-  const now = ctx.currentTime;
-  [523.25, 659.25, 783.99].forEach((f, i) => {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "triangle"; o.frequency.setValueAtTime(f, now + i * 0.12);
-    g.gain.setValueAtTime(0.25, now + i * 0.12);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 0.35);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(now + i * 0.12); o.stop(now + i * 0.12 + 0.38);
-  });
-  showToast("تم إرسال نغمة اختبار للابتوب 🔊");
+  const ctx=await ensureAudioCtx(); if(!ctx) return showToast("المتصفح لا يدعم الصوت");
+  const now=ctx.currentTime;
+  [523.25,659.25,783.99].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(f,now+i*.12);g.gain.setValueAtTime(.25,now+i*.12);g.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.35);o.connect(g);g.connect(ctx.destination);o.start(now+i*.12);o.stop(now+i*.12+.38);});
+  showToast("اختبار صوت ✅");
 }
 async function playSfx(type){
   if(!state.soundOn) return;
   try{
-    const ctx = await ensureAudioCtx();
-    if(!ctx) return;
-    const now = ctx.currentTime;
-    const tone = (freq, start, dur, vol=0.14, wave="triangle") => {
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type = wave; osc.frequency.setValueAtTime(freq, now + start);
-      gain.gain.setValueAtTime(0.001, now + start);
-      gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now + start); osc.stop(now + start + dur + 0.02);
-    };
-    if(type === "login"){ tone(523.25,0,0.12,0.14,"sine"); tone(659.25,0.09,0.14,0.14,"sine"); tone(783.99,0.18,0.24,0.15,"sine"); }
-    else if(type === "xp"){ tone(659.25,0,0.1,0.15,"triangle"); tone(880,0.08,0.2,0.16,"triangle"); }
-    else if(type === "win"){ tone(523.25,0,0.12,0.15,"triangle"); tone(659.25,0.1,0.12,0.15,"triangle"); tone(783.99,0.2,0.14,0.15,"triangle"); tone(1046.5,0.3,0.3,0.17,"sine"); }
-    else if(type === "err"){ tone(240,0,0.14,0.13,"sawtooth"); tone(190,0.11,0.18,0.12,"sawtooth"); }
+    const ctx=await ensureAudioCtx(); if(!ctx) return;
+    const now=ctx.currentTime;
+    const tone=(freq,start,dur,vol=.14,wave="triangle")=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,now+start);gain.gain.setValueAtTime(.001,now+start);gain.gain.exponentialRampToValueAtTime(vol,now+start+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+start+dur);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+start);osc.stop(now+start+dur+.02);};
+    if(type==="login"){tone(523.25,0,.12,.14,"sine");tone(659.25,.09,.14,.14,"sine");tone(783.99,.18,.24,.15,"sine");}
+    else if(type==="xp"){tone(659.25,0,.1,.15,"triangle");tone(880,.08,.2,.16,"triangle");}
+    else if(type==="win"){tone(523.25,0,.12,.15,"triangle");tone(659.25,.1,.12,.15,"triangle");tone(783.99,.2,.14,.15,"triangle");tone(1046.5,.3,.3,.17,"sine");}
+    else if(type==="err"){tone(240,0,.14,.13,"sawtooth");tone(190,.11,.18,.12,"sawtooth");}
   }catch{}
 }
-function stopAmbientMusic(){
-  activeMusicKind = null;
-  clearInterval(musicLoopTimer); musicLoopTimer = null;
-  if(customAudioEl){ try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch{} customAudioEl = null; }
-  if(audioCtx && masterMusicGain){
-    try{ const now = audioCtx.currentTime; masterMusicGain.gain.cancelScheduledValues(now); masterMusicGain.gain.setTargetAtTime(0.0001, now, 0.06); }catch{}
-  }
-  musicNodes.forEach(n => { try{ n.stop(); n.disconnect(); }catch{} });
-  musicNodes = [];
-}
+function stopAmbientMusic(){ activeMusicKind=null; clearInterval(musicLoopTimer); musicLoopTimer=null; if(customAudioEl){try{customAudioEl.pause();}catch{} customAudioEl=null;} musicNodes.forEach(n=>{try{n.stop();n.disconnect();}catch{}}); musicNodes=[]; }
 async function startAmbientMusic(kind="welcome"){
-  stopAmbientMusic();
-  if(!state.soundOn) return;
-  if(kind === "welcome" && !state.welcomeMusicEnabled) return;
-  if(kind === "graduation" && !state.gradMusicEnabled) return;
-  if(kind === "maintenance" && !state.maintMusicEnabled) return;
-  activeMusicKind = kind;
-
-  const vol = Math.min(1, Math.max(0.2, Number(state.musicVolume) || 0.65));
-  let track = state.welcomeTrack || "ambient", customUrl = (state.welcomeMusicUrl || "").trim();
-  if(kind === "graduation"){ track = state.gradTrack || "celebration"; customUrl = (state.gradMusicUrl || "").trim(); }
-  if(kind === "maintenance"){ track = state.maintTrack || "wait"; customUrl = (state.maintMusicUrl || "").trim(); }
-
-  if(track === "custom" && customUrl){
-    try{
-      customAudioEl = new Audio(customUrl);
-      customAudioEl.loop = true;
-      customAudioEl.volume = Math.min(1, vol);
-      await customAudioEl.play();
-      return;
-    }catch{ showToast("تعذر تشغيل الملف/الرابط — تم التبديل للحن المدمج"); }
+  stopAmbientMusic(); if(!state.soundOn) return;
+  if(kind==="welcome"&&!state.welcomeMusicEnabled) return;
+  if(kind==="graduation"&&!state.gradMusicEnabled) return;
+  if(kind==="maintenance"&&!state.maintMusicEnabled) return;
+  activeMusicKind=kind;
+  const vol=Math.min(1,Math.max(.2,Number(state.musicVolume)||.65));
+  const customUrl=(state.welcomeMusicUrl||"").trim();
+  if((state.welcomeTrack||"ambient")==="custom" && customUrl){
+    try{customAudioEl=new Audio(customUrl);customAudioEl.loop=true;customAudioEl.volume=vol;await customAudioEl.play();return;}catch{}
   }
-  const ctx = await ensureAudioCtx();
-  if(!ctx) return;
-
-  const preset = MUSIC_PRESETS[track] || MUSIC_PRESETS.ambient;
-  const now = ctx.currentTime;
-  masterMusicGain = ctx.createGain();
-  masterMusicGain.gain.setValueAtTime(0.001, now);
-  masterMusicGain.gain.exponentialRampToValueAtTime(vol * 0.5, now + 0.25);
-  masterMusicGain.connect(ctx.destination);
-
-  preset.chord.forEach(freq => {
-    const osc = ctx.createOscillator(), g = ctx.createGain();
-    osc.type = "sine"; osc.frequency.setValueAtTime(freq, now);
-    g.gain.setValueAtTime(0.1, now);
-    osc.connect(g); g.connect(masterMusicGain); osc.start(now);
-    musicNodes.push(osc);
-  });
-
-  let step = 0;
-  const playNote = () => {
-    if(!state.soundOn || !masterMusicGain || activeMusicKind !== kind) return;
-    const t = ctx.currentTime;
-    const osc = ctx.createOscillator(), g = ctx.createGain();
-    osc.type = preset.wave; osc.frequency.setValueAtTime(preset.melody[step % preset.melody.length], t);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.35, t + 0.05);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
-    osc.connect(g); g.connect(masterMusicGain); osc.start(t); osc.stop(t + 0.7);
-    step++;
-  };
-  playNote();
-  musicLoopTimer = setInterval(playNote, preset.tempo);
+  const ctx=await ensureAudioCtx(); if(!ctx) return;
+  const preset=MUSIC_PRESETS[state.welcomeTrack]||MUSIC_PRESETS.ambient, now=ctx.currentTime;
+  masterMusicGain=ctx.createGain(); masterMusicGain.gain.setValueAtTime(vol*.5,now); masterMusicGain.connect(ctx.destination);
+  preset.chord.forEach(freq=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.type="sine";osc.frequency.setValueAtTime(freq,now);g.gain.setValueAtTime(.1,now);osc.connect(g);g.connect(masterMusicGain);osc.start(now);musicNodes.push(osc);});
+  let step=0;
+  const playNote=()=>{if(!state.soundOn||activeMusicKind!==kind)return;const t=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();osc.type=preset.wave;osc.frequency.setValueAtTime(preset.melody[step%preset.melody.length],t);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.35,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.65);osc.connect(g);g.connect(masterMusicGain);osc.start(t);osc.stop(t+.7);step++;};
+  playNote(); musicLoopTimer=setInterval(playNote,preset.tempo);
 }
-function pickLocalMusic(ev, kind){
-  const f = ev.target.files && ev.target.files[0];
-  if(!f) return;
-  const url = URL.createObjectURL(f);
-  if(kind === "graduation"){ state.gradMusicUrl = url; state.gradTrack = "custom"; document.getElementById("adminGradUrl").value = url; document.getElementById("adminGradTrack").value = "custom"; showGraduationSplash(state.currentUser || "خالد"); }
-  else if(kind === "maintenance"){ state.maintMusicUrl = url; state.maintTrack = "custom"; document.getElementById("adminMaintUrl").value = url; document.getElementById("adminMaintTrack").value = "custom"; if(state.maintenanceMode) startAmbientMusic("maintenance"); }
-  else { state.welcomeMusicUrl = url; state.welcomeTrack = "custom"; document.getElementById("adminWelcomeUrl").value = url; document.getElementById("adminWelcomeTrack").value = "custom"; showWelcomeSplash(state.currentUser || "خالد"); }
-  saveState(false);
-}
+function pickLocalMusic(ev,kind){ const f=ev.target.files&&ev.target.files[0]; if(!f)return; state.welcomeMusicUrl=URL.createObjectURL(f); state.welcomeTrack="custom"; document.getElementById("adminWelcomeUrl").value=state.welcomeMusicUrl; document.getElementById("adminWelcomeTrack").value="custom"; saveState(false); showWelcomeSplash(state.currentUser||"خالد"); }
 
-function makeBlueIconPng(size){
-  const c = document.createElement("canvas"); c.width = size; c.height = size;
-  const ctx = c.getContext("2d");
-  const g = ctx.createLinearGradient(0, 0, size, size);
-  g.addColorStop(0, "#38bdf8"); g.addColorStop(0.55, "#0284c7"); g.addColorStop(1, "#1e3a8a");
-  ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(0, 0, size, size, size * 0.23); ctx.fill();
-  ctx.fillStyle = "#ffffff"; ctx.font = `900 ${Math.round(size * 0.34)}px system-ui, Tahoma, sans-serif`;
-  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("AKM", size / 2, size * 0.54);
-  return c.toDataURL("image/png");
-}
-function setupStandaloneAppManifest(){
-  try{
-    const icon192 = makeBlueIconPng(192), icon512 = makeBlueIconPng(512);
-    const apple = document.getElementById("appleTouchIcon"); if(apple) apple.href = icon192;
-    const baseUrl = new URL("./", window.location.href).href;
-    const manifest = { id: baseUrl, name: "AKM Learning", short_name: "AKM", start_url: baseUrl, scope: baseUrl, display: "standalone", display_override: ["standalone", "fullscreen"], background_color: "#0284c7", theme_color: "#0284c7", icons: [{ src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" }, { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
-    const link = document.getElementById("dynamicManifest"); if(link) link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
-  }catch{}
-}
+function makeBlueIconPng(size){ const c=document.createElement("canvas");c.width=size;c.height=size;const ctx=c.getContext("2d");const g=ctx.createLinearGradient(0,0,size,size);g.addColorStop(0,"#38bdf8");g.addColorStop(1,"#1e3a8a");ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(0,0,size,size,size*.23);ctx.fill();ctx.fillStyle="#fff";ctx.font=`900 ${Math.round(size*.34)}px Tahoma`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("AKM",size/2,size*.54);return c.toDataURL("image/png"); }
+function setupStandaloneAppManifest(){ try{const i192=makeBlueIconPng(192),i512=makeBlueIconPng(512);const a=document.getElementById("appleTouchIcon");if(a)a.href=i192;const m={name:"AKM Learning",short_name:"AKM",display:"standalone",background_color:"#0284c7",theme_color:"#0284c7",icons:[{src:i192,sizes:"192x192",type:"image/png"},{src:i512,sizes:"512x512",type:"image/png"}]};const l=document.getElementById("dynamicManifest");if(l)l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));}catch{} }
 setupStandaloneAppManifest();
 
 function loadState(){
-  const fb = {
-    visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],wotdCompleted:[],
-    chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],
-    bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),
-    splashEnabled:true,splashSeconds:5,welcomeMusicEnabled:true,gradMusicEnabled:true,maintMusicEnabled:true,gradSplashAuto:true,
-    showInstallBtn:true,showSuggestions:true,musicVolume:0.65,gradCelebrated:false,
-    welcomeTrack:"ambient",gradTrack:"celebration",maintTrack:"wait",welcomeMusicUrl:"",gradMusicUrl:"",maintMusicUrl:"",
-    maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى. سنعود قريباً.",announcementText:"",remoteConfigVersion:0,
-    adminUsers:["khaled"],remoteAdminUsers:["khaled"],allowAdminShortcut:false,
-    customWotd:null,suggestions:[],auditLog:[]
-  };
+  const fb={visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],mistakes:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),splashEnabled:true,splashSeconds:5,welcomeMusicEnabled:true,gradMusicEnabled:true,maintMusicEnabled:true,gradSplashAuto:true,showInstallBtn:true,showSuggestions:true,musicVolume:.65,gradCelebrated:false,welcomeTrack:"ambient",gradTrack:"celebration",maintTrack:"wait",welcomeMusicUrl:"",gradMusicUrl:"",maintMusicUrl:"",maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى.",announcementText:"",remoteConfigVersion:0,adminUsers:["khaled"],remoteAdminUsers:["khaled"],allowAdminShortcut:false,customWotd:null,suggestions:[],auditLog:[]};
   try{
-    const raw = JSON.parse(localStorage.getItem(KEY)||"null")||{};
-    const merged = {...fb, ...raw};
-    merged.soundOn = raw.soundOn === undefined ? true : !!raw.soundOn;
-    merged.splashEnabled = raw.splashEnabled === undefined ? true : !!raw.splashEnabled;
-    merged.splashSeconds = Math.min(15, Math.max(1, Number(raw.splashSeconds) || 5));
-    merged.welcomeMusicEnabled = raw.welcomeMusicEnabled === undefined ? true : !!raw.welcomeMusicEnabled;
-    merged.gradMusicEnabled = raw.gradMusicEnabled === undefined ? true : !!raw.gradMusicEnabled;
-    merged.maintMusicEnabled = raw.maintMusicEnabled === undefined ? true : !!raw.maintMusicEnabled;
-    merged.gradSplashAuto = raw.gradSplashAuto === undefined ? true : !!raw.gradSplashAuto;
-    merged.showInstallBtn = raw.showInstallBtn === undefined ? true : !!raw.showInstallBtn;
-    merged.showSuggestions = raw.showSuggestions === undefined ? true : !!raw.showSuggestions;
-    merged.musicVolume = Number(raw.musicVolume) || 0.65;
-    merged.maintenanceMode = !!raw.maintenanceMode;
-    merged.maintenanceMsg = raw.maintenanceMsg || fb.maintenanceMsg;
-    merged.announcementText = raw.announcementText || "";
-    merged.remoteConfigVersion = Number(raw.remoteConfigVersion) || 0;
-    merged.adminUsers = Array.from(new Set(["khaled", ...(Array.isArray(raw.adminUsers) ? raw.adminUsers : [])]));
-    merged.remoteAdminUsers = [...merged.adminUsers];
-    merged.allowAdminShortcut = !!raw.allowAdminShortcut;
-    merged.suggestions = Array.isArray(raw.suggestions) ? raw.suggestions : [];
-    merged.auditLog = Array.isArray(raw.auditLog) ? raw.auditLog : [];
-    merged.visits = (Number(merged.visits)||0) + 1;
+    const raw=JSON.parse(localStorage.getItem(KEY)||"null")||{};
+    const merged={...fb,...raw};
+    merged.passedLevels=Array.from(new Set((merged.passedLevels||[]).map(Number).filter(n=>n>=1&&n<=TOTAL_LEVELS)));
+    merged.mistakes=Array.isArray(merged.mistakes)?merged.mistakes:[];
+    merged.adminUsers=Array.from(new Set(["khaled",...(Array.isArray(raw.adminUsers)?raw.adminUsers:[])]));
+    merged.suggestions=Array.isArray(raw.suggestions)?raw.suggestions:[];
+    merged.auditLog=Array.isArray(raw.auditLog)?raw.auditLog:[];
+    merged.visits=(Number(merged.visits)||0)+1;
     return merged;
-  }catch{ return fb; }
+  }catch{return fb;}
 }
 function getAccounts(){ try{return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||"{}");}catch{return{};} }
 function saveAccounts(a){ try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(a));}catch{} }
 function saveState(syncProfile=true){
+  state.passedLevels=Array.from(new Set((state.passedLevels||[]).map(Number).filter(n=>n>=1&&n<=TOTAL_LEVELS)));
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}
   if(state.currentUser){
     const acc=getAccounts(), k=sanitizeUserKey(state.currentUser);
     if(acc[k]){
-      acc[k].data={ saved:state.saved,mastered:state.mastered,wotdCompleted:state.wotdCompleted,chatHistory:state.chatHistory,userChatCount:state.userChatCount,xp:state.xp,bestMatch:state.bestMatch,streak:state.streak,unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,bonusCycles:state.bonusCycles,certUnlockedByAdmin:state.certUnlockedByAdmin,customCertName:state.customCertName,certCode:state.certCode,gradCelebrated:state.gradCelebrated };
+      acc[k].data={saved:state.saved,mastered:state.mastered,mistakes:state.mistakes,wotdCompleted:state.wotdCompleted,chatHistory:state.chatHistory,userChatCount:state.userChatCount,xp:state.xp,bestMatch:state.bestMatch,streak:state.streak,unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,bonusCycles:state.bonusCycles,certUnlockedByAdmin:state.certUnlockedByAdmin,customCertName:state.customCertName,certCode:state.certCode,gradCelebrated:state.gradCelebrated};
       saveAccounts(acc);
       if(syncProfile) syncUserProfileToFirebase(acc[k]);
     }
   }
 }
-function addAuditLog(action){ const time = new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit"}); state.auditLog = [{id:Date.now()+"_"+Math.random().toString(36).slice(2,6),action,time},...(state.auditLog||[])].slice(0,30); }
-function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",3000);}
+function addAuditLog(action){ const time=new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit"}); state.auditLog=[{id:Date.now()+"_"+Math.random().toString(36).slice(2,5),action,time},...(state.auditLog||[])].slice(0,30); }
+function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",2800);}
 function speak(txt,rate=1){if(!("speechSynthesis"in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt||"").replace(/\s*\(\d+\)$/,""));u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);}catch{}}
-function speakExample(encodedText,rate=1){speak(decodeURIComponent(encodedText||""),rate);}
+function speakExample(enc,rate=1){speak(decodeURIComponent(enc||""),rate);}
 
 function syncMaintenanceUI(){
-  const screen = document.getElementById("maintenanceScreen");
-  const isMaint = !!state.maintenanceMode;
-  document.getElementById("maintenanceMsgText").textContent = state.maintenanceMsg || "الدورة مغلقة مؤقتاً للصيانة.";
-  screen.classList.toggle("show", isMaint);
-  if(isMaint){
-    if(activeMusicKind !== "maintenance") startAmbientMusic("maintenance");
-    document.getElementById("maintMusicBtn").textContent = "🎵 كتم موسيقى الانتظار";
-  } else if(activeMusicKind === "maintenance"){
-    stopAmbientMusic();
-  }
-  const ann = document.getElementById("announceBar");
-  ann.textContent = state.announcementText ? `📢 ${state.announcementText}` : "";
-  ann.classList.toggle("show", !!state.announcementText);
+  const isMaint=!!state.maintenanceMode;
+  document.getElementById("maintenanceMsgText").textContent=state.maintenanceMsg||"الدورة مغلقة مؤقتاً للصيانة.";
+  document.getElementById("maintenanceScreen").classList.toggle("show",isMaint);
+  if(isMaint && activeMusicKind!=="maintenance") startAmbientMusic("maintenance");
+  else if(!isMaint && activeMusicKind==="maintenance") stopAmbientMusic();
+  const ann=document.getElementById("announceBar");
+  ann.textContent=state.announcementText?`📢 ${state.announcementText}`:"";
+  ann.classList.toggle("show",!!state.announcementText);
 }
-function toggleMaintMusicQuick(){ if(activeMusicKind === "maintenance"){ stopAmbientMusic(); document.getElementById("maintMusicBtn").textContent="🎵 تشغيل موسيقى الانتظار"; } else { startAmbientMusic("maintenance"); document.getElementById("maintMusicBtn").textContent="🎵 كتم موسيقى الانتظار"; } }
+function toggleMaintMusicQuick(){ if(activeMusicKind==="maintenance")stopAmbientMusic(); else startAmbientMusic("maintenance"); }
 function toggleMaintAdminGate(){ document.getElementById("maintAdminBox").classList.toggle("show"); }
-function unlockFromMaintenance(){
-  if(document.getElementById("maintPinInput").value.trim() !== ADMIN_PIN){ playSfx("err"); return showToast("الرمز غير صحيح"); }
-  state.maintenanceMode = false; document.getElementById("maintPinInput").value = ""; document.getElementById("maintAdminBox").classList.remove("show");
-  addAuditLog("إلغاء إغلاق الدورة من شاشة الصيانة"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); playSfx("login"); showToast("تم فتح الدورة ✅");
-}
+function unlockFromMaintenance(){ if(document.getElementById("maintPinInput").value.trim()!==ADMIN_PIN)return showToast("الرمز غير صحيح"); state.maintenanceMode=false; document.getElementById("maintPinInput").value=""; addAuditLog("فتح الدورة من الصيانة"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم فتح الدورة ✅"); }
 
 function showWelcomeSplash(username){
-  if(!state.splashEnabled || state.maintenanceMode) return;
-  splashMode = "welcome"; clearTimeout(welcomeTimer);
-  const sec = Math.min(15, Math.max(1, Number(state.splashSeconds) || 5)), fillSec = Math.max(0.4, sec - 0.1);
-  const splash=document.getElementById("welcomeSplash"), card=document.getElementById("welcomeCardBox"), fill=document.getElementById("welcomeFill");
+  if(!state.splashEnabled||state.maintenanceMode)return;
+  splashMode="welcome"; clearTimeout(welcomeTimer);
+  const sec=Math.min(15,Math.max(1,Number(state.splashSeconds)||5));
+  const splash=document.getElementById("welcomeSplash"),card=document.getElementById("welcomeCardBox"),fill=document.getElementById("welcomeFill");
   card.classList.remove("grad-theme");
-  document.getElementById("welcomeEmojis").textContent="🎉✨🚀🎓";
   document.getElementById("welcomeTitleText").textContent="Welcome to AKM Learning";
-  document.getElementById("welcomeUserText").textContent=`أهلاً ${username} 👋 جاري الدخول إلى الدورة (${sec} ثوانٍ)...`;
-  document.getElementById("welcomeActionBtn").textContent="دخول إلى الدورة الآن →";
-  document.getElementById("welcomeMuteBtn").textContent="🎵 كتم الموسيقى";
-  fill.style.transition="none"; fill.style.width="0%"; splash.classList.add("show");
+  document.getElementById("welcomeUserText").textContent=`أهلاً ${username} 👋 (${sec}s)`;
+  fill.style.transition="none";fill.style.width="0%";splash.classList.add("show");
   startAmbientMusic("welcome");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ fill.style.transition=`width ${fillSec}s linear`; fill.style.width="100%"; }));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.transition=`width ${sec}s linear`;fill.style.width="100%";}));
   welcomeTimer=setTimeout(finishWelcomeSplash,sec*1000);
 }
 function showGraduationSplash(username){
-  if(state.maintenanceMode) return;
-  splashMode = "graduation"; clearTimeout(welcomeTimer);
-  const sec = Math.min(15, Math.max(3, Number(state.splashSeconds) || 5)), fillSec = Math.max(0.4, sec - 0.1);
-  const splash=document.getElementById("welcomeSplash"), card=document.getElementById("welcomeCardBox"), fill=document.getElementById("welcomeFill");
+  if(state.maintenanceMode)return;
+  splashMode="graduation"; clearTimeout(welcomeTimer);
+  const card=document.getElementById("welcomeCardBox");
   card.classList.add("grad-theme");
-  document.getElementById("welcomeEmojis").textContent="🏆🎊🎓🌟";
   document.getElementById("welcomeTitleText").textContent="Congratulations! Course Completed";
-  document.getElementById("welcomeUserText").textContent=`ألف مبروك ${username}! أتممت الدورة بنجاح وشهادتك جاهزة.`;
-  document.getElementById("welcomeActionBtn").textContent="الذهاب إلى الشهادة 🏅";
-  document.getElementById("welcomeMuteBtn").textContent="🎵 كتم الموسيقى";
-  fill.style.transition="none"; fill.style.width="0%"; splash.classList.add("show");
+  document.getElementById("welcomeUserText").textContent=`ألف مبروك ${username}! شهادتك جاهزة.`;
+  document.getElementById("welcomeSplash").classList.add("show");
   startAmbientMusic("graduation");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ fill.style.transition=`width ${fillSec}s linear`; fill.style.width="100%"; }));
-  welcomeTimer=setTimeout(finishWelcomeSplash,sec*1000);
 }
-function finishWelcomeSplash(){ clearTimeout(welcomeTimer); stopAmbientMusic(); document.getElementById("welcomeSplash").classList.remove("show"); if(splashMode === "graduation") jumpToSection("gradPanel"); }
-function toggleSplashMusicQuick(){ if(activeMusicKind === splashMode){ stopAmbientMusic(); document.getElementById("welcomeMuteBtn").textContent="🎵 تشغيل الموسيقى"; } else { startAmbientMusic(splashMode); document.getElementById("welcomeMuteBtn").textContent="🎵 كتم الموسيقى"; } }
-function previewWelcomeMusic(){ showWelcomeSplash(state.currentUser || "خالد"); }
+function finishWelcomeSplash(){ clearTimeout(welcomeTimer); stopAmbientMusic(); document.getElementById("welcomeSplash").classList.remove("show"); if(splashMode==="graduation")switchMainSection("cert"); }
+function toggleSplashMusicQuick(){ if(activeMusicKind===splashMode)stopAmbientMusic(); else startAmbientMusic(splashMode); }
+function previewWelcomeMusic(){ showWelcomeSplash(state.currentUser||"خالد"); }
 
 function setAuthTab(m){ authTabMode=m; document.getElementById("tabLogin").classList.toggle("active",m==="login"); document.getElementById("tabRegister").classList.toggle("active",m==="register"); document.getElementById("accPassConfirm").style.display=m==="register"?"block":"none"; document.getElementById("authSubmitBtn").textContent=m==="register"?"إنشاء حساب":"دخول إلى حسابي"; document.getElementById("accError").textContent=""; }
 async function submitAuthForm(){
-  const name=(document.getElementById("accName").value||"").trim(), pass=(document.getElementById("accPass").value||"").trim(), conf=(document.getElementById("accPassConfirm").value||"").trim(), err=document.getElementById("accError");
+  const name=(document.getElementById("accName").value||"").trim(),pass=(document.getElementById("accPass").value||"").trim(),conf=(document.getElementById("accPassConfirm").value||"").trim(),err=document.getElementById("accError");
   if(name.length<2||pass.length<4){playSfx("err");err.textContent="اكتب اسم (2+) ورمز (4+).";return;}
-  const acc=getAccounts(), k=sanitizeUserKey(name);
-  let remoteU = null;
-  try{ const r = await fetch(`${FIREBASE_DB_URL}/users/${k}.json?t=${Date.now()}`, { cache:"no-store" }); if(r.ok) remoteU = await r.json(); }catch{}
-
-  const isDeletedRemote = !!(remoteU && remoteU.deleted);
-  if(isDeletedRemote){ playSfx("err"); err.textContent="هذا الحساب محذوف من الإدارة."; return; }
-
-  const localEntry = acc[k] || Object.values(acc).find(x => sanitizeUserKey(x && x.name) === k);
-  const isDisabledEffective = (remoteU && typeof remoteU.disabled === "boolean")
-    ? remoteU.disabled
-    : !!(localEntry && localEntry.disabled);
-
-  if(isDisabledEffective){ playSfx("err"); err.textContent="هذا الحساب مجمّد من الإدارة."; return; }
-
+  const acc=getAccounts(),k=sanitizeUserKey(name);
+  let remoteU=null;
+  try{const r=await fetch(`${FIREBASE_DB_URL}/users/${k}.json?t=${Date.now()}`,{cache:"no-store"});if(r.ok)remoteU=await r.json();}catch{}
+  if(remoteU && remoteU.deleted){playSfx("err");err.textContent="هذا الحساب منقول إلى الأرشيف.";return;}
+  const localEntry=acc[k];
+  if((remoteU && remoteU.disabled)||(localEntry && localEntry.disabled)){playSfx("err");err.textContent="هذا الحساب مجمّد.";return;}
   if(authTabMode==="register"){
-    if(localEntry){playSfx("err");err.textContent="الحساب موجود مسبقاً.";return;}
+    if(localEntry){playSfx("err");err.textContent="الحساب موجود.";return;}
     if(pass!==conf){playSfx("err");err.textContent="الرمز غير متطابق.";return;}
-    const d={saved:[],mastered:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),gradCelebrated:false};
-    acc[k]={name,pass,disabled:false,data:d};saveAccounts(acc);Object.assign(state,d,{currentUser:name});
-    await syncUserProfileToFirebase(acc[k]);
-  } else {
+    const d={saved:[],mastered:[],mistakes:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),gradCelebrated:false};
+    acc[k]={name,pass,disabled:false,data:d};saveAccounts(acc);Object.assign(state,d,{currentUser:name});await syncUserProfileToFirebase(acc[k]);
+  }else{
     if(!localEntry||localEntry.pass!==pass){playSfx("err");err.textContent="بيانات الدخول غير صحيحة.";return;}
-    localEntry.disabled = false;
-    acc[k] = localEntry;
-    saveAccounts(acc);
-    Object.assign(state,localEntry.data,{currentUser:localEntry.name});
-    await syncUserProfileToFirebase(localEntry);
+    Object.assign(state,localEntry.data,{currentUser:localEntry.name});await syncUserProfileToFirebase(localEntry);
   }
-  if(!state.users.includes(state.currentUser))state.users.push(state.currentUser);
   currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
   saveState(true);syncGate();renderAll();showWelcomeSplash(state.currentUser);
 }
 function logoutUser(){stopAmbientMusic();state.currentUser=null;saveState(false);syncGate();syncAdminVisibility();}
-function syncGate(){ const ok=!!state.currentUser; document.getElementById("gateOverlay").style.display=ok?"none":"block"; document.getElementById("mainAppContent").style.display=ok?"block":"none"; }
+function syncGate(){const ok=!!state.currentUser;document.getElementById("gateOverlay").style.display=ok?"none":"block";document.getElementById("mainAppContent").style.display=ok?"block":"none";}
 
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;renderInstallButtons();});
-window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;renderInstallButtons();playSfx("win");showToast("تم التثبيت كتطبيق مستقل 🎉");});
-function renderInstallButtons(){ const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone; document.querySelectorAll(".install-btn").forEach(b=>{ b.classList.toggle("ui-hidden", !state.showInstallBtn); b.disabled=!!standalone; b.textContent=standalone?"✅ تطبيق":"📲 تثبيت"; }); syncAdminVisibility(); }
-async function installApp(){ if(deferredInstallPrompt){ deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt=null; renderInstallButtons(); return; } showToast("افتح ⋮ في Chrome واختر «تثبيت التطبيق» (Install app)"); }
-if("serviceWorker"in navigator){ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{})); }
+function renderInstallButtons(){const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;document.querySelectorAll(".install-btn").forEach(b=>{b.classList.toggle("ui-hidden",!state.showInstallBtn);b.disabled=!!standalone;b.textContent=standalone?"✅ تطبيق":"📲 تثبيت";});syncAdminVisibility();}
+async function installApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;renderInstallButtons();return;}showToast("افتح قائمة المتصفح واختر تثبيت التطبيق");}
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}));}
 
 function toggleLang(){state.lang=state.lang==="ar"?"en":"ar";document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";saveState(false);renderAll();}
 function toggleEnOnly(){state.enOnly=!state.enOnly;saveState(false);renderWords();renderWotd();}
-function toggleSound(){state.soundOn=!state.soundOn;if(!state.soundOn)stopAmbientMusic();saveState(false);renderAuth();if(state.soundOn)playSfx("xp");showToast(state.soundOn?"🔊 الصوت مفعّل":"🔇 الصوت مكتوم");}
+function toggleSound(){state.soundOn=!state.soundOn;if(!state.soundOn)stopAmbientMusic();saveState(false);renderAuth();if(state.soundOn)playSfx("xp");}
 
-function renderAuth(){ document.getElementById("userGreeting").textContent=state.currentUser?`أهلاً ${state.currentUser}`:"AKM Learning"; document.getElementById("authArea").innerHTML=state.currentUser?`<span>${state.currentUser}</span><button class="secondary" onclick="logoutUser()">خروج</button>`:""; document.getElementById("xpVal").textContent=state.xp; document.getElementById("streakVal").textContent=state.streak; document.getElementById("bestMatchVal").textContent=state.bestMatch; document.getElementById("completionVal").textContent=`${state.passedLevels.length}/${TOTAL_LEVELS}`; document.getElementById("bonusVal").textContent=(state.bonusCycles||0)*8; document.getElementById("soundToggleBtn").textContent=state.soundOn?"🔊 الصوت: مفعّل":"🔇 مكتوم"; document.getElementById("langToggleBtn").textContent=state.lang==="ar"?"🌐 English":"🌐 العربية"; renderInstallButtons(); syncAdminVisibility(); }
-function renderWotd(){ const w=getActiveWotd(); document.getElementById("wotdTitle").textContent = state.customWotd ? "🗓️ كلمة اليوم (مخصصة)" : "🗓️ كلمة اليوم (تلقائية)"; document.getElementById("wotdWord").textContent=state.enOnly?w.en:`${w.en} — ${w.ar}`; document.getElementById("wotdDetails").textContent=w.ex; document.getElementById("wotdDetailsAr").textContent=state.enOnly?"":`ترجمة المثال: ${w.exAr}`; const done=state.wotdCompleted.includes(w.id); const btn=document.getElementById("wotdDoneBtn");btn.disabled=done;btn.textContent=done?"✅ متقنة":"✅ أتقنتها (+20 XP)"; }
+function renderAuth(){
+  const uniquePassed=Array.from(new Set(state.passedLevels||[])).length;
+  document.getElementById("userGreeting").textContent=state.currentUser?`أهلاً ${state.currentUser}`:"AKM Learning";
+  document.getElementById("authArea").innerHTML=state.currentUser?`<span>${state.currentUser}</span><button class="secondary" onclick="logoutUser()">خروج</button>`:"";
+  document.getElementById("xpVal").textContent=state.xp;
+  document.getElementById("streakVal").textContent=state.streak;
+  document.getElementById("bestMatchVal").textContent=state.bestMatch;
+  document.getElementById("completionVal").textContent=`${uniquePassed}/${TOTAL_LEVELS}`;
+  document.getElementById("bonusVal").textContent=(state.bonusCycles||0)*8;
+  document.getElementById("soundToggleBtn").textContent=state.soundOn?"🔊 الصوت":"🔇 مكتوم";
+  document.getElementById("langToggleBtn").textContent=state.lang==="ar"?"🌐 English":"🌐 العربية";
+  renderInstallButtons(); syncAdminVisibility();
+}
+
+function renderWotd(){const w=getActiveWotd();document.getElementById("wotdTitle").textContent=state.customWotd?"🗓️ كلمة اليوم (مخصصة)":"🗓️ كلمة اليوم (تلقائية)";document.getElementById("wotdWord").textContent=state.enOnly?w.en:`${w.en} — ${w.ar}`;document.getElementById("wotdDetails").textContent=w.ex;document.getElementById("wotdDetailsAr").textContent=state.enOnly?"":`مثال: ${w.exAr}`;const done=state.wotdCompleted.includes(w.id);const btn=document.getElementById("wotdDoneBtn");btn.disabled=done;btn.textContent=done?"✅ متقنة":"✅ أتقنتها (+20 XP)";}
 function speakWotd(r){speak(getActiveWotd().en,r);}
 function completeWotd(){const w=getActiveWotd();if(state.wotdCompleted.includes(w.id))return;state.wotdCompleted.push(w.id);state.xp+=20;saveState();renderAuth();renderWotd();playSfx("xp");showToast("+20 XP 🎉");}
 
-function renderLevels(){ const bar=document.getElementById("levelsBar");bar.innerHTML=""; LEVELS.forEach(l=>{ const locked=l.level>state.unlockedLevel,passed=state.passedLevels.includes(l.level); const b=document.createElement("button");b.className="level-pill"+(l.level===currentLevel?" active":"");b.disabled=locked; b.textContent=`${locked?"🔒":passed?"✅":"⚡"} Level ${l.level}`; b.onclick=()=>{currentLevel=l.level;renderAll();jumpToSection("wordsPanel");};bar.appendChild(b); }); }
-function renderWords(){ const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0]; const q=(document.getElementById("searchInput").value||"").trim().toLowerCase(); document.getElementById("levelTitle").textContent=`المستوى ${lvl.level}: ${lvl.name}`; document.getElementById("levelBadge").textContent=state.passedLevels.includes(lvl.level)?"(مجتاز ✅)":""; const mastered=lvl.words.filter(w=>state.mastered.includes(w.id)).length; document.getElementById("progressFill").style.width=Math.round((mastered/lvl.words.length)*100)+"%"; const list=(filterMode==="saved"?lvl.words.filter(w=>state.saved.includes(w.id)):lvl.words).filter(w=>!q||w.en.toLowerCase().includes(q)||w.ar.includes(q)||w.ex.toLowerCase().includes(q)||w.exAr.includes(q)); const grid=document.getElementById("wordsGrid");grid.innerHTML=""; list.forEach(w=>{ const c=document.createElement("div");c.className="word-card"+(state.mastered.includes(w.id)?" mastered":""); const hideAr = state.enOnly ? "ar-hidden-mode" : (blurMeanings ? "hidden-meaning" : ""); const safeEx = encodeURIComponent(w.ex); c.innerHTML=`<div class="word-head"><span>${w.emoji}</span><span class="tag">${w.tag}</span></div><div class="en">${w.en}</div><div class="ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.ar}</div><div class="ex">${w.ex}</div><div class="ex-ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.exAr}</div><div class="actions"><button onclick="markMastered('${w.id}');speak('${w.en.replace(/'/g,"\\'")}',1)">🔊 نطق</button><button class="secondary" onclick="speakExample('${safeEx}',1)">💬 مثال</button><button class="secondary" onclick="speakExample('${safeEx}',.72)">🐢</button><button class="secondary" onclick="toggleSave('${w.id}')">${state.saved.includes(w.id)?"⭐":"☆"}</button></div>`; grid.appendChild(c); }); }
-function markMastered(id){ if(!state.mastered.includes(id)){ state.mastered.push(id);state.xp+=10;saveState();renderAuth();renderWords(); playSfx("xp");showToast("+10 XP ✨"); } }
+function renderLevelsGrid(){
+  const grid=document.getElementById("levelsGrid"); grid.innerHTML="";
+  LEVELS.forEach(l=>{
+    const locked=l.level>(state.unlockedLevel||1);
+    const passed=(state.passedLevels||[]).includes(l.level);
+    const masteredCount=l.words.filter(w=>state.mastered.includes(w.id)).length;
+    const pct=Math.round((masteredCount/l.words.length)*100);
+    const box=document.createElement("button");
+    box.className=`level-box ${l.level===currentLevel?"active":""} ${passed?"passed":""} ${locked?"locked":""}`;
+    box.disabled=locked;
+    box.innerHTML=`<div class="level-box-top"><span>${locked?"🔒":passed?"✅":"📦"} Level ${l.level}</span><span>${pct}%</span></div><div class="level-box-name">${l.name}</div><div class="level-mini-bar"><div class="level-mini-fill" style="width:${pct}%"></div></div><div class="level-meta-row"><span>${masteredCount}/${l.words.length} كلمات</span><span>${passed?"مجتاز":"امتحان"}</span></div>`;
+    box.onclick=()=>{currentLevel=l.level;switchLevelTab("words");renderAll();};
+    grid.appendChild(box);
+  });
+}
+
+function renderWords(){
+  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0];
+  const q=(document.getElementById("searchInput").value||"").trim().toLowerCase();
+  document.getElementById("levelTitle").textContent=`Level ${lvl.level}: ${lvl.name}`;
+  document.getElementById("levelBadge").textContent=(state.passedLevels||[]).includes(lvl.level)?"(مجتاز ✅)":"";
+  const mastered=lvl.words.filter(w=>state.mastered.includes(w.id)).length;
+  document.getElementById("progressFill").style.width=Math.round((mastered/lvl.words.length)*100)+"%";
+  const lvlMistakes=(state.mistakes||[]).filter(id=>id.startsWith(`l${lvl.level}w`));
+  document.getElementById("mistakesCountBadge").textContent=lvlMistakes.length;
+  const list=(filterMode==="saved"?lvl.words.filter(w=>state.saved.includes(w.id)):lvl.words).filter(w=>!q||w.en.toLowerCase().includes(q)||w.ar.includes(q)||w.ex.toLowerCase().includes(q));
+  const grid=document.getElementById("wordsGrid"); grid.innerHTML="";
+  list.forEach(w=>{
+    const c=document.createElement("div");c.className="word-card"+(state.mastered.includes(w.id)?" mastered":"");
+    const hideAr=state.enOnly?"ar-hidden-mode":(blurMeanings?"hidden-meaning":"");
+    const safeEx=encodeURIComponent(w.ex);
+    c.innerHTML=`<div class="word-head"><span>${w.emoji}</span><span class="tag">${w.tag}</span></div><div class="en">${w.en}</div><div class="ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.ar}</div><div class="ex">${w.ex}</div><div class="ex-ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.exAr}</div><div class="actions"><button onclick="markMastered('${w.id}');speak('${w.en.replace(/'/g,"\\'")}',1)">🔊</button><button class="secondary" onclick="speakExample('${safeEx}',1)">💬</button><button class="secondary" onclick="speakExample('${safeEx}',.72)">🐢</button><button class="secondary" onclick="toggleSave('${w.id}')">${state.saved.includes(w.id)?"⭐":"☆"}</button></div>`;
+    grid.appendChild(c);
+  });
+}
+function renderMistakes(){
+  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0];
+  const items=lvl.words.filter(w=>(state.mistakes||[]).includes(w.id));
+  const grid=document.getElementById("mistakesGrid");
+  if(!items.length){grid.innerHTML='<div style="color:var(--muted);">ما في أخطاء مسجلة في هذا الليفل 👏</div>';return;}
+  grid.innerHTML=items.map(w=>`<div class="word-card"><div class="en">${w.en}</div><div class="ar">${w.ar}</div><div class="ex">${w.ex}</div><div class="actions"><button onclick="speak('${w.en.replace(/'/g,"\\'")}',1)">🔊 استماع</button><button class="ok" onclick="clearMistake('${w.id}')">✅ ثبتتها</button></div></div>`).join("");
+}
+function recordMistake(id){if(!state.mistakes.includes(id))state.mistakes.push(id);}
+function clearMistake(id){state.mistakes=state.mistakes.filter(x=>x!==id);saveState();renderMistakes();renderWords();}
+function markMastered(id){if(!state.mastered.includes(id)){state.mastered.push(id);state.xp+=10;saveState();renderAuth();renderLevelsGrid();renderWords();playSfx("xp");showToast("+10 XP ✨");}}
 function toggleSave(id){state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];saveState();renderWords();}
 
-function openGame(){document.getElementById("quizPanel").style.display="none";document.getElementById("gamePanel").style.display="block";startMatchGame();jumpToSection("gamePanel");}
-function closeGame(){clearInterval(matchTimer);document.getElementById("gamePanel").style.display="none";}
-function startMatchGame(){ clearInterval(matchTimer);matchLeft=45;matchedCount=0;selectedEn=null;selectedAr=null; const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0],pairs=[...lvl.words].sort(()=>Math.random()-.5).slice(0,5); const enCol=document.getElementById("enCol"),arCol=document.getElementById("arCol");enCol.innerHTML="";arCol.innerHTML=""; [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.en;b.dataset.id=p.id;b.onclick=()=>{selectedEn=b;checkMatch();};enCol.appendChild(b);}); [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.ar;b.dataset.id=p.id;b.onclick=()=>{selectedAr=b;checkMatch();};arCol.appendChild(b);}); matchTimer=setInterval(()=>{matchLeft--;document.getElementById("timerVal").textContent=matchLeft;if(matchLeft<=0){clearInterval(matchTimer);document.getElementById("gameStatus").textContent="انتهى الوقت!";}},1000); }
-function checkMatch(){ if(!selectedEn||!selectedAr)return; if(selectedEn.dataset.id===selectedAr.dataset.id){ selectedEn.classList.add("matched");selectedAr.classList.add("matched");matchedCount++; document.getElementById("matchCountVal").textContent=matchedCount; state.xp+=15;if(matchedCount>state.bestMatch)state.bestMatch=matchedCount; saveState();renderAuth();playSfx("xp"); if(matchedCount===5){clearInterval(matchTimer);playSfx("win");document.getElementById("gameStatus").textContent="كفو! 🏆";} } else { playSfx("err"); } selectedEn=null;selectedAr=null; }
-
-function startQuiz(){ document.getElementById("gamePanel").style.display="none";document.getElementById("quizPanel").style.display="block"; const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0]; quizQuestions=[...lvl.words].sort(()=>Math.random()-.5).slice(0,6).map(t=>({target:t,options:[t,...lvl.words.filter(x=>x.id!==t.id).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5),picked:null})); const body=document.getElementById("quizBody");body.innerHTML=""; quizQuestions.forEach((q,i)=>{ const d=document.createElement("div");d.className="quiz-q";d.innerHTML=`<div>${i+1}. ${q.target.en}</div>`; const o=document.createElement("div");o.className="opts"; q.options.forEach(opt=>{const b=document.createElement("button");b.className="secondary";b.textContent=opt.ar;b.onclick=()=>{q.picked=opt.id;[...o.children].forEach(x=>x.className="secondary");b.className="ok";};o.appendChild(b);}); d.appendChild(o);body.appendChild(d); }); jumpToSection("quizPanel"); }
-function closeQuiz(){document.getElementById("quizPanel").style.display="none";}
-function submitQuiz(){ const score=quizQuestions.filter(q=>q.picked===q.target.id).length; const res=document.getElementById("quizResult"); if(score>=4){ const wasComplete=state.passedLevels.length>=TOTAL_LEVELS; if(!state.passedLevels.includes(currentLevel)){state.passedLevels.push(currentLevel);state.xp+=50;} if(state.unlockedLevel<currentLevel+1&&currentLevel<TOTAL_LEVELS)state.unlockedLevel=currentLevel+1; const nowComplete=state.passedLevels.length>=TOTAL_LEVELS; if(!wasComplete && nowComplete){ state.bonusCycles=(state.bonusCycles||0)+1; if(state.gradSplashAuto && !state.gradCelebrated){ state.gradCelebrated=true; saveState();renderAuth();renderLevels();renderGraduation(); showGraduationSplash(state.currentUser||"خالد"); } } saveState();renderAuth();renderLevels();renderGraduation(); playSfx("win");res.textContent=`ناجح! ${score}/6 🎉`; } else { playSfx("err");res.textContent=`${score}/6 — جرّب مرة ثانية.`; } }
-
-function sendChat(){ if(state.passedLevels.length<TOTAL_LEVELS && !state.certUnlockedByAdmin)return showToast("اختم الـ 8 ليفلات أولاً"); const inp=document.getElementById("chatInput"),txt=inp.value.trim();if(!txt)return; state.chatHistory.push({role:"user",text:txt},{role:"bot",text:"Great English! Keep going."}); state.userChatCount=(state.userChatCount||0)+1;state.xp+=15;inp.value=""; if(isCourseComplete() && state.gradSplashAuto && !state.gradCelebrated){ state.gradCelebrated=true; saveState();renderAuth();renderGraduation(); showGraduationSplash(state.currentUser||"خالد"); return; } saveState();renderAuth();renderGraduation();playSfx("xp"); }
-function isCourseComplete(){ return !!state.certUnlockedByAdmin || (state.passedLevels.length>=TOTAL_LEVELS && (state.userChatCount||0)>=3); }
-function notifyCertLocked(){ playSfx("err"); showToast("🔒 الشهادة مقفلة — أكمِل المراحل الـ 8 و3 رسائل محادثة أولاً"); }
-function getCertDisplayName(){ return (state.customCertName||"").trim() || state.currentUser || "خَالِد أَيْمَن الشَّامِي"; }
-function renderGraduation(){ const done=state.passedLevels.length>=TOTAL_LEVELS, ready=isCourseComplete(); const today = new Date().toLocaleDateString("ar-JO"); document.getElementById("gradStatusText").textContent=state.certUnlockedByAdmin?"مفتوحة بصلاحية الإدارة 🎉":(done?(ready?"مفتوحة 🎉":"أكمل 3 رسائل محادثة"):`المجالات: ${state.passedLevels.length}/${TOTAL_LEVELS}`); document.getElementById("chatInput").disabled=!done && !state.certUnlockedByAdmin; document.getElementById("sendChatBtn").disabled=!done && !state.certUnlockedByAdmin; document.getElementById("chatBox").innerHTML=(state.chatHistory||[]).map(m=>`<div class="msg ${m.role}">${m.text}</div>`).join(""); const wrap = document.getElementById("studentCertWrap"); wrap.classList.toggle("cert-locked-state", !ready); document.getElementById("certName").textContent=getCertDisplayName(); document.getElementById("certMeta").textContent=ready?`التقدير: ممتاز • XP: ${state.xp} • رمز التحقق: ${state.certCode}`:"بانتظار إتمام الدورة"; document.getElementById("certDate").textContent=today; document.getElementById("printCertBtn").disabled=!ready; document.getElementById("downloadCertBtn").disabled=!ready; }
-function downloadCert(isPreview=false){ if(!isPreview && !isCourseComplete()) return notifyCertLocked(); const c=document.createElement("canvas");c.width=1280;c.height=780;const ctx=c.getContext("2d"); const bg=ctx.createLinearGradient(0,0,1280,780); bg.addColorStop(0,"#091326");bg.addColorStop(0.55,"#11203d");bg.addColorStop(1,"#091326"); ctx.fillStyle=bg;ctx.fillRect(0,0,1280,780); ctx.strokeStyle="#fbbf24";ctx.lineWidth=8;ctx.strokeRect(28,28,1224,724); ctx.strokeStyle="rgba(251,191,36,.42)";ctx.lineWidth=2;ctx.strokeRect(48,48,1184,684); ctx.fillStyle="#fde68a";ctx.font="bold 28px Tahoma";ctx.textAlign="center"; ctx.fillText(isPreview?"شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • مُعَايَنَةُ الإِدَارَةِ":"شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ • CERTIFICATE OF APPRECIATION",640,128); ctx.fillStyle="#f8fafc";ctx.font="bold 38px Tahoma";ctx.fillText("أَكَادِيمِيَّةُ AKM Learning",640,192); ctx.fillStyle="#cbd5e1";ctx.font="26px Tahoma";ctx.fillText("تَشْهَدُ إِدَارَةُ البَرْنَامَجِ بِأَنَّ المُتَدَرِّبَ / المُتَدَرِّبَةَ:",640,255); const ng=ctx.createLinearGradient(300,0,980,0);ng.addColorStop(0,"#fef08a");ng.addColorStop(0.5,"#f59e0b");ng.addColorStop(1,"#fef9c3"); ctx.fillStyle=ng;ctx.font="bold 64px Tahoma";ctx.fillText(getCertDisplayName(),640,355); ctx.fillStyle="#e2e8f0";ctx.font="25px Tahoma"; ctx.fillText("بَعْدَ اجْتِيَازِ الدَّوْرَةِ وَإِكْمَالِ المَرَاحِلِ الثَّمَانِيَةِ بِنَجَاحٍ،",640,432); ctx.fillText("يَحْصُلُ عَلَى شَهَادَةِ تَقْدِيرٍ تَكْرِيمًا لِجُهُودِهِ وَتَفَوُّقِهِ.",640,476); ctx.fillStyle="#fde68a";ctx.font="bold 24px Tahoma"; ctx.fillText(`XP: ${state.xp}  •  Levels: ${state.passedLevels.length}/8  •  Code: ${isPreview?"AKM-PREVIEW":state.certCode}`,640,545); ctx.beginPath();ctx.arc(640,655,54,0,Math.PI*2);ctx.fillStyle="#d97706";ctx.fill(); ctx.fillStyle="#1f1300";ctx.font="bold 24px Tahoma";ctx.fillText("AKM",640,663); ctx.fillStyle="#9fb0c8";ctx.font="20px Tahoma"; ctx.fillText("إدارة AKM Academy",250,665); ctx.fillText(new Date().toLocaleDateString("ar-JO"),1030,665); const a=document.createElement("a");a.download=isPreview?"AKM-Certificate-Preview.png":"AKM-Certificate.png";a.href=c.toDataURL();a.click();playSfx("win"); }
-
-function submitSuggestion(){ const inp=document.getElementById("suggestionText"); const text=(inp.value||"").trim(); const type=document.getElementById("suggestionType").value; if(text.length<3){playSfx("err");return showToast("اكتب اقتراحاً واضحاً أولاً");} state.suggestions.unshift({ id:"s_"+Date.now(), user:state.currentUser||"زائر", type, text, status:"pending", date:new Date().toLocaleDateString("ar-JO") }); inp.value=""; saveState(false);renderSuggestions();refreshAdminPanel();playSfx("xp");showToast("تم إرسال اقتراحك 💬"); }
-function renderSuggestions(){ const el=document.getElementById("publicSuggestionsList"); if(!state.suggestions.length){el.innerHTML='<div style="color:var(--muted);font-size:.9rem;">لا توجد اقتراحات بعد — كن أول من يشارك.</div>';return;} el.innerHTML=state.suggestions.slice(0,8).map(s=>{ const cls=s.status==="done"?"done":(s.status==="rejected"?"rej":""); const label=s.status==="done"?"تم التنفيذ":(s.status==="rejected"?"مرفوض":"قيد المراجعة"); return `<div class="feedback-item"><div><strong>${s.user}</strong> <span class="tag">${s.type}</span><div style="margin-top:4px;">${s.text}</div></div><span class="status-pill ${cls}">${label}</span></div>`; }).join(""); }
-
-function toggleAdmin(){ const p=document.getElementById("adminPanel"); p.classList.toggle("show"); if(p.classList.contains("show")){ jumpToSection("adminPanel"); fetchRemoteUsers().then(()=>refreshAdminPanel()); } }
-function unlockAdmin(){ if(document.getElementById("adminPinInput").value.trim()!==ADMIN_PIN){playSfx("err");return showToast("الرمز غير صحيح");} document.getElementById("adminContent").classList.add("unlocked");document.getElementById("adminGate").style.display="none"; fetchRemoteUsers().then(()=>refreshAdminPanel());playSfx("login"); }
-function lockAdminSession(){ document.getElementById("adminContent").classList.remove("unlocked"); document.getElementById("adminGate").style.display="flex"; document.getElementById("adminPinInput").value=""; showToast("تم قفل جلسة الإدارة"); }
-
-function renderAdminRolesChips(){
-  const el = document.getElementById("adminRolesList");
-  const roles = Array.from(new Set(["khaled", ...(state.adminUsers||[]).map(x => String(x).toLowerCase())]));
-  el.innerHTML = roles.map(r => `<span class="chip">🛡️ ${r} ${r==="khaled"?"":`<button class="danger" style="padding:2px 7px;font-size:.75rem;" onclick="adminRevokeAdminRole('${r}')">×</button>`}</span>`).join("");
+function startMatchGame(){
+  clearInterval(matchTimer);matchLeft=45;matchedCount=0;selectedEn=null;selectedAr=null;
+  document.getElementById("matchCountVal").textContent="0";document.getElementById("gameStatus").textContent="";
+  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0],pairs=[...lvl.words].sort(()=>Math.random()-.5).slice(0,5);
+  const enCol=document.getElementById("enCol"),arCol=document.getElementById("arCol");enCol.innerHTML="";arCol.innerHTML="";
+  [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.en;b.dataset.id=p.id;b.onclick=()=>{selectedEn=b;checkMatch();};enCol.appendChild(b);});
+  [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.ar;b.dataset.id=p.id;b.onclick=()=>{selectedAr=b;checkMatch();};arCol.appendChild(b);});
+  matchTimer=setInterval(()=>{matchLeft--;document.getElementById("timerVal").textContent=matchLeft;if(matchLeft<=0){clearInterval(matchTimer);document.getElementById("gameStatus").textContent="انتهى الوقت!";}},1000);
 }
-function adminGrantAdminRole(){
-  const name = (document.getElementById("adminGrantUserInput").value || "").trim().toLowerCase();
-  if(!name) return showToast("اكتب اسم المستخدم");
-  state.adminUsers = Array.from(new Set(["khaled", ...(state.adminUsers||[]), name]));
-  state.remoteAdminUsers = [...state.adminUsers];
-  document.getElementById("adminGrantUserInput").value = "";
-  addAuditLog(`منح صلاحية الإدارة إلى ${name}`);
-  saveState(false); pushRemoteConfig(false); syncAdminVisibility(); refreshAdminPanel(); showToast("تمت الإضافة وبثها للطلاب ✅");
+function checkMatch(){
+  if(!selectedEn||!selectedAr)return;
+  if(selectedEn.dataset.id===selectedAr.dataset.id){
+    selectedEn.classList.add("matched");selectedAr.classList.add("matched");matchedCount++;
+    document.getElementById("matchCountVal").textContent=matchedCount;
+    state.xp+=15;if(matchedCount>state.bestMatch)state.bestMatch=matchedCount;
+    saveState();renderAuth();playSfx("xp");
+    if(matchedCount===5){clearInterval(matchTimer);playSfx("win");document.getElementById("gameStatus").textContent="كفو! 🏆";}
+  }else{
+    recordMistake(selectedEn.dataset.id);saveState(false);playSfx("err");
+  }
+  selectedEn=null;selectedAr=null;
 }
-function adminRevokeAdminRole(name){
-  const k = String(name).trim().toLowerCase();
-  if(k === "khaled") return showToast("لا يمكن سحب صلاحية الحساب الرئيسي");
-  state.adminUsers = Array.from(new Set(["khaled", ...(state.adminUsers||[]).filter(x => String(x).toLowerCase() !== k)]));
-  state.remoteAdminUsers = [...state.adminUsers];
-  addAuditLog(`سحب صلاحية الإدارة من ${k}`);
-  saveState(false); pushRemoteConfig(false); syncAdminVisibility(); refreshAdminPanel(); showToast("تم سحب الصلاحية وبث التحديث ✅");
+
+function startQuiz(){
+  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0];
+  quizQuestions=[...lvl.words].sort(()=>Math.random()-.5).slice(0,6).map(t=>({target:t,options:[t,...lvl.words.filter(x=>x.id!==t.id).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5),picked:null}));
+  const body=document.getElementById("quizBody");body.innerHTML="";document.getElementById("quizResult").textContent="";
+  quizQuestions.forEach((q,i)=>{
+    const d=document.createElement("div");d.className="quiz-q";d.innerHTML=`<div>${i+1}. ${q.target.en} <button class="secondary" style="padding:3px 8px;" onclick="speak('${q.target.en.replace(/'/g,"\\'")}',1)">🔊</button></div>`;
+    const o=document.createElement("div");o.className="opts";
+    q.options.forEach(opt=>{const b=document.createElement("button");b.className="secondary";b.textContent=opt.ar;b.onclick=()=>{q.picked=opt.id;[...o.children].forEach(x=>x.className="secondary");b.className="ok";};o.appendChild(b);});
+    d.appendChild(o);body.appendChild(d);
+  });
 }
+function submitQuiz(){
+  const wrong=quizQuestions.filter(q=>q.picked!==q.target.id);
+  wrong.forEach(q=>recordMistake(q.target.id));
+  const score=quizQuestions.length-wrong.length, res=document.getElementById("quizResult");
+  if(score>=4){
+    const wasComplete=Array.from(new Set(state.passedLevels||[])).length>=TOTAL_LEVELS;
+    if(!state.passedLevels.includes(currentLevel)){state.passedLevels.push(currentLevel);state.xp+=50;}
+    if(state.unlockedLevel<currentLevel+1&&currentLevel<TOTAL_LEVELS)state.unlockedLevel=currentLevel+1;
+    const nowComplete=Array.from(new Set(state.passedLevels||[])).length>=TOTAL_LEVELS;
+    if(!wasComplete && nowComplete){state.bonusCycles=(state.bonusCycles||0)+1;if(state.gradSplashAuto&&!state.gradCelebrated){state.gradCelebrated=true;saveState();renderAll();showGraduationSplash(state.currentUser||"خالد");return;}}
+    saveState();renderAll();playSfx("win");res.textContent=`ناجح! ${score}/6 🎉`;
+  }else{saveState(false);playSfx("err");res.textContent=`${score}/6 — تم نقل أخطائك إلى تبويب أخطائي.`;renderWords();}
+}
+
+function sendChat(){const inp=document.getElementById("chatInput"),txt=inp.value.trim();if(!txt)return;state.chatHistory.push({role:"user",text:txt},{role:"bot",text:"Great English! Keep going."});state.userChatCount=(state.userChatCount||0)+1;state.xp+=10;inp.value="";saveState();renderAuth();renderGraduation();playSfx("xp");}
+function isCourseComplete(){return !!state.certUnlockedByAdmin || Array.from(new Set(state.passedLevels||[])).length>=TOTAL_LEVELS;}
+function notifyCertLocked(){playSfx("err");showToast("🔒 أكمِل المراحل الـ 8 لفتح الشهادة");}
+function getCertDisplayName(){return (state.customCertName||"").trim()||state.currentUser||"خَالِد أَيْمَن الشَّامِي";}
+function renderGraduation(){
+  const uniquePassed=Array.from(new Set(state.passedLevels||[])).length, ready=isCourseComplete();
+  document.getElementById("gradStatusText").textContent=ready?"مفتوحة 🎉":`المراحل المكتملة: ${uniquePassed}/${TOTAL_LEVELS}`;
+  document.getElementById("chatBox").innerHTML=(state.chatHistory||[]).map(m=>`<div class="msg ${m.role}">${m.text}</div>`).join("");
+  document.getElementById("studentCertWrap").classList.toggle("cert-locked-state",!ready);
+  document.getElementById("certName").textContent=getCertDisplayName();
+  document.getElementById("certMeta").textContent=ready?`ممتاز • XP: ${state.xp} • رمز التحقق: ${state.certCode}`:"بانتظار إتمام 8/8 مراحل";
+  document.getElementById("certDate").textContent=new Date().toLocaleDateString("ar-JO");
+  document.getElementById("printCertBtn").disabled=!ready;document.getElementById("downloadCertBtn").disabled=!ready;
+}
+function downloadCert(isPreview=false){
+  if(!isPreview && !isCourseComplete()) return notifyCertLocked();
+  const c=document.createElement("canvas");c.width=1280;c.height=780;const ctx=c.getContext("2d");
+  const bg=ctx.createLinearGradient(0,0,1280,780);bg.addColorStop(0,"#091326");bg.addColorStop(.55,"#11203d");bg.addColorStop(1,"#091326");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1280,780);ctx.strokeStyle="#fbbf24";ctx.lineWidth=8;ctx.strokeRect(28,28,1224,724);
+  ctx.fillStyle="#fde68a";ctx.font="bold 30px Tahoma";ctx.textAlign="center";ctx.fillText("أَكَادِيمِيَّةُ AKM Learning",640,150);
+  ctx.fillStyle="#fef08a";ctx.font="bold 64px Tahoma";ctx.fillText(getCertDisplayName(),640,340);
+  ctx.fillStyle="#e2e8f0";ctx.font="26px Tahoma";ctx.fillText(`XP: ${state.xp} • Levels: ${Array.from(new Set(state.passedLevels||[])).length}/8 • Code: ${isPreview?"PREVIEW":state.certCode}`,640,470);
+  const a=document.createElement("a");a.download=isPreview?"AKM-Certificate-Preview.png":"AKM-Certificate.png";a.href=c.toDataURL();a.click();playSfx("win");
+}
+
+function submitSuggestion(){const inp=document.getElementById("suggestionText"),text=(inp.value||"").trim(),type=document.getElementById("suggestionType").value;if(text.length<3)return showToast("اكتب اقتراحاً واضحاً");state.suggestions.unshift({id:"s_"+Date.now(),user:state.currentUser||"زائر",type,text,status:"pending",date:new Date().toLocaleDateString("ar-JO")});inp.value="";saveState(false);renderSuggestions();refreshAdminPanel();playSfx("xp");showToast("تم الإرسال 💬");}
+function renderSuggestions(){const el=document.getElementById("publicSuggestionsList");if(!state.suggestions.length){el.innerHTML='<div style="color:var(--muted);">لا توجد اقتراحات بعد.</div>';return;}el.innerHTML=state.suggestions.slice(0,8).map(s=>`<div class="feedback-item"><div><strong>${s.user}</strong> <span class="tag">${s.type}</span><div>${s.text}</div></div><span class="status-pill">${s.status}</span></div>`).join("");}
+
+function toggleAdmin(){const p=document.getElementById("adminPanel");p.classList.toggle("show");if(p.classList.contains("show"))Promise.all([fetchRemoteUsers(),fetchRemoteArchive()]).then(()=>refreshAdminPanel());}
+function unlockAdmin(){if(document.getElementById("adminPinInput").value.trim()!==ADMIN_PIN)return showToast("الرمز غير صحيح");document.getElementById("adminContent").classList.add("unlocked");document.getElementById("adminGate").style.display="none";Promise.all([fetchRemoteUsers(),fetchRemoteArchive()]).then(()=>refreshAdminPanel());playSfx("login");}
+function lockAdminSession(){document.getElementById("adminContent").classList.remove("unlocked");document.getElementById("adminGate").style.display="flex";document.getElementById("adminPinInput").value="";}
+
+function renderAdminRolesChips(){const el=document.getElementById("adminRolesList");const roles=Array.from(new Set(["khaled",...(state.adminUsers||[]).map(x=>String(x).toLowerCase())]));el.innerHTML=roles.map(r=>`<span class="chip">🛡️ ${r} ${r==="khaled"?"":`<button class="danger" style="padding:2px 6px;font-size:.72rem;" onclick="adminRevokeAdminRole('${r}')">×</button>`}</span>`).join("");}
+function adminGrantAdminRole(){const name=(document.getElementById("adminGrantUserInput").value||"").trim().toLowerCase();if(!name)return;state.adminUsers=Array.from(new Set(["khaled",...(state.adminUsers||[]),name]));document.getElementById("adminGrantUserInput").value="";addAuditLog(`منح صلاحية ${name}`);saveState(false);pushRemoteConfig(false);syncAdminVisibility();refreshAdminPanel();}
+function adminRevokeAdminRole(name){const k=String(name).toLowerCase();if(k==="khaled")return;state.adminUsers=Array.from(new Set(["khaled",...(state.adminUsers||[]).filter(x=>String(x).toLowerCase()!==k)]));addAuditLog(`سحب صلاحية ${k}`);saveState(false);pushRemoteConfig(false);syncAdminVisibility();refreshAdminPanel();}
 
 function refreshAdminPanel(){
-  const acc=getAccounts();
-  const normalizedAcc = {};
-  Object.entries(acc).forEach(([k, v]) => {
-    const cleanKey = sanitizeUserKey((v && v.name) || k);
-    if(cleanKey) normalizedAcc[cleanKey] = v;
-  });
-  const mergedKeys = Array.from(new Set([...Object.keys(normalizedAcc), ...Object.keys(remoteUsersCache || {})]));
+  const acc=getAccounts(), norm={};
+  Object.entries(acc).forEach(([k,v])=>{const ck=sanitizeUserKey((v&&v.name)||k);if(ck)norm[ck]=v;});
+  const keys=Array.from(new Set([...Object.keys(norm),...Object.keys(remoteUsersCache||{})]));
+  const archive=getArchive();
   document.getElementById("adminVisits").textContent=state.visits;
-  document.getElementById("adminUsers").textContent=mergedKeys.length;
-  document.getElementById("adminPassed").textContent=state.passedLevels.length;
+  document.getElementById("adminUsers").textContent=keys.length;
+  document.getElementById("adminArchiveCount").textContent=archive.length;
   document.getElementById("adminSuggestionsCount").textContent=state.suggestions.length;
-  document.getElementById("adminMaintToggleBtn").textContent=state.maintenanceMode?"✅ إلغاء الإغلاق (فتح الدورة)":"🚧 إغلاق الدورة (جاري حل المشكلة)";
+  document.getElementById("adminMaintToggleBtn").textContent=state.maintenanceMode?"✅ فتح الدورة":"🚧 إغلاق الدورة";
   document.getElementById("adminMaintMsg").value=state.maintenanceMsg||"";
   document.getElementById("adminAnnouncementInput").value=state.announcementText||"";
   document.getElementById("adminAllowShortcut").checked=!!state.allowAdminShortcut;
@@ -1629,154 +1486,95 @@ function refreshAdminPanel(){
   document.getElementById("adminShowInstallBtn").checked=!!state.showInstallBtn;
   document.getElementById("adminShowSuggestions").checked=!!state.showSuggestions;
   document.getElementById("adminWelcomeTrack").value=state.welcomeTrack||"ambient";
-  document.getElementById("adminGradTrack").value=state.gradTrack||"celebration";
-  document.getElementById("adminMaintTrack").value=state.maintTrack||"wait";
   document.getElementById("adminWelcomeUrl").value=state.welcomeMusicUrl||"";
-  document.getElementById("adminGradUrl").value=state.gradMusicUrl||"";
-  document.getElementById("adminMaintUrl").value=state.maintMusicUrl||"";
-  const volSel=document.getElementById("adminMusicVolume"), curVol=Number(state.musicVolume)||0.65;
-  volSel.value=curVol<=0.45?"0.35":(curVol>=0.85?"0.95":"0.65");
-  const w=getActiveWotd(); document.getElementById("adminWotdEn").value=w.en; document.getElementById("adminWotdAr").value=w.ar;
+  document.getElementById("adminMusicVolume").value=String(state.musicVolume||.65);
+  const w=getActiveWotd();document.getElementById("adminWotdEn").value=w.en;document.getElementById("adminWotdAr").value=w.ar;
   document.getElementById("adminCertToggleBtn").textContent=state.certUnlockedByAdmin?"🔒 قفل الشهادة":"🔓 فتح الشهادة";
   document.getElementById("adminCertName").textContent=getCertDisplayName();
-  document.getElementById("adminCertMeta").textContent=`المسار: ${state.passedLevels.length}/8 مستويات • XP: ${state.xp} • رمز التحقق: ${state.certCode}`;
+  document.getElementById("adminCertMeta").textContent=`XP: ${state.xp} • ${Array.from(new Set(state.passedLevels||[])).length}/8 • ${state.certCode}`;
   document.getElementById("adminCertDate").textContent=new Date().toLocaleDateString("ar-JO");
 
-  const listEl=document.getElementById("adminUsersList");
-  listEl.innerHTML = !mergedKeys.length ? "لا يوجد حسابات مسجلة بعد." : mergedKeys.map(k=>{
-    const localU=normalizedAcc[k], remoteU=(remoteUsersCache||{})[k];
-    const name = (localU && localU.name) || (remoteU && remoteU.name) || k;
-    const d = (localU && localU.data) || {};
-    const passed = localU ? (d.passedLevels||[]).length : (remoteU && remoteU.passedCount) || 0;
-    const xp = localU ? (d.xp||0) : (remoteU && remoteU.xp) || 0;
-    const dis = remoteU && typeof remoteU.disabled === "boolean" ? remoteU.disabled : !!(localU && localU.disabled);
-    const badgeDevice = localU ? "" : '<span class="status-pill">جهاز آخر</span>';
-    return `<div class="admin-user-row"><div><strong>${name}</strong> ${badgeDevice} ${dis?'<span class="status-pill rej">مجمّد</span>':""} <span style="color:var(--muted);">• ${passed}/8 مراحل • ${xp} XP</span></div><div class="actions">${localU?`<button class="secondary" onclick="adminSwitchToUser('${k}')">دخول</button><button class="ok" onclick="adminMaxUser('${k}')">8/8 + شهادة</button><button class="secondary" onclick="adminResetUserPass('${k}')">تغيير الرمز</button>`:""}<button class="warn" onclick="adminToggleDisableUser('${k}')">${dis?"فك التجميد":"تجميد"}</button><button class="danger" onclick="adminDeleteUser('${k}')">حذف</button></div></div>`;
-  }).join("");
+  const q=(document.getElementById("adminUserSearch")?.value||"").trim().toLowerCase();
+  const sortBy=document.getElementById("adminUserSort")?.value||"xp";
+  const rows=keys.map(k=>{
+    const lu=norm[k],ru=(remoteUsersCache||{})[k],d=(lu&&lu.data)||{};
+    const name=(lu&&lu.name)||(ru&&ru.name)||k;
+    const passed=lu?Array.from(new Set(d.passedLevels||[])).length:((ru&&ru.passedCount)||0);
+    const unlocked=lu?(d.unlockedLevel||1):((ru&&ru.unlockedLevel)||1);
+    const xp=lu?(d.xp||0):((ru&&ru.xp)||0);
+    const dis=ru&&typeof ru.disabled==="boolean"?ru.disabled:!!(lu&&lu.disabled);
+    return {k,name,lu,passed,unlocked,xp,dis};
+  }).filter(r=>!q||r.name.toLowerCase().includes(q)).sort((a,b)=>sortBy==="level"?b.unlocked-a.unlocked:sortBy==="name"?a.name.localeCompare(b.name):b.xp-a.xp);
 
-  const sEl=document.getElementById("adminSuggestionsList");
-  sEl.innerHTML = !state.suggestions.length ? "لا توجد اقتراحات حالياً." : state.suggestions.map(s=>`<div class="feedback-item"><div><strong>${s.user}</strong> <span class="tag">${s.type}</span> <span style="color:var(--muted);font-size:.8rem;">${s.date}</span><div style="margin-top:4px;">${s.text}</div></div><div class="actions"><button class="ok" onclick="adminSetSuggestionStatus('${s.id}','done')">تنفيذ</button><button class="secondary" onclick="adminSetSuggestionStatus('${s.id}','rejected')">رفض</button><button class="danger" onclick="adminDeleteSuggestion('${s.id}')">حذف</button></div></div>`).join("");
+  document.getElementById("adminUsersList").innerHTML=!rows.length?"لا يوجد حسابات.":rows.map(r=>`<div class="admin-user-row"><div><strong>${r.name}</strong> ${r.dis?'<span class="status-pill rej">مجمّد</span>':""} <span class="tag">Level ${r.unlocked}</span> <span class="chip">${r.passed}/8</span> <span class="chip">⚡ ${r.xp} XP</span></div><div class="actions">${r.lu?`<button class="secondary" onclick="adminSwitchToUser('${r.k}')">دخول</button><button class="ok" onclick="adminMaxUser('${r.k}')">8/8</button><button class="secondary" onclick="adminResetUserPass('${r.k}')">رمز</button>`:""}<button class="warn" onclick="adminToggleDisableUser('${r.k}')">${r.dis?"فك التجميد":"تجميد"}</button><button class="danger" onclick="adminDeleteUser('${r.k}')">حذف للأرشيف</button></div></div>`).join("");
 
-  const aEl=document.getElementById("adminAuditList");
-  aEl.innerHTML = !(state.auditLog||[]).length ? '<div style="color:var(--muted);font-size:.88rem;">لا توجد عمليات مسجلة بعد.</div>' : state.auditLog.slice(0,12).map(a=>`<div class="audit-item"><span>${a.action}</span><span style="color:var(--muted);font-size:.82rem;">${a.time}</span></div>`).join("");
+  document.getElementById("adminArchiveList").innerHTML=!archive.length?"الأرشيف فارغ.":archive.map((item,idx)=>{const k=sanitizeUserKey(item.name);return `<div class="admin-user-row"><div><strong>${item.name}</strong> <span style="color:var(--muted);">• حُذف: ${item.deletedAt||""} • XP: ${(item.data&&item.data.xp)||0}</span></div><div class="actions"><button class="ok" onclick="adminRestoreUser('${k}')">♻️ استرجاع</button><button class="danger" onclick="adminPurgeArchiveItem(${idx})">حذف نهائي</button></div></div>`;}).join("");
+
+  document.getElementById("adminSuggestionsList").innerHTML=!state.suggestions.length?"لا توجد اقتراحات.":state.suggestions.map(s=>`<div class="feedback-item"><div><strong>${s.user}</strong> <span class="tag">${s.type}</span><div>${s.text}</div></div><div class="actions"><button class="ok" onclick="adminSetSuggestionStatus('${s.id}','done')">تنفيذ</button><button class="danger" onclick="adminDeleteSuggestion('${s.id}')">حذف</button></div></div>`).join("");
+  document.getElementById("adminAuditList").innerHTML=!(state.auditLog||[]).length?"لا يوجد سجل.":state.auditLog.slice(0,12).map(a=>`<div class="audit-item"><span>${a.action}</span><span style="color:var(--muted);">${a.time}</span></div>`).join("");
 }
 
-function adminToggleMaintenance(){ state.maintenanceMode = !state.maintenanceMode; addAuditLog(state.maintenanceMode ? "إغلاق الدورة (شاشة حل المشكلة)" : "فتح الدورة للجميع"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast(state.maintenanceMode ? "تم إغلاق الدورة 🚧" : "تم فتح الدورة ✅"); }
-function adminSaveMaintenanceMsg(){ const msg = (document.getElementById("adminMaintMsg").value || "").trim(); if(msg) state.maintenanceMsg = msg; addAuditLog("تحديث رسالة شاشة حل المشكلة"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم حفظ رسالة الصيانة"); }
-async function adminSaveAnnouncement(){
-  const txt = (document.getElementById("adminAnnouncementInput").value || "").trim();
-  state.announcementText = txt;
-  lastSeenAnnouncement = txt;
-  addAuditLog(txt ? "نشر إشعار عام" : "إخفاء الإشعار العام");
-  saveState(false);
-  syncMaintenanceUI();
-  refreshAdminPanel();
-  try{
-    await fetch(`${FIREBASE_DB_URL}/config.json`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ announcementText: txt, updatedAt: new Date().toISOString() })
-    });
-    showToast(txt ? "تم نشر الإشعار وبثه ✅" : "تم إخفاء الإشعار ✅");
-  }catch{
-    showToast("تعذر حفظ الإشعار في Firebase");
-  }
-}
-async function adminClearAnnouncement(){
-  state.announcementText = "";
-  lastSeenAnnouncement = "";
-  addAuditLog("إخفاء الإشعار العام");
-  saveState(false);
-  syncMaintenanceUI();
-  refreshAdminPanel();
-  try{
-    await fetch(`${FIREBASE_DB_URL}/config.json`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ announcementText: "", updatedAt: new Date().toISOString() })
-    });
-    showToast("تم إخفاء الإشعار");
-  }catch{
-    showToast("تم إخفاء الإشعار محلياً");
-  }
-}
-function adminClearAuditLog(){ if(!confirm("تأكيد مسح سجل عمليات الإدارة بالكامل؟")) return; state.auditLog = []; saveState(false); refreshAdminPanel(); showToast("تم مسح السجل 🗑️"); }
-function adminResetUiDefaults(){ state.welcomeMusicEnabled=true; state.gradMusicEnabled=true; state.maintMusicEnabled=true; state.gradSplashAuto=true; state.showInstallBtn=true; state.showSuggestions=true; state.musicVolume=0.65; state.welcomeTrack="ambient"; state.gradTrack="celebration"; state.maintTrack="wait"; addAuditLog("استعادة افتراضي الواجهة والموسيقى"); saveState(false); renderInstallButtons(); refreshAdminPanel(); showToast("تمت استعادة الإعدادات الافتراضية"); }
-function adminSaveMediaAndButtons(){ state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked; state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked; state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked; state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked; state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked; state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked; state.allowAdminShortcut=!!document.getElementById("adminAllowShortcut").checked; state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||0.65; state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient"; state.gradTrack=document.getElementById("adminGradTrack").value||"celebration"; state.maintTrack=document.getElementById("adminMaintTrack").value||"wait"; state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim(); state.gradMusicUrl=(document.getElementById("adminGradUrl").value||"").trim(); state.maintMusicUrl=(document.getElementById("adminMaintUrl").value||"").trim(); addAuditLog("تحديث إعدادات الموسيقى والأزرار"); saveState(false); renderInstallButtons(); syncAdminVisibility(); refreshAdminPanel(); playSfx("xp"); showToast("تم حفظ إعدادات الموسيقى والأزرار"); }
-function adminUnlockAllLevels(){ const wasComplete=state.passedLevels.length>=TOTAL_LEVELS; state.unlockedLevel=TOTAL_LEVELS;state.passedLevels=[1,2,3,4,5,6,7,8];state.bonusCycles=Math.max(1,state.bonusCycles||0); addAuditLog("فتح جميع المراحل (8/8)");saveState();renderAll();refreshAdminPanel();playSfx("win");showToast("تم فتح جميع المراحل الـ 8"); if(!wasComplete && state.gradSplashAuto) showGraduationSplash(state.currentUser||"خالد"); }
-function adminResetLevels(){ state.unlockedLevel=1;state.passedLevels=[];state.gradCelebrated=false;currentLevel=1; addAuditLog("قفل المراحل إلى 1/8");saveState();renderAll();refreshAdminPanel();showToast("تمت إعادة المراحل إلى 1/8"); }
-function adminSetCurrentLevel(){ const lvl=Math.min(TOTAL_LEVELS,Math.max(1,Number(document.getElementById("adminTargetLevel").value)||1)); state.unlockedLevel=Math.max(state.unlockedLevel||1,lvl);currentLevel=lvl; addAuditLog(`تعيين المستوى الحالي إلى ${lvl}`);saveState();renderAll();refreshAdminPanel();showToast(`تم الانتقال إلى Level ${lvl}`); }
-function adminSetCustomXp(){ const val=Math.max(0,Number(document.getElementById("adminCustomXp").value)||0); state.xp=val;addAuditLog(`تعيين XP إلى ${val}`);saveState();renderAuth();refreshAdminPanel();showToast(`XP = ${val}`); }
-function adminToggleCertOverride(){ state.certUnlockedByAdmin=!state.certUnlockedByAdmin; addAuditLog(state.certUnlockedByAdmin?"فتح الشهادة للمستخدم":"قفل الشهادة للمستخدم"); saveState();renderGraduation();refreshAdminPanel();playSfx("xp"); if(state.certUnlockedByAdmin && state.gradSplashAuto) showGraduationSplash(state.currentUser||"خالد"); }
-function adminAddXp(pts){ state.xp=(state.xp||0)+pts;addAuditLog(`إضافة +${pts} XP`); saveState();renderAuth();refreshAdminPanel();playSfx("xp");showToast(`+${pts} XP`); }
-function adminResetProgress(){ state.saved=[];state.mastered=[];state.wotdCompleted=[];state.chatHistory=[];state.userChatCount=0; state.xp=0;state.bestMatch=0;state.unlockedLevel=1;state.passedLevels=[];state.bonusCycles=0;state.certUnlockedByAdmin=false;state.gradCelebrated=false; currentLevel=1;addAuditLog("تصفير تقدم المستخدم الحالي");saveState();renderAll();refreshAdminPanel();showToast("تم تصفير تقدم المستخدم الحالي"); }
-function adminApplyCertMeta(){ state.customCertName=(document.getElementById("adminCustomName").value||"").trim(); const code=(document.getElementById("adminCustomCode").value||"").trim(); if(code)state.certCode=code; addAuditLog("تحديث بيانات الشهادة");saveState();renderGraduation();refreshAdminPanel();playSfx("xp");showToast("تم حفظ بيانات الشهادة"); }
-function adminSaveSplashSettings(){ state.splashSeconds=Math.min(15,Math.max(1,Number(document.getElementById("adminSplashSec").value)||5)); state.splashEnabled=!!document.getElementById("adminSplashEnabled").checked; addAuditLog(`إعداد Welcome: ${state.splashEnabled?state.splashSeconds+"s":"معطّل"}`); saveState(false);refreshAdminPanel();showToast("تم حفظ إعدادات شاشة الترحيب"); }
-function adminSaveWotd(){ const en=(document.getElementById("adminWotdEn").value||"").trim(); const ar=(document.getElementById("adminWotdAr").value||"").trim(); if(!en||!ar)return showToast("أدخل الكلمة والمعنى"); state.customWotd={id:"custom_"+Date.now(),en,ar,ex:`Example: ${en}.`,exAr:`مثال: ${ar}.`}; addAuditLog(`تحديث كلمة اليوم إلى ${en}`);saveState(false);pushRemoteConfig(false);renderWotd();refreshAdminPanel();showToast("تم تحديث كلمة اليوم وبثها"); }
-function adminResetAutoWotd(){ state.customWotd=null; addAuditLog("العودة إلى كلمة اليوم التلقائية"); saveState(false);pushRemoteConfig(false);renderWotd();refreshAdminPanel();showToast("تم تفعيل التحديث التلقائي لكلمة اليوم 🗓️"); }
-function adminSwitchToUser(k){ const acc=getAccounts(), key=sanitizeUserKey(k); const entry=acc[key]||acc[k]; if(!entry)return; Object.assign(state,entry.data,{currentUser:entry.name}); currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS); addAuditLog(`الدخول إلى حساب ${entry.name}`);saveState(false);syncGate();renderAll();refreshAdminPanel();showToast("تم التبديل إلى "+entry.name); }
-function adminMaxUser(k){ const acc=getAccounts(), key=sanitizeUserKey(k); const entry=acc[key]||acc[k]; if(!entry)return; entry.data={...(entry.data||{}),unlockedLevel:TOTAL_LEVELS,passedLevels:[1,2,3,4,5,6,7,8],certUnlockedByAdmin:true,xp:Math.max(1000,(entry.data||{}).xp||0)}; acc[key]=entry; saveAccounts(acc); syncUserProfileToFirebase(entry); if(state.currentUser && sanitizeUserKey(state.currentUser)===key){Object.assign(state,entry.data);renderAll();} addAuditLog(`ترقية حساب ${entry.name} إلى 8/8 + شهادة`);saveState(false);refreshAdminPanel();playSfx("win");showToast("تم إكمال حساب "+entry.name); if(state.gradSplashAuto) showGraduationSplash(entry.name); }
-function adminResetUserPass(k){ const acc=getAccounts(), key=sanitizeUserKey(k); const entry=acc[key]||acc[k]; if(!entry)return; const next=prompt(`أدخل رمزاً سرياً جديداً لحساب ${entry.name} (4+ أحرف):`); if(!next || next.trim().length<4)return showToast("الرمز قصير أو ملغى"); entry.pass=next.trim(); acc[key]=entry; saveAccounts(acc); addAuditLog(`تغيير رمز حساب ${entry.name}`);saveState(false);refreshAdminPanel();showToast("تم تحديث الرمز السري"); }
+function adminToggleMaintenance(){state.maintenanceMode=!state.maintenanceMode;addAuditLog(state.maintenanceMode?"إغلاق الدورة":"فتح الدورة");saveState(false);pushRemoteConfig(false);syncMaintenanceUI();refreshAdminPanel();}
+function adminSaveMaintenanceMsg(){const m=(document.getElementById("adminMaintMsg").value||"").trim();if(m)state.maintenanceMsg=m;addAuditLog("تحديث رسالة الصيانة");saveState(false);pushRemoteConfig(false);syncMaintenanceUI();refreshAdminPanel();showToast("تم الحفظ");}
+async function adminSaveAnnouncement(){const txt=(document.getElementById("adminAnnouncementInput").value||"").trim();state.announcementText=txt;lastSeenAnnouncement=txt;addAuditLog(txt?"نشر إشعار":"إخفاء إشعار");saveState(false);syncMaintenanceUI();refreshAdminPanel();try{await fetch(`${FIREBASE_DB_URL}/config.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({announcementText:txt,updatedAt:new Date().toISOString()})});showToast("تم البث ✅");}catch{}}
+async function adminClearAnnouncement(){document.getElementById("adminAnnouncementInput").value="";await adminSaveAnnouncement();}
+function adminClearAuditLog(){if(!confirm("مسح سجل العمليات؟"))return;state.auditLog=[];saveState(false);refreshAdminPanel();}
+function adminSaveMediaAndButtons(){state.splashSeconds=Math.min(15,Math.max(1,Number(document.getElementById("adminSplashSec").value)||5));state.splashEnabled=!!document.getElementById("adminSplashEnabled").checked;state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked;state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked;state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked;state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked;state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked;state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked;state.allowAdminShortcut=!!document.getElementById("adminAllowShortcut").checked;state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||.65;state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient";state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim();addAuditLog("تحديث الإعدادات");saveState(false);renderInstallButtons();syncAdminVisibility();refreshAdminPanel();showToast("تم الحفظ ✅");}
+function adminUnlockAllLevels(){state.unlockedLevel=TOTAL_LEVELS;state.passedLevels=[1,2,3,4,5,6,7,8];addAuditLog("فتح 8/8");saveState();renderAll();refreshAdminPanel();if(state.gradSplashAuto)showGraduationSplash(state.currentUser||"خالد");}
+function adminResetLevels(){state.unlockedLevel=1;state.passedLevels=[];state.gradCelebrated=false;currentLevel=1;addAuditLog("قفل 1/8");saveState();renderAll();refreshAdminPanel();}
+function adminSetCurrentLevel(){const l=Math.min(TOTAL_LEVELS,Math.max(1,Number(document.getElementById("adminTargetLevel").value)||1));state.unlockedLevel=Math.max(state.unlockedLevel||1,l);currentLevel=l;saveState();renderAll();refreshAdminPanel();}
+function adminSetCustomXp(){state.xp=Math.max(0,Number(document.getElementById("adminCustomXp").value)||0);saveState();renderAuth();refreshAdminPanel();}
+function adminToggleCertOverride(){state.certUnlockedByAdmin=!state.certUnlockedByAdmin;saveState();renderGraduation();refreshAdminPanel();}
+function adminAddXp(p){state.xp=(state.xp||0)+p;saveState();renderAuth();refreshAdminPanel();}
+function adminResetProgress(){state.saved=[];state.mastered=[];state.mistakes=[];state.wotdCompleted=[];state.chatHistory=[];state.userChatCount=0;state.xp=0;state.bestMatch=0;state.unlockedLevel=1;state.passedLevels=[];state.certUnlockedByAdmin=false;state.gradCelebrated=false;currentLevel=1;saveState();renderAll();refreshAdminPanel();}
+function adminApplyCertMeta(){state.customCertName=(document.getElementById("adminCustomName").value||"").trim();const c=(document.getElementById("adminCustomCode").value||"").trim();if(c)state.certCode=c;saveState();renderGraduation();refreshAdminPanel();showToast("تم الحفظ");}
+function adminSaveWotd(){const en=(document.getElementById("adminWotdEn").value||"").trim(),ar=(document.getElementById("adminWotdAr").value||"").trim();if(!en||!ar)return;state.customWotd={id:"custom_"+Date.now(),en,ar,ex:`Example: ${en}.`,exAr:`مثال: ${ar}.`};saveState(false);pushRemoteConfig(false);renderWotd();refreshAdminPanel();}
+function adminResetAutoWotd(){state.customWotd=null;saveState(false);pushRemoteConfig(false);renderWotd();refreshAdminPanel();}
+function adminSwitchToUser(k){const acc=getAccounts(),e=acc[k];if(!e)return;Object.assign(state,e.data,{currentUser:e.name});currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);saveState(false);syncGate();renderAll();refreshAdminPanel();}
+function adminMaxUser(k){const acc=getAccounts(),e=acc[k];if(!e)return;e.data={...(e.data||{}),unlockedLevel:TOTAL_LEVELS,passedLevels:[1,2,3,4,5,6,7,8],certUnlockedByAdmin:true,xp:Math.max(1000,(e.data||{}).xp||0)};acc[k]=e;saveAccounts(acc);syncUserProfileToFirebase(e);if(state.currentUser&&sanitizeUserKey(state.currentUser)===k){Object.assign(state,e.data);renderAll();}refreshAdminPanel();}
+function adminResetUserPass(k){const acc=getAccounts(),e=acc[k];if(!e)return;const n=prompt("رمز جديد:");if(!n||n.trim().length<4)return;e.pass=n.trim();acc[k]=e;saveAccounts(acc);showToast("تم التحديث");}
 async function adminToggleDisableUser(k){
-  const key = sanitizeUserKey(k);
-  const acc = getAccounts();
-  const matchedKey = Object.keys(acc).find(x => sanitizeUserKey(x) === key) || key;
-  const entry = acc[matchedKey];
-  const remoteEntry = remoteUsersCache[key] || remoteUsersCache[k];
-  const currentDis = remoteEntry && typeof remoteEntry.disabled === "boolean"
-    ? remoteEntry.disabled
-    : !!(entry && entry.disabled);
-  const nextDisabled = !currentDis;
-  const name = (entry && entry.name) || (remoteEntry && remoteEntry.name) || k;
-
-  if(entry){
-    entry.disabled = nextDisabled;
-    acc[matchedKey] = entry;
-    saveAccounts(acc);
-  }
-
-  remoteUsersCache[key] = {
-    ...(remoteEntry || {}),
-    name,
-    deleted: false,
-    disabled: nextDisabled,
-    updatedAt: new Date().toISOString()
-  };
-
-  try{
-    await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(remoteUsersCache[key])
-    });
-  }catch{}
-
-  await fetchRemoteUsers();
-  addAuditLog(`${nextDisabled ? "تجميد" : "فك تجميد"} حساب ${name}`);
-  saveState(false);
-  refreshAdminPanel();
-  showToast(nextDisabled ? "تم تجميد الحساب ✅" : "تم فك التجميد ✅");
+  const acc=getAccounts(),e=acc[k],ru=remoteUsersCache[k];
+  const next=!(ru&&typeof ru.disabled==="boolean"?ru.disabled:!!(e&&e.disabled));
+  if(e){e.disabled=next;acc[k]=e;saveAccounts(acc);}
+  remoteUsersCache[k]={...(ru||{}),name:(e&&e.name)||(ru&&ru.name)||k,deleted:false,disabled:next,updatedAt:new Date().toISOString()};
+  try{await fetch(`${FIREBASE_DB_URL}/users/${k}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(remoteUsersCache[k])});}catch{}
+  addAuditLog(`${next?"تجميد":"فك تجميد"} ${k}`);refreshAdminPanel();
 }
 async function adminDeleteUser(k){
-  const key = sanitizeUserKey(k);
-  const acc=getAccounts();
-  const matchedKey = Object.keys(acc).find(x => sanitizeUserKey(x) === key) || key;
-  const name = (acc[matchedKey] && acc[matchedKey].name) || (remoteUsersCache[key] && remoteUsersCache[key].name) || k;
-  if(acc[matchedKey]){ delete acc[matchedKey]; saveAccounts(acc); }
-  delete remoteUsersCache[key];
-  await markUserDeletedInFirebase(name);
-  state.users=state.users.filter(x=>sanitizeUserKey(x)!==key);
-  if(state.currentUser && sanitizeUserKey(state.currentUser)===key){state.currentUser=null;syncGate();}
-  addAuditLog(`حذف حساب ${name}`);saveState(false);refreshAdminPanel();showToast("تم حذف "+name);
+  const acc=getAccounts(),e=acc[k];
+  const entry={name:(e&&e.name)||((remoteUsersCache[k]&&remoteUsersCache[k].name)||k),pass:(e&&e.pass)||"",disabled:false,data:(e&&e.data)||{xp:(remoteUsersCache[k]&&remoteUsersCache[k].xp)||0,unlockedLevel:(remoteUsersCache[k]&&remoteUsersCache[k].unlockedLevel)||1,passedLevels:[]},deletedAt:new Date().toLocaleString("ar-JO")};
+  const arch=getArchive().filter(x=>sanitizeUserKey(x.name)!==k);
+  arch.unshift(entry);saveArchive(arch);
+  if(acc[k]){delete acc[k];saveAccounts(acc);}
+  delete remoteUsersCache[k];
+  await archiveUserInFirebase(entry);
+  if(state.currentUser&&sanitizeUserKey(state.currentUser)===k){state.currentUser=null;syncGate();}
+  addAuditLog(`نقل ${entry.name} إلى الأرشيف`);saveState(false);refreshAdminPanel();showToast("تم نقله للأرشيف 🗄️");
 }
-function adminSetSuggestionStatus(id,status){ const item=state.suggestions.find(x=>x.id===id); if(!item)return; item.status=status;addAuditLog(`تحديث حالة اقتراح (${status})`);saveState(false);renderSuggestions();refreshAdminPanel(); }
-function adminDeleteSuggestion(id){ state.suggestions=state.suggestions.filter(x=>x.id!==id); addAuditLog("حذف اقتراح");saveState(false);renderSuggestions();refreshAdminPanel(); }
-function adminExportBackup(){ const payload={accounts:getAccounts(),state}; const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}); const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="akm-backup.json";a.click(); addAuditLog("تصدير نسخة احتياطية JSON");saveState(false);refreshAdminPanel(); }
-function adminImportBackup(ev){ const file=ev.target.files && ev.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=()=>{ try{ const parsed=JSON.parse(reader.result); if(parsed.accounts)saveAccounts(parsed.accounts); if(parsed.state)Object.assign(state,parsed.state); addAuditLog("استيراد نسخة احتياطية JSON");saveState(false);syncMaintenanceUI();syncGate();renderAll();refreshAdminPanel();playSfx("win");showToast("تم استيراد النسخة الاحتياطية"); }catch{playSfx("err");showToast("ملف JSON غير صالح");} }; reader.readAsText(file); }
-function adminWipeAllAccounts(){ if(!confirm("تأكيد مسح جميع الحسابات؟"))return; localStorage.removeItem(ACCOUNTS_KEY);remoteUsersCache={};fetch(`${FIREBASE_DB_URL}/users.json`,{method:"DELETE"}).catch(()=>{});state.users=[];state.currentUser=null; addAuditLog("مسح جميع الحسابات");saveState(false);syncGate();refreshAdminPanel();showToast("تم مسح جميع الحسابات"); }
+async function adminRestoreUser(k){
+  const arch=getArchive(),idx=arch.findIndex(x=>sanitizeUserKey(x.name)===k);if(idx===-1)return;
+  const item=arch[idx],acc=getAccounts();
+  acc[k]={name:item.name,pass:item.pass||"1234",disabled:false,data:item.data||{}};
+  saveAccounts(acc);arch.splice(idx,1);saveArchive(arch);
+  await syncUserProfileToFirebase(acc[k]);
+  addAuditLog(`استرجاع ${item.name} من الأرشيف`);saveState(false);refreshAdminPanel();showToast("تم استرجاع الحساب ✅");
+}
+async function adminPurgeArchiveItem(idx){
+  if(!confirm("حذف نهائي من الأرشيف؟"))return;
+  const arch=getArchive(),item=arch[idx];arch.splice(idx,1);saveArchive(arch);
+  if(item){try{await fetch(`${FIREBASE_DB_URL}/archive/${sanitizeUserKey(item.name)}.json`,{method:"DELETE"});}catch{}}
+  refreshAdminPanel();
+}
+async function adminClearArchiveConfirm(){if(!confirm("تفريغ الأرشيف نهائياً؟"))return;saveArchive([]);try{await fetch(`${FIREBASE_DB_URL}/archive.json`,{method:"DELETE"});}catch{}refreshAdminPanel();}
+function adminSetSuggestionStatus(id,st){const it=state.suggestions.find(x=>x.id===id);if(it){it.status=st;saveState(false);renderSuggestions();refreshAdminPanel();}}
+function adminDeleteSuggestion(id){state.suggestions=state.suggestions.filter(x=>x.id!==id);saveState(false);renderSuggestions();refreshAdminPanel();}
+function adminExportBackup(){const blob=new Blob([JSON.stringify({accounts:getAccounts(),archive:getArchive(),state},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="akm-backup.json";a.click();}
+function adminImportBackup(ev){const f=ev.target.files&&ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p.accounts)saveAccounts(p.accounts);if(p.archive)saveArchive(p.archive);if(p.state)Object.assign(state,p.state);saveState(false);syncGate();renderAll();refreshAdminPanel();}catch{}};r.readAsText(f);}
+function adminWipeAllAccounts(){if(!confirm("مسح كل الحسابات؟"))return;localStorage.removeItem(ACCOUNTS_KEY);remoteUsersCache={};fetch(`${FIREBASE_DB_URL}/users.json`,{method:"DELETE"}).catch(()=>{});state.currentUser=null;saveState(false);syncGate();refreshAdminPanel();}
 
-function renderAll(){ try{renderAuth();renderWotd();renderLevels();renderWords();renderGraduation();renderSuggestions();syncMaintenanceUI();syncAdminVisibility();}catch(e){console.error(e);} }
-syncGate();renderAll();fetchRemoteUsers();syncRemoteConfig(false);
+function renderAll(){try{renderAuth();renderWotd();renderLevelsGrid();renderWords();renderGraduation();renderSuggestions();syncMaintenanceUI();syncAdminVisibility();}catch(e){console.error(e);}}
+syncGate();renderAll();Promise.all([fetchRemoteUsers(),fetchRemoteArchive()]).then(()=>syncRemoteConfig(false));
 setInterval(()=>syncRemoteConfig(false),5000);
 </script>
 </body>
