@@ -1,1196 +1,587 @@
-index-v2.html
-100‎%‎
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AKM Learning — منصة تعلم الإنجليزية</title>
-  <meta name="description" content="منصة AKM Learning لتعلم اللغة الإنجليزية عبر 8 مستويات، قصص حوارية بخلفيات مصورة، اختبار سريع بعد القصة، ألعاب، وشهادة إتمام." />
-  <meta name="theme-color" content="#0284c7" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="AKM Learning" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
-  <link id="dynamicManifest" rel="manifest" href="manifest.json" />
-  <style>
-    :root {
-      --bg:#070d1a; --card:rgba(20,33,59,.95); --card-2:rgba(11,20,38,.98);
-      --text:#f8fafc; --muted:#9fb0c8; --accent:#38bdf8; --accent-2:#22c55e;
-      --accent-3:#a855f7; --warn:#f59e0b; --danger:#ef4444; --border:rgba(148,163,184,.22);
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--text);min-height:100vh;padding:16px;background:radial-gradient(circle at 12% 10%,rgba(56,189,248,.18),transparent 36%),radial-gradient(circle at 88% 18%,rgba(168,85,247,.18),transparent 38%),linear-gradient(180deg,#060b16,var(--bg))}
-    .app{max-width:1060px;margin:0 auto}
-    .hero,.panel,.wotd-box,.announce-bar{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 18px;margin-bottom:12px}
-    .announce-bar{display:none;position:sticky;top:8px;z-index:180;border-color:rgba(251,191,36,.75);background:linear-gradient(135deg,rgba(245,158,11,.24),rgba(56,189,248,.18));font-weight:800;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-    .announce-bar.show{display:block}
-    .top-alert{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:450;display:none;background:linear-gradient(135deg,#fbbf24,#d97706);color:#1f1300;font-weight:900;padding:11px 18px;border-radius:999px;box-shadow:0 14px 35px rgba(0,0,0,.6);cursor:pointer;max-width:92vw;text-align:center}
-    .top-alert.show{display:block;animation:popIn .25s ease}
-    .hero{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-    .brand h1{margin:0;font-size:1.45rem}.brand p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
-    .xp-strip,.toolbar,.auth-box,.actions,.opts{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-    .xp-strip{margin-top:8px}
-    .chip{background:var(--card-2);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:700}
-    .chip span{color:var(--accent)}
-    input,select,textarea,button{border-radius:11px;border:1px solid var(--border);padding:8px 12px;font-size:.88rem;font-family:inherit}
-    input,select,textarea{background:var(--card-2);color:var(--text)}
-    textarea{width:100%;min-height:68px;resize:vertical}
-    button{cursor:pointer;background:linear-gradient(135deg,var(--accent),#0284c7);color:#04111d;font-weight:800;border:none}
-    button.secondary{background:var(--card-2);color:var(--text);border:1px solid var(--border);font-weight:600}
-    button.ok{background:linear-gradient(135deg,#4ade80,#16a34a);color:#052e16}
-    button.warn{background:linear-gradient(135deg,#fbbf24,#d97706);color:#1f1300}
-    button.purple{background:linear-gradient(135deg,#c084fc,#7e22ce);color:#fff}
-    button.danger{background:linear-gradient(135deg,#f87171,#dc2626);color:#fff}
-    button:disabled{opacity:.45;cursor:not-allowed}
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>رحلة تعلم الإنجليزية — النسخة الكاملة (أصوات + خلفيات + قصة)</title>
+<style>
+  :root {
+    --bg-1: #0b1021;
+    --bg-2: #16213e;
+    --accent: #38bdf8;
+    --accent-2: #a855f7;
+    --gold: #f59e0b;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --card: rgba(15, 23, 42, 0.78);
+    --border: rgba(255, 255, 255, 0.14);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+  }
 
-    .nav-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-    .nav-tab{background:var(--card);color:var(--text);border:1px solid var(--border);font-weight:700;padding:8px 14px}
-    .nav-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff;border-color:transparent}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .levels-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-    @media (max-width:860px){.levels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .level-box{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:12px;text-align:start;display:flex;flex-direction:column;gap:6px;transition:.18s ease}
-    .level-box.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(56,189,248,.28)}
-    .level-box.passed{border-color:rgba(34,197,94,.55)}
-    .level-box.locked{opacity:.58;cursor:not-allowed}
-    .level-box-top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:.98rem}
-    .level-box-name{color:var(--muted);font-size:.78rem;line-height:1.35}
-    .level-mini-bar{height:6px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}
-    .level-mini-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-    .level-meta-row{display:flex;justify-content:space-between;font-size:.74rem;color:#cbd5e1}
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 20%, #1d4ed8 0%, transparent 45%),
+                radial-gradient(circle at 80% 15%, #7e22ce 0%, transparent 42%),
+                linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    transition: background 0.8s ease;
+    overflow-x: hidden;
+  }
 
-    .sub-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-    .sub-tab{background:var(--card-2);color:var(--text);border:1px solid var(--border);padding:7px 12px;font-size:.84rem}
-    .sub-tab.active{background:linear-gradient(135deg,#22c55e,#15803d);color:#052e16;border-color:transparent;font-weight:800}
+  body.theme-intro {
+    background: radial-gradient(circle at 15% 25%, rgba(56, 189, 248, 0.35), transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.35), transparent 48%),
+                linear-gradient(145deg, #070b19, #131c38 60%, #1e1b4b);
+  }
+  body.theme-story {
+    background: radial-gradient(circle at 50% 10%, rgba(251, 191, 36, 0.22), transparent 50%),
+                radial-gradient(circle at 20% 85%, rgba(14, 165, 233, 0.28), transparent 45%),
+                linear-gradient(135deg, #0f172a, #1e293b 55%, #312e81);
+  }
+  body.theme-level-1 {
+    background: radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.25), transparent 45%),
+                linear-gradient(135deg, #06281e, #0f172a 65%, #134e4a);
+  }
+  body.theme-level-2 {
+    background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.3), transparent 48%),
+                linear-gradient(135deg, #082f49, #0f172a 65%, #1e3a8a);
+  }
+  body.theme-level-3 {
+    background: radial-gradient(circle at 75% 80%, rgba(244, 63, 94, 0.25), transparent 48%),
+                linear-gradient(135deg, #2a0a1d, #0f172a 65%, #4c1d95);
+  }
+  body.theme-high-end {
+    background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.35), transparent 55%),
+                radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.3), transparent 50%),
+                linear-gradient(135deg, #1c1917, #292524 55%, #451a03);
+  }
+  body.theme-cert {
+    background: radial-gradient(circle at 50% 20%, rgba(250, 204, 21, 0.4), transparent 50%),
+                radial-gradient(circle at 85% 85%, rgba(34, 197, 94, 0.3), transparent 45%),
+                linear-gradient(135deg, #14261c, #1e293b 55%, #422006);
+  }
 
-    .progress-wrap{background:var(--card-2);border-radius:999px;height:9px;overflow:hidden;margin-top:8px}
-    .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px;margin-top:12px}
-    .word-card{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
-    .word-card.mastered{border-color:rgba(34,197,94,.55)}
-    .word-head{display:flex;justify-content:space-between;align-items:center}
-    .tag{font-size:.73rem;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--accent);font-weight:700}
-    .en{font-size:1.12rem;font-weight:800}.ar{color:#7dd3fc;font-weight:700}.ex{color:var(--muted);font-size:.84rem}.ex-ar{color:#e2e8f0;font-size:.82rem}
-    .hidden-meaning{filter:blur(6px);cursor:pointer}
+  .bg-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(2px 2px at 12% 28%, rgba(255,255,255,0.45), transparent),
+      radial-gradient(2px 2px at 34% 72%, rgba(255,255,255,0.35), transparent),
+      radial-gradient(3px 3px at 67% 22%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(2px 2px at 88% 64%, rgba(255,255,255,0.35), transparent),
+      radial-gradient(2px 2px at 52% 90%, rgba(255,255,255,0.3), transparent);
+    animation: drift 18s linear infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-20px); }
+  }
 
-    .story-stage{position:relative;overflow:hidden;border:1px solid rgba(56,189,248,.35);border-radius:18px;padding:16px;margin-top:12px;background-color:#0b162b;background-size:cover;background-position:center}
-    .story-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,26,.82),rgba(7,13,26,.94));z-index:0}
-    .story-stage > *{position:relative;z-index:1}
-    .story-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-    .scene-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-    .scene-pill{background:rgba(15,26,48,.88);border:1px solid rgba(56,189,248,.38);color:#7dd3fc;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;cursor:pointer}
-    .scene-pill:hover{background:rgba(56,189,248,.22)}
-    .story-lines{display:flex;flex-direction:column;gap:9px}
-    .story-line{background:rgba(15,26,48,.86);backdrop-filter:blur(4px);border:1px solid rgba(148,163,184,.25);border-radius:13px;padding:11px 13px;border-right:4px solid var(--accent);transition:.16s ease;cursor:pointer}
-    .story-line.alt{border-right-color:var(--accent-3)}
-    .story-line.active-line{background:rgba(24,42,76,.97);border-color:rgba(251,191,36,.75);box-shadow:0 0 0 2px rgba(251,191,36,.22)}
-    .story-line-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
-    .story-speaker{font-size:.8rem;font-weight:800;color:#7dd3fc}
-    .story-line.alt .story-speaker{color:#e9d5ff}
-    .story-en{direction:ltr;text-align:left;font-weight:700;color:#f8fafc;line-height:1.55}
-    .story-en mark{background:rgba(56,189,248,.24);color:#7dd3fc;padding:0 4px;border-radius:4px}
-    .story-ar{color:#cbd5e1;font-size:.89rem;margin-top:4px;line-height:1.55}
-    .story-note{margin-top:11px;font-size:.83rem;color:#fde68a;background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.35);border-radius:11px;padding:9px 12px}
-    .story-mini-quiz{margin-top:12px;background:rgba(11,20,38,.92);border:1px solid rgba(168,85,247,.4);border-radius:14px;padding:12px}
-    .story-bg-preview{height:110px;border-radius:14px;border:1px solid var(--border);background-size:cover;background-position:center;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px}
-    .story-bg-preview::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,26,.35),rgba(7,13,26,.88))}
-    .story-bg-preview span{position:relative;z-index:1;font-weight:800;font-size:.84rem;color:#fde68a}
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
 
-    .gate-card{max-width:460px;margin:36px auto;padding:24px;border-radius:20px;border:1px solid rgba(56,189,248,.35);background:var(--card)}
-    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card-2);padding:5px;border-radius:13px;margin-top:12px}
-    .auth-tab{background:transparent;color:var(--muted)}.auth-tab.active{background:linear-gradient(135deg,var(--accent),#0284c7);color:#04111d}
-    .gate-row{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.3px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .welcome-splash{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 35%,rgba(56,189,248,.26),rgba(6,11,22,.96) 70%);backdrop-filter:blur(10px)}
-    .welcome-splash.show{display:flex}
-    .welcome-card{max-width:460px;width:100%;text-align:center;padding:30px 24px;border-radius:24px;background:linear-gradient(145deg,#0d1b36,#16294d);border:1px solid rgba(56,189,248,.48);box-shadow:0 24px 60px rgba(0,0,0,.55);animation:popIn .35s ease}
-    .welcome-emojis{font-size:2.2rem;letter-spacing:7px;animation:floatEmojis 1.8s ease-in-out infinite}
-    .welcome-title{margin:12px 0 6px;font-size:1.65rem;font-weight:900;background:linear-gradient(90deg,#38bdf8,#fde68a,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .welcome-sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
-    .welcome-bar{height:6px;border-radius:999px;background:rgba(148,163,184,.2);overflow:hidden;margin-bottom:14px}
-    .welcome-fill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#22c55e,#fbbf24);transition:width 4.9s linear}
-    @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-    @keyframes floatEmojis{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: rgba(30, 41, 59, 0.85);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  button:hover { transform: translateY(-1px); border-color: var(--accent); }
+  button:active { transform: scale(0.98); }
+  button.primary { background: linear-gradient(135deg, #0284c7, #7c3aed); border: none; }
+  button.gold { background: linear-gradient(135deg, #d97706, #eab308); color: #0f172a; border: none; }
+  button.danger { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.55); }
+  button.active-toggle { outline: 2px solid var(--success); }
 
-    .maintenance-screen{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 25%,rgba(245,158,11,.22),rgba(4,9,18,.98) 72%);backdrop-filter:blur(12px)}
-    .maintenance-screen.show{display:flex}
-    .maintenance-card{max-width:520px;width:100%;text-align:center;padding:30px 24px;border-radius:24px;background:linear-gradient(145deg,#121c33,#1c243b);border:1px solid rgba(251,191,36,.55)}
-    .maintenance-admin-box{margin-top:14px;background:rgba(7,13,26,.85);border:1px solid var(--border);border-radius:14px;padding:12px;display:none;text-align:start}
-    .maintenance-admin-box.show{display:block}
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 28px auto;
+    padding: 0 16px 40px;
+  }
 
-    .chat-box{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:12px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-top:10px}
-    .msg{padding:8px 12px;border-radius:11px;max-width:85%;font-size:.9rem}.msg.user{background:rgba(56,189,248,.18)}.msg.bot{align-self:flex-end;background:rgba(168,85,247,.18)}
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    animation: fadeIn 0.35s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-    .cert-wrap{position:relative;margin-top:12px}
-    .cert-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 55%),linear-gradient(145deg,#091326,#11203d 55%,#091326);border:2px solid rgba(251,191,36,.88);border-radius:22px;padding:24px 20px;text-align:center}
-    .cert-ribbon{display:inline-block;padding:4px 16px;border-radius:999px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.55);color:#fde68a;font-size:.8rem;font-weight:800}
-    .cert-name{font-size:1.85rem;font-weight:900;margin:10px 0;background:linear-gradient(90deg,#fef08a,#f59e0b,#fef9c3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .cert-footer{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(251,191,36,.38)}
-    .cert-seal{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fde68a,#d97706);color:#1f1300;font-weight:900;font-size:.8rem}
-    .cert-locked-state .cert-card{filter:blur(7px) saturate(.6);pointer-events:none;user-select:none}
-    .cert-lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(6,11,22,.56);border-radius:22px;padding:18px;text-align:center;z-index:5;cursor:not-allowed}
-    .cert-lock-badge{background:rgba(15,23,42,.92);border:1px solid rgba(251,191,36,.65);color:#fde68a;padding:10px 18px;border-radius:14px;font-weight:800}
-    .cert-wrap:not(.cert-locked-state) .cert-lock-overlay{display:none}
+  .screen { display: none; }
+  .screen.active { display: block; }
 
-    .feedback-list,.audit-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
-    .feedback-item,.audit-item{background:var(--card-2);border:1px solid var(--border);border-radius:11px;padding:9px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;font-size:.88rem}
-    .status-pill{font-size:.73rem;padding:2px 8px;border-radius:999px;font-weight:700;background:rgba(56,189,248,.16);color:var(--accent)}
-    .status-pill.rej{background:rgba(239,68,68,.18);color:#fca5a5}
+  h1 { font-size: 1.9rem; margin-bottom: 10px; }
+  h2 { font-size: 1.45rem; margin-bottom: 12px; color: #7dd3fc; }
+  p { color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
 
-    .toast{position:fixed;bottom:16px;left:16px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:10px 14px;border-radius:12px;display:none;z-index:400;font-weight:700;font-size:.88rem}
-    .match-board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.match-col{display:flex;flex-direction:column;gap:7px}
-    .match-btn{width:100%;background:var(--card-2);color:var(--text);border:1px solid var(--border)}.match-btn.selected{border-color:var(--accent)}.match-btn.matched{background:rgba(34,197,94,.22);color:#86efac}
-    .quiz-q{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px}
-    .admin-box{display:none;text-align:start;margin-bottom:12px}.admin-box.show{display:block}.admin-content{display:none}.admin-content.unlocked{display:block}
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}.stat{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:10px}.stat strong{display:block;font-size:1.25rem;color:var(--accent)}
-    .admin-controls{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:12px;margin-top:10px;display:flex;flex-direction:column;gap:8px}
-    .admin-users-table{display:flex;flex-direction:column;gap:7px;margin-top:6px}
-    .admin-user-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:rgba(7,13,26,.72);border:1px solid var(--border);border-radius:11px;padding:9px 12px;font-size:.88rem}
-    .admin-cert-preview{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
-    .ui-hidden{display:none !important}
-    @media (max-width:640px){.match-board{grid-template-columns:1fr}}
-  </style>
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pill {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+
+  .story-box {
+    background: rgba(2, 6, 23, 0.55);
+    border-right: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 16px 0 22px;
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+
+  .options { display: grid; gap: 12px; margin: 18px 0; }
+  .option-btn {
+    text-align: right;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 1rem;
+    background: rgba(30, 41, 59, 0.72);
+  }
+  .option-btn.correct { background: rgba(34, 197, 94, 0.25); border-color: var(--success); }
+  .option-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+  }
+
+  .cert-box {
+    text-align: center;
+    border: 2px dashed var(--gold);
+    border-radius: 20px;
+    padding: 32px 22px;
+    background: rgba(2, 6, 23, 0.65);
+    margin: 16px 0;
+  }
+  .cert-name { font-size: 2rem; color: #fde047; font-weight: 800; margin: 12px 0; }
+
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(2, 6, 23, 0.7);
+    color: var(--text);
+    font-size: 1rem;
+    margin: 10px 0 16px;
+  }
+
+  .audio-note {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+</style>
 </head>
-<body>
-<div class="top-alert" id="topAlertBanner" onclick="this.classList.remove('show');switchMainSection('levels');"></div>
+<body class="theme-intro">
+<div class="bg-particles"></div>
 
-<div class="maintenance-screen" id="maintenanceScreen">
-  <div class="maintenance-card">
-    <div style="font-size:2.5rem;">🛠️⏳🔧</div>
-    <h2 style="margin:10px 0 6px;color:#fde68a;">جاري حل المشكلة</h2>
-    <p id="maintenanceMsgText" style="color:var(--muted);line-height:1.7;margin:0 0 16px;">الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى.</p>
-    <div class="actions" style="justify-content:center;">
-      <button class="secondary" id="maintMusicBtn" onclick="toggleMaintMusicQuick()">🎵 كتم موسيقى الانتظار</button>
-      <button class="warn ui-hidden" id="maintAdminBtn" onclick="toggleMaintAdminGate()">🛡️ دخول الإدارة (PIN)</button>
-    </div>
-    <div class="maintenance-admin-box" id="maintAdminBox">
-      <div class="actions">
-        <input id="maintPinInput" type="password" placeholder="أدخل PIN الإدارة" onkeydown="if(event.key==='Enter')unlockFromMaintenance()" style="flex:1;" />
-        <button class="ok" onclick="unlockFromMaintenance()">فتح الدورة</button>
+<header class="topbar">
+  <div class="brand">🎧 رحلة الإنجليزية — نسخة الأصوات الكاملة</div>
+  <div class="controls">
+    <button id="btnToggleAmbient" class="active-toggle" onclick="toggleAmbient()">🎵 موسيقى الخلفية: شغّالة</button>
+    <button id="btnToggleSfx" class="active-toggle" onclick="toggleSfx()">🔊 المؤثرات: شغّالة</button>
+    <button onclick="testAllSounds()">🧪 فحص الصوت</button>
+    <button class="danger" onclick="exitApp()">🚪 خروج</button>
+  </div>
+</header>
+
+<main class="container">
+  <section id="screen-intro" class="screen active">
+    <div class="card">
+      <div class="pill-row">
+        <span class="pill">Web Audio API مدمج</span>
+        <span class="pill">بدون ملفات خارجية مكسورة</span>
+        <span class="pill">قصة + مراحل + شهادة</span>
       </div>
+      <h1>أهلاً بك يا خالد في رحلة التحدي</h1>
+      <p>
+        محرك صوت موحّد (<strong>AudioEngine</strong>) يفعّل الصوت تلقائياً مع أول نقرة أو لمسة
+        لتفادي حظر التشغيل التلقائي في المتصفح، مع خلفيات متغيرة لكل شاشة ومرحلة.
+      </p>
+      <label for="playerName">اكتب اسمك للشهادة:</label>
+      <input id="playerName" type="text" value="خالد" placeholder="مثال: خالد" />
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="primary" onclick="startJourney()">🚀 ابدأ الدخول والرحلة</button>
+        <button onclick="openStory()">📖 ابدأ من القصة مباشرة</button>
+      </div>
+      <p class="audio-note">ملاحظة: إذا لم تسمع صوتاً في البداية، اضغط «فحص الصوت» أو أي زر داخل الصفحة.</p>
     </div>
-  </div>
-</div>
-
-<div class="welcome-splash" id="welcomeSplash">
-  <div class="welcome-card" id="welcomeCardBox">
-    <div class="welcome-emojis" id="welcomeEmojis">🎉✨🚀🎓</div>
-    <div class="welcome-title" id="welcomeTitleText">Welcome to AKM Learning</div>
-    <p class="welcome-sub" id="welcomeUserText">أهلاً بك! جاري تجهيز الدورة...</p>
-    <div class="welcome-bar"><div class="welcome-fill" id="welcomeFill"></div></div>
-    <div class="actions" style="justify-content:center;">
-      <button class="ok" id="welcomeActionBtn" onclick="finishWelcomeSplash()">دخول إلى الدورة الآن →</button>
-      <button class="secondary" id="welcomeMuteBtn" onclick="toggleSplashMusicQuick()">🎵 كتم الموسيقى</button>
-    </div>
-  </div>
-</div>
-
-<div class="app">
-  <div class="announce-bar" id="announceBar"></div>
-
-  <section class="gate-card" id="gateOverlay" style="display:none;">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <h2 style="margin:0;">🔐 بوابة AKM Learning</h2>
-      <button class="ok install-btn" onclick="installApp()">📲 تثبيت</button>
-    </div>
-    <div class="auth-tabs">
-      <button id="tabLogin" class="auth-tab active" onclick="setAuthTab('login')">تسجيل الدخول</button>
-      <button id="tabRegister" class="auth-tab" onclick="setAuthTab('register')">حساب جديد</button>
-    </div>
-    <div class="gate-row">
-      <input id="accName" type="text" placeholder="اسم المستخدم" />
-      <input id="accPass" type="password" placeholder="الرمز السري (4+)" onkeydown="if(event.key==='Enter')submitAuthForm()" />
-      <input id="accPassConfirm" type="password" placeholder="تأكيد الرمز السري" style="display:none;" onkeydown="if(event.key==='Enter')submitAuthForm()" />
-      <button id="authSubmitBtn" class="ok" onclick="submitAuthForm()">دخول إلى حسابي</button>
-    </div>
-    <div id="accError" style="color:var(--danger);margin-top:8px;font-weight:700;"></div>
   </section>
 
-  <div id="mainAppContent">
-    <header class="hero">
-      <div class="brand">
-        <h1>✨ AKM Learning</h1>
-        <p id="userGreeting"></p>
-        <div class="xp-strip">
-          <button class="warn ui-hidden" id="adminToggleBtn" onclick="toggleAdmin()">🛡️ لوحة الإدارة</button>
-          <div class="chip">⚡ XP: <span id="xpVal">0</span></div>
-          <div class="chip">🔥 Streak: <span id="streakVal">1</span></div>
-          <div class="chip">🏆 Best: <span id="bestMatchVal">0</span></div>
-          <div class="chip">🎓 Levels: <span id="completionVal">0/8</span></div>
-          <div class="chip">🏅 Bonus: <span id="bonusVal">0</span></div>
-          <button class="ok install-btn" onclick="installApp()">📲 تثبيت</button>
-          <button class="secondary" id="langToggleBtn" onclick="toggleLang()">🌐 English</button>
-          <button class="secondary" id="enOnlyBtn" onclick="toggleEnOnly()">🇬🇧 EN-Only</button>
-          <button class="secondary" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت</button>
-        </div>
+  <section id="screen-story" class="screen">
+    <div class="card">
+      <h2>📖 فصل القصة</h2>
+      <div id="storyText" class="story-box"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="primary" onclick="nextStoryOrLevels()">التالي ⬅️</button>
+        <button onclick="goScreen('intro')">العودة للدخول</button>
       </div>
-      <div class="auth-box" id="authArea"></div>
-    </header>
-
-    <nav class="nav-tabs">
-      <button class="nav-tab active" id="navLevels" onclick="switchMainSection('levels')">📦 المراحل (1-8)</button>
-      <button class="nav-tab" id="navWotd" onclick="switchMainSection('wotd')">🗓️ كلمة اليوم</button>
-      <button class="nav-tab" id="navCert" onclick="switchMainSection('cert')">🎓 الشهادة</button>
-      <button class="nav-tab ui-hidden" id="suggestionsNavBtn" onclick="switchMainSection('suggestions')">💬 الاقتراحات</button>
-    </nav>
-
-    <section class="panel admin-box" id="adminPanel">
-      <div class="actions" id="adminGate">
-        <input id="adminPinInput" type="password" placeholder="PIN" onkeydown="if(event.key==='Enter')unlockAdmin()" />
-        <button class="ok" onclick="unlockAdmin()">فتح</button>
-      </div>
-      <div class="admin-content" id="adminContent">
-        <div class="toolbar">
-          <strong>🛡️ لوحة الإدارة المقسمة</strong>
-          <div class="actions">
-            <span class="chip" id="syncStatusChip">📡 Sync: --</span>
-            <button class="warn" onclick="testLaptopAudioNow()">🔊 اختبار الصوت</button>
-            <button class="secondary" onclick="lockAdminSession()">🔒 قفل</button>
-          </div>
-        </div>
-        <div class="sub-tabs" style="margin-bottom:8px;">
-          <button class="sub-tab active" id="admTabBroadcast" onclick="switchAdminTab('broadcast')">📡 البث والصيانة</button>
-          <button class="sub-tab" id="admTabUsers" onclick="switchAdminTab('users')">👥 الطلاب والـ XP</button>
-          <button class="sub-tab" id="admTabStories" onclick="switchAdminTab('stories')">🎬 خلفيات القصص</button>
-          <button class="sub-tab" id="admTabArchive" onclick="switchAdminTab('archive')">🗄️ أرشيف المحذوفات</button>
-          <button class="sub-tab" id="admTabMedia" onclick="switchAdminTab('media')">🎛️ المحتوى والموسيقى</button>
-          <button class="sub-tab" id="admTabAudit" onclick="switchAdminTab('audit')">📜 الاقتراحات والسجل</button>
-        </div>
-
-        <div class="stats">
-          <div class="stat"><span>الزيارات</span><strong id="adminVisits">0</strong></div>
-          <div class="stat"><span>الحسابات النشطة</span><strong id="adminUsers">0</strong></div>
-          <div class="stat"><span>الأرشيف المحذوف</span><strong id="adminArchiveCount">0</strong></div>
-          <div class="stat"><span>الاقتراحات</span><strong id="adminSuggestionsCount">0</strong></div>
-        </div>
-
-        <div id="admSecBroadcast" class="admin-controls">
-          <strong>📡 بث ومزامنة فورية (Firebase):</strong>
-          <div class="actions">
-            <button class="danger" id="adminMaintToggleBtn" onclick="adminToggleMaintenance()">🚧 إغلاق الدورة</button>
-            <input id="adminMaintMsg" type="text" placeholder="رسالة شاشة حل المشكلة..." style="flex:1;" />
-            <button class="ok" onclick="adminSaveMaintenanceMsg()">حفظ الرسالة</button>
-          </div>
-          <div class="actions">
-            <input id="adminAnnouncementInput" type="text" placeholder="إشعار عام أعلى الصفحة..." oninput="previewAnnouncement()" style="flex:1;" />
-            <button class="warn" onclick="adminSaveAnnouncement()">نشر الإشعار</button>
-            <button class="secondary" onclick="adminClearAnnouncement()">إخفاء</button>
-          </div>
-          <div id="adminAnnPreview" style="font-size:.82rem;color:#fde68a;"></div>
-          <div class="actions">
-            <button class="purple" onclick="pushRemoteConfig(true)">🚀 بث فوري</button>
-            <button class="secondary" onclick="copyBroadcastConfigJson()">📋 نسخ JSON</button>
-            <button class="secondary" onclick="syncRemoteConfig(true)">🔄 مزامنة</button>
-          </div>
-          <div class="actions">
-            <input id="adminGrantUserInput" type="text" placeholder="منح صلاحية إدارة لمستخدم..." style="flex:1;" />
-            <button class="ok" onclick="adminGrantAdminRole()">منح صلاحية</button>
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminAllowShortcut" /> Ctrl+Shift+A / #admin</label>
-          </div>
-          <div id="adminRolesList" class="actions"></div>
-        </div>
-
-        <div id="admSecUsers" class="admin-controls ui-hidden">
-          <div class="toolbar">
-            <strong>👥 متابعة الطلاب (الليفل + XP + الإتقان):</strong>
-            <div class="actions">
-              <input id="adminUserSearch" type="text" placeholder="بحث باسم الطالب..." oninput="refreshAdminPanel()" style="width:160px;" />
-              <select id="adminUserFilter" onchange="refreshAdminPanel()">
-                <option value="all">الكل</option>
-                <option value="active">نشط</option>
-                <option value="disabled">مجمّد</option>
-              </select>
-              <select id="adminUserSort" onchange="refreshAdminPanel()">
-                <option value="xp">ترتيب: الأعلى XP</option>
-                <option value="level">ترتيب: الأعلى ليفل</option>
-                <option value="name">ترتيب: الاسم</option>
-              </select>
-            </div>
-          </div>
-          <div class="admin-users-table" id="adminUsersList"></div>
-        </div>
-
-        <div id="admSecStories" class="admin-controls ui-hidden">
-          <strong>🎬 تخصيص خلفية الحوار (Back Photo) لكل جزء (Part 1 / Part 2):</strong>
-          <div class="actions">
-            <select id="adminStoryLevelSelect" onchange="loadStoryBgInput()">
-              <option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option>
-              <option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option>
-            </select>
-            <select id="adminStoryPartSelect" onchange="loadStoryBgInput()">
-              <option value="0">الحوار 1 (Part 1)</option>
-              <option value="1">الحوار 2 (Part 2)</option>
-            </select>
-            <input id="adminStoryBgUrl" type="url" placeholder="رابط صورة خلفية اختياري..." oninput="updateStoryBgPreview()" style="flex:1;" />
-            <button class="ok" onclick="adminSaveStoryBg()">حفظ الخلفية</button>
-            <button class="secondary" onclick="adminClearStoryBg()">افتراضي</button>
-          </div>
-          <div class="story-bg-preview" id="adminStoryBgPreview"><span>معاينة الخلفية مع طبقة التظليل الداكنة</span></div>
-        </div>
-
-        <div id="admSecArchive" class="admin-controls ui-hidden">
-          <div class="toolbar">
-            <strong>🗄️ سجل الحسابات المحذوفة (قابل للاسترجاع):</strong>
-            <button class="danger" onclick="adminClearArchiveConfirm()">🗑️ تفريغ الأرشيف نهائياً</button>
-          </div>
-          <div class="admin-users-table" id="adminArchiveList"></div>
-        </div>
-
-        <div id="admSecMedia" class="admin-controls ui-hidden">
-          <strong>🎛️ التحكم بالمستخدم الحالي والشهادة والموسيقى:</strong>
-          <div class="actions">
-            <button class="ok" onclick="adminUnlockAllLevels()">🔓 فتح 8/8</button>
-            <button class="secondary" onclick="adminResetLevels()">🔒 قفل 1/8</button>
-            <button class="purple" id="adminCertToggleBtn" onclick="adminToggleCertOverride()">🏅 فتح/قفل الشهادة</button>
-            <button class="warn" onclick="adminAddXp(100)">+100 XP</button>
-            <button class="secondary" onclick="adminResetProgress()">🔄 تصفير الحالي</button>
-          </div>
-          <div class="actions">
-            <select id="adminTargetLevel">
-              <option value="1">ليفل 1</option><option value="2">ليفل 2</option><option value="3">ليفل 3</option><option value="4">ليفل 4</option>
-              <option value="5">ليفل 5</option><option value="6">ليفل 6</option><option value="7">ليفل 7</option><option value="8">ليفل 8</option>
-            </select>
-            <button class="secondary" onclick="adminSetCurrentLevel()">تطبيق الليفل</button>
-            <input id="adminCustomXp" type="number" placeholder="XP مخصص" style="width:130px;" />
-            <button class="secondary" onclick="adminSetCustomXp()">تعيين XP</button>
-          </div>
-          <div class="actions">
-            <input id="adminCustomName" type="text" placeholder="اسم مخصص للشهادة..." style="flex:1;" />
-            <input id="adminCustomCode" type="text" placeholder="رمز التحقق..." style="width:150px;" />
-            <button class="ok" onclick="adminApplyCertMeta()">حفظ الشهادة</button>
-          </div>
-          <div class="actions">
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> الاقتراحات</label>
-            <button class="ok" onclick="adminSaveMediaAndButtons()">حفظ</button>
-          </div>
-          <div class="actions">
-            <input id="adminWotdEn" type="text" placeholder="كلمة اليوم EN..." style="flex:1;" />
-            <input id="adminWotdAr" type="text" placeholder="المعنى AR..." style="flex:1;" />
-            <button class="ok" onclick="adminSaveWotd()">تحديث</button>
-            <button class="secondary" onclick="adminResetAutoWotd()">🗓️ تلقائي</button>
-          </div>
-          <div class="admin-cert-preview">
-            <strong>🏅 معاينة الشهادة:</strong>
-            <div class="cert-card">
-              <div class="cert-ribbon">OFFICIAL PREVIEW</div>
-              <div class="cert-name" id="adminCertName">خَالِد أَيْمَن الشَّامِي</div>
-              <div id="adminCertMeta" style="color:#fde68a;font-weight:700;"></div>
-              <div id="adminCertDate" style="color:var(--muted);font-size:.82rem;"></div>
-              <div class="actions" style="justify-content:center;margin-top:12px;">
-                <button class="warn" onclick="window.print()">🖨️ طباعة</button>
-                <button class="ok" onclick="downloadCert(true)">🖼️ PNG</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="admSecAudit" class="admin-controls ui-hidden">
-          <strong>💬 اقتراحات المتدربين:</strong>
-          <div class="feedback-list" id="adminSuggestionsList"></div>
-          <div class="toolbar" style="margin-top:8px;">
-            <strong>📜 سجل العمليات:</strong>
-            <button class="danger" onclick="adminClearAuditLog()">🗑️ مسح السجل</button>
-          </div>
-          <div class="audit-list" id="adminAuditList"></div>
-        </div>
-      </div>
-    </section>
-
-    <div id="sectionLevels">
-      <div class="levels-grid" id="levelsGrid"></div>
-
-      <section class="panel" id="activeLevelPanel">
-        <div class="toolbar">
-          <div><strong id="levelTitle"></strong> <span id="levelBadge" style="color:var(--muted);"></span></div>
-          <div class="actions">
-            <input id="searchInput" type="text" placeholder="ابحث..." oninput="renderWords()" style="width:140px;" />
-            <button class="secondary" onclick="filterMode='all';renderWords()">الكل</button>
-            <button class="secondary" onclick="filterMode='saved';renderWords()">⭐ المحفوظة</button>
-            <button class="purple" onclick="blurMeanings=!blurMeanings;renderWords()">👁️ إخفاء/إظهار</button>
-          </div>
-        </div>
-        <div class="sub-tabs">
-          <button class="sub-tab active" id="tabWords" onclick="switchLevelTab('words')">📖 الكلمات</button>
-          <button class="sub-tab" id="tabStory" onclick="switchLevelTab('story')">🎬 القصة</button>
-          <button class="sub-tab" id="tabGame" onclick="switchLevelTab('game')">🎮 اللعبة</button>
-          <button class="sub-tab" id="tabQuiz" onclick="switchLevelTab('quiz')">📝 الامتحان</button>
-          <button class="sub-tab" id="tabMistakes" onclick="switchLevelTab('mistakes')">🎯 أخطائي (<span id="mistakesCountBadge">0</span>)</button>
-        </div>
-        <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
-
-        <div id="levelWordsView">
-          <div class="grid" id="wordsGrid"></div>
-        </div>
-
-        <div id="levelStoryView" style="display:none;margin-top:10px;">
-          <div class="toolbar">
-            <div>
-              <strong id="storyHeaderTitle">🎬 قصص وحوارات الليفل</strong>
-              <div style="color:var(--muted);font-size:.82rem;">حواران قصيران بخلفيات مصورة + شريط عبارات + اختبار سريع (+10 XP)</div>
-            </div>
-            <div class="actions">
-              <button class="secondary" id="storyPart0Btn" onclick="activeStoryPart=0;activeStoryLineIdx=-1;renderStory()">الحوار 1</button>
-              <button class="secondary" id="storyPart1Btn" onclick="activeStoryPart=1;activeStoryLineIdx=-1;renderStory()">الحوار 2</button>
-              <button class="purple" onclick="storyHideAr=!storyHideAr;renderStory()">👁️ الترجمة</button>
-              <button class="ok" onclick="speakCurrentStory(1)">🔊 تشغيل الحوار</button>
-              <button class="secondary" onclick="speakCurrentStory(.72)">🐢 بطيء</button>
-              <button class="danger" onclick="speechSynthesis?.cancel()">⏹️</button>
-            </div>
-          </div>
-          <div id="storyContainer"></div>
-        </div>
-
-        <div id="levelGameView" style="display:none;margin-top:10px;">
-          <div class="toolbar">
-            <strong>🎮 لعبة التوصيل — ليفل <span id="gameLevelNum">1</span></strong>
-            <div class="actions">
-              <span class="chip">⏱️ <span id="timerVal">45</span>s</span>
-              <span class="chip">🎯 <span id="matchCountVal">0</span>/5</span>
-              <button class="secondary" onclick="startMatchGame()">🔄 إعادة</button>
-            </div>
-          </div>
-          <div class="match-board"><div class="match-col" id="enCol"></div><div class="match-col" id="arCol"></div></div>
-          <div id="gameStatus" style="margin-top:10px;font-weight:800;color:var(--accent);"></div>
-        </div>
-
-        <div id="levelQuizView" style="display:none;margin-top:10px;">
-          <div id="quizBody"></div>
-          <button class="ok" onclick="submitQuiz()">تسليم الامتحان</button>
-          <div id="quizResult" style="margin-top:10px;font-weight:800;"></div>
-        </div>
-
-        <div id="levelMistakesView" style="display:none;margin-top:10px;">
-          <div style="color:var(--muted);font-size:.88rem;margin-bottom:8px;">العبارات اللي غلطت فيها في هذا الليفل لتثبيتها:</div>
-          <div class="grid" id="mistakesGrid"></div>
-        </div>
-      </section>
     </div>
+  </section>
 
-    <section class="wotd-box" id="sectionWotd" style="display:none;">
-      <div>
-        <strong id="wotdTitle">🗓️ كلمة اليوم</strong>
-        <div id="wotdWord" style="font-size:1.12rem;font-weight:800;margin-top:4px;"></div>
-        <div id="wotdDetails" style="color:var(--muted);font-size:.86rem;"></div>
-        <div id="wotdDetailsAr" class="ex-ar"></div>
+  <section id="screen-level" class="screen">
+    <div class="card">
+      <div class="status-bar">
+        <span id="levelBadge">المرحلة 1</span>
+        <span id="scoreBadge">النقاط: 0</span>
       </div>
-      <div class="actions">
-        <button onclick="speakWotd(1)">🔊 نطق</button>
-        <button class="secondary" onclick="speakWotd(.72)">🐢 بطيء</button>
-        <button class="ok" id="wotdDoneBtn" onclick="completeWotd()">✅ أتقنتها (+20 XP)</button>
+      <h2 id="questionText">السؤال</h2>
+      <div id="optionsBox" class="options"></div>
+      <div id="feedbackText" style="min-height:28px; font-weight:700;"></div>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="btnNextQuestion" class="primary" style="display:none;" onclick="nextQuestion()">السؤال التالي ⬅️</button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="panel" id="sectionCert" style="display:none;">
-      <div class="toolbar">
-        <div><h2 id="gradTitle" style="margin:0;">🎓 الشهادة والتدريب</h2><div id="gradStatusText" style="color:var(--muted);"></div></div>
-        <div class="actions">
-          <select id="chatLevelSelect"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
-          <select id="chatScenarioSelect"><option value="cafe">Café</option><option value="work">Work</option><option value="travel">Travel</option></select>
+  <section id="screen-high-end" class="screen">
+    <div class="card" style="text-align:center;">
+      <h2>🏁 انتهى التحدي / الهاي!</h2>
+      <p id="highEndSummary">أنهيت جميع المراحل بنجاح.</p>
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:18px;">
+        <button class="gold" onclick="openCertificate()">🏆 استلام الشهادة</button>
+        <button class="primary" onclick="startJourney()">🔄 إعادة من البداية</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-cert" class="screen">
+    <div class="card">
+      <div class="cert-box">
+        <div>🎓 شهادة إتمام واجتياز</div>
+        <div id="certName" class="cert-name">خالد</div>
+        <p id="certDetails">لقد أتممت جميع المراحل بنجاح وحققت نتيجة مميزة.</p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button class="gold" onclick="window.print()">🖨️ طباعة الشهادة</button>
+          <button onclick="goScreen('intro')">🏠 الشاشة الرئيسية</button>
         </div>
       </div>
-      <div class="chat-box" id="chatBox"></div>
-      <div class="actions" style="margin-top:8px;">
-        <input id="chatInput" type="text" placeholder="تدريب محادثة إنجليزي (اختياري)..." style="flex:1;" onkeydown="if(event.key==='Enter')sendChat()" />
-        <button id="sendChatBtn" onclick="sendChat()">إرسال</button>
-      </div>
-
-      <div class="cert-wrap cert-locked-state" id="studentCertWrap">
-        <div class="cert-lock-overlay" onclick="notifyCertLocked()">
-          <div class="cert-lock-badge">🔒 الشهادة مقفلة — أكمِل المراحل الـ 8 لفتحها</div>
-        </div>
-        <div class="cert-card">
-          <div class="cert-ribbon">شَهَادَةُ تَقْدِيرٍ وَإِتْمَامٍ</div>
-          <h3 style="margin:10px 0 4px;">أَكَادِيمِيَّةُ AKM Learning</h3>
-          <div class="cert-name" id="certName"></div>
-          <div id="certMeta" style="color:#fde68a;font-weight:700;"></div>
-          <div class="cert-footer">
-            <div><div style="color:#fde68a;font-weight:700;">الاعتماد</div><div style="color:var(--muted);font-size:.8rem;">إدارة AKM Academy</div></div>
-            <div class="cert-seal">AKM<br/>★</div>
-            <div><div style="color:#fde68a;font-weight:700;">التاريخ</div><div id="certDate" style="color:var(--muted);font-size:.8rem;"></div></div>
-          </div>
-          <div class="actions" style="justify-content:center;margin-top:14px;">
-            <button class="warn" id="printCertBtn" onclick="window.print()" disabled>🖨️ طباعة / PDF</button>
-            <button class="ok" id="downloadCertBtn" onclick="downloadCert(false)" disabled>🖼️ PNG</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel ui-hidden" id="sectionSuggestions">
-      <div class="toolbar">
-        <strong>💬 اقتراحات وملاحظات المتدربين</strong>
-        <select id="suggestionType">
-          <option value="محتوى وكلمات">محتوى وكلمات</option><option value="النطق والصوت">النطق والصوت</option>
-          <option value="الشهادة والتصميم">الشهادة والتصميم</option><option value="أخرى">أخرى</option>
-        </select>
-      </div>
-      <div style="margin-top:8px;"><textarea id="suggestionText" placeholder="اكتب اقتراحك..."></textarea></div>
-      <div class="actions" style="margin-top:8px;"><button class="ok" onclick="submitSuggestion()">إرسال</button></div>
-      <div class="feedback-list" id="publicSuggestionsList"></div>
-    </section>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
+    </div>
+  </section>
+</main>
 
 <script>
-const ADMIN_PIN = "khaled911@";
-const ACCOUNTS_KEY = "akm_accounts_v1";
-const ARCHIVE_KEY = "akm_deleted_archive_v1";
-const KEY = "akm_learning_v27";
-const TOTAL_LEVELS = 8;
-const TOTAL_WORDS_COUNT = 80;
-const FIREBASE_DB_URL = "https://akm-learning-default-rtdb.firebaseio.com";
+  const AudioEngine = (() => {
+    let ctx = null;
+    let ambientTimer = null;
+    let ambientEnabled = true;
+    let sfxEnabled = true;
+    let currentThemeNotes = [261.63, 329.63, 392.0, 523.25];
 
-const BASE_LEVELS = [
-  { level: 1, name: "التحية والشارع اليومي", passScore: 4, words: [
-    ["👋","تحية","What's up?","شو الأخبار؟","Hey! What's up today?","أهلاً! شو الأخبار اليوم؟"],
-    ["🙏","أدب","Excuse me","لو سمحت","Excuse me, is this seat free?","لو سمحت، هذا المقعد فاضي؟"],
-    ["👍","موافقة","Sounds good","تمام","Let's meet at six. Sounds good!","نلتقي الساعة ستة. تمام!"],
-    ["⏱️","وقت","Hold on","استنى شوي","Hold on, I'm checking my phone.","استنى شوي، عم بشوف موبايلي."],
-    ["🤷","رد","No problem","ولا يهمك","Thanks for helping. No problem!","شكراً للمساعدة. ولا يهمك!"],
-    ["🙂","حال","Doing well","تمام الحمد لله","I'm doing well, thanks for asking.","أنا تمام الحمد لله."],
-    ["👋","وداع","Take care","دير بالك","Bye, text me when you arrive.","باي، راسلني لما توصل."],
-    ["🔁","إعادة","Say that again","عيدها لو سمحت","Sorry, could you say that again?","آسف، ممكن تعيدها؟"],
-    ["🙋","جاهز","I'm ready","أنا جاهز","I'm ready whenever you are.","أنا جاهز متى ما بدك."],
-    ["🤝","تعارف","Nice to meet you","تشرفت بمعرفتك","Hi Khaled, nice to meet you.","مرحباً خالد، تشرفت بمعرفتك."]
-  ]},
-  { level: 2, name: "الأكل والقهوة والتسوق", passScore: 4, words: [
-    ["☕","قهوة","To go","سفري","One iced coffee to go, please.","قهوة مثلجة سفري لو سمحت."],
-    ["🧾","حساب","The bill","الفاتورة","Can we have the bill, please?","ممكن الحساب لو سمحت؟"],
-    ["🏷️","سعر","Discount","خصم","Is there any student discount?","في خصم للطلاب؟"],
-    ["💳","دفع","By card","بالبطاقة","Can I pay by card or cash?","أقدر أدفع بالبطاقة ولا كاش؟"],
-    ["🍽️","مطعم","Recommend","تنصح بـ","What dish do you recommend?","بأي طبق تنصح؟"],
-    ["🌶️","ذوق","Spicy","حار","Not too spicy, just medium.","مش حار كثير، وسط."],
-    ["🛍️","تسوق","In stock","متوفر","Do you have this size in stock?","هل هذا المقاس متوفر؟"],
-    ["💵","ميزانية","Affordable","سعره مناسب","This phone is very affordable.","هذا الهاتف سعره مناسب."],
-    ["🥤","طلب","Refill","إعادة تعبئة","Free refill on sodas here.","إعادة تعبئة مجانية."],
-    ["😋","طعم","Delicious","لذيذ جداً","This shawarma is delicious.","هذه الشاورما لذيذة جداً."]
-  ]},
-  { level: 3, name: "المواصلات والاتجاهات", passScore: 4, words: [
-    ["🗺️","طريق","Shortcut","طريق مختصر","I know a shortcut through the park.","أعرف طريقاً مختصراً."],
-    ["🚏","مواصلات","Next stop","المحطة الجاية","Get ready, it's the next stop.","استعد، هذه المحطة الجاية."],
-    ["🚦","زحمة","Traffic jam","أزمة سير","We're stuck in a traffic jam.","علقنا في أزمة سير."],
-    ["📍","موقع","Around the corner","على الزاوية","The pharmacy is around the corner.","الصيدلية على الزاوية."],
-    ["⏰","تأخير","Delayed","متأخر","The bus is delayed by ten minutes.","الباص متأخر عشر دقائق."],
-    ["🧳","سفر","Boarding","صعود الطائرة","Boarding starts in twenty minutes.","صعود الطائرة يبدأ قريباً."],
-    ["🧭","اتجاه","Straight ahead","طوالي","Go straight ahead for two blocks.","امشِ طوالي لمسافة مجمّعين."],
-    ["🅿️","سيارة","Parking spot","موقف سيارة","Hard to find a parking spot.","صعب تلاقي موقف سيارة."],
-    ["🎟️","حجز","Reservation","حجز مسبق","I have a reservation under Khaled.","عندي حجز باسم خالد."],
-    ["🏁","وصول","Arrived","وصل","Just arrived home safely.","توني وصلت البيت بالسلامة."]
-  ]},
-  { level: 4, name: "العمل والدراسة والتقنية", passScore: 4, words: [
-    ["📅","دوام","Deadline","آخر موعد","The project deadline is tomorrow.","آخر موعد للتسليم غداً."],
-    ["📌","أولوية","Urgent","عاجل","Please reply, this email is urgent.","الرجاء الرد، هذا عاجل."],
-    ["📎","ملف","Attachment","مرفق","Check my CV in the attachment.","شوف سيرتي الذاتية بالمرفق."],
-    ["📶","إنترنت","Connection","اتصال","My internet connection dropped.","اتصال الإنترنت فصل."],
-    ["🛠️","حل","Workaround","حل بديل","We found a quick workaround.","لقينا حل بديل سريع."],
-    ["📊","تقييم","Feedback","ملاحظات","Any feedback on my design?","في أي ملاحظات على التصميم؟"],
-    ["🔁","أمان","Backup","نسخة احتياطية","Always keep a backup of your code.","احتفظ بنسخة احتياطية."],
-    ["🧠","فهم","Make sense","منطقي","Does that explanation make sense?","هل هذا الشرح منطقي؟"],
-    ["🗓️","تأجيل","Reschedule","إعادة جدولة","Can we reschedule the meeting?","ممكن نعيد جدولة الاجتماع؟"],
-    ["✅","إنجاز","Done","منجز","All tasks are done for today.","كل المهام خلصت لليوم."]
-  ]},
-  { level: 5, name: "المشاعر والردود اليومية", passScore: 4, words: [
-    ["😮","دهشة","No way","مش معقول!","You finished it in an hour? No way!","خلصته بساعة؟ مش معقول!"],
-    ["😮‍💨","ارتياح","Relief","ارتياح","Passing the exam was a huge relief.","النجاح كان راحة كبيرة."],
-    ["🤔","تردد","Depends","حسب الوضع","Will you go? It depends on my shift.","راح تروح؟ حسب دوامي."],
-    ["🙌","تشجيع","Keep it up","استمر","Great progress, keep it up!","تقدم رائع، استمر!"],
-    ["😕","حيرة","Confused","محتار","I'm a bit confused about this rule.","شوي محتار بخصوص القاعدة."],
-    ["💡","إدراك","Got it","فهمت عليك","Oh, now I got it!","آه، هسه فهمت عليك!"],
-    ["🛑","رفض","Maybe later","ممكن بعدين","I'm tired now, maybe later.","تعبان هسه، ممكن بعدين."],
-    ["🌱","تطور","Step by step","خطوة بخطوة","Learning takes step by step.","التعلّم خطوة بخطوة."],
-    ["🎯","تركيز","Focused","مركّز","Stay focused for twenty minutes.","خليك مركّز لعشرين دقيقة."],
-    ["❤️","امتنان","Appreciate","أقدّر جداً","I really appreciate your support.","أقدّر دعمك جداً."]
-  ]},
-  { level: 6, name: "الصحة والروتين اليومي", passScore: 4, words: [
-    ["💧","صحة","Stay hydrated","اشرب ماء كفاية","Remember to stay hydrated today.","تذكر تشرب ماء كفاية."],
-    ["😴","نوم","Get some rest","ارتاح شوي","You look tired, get some rest.","مبين تعبان، ارتاح شوي."],
-    ["🚶","رياضة","Go for a walk","اطلع تمشى","Let's go for a walk after sunset.","نطلع نتمشى بعد المغرب."],
-    ["💊","علاج","Prescription","وصفة طبية","I need this prescription filled.","بدي أصرف الوصفة الطبية."],
-    ["🥗","تغذية","Balanced diet","نظام متوازن","A balanced diet boosts energy.","النظام المتوازن يرفع الطاقة."],
-    ["⏰","صباح","Wake up early","اصحَ بكير","I try to wake up early.","أحاول أصحى بكير."],
-    ["🧘","هدوء","Take a deep breath","خذ نفس عميق","Take a deep breath before speaking.","خذ نفس عميق قبل الكلام."],
-    ["🔋","نشاط","Recharge","أعد شحن طاقتك","Weekend is for recharging.","نهاية الأسبوع للراحة."],
-    ["🩺","فحص","Checkup","فحص دوري","Book a quick dental checkup.","احجز فحص أسنان سريع."],
-    ["🌞","عادات","Daily habit","عادة يومية","Reading is my daily habit.","القراءة عادتي اليومية."]
-  ]},
-  { level: 7, name: "المال والخدمات اليومية", passScore: 4, words: [
-    ["💰","ميزانية","Save up","ادّخر / حوّش","I'm saving up for a new laptop.","عم بحوّش لاب توب جديد."],
-    ["🧾","إيصال","Keep the receipt","احتفظ بالوصل","Keep the receipt for warranty.","احتفظ بالوصل للكفالة."],
-    ["🏦","تحويل","Transfer","تحويل مالي","I sent the transfer this morning.","أرسلت التحويل هذا الصباح."],
-    ["📦","توصيل","Free delivery","توصيل مجاني","Orders over 20 get free delivery.","توصيل مجاني للطلبات الكبيرة."],
-    ["🔄","استبدال","Exchange policy","سياسة الاستبدال","What is your exchange policy?","شو سياسة الاستبدال عندكم؟"],
-    ["💡","فواتير","Utility bills","فواتير الخدمات","Pay utility bills on time.","ادفع الفواتير بالوقت."],
-    ["📉","توفير","Cut expenses","قلّل المصاريف","We need to cut expenses.","لازم نقلّل المصاريف."],
-    ["🤝","اتفاق","Fair price","سعر عادل","That's a fair price for it.","هذا سعر عادل مقابلها."],
-    ["🔐","أمان","Subscription","اشتراك","Cancel unused subscriptions.","ألغِ الاشتراكات غير المستخدمة."],
-    ["🪙","باقي","Change","الفكة / الباقي","Do you have small change?","معك فكة صغيرة؟"]
-  ]},
-  { level: 8, name: "النقاش المتقدم والإقناع", passScore: 4, words: [
-    ["⚖️","موازنة","Pros and cons","الإيجابيات والسلبيات","Let's list the pros and cons.","خلينا نكتب الإيجابيات والسلبيات."],
-    ["🗣️","رأي","In my view","برأيي","In my view, practice matters most.","برأيي، الممارسة هي الأهم."],
-    ["🧩","مقارنة","On the other hand","من ناحية أخرى","On the other hand, it costs more.","من ناحية أخرى، تكلفته أعلى."],
-    ["📌","خلاصة","Bottom line","الخلاصة","The bottom line is we need testing.","الخلاصة محتاجين اختبار."],
-    ["🔍","تأكيد","Proof","دليل / إثبات","Do you have proof it works?","معك دليل إنه شغّال؟"],
-    ["🚧","عائق","Drawback","عيب / نقطة ضعف","One drawback is slow loading.","أحد العيوب بطء التحميل."],
-    ["🎯","أولوية","Prioritize","رتّب الأولويات","Prioritize high-impact tasks first.","رتّب المهام المهمة أولاً."],
-    ["🤝","توافق","Compromise","حل وسط","We reached a good compromise.","وصلنا لحل وسط ممتاز."],
-    ["📣","تأكيد","To be fair","إنصافاً للحق","To be fair, the team worked hard.","إنصافاً للحق، الفريق تعب."],
-    ["🚀","نتيجة","Outcome","النتيجة النهائية","The outcome exceeded expectations.","النتيجة فاقت التوقعات."]
-  ]}
-];
-
-const LEVELS = BASE_LEVELS.map(lvl => ({
-  level: lvl.level,
-  name: `${lvl.name} (${lvl.words.length})`,
-  passScore: lvl.passScore,
-  words: lvl.words.map((w, idx) => ({
-    id: `l${lvl.level}w${idx + 1}`, emoji: w[0], tag: w[1], en: w[2], ar: w[3], ex: w[4], exAr: w[5]
-  }))
-}));
-
-function makeSceneSvg(c1, c2, badge){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="900" height="340" fill="url(#g)"/><circle cx="290" cy="120" r="46" fill="rgba(255,255,255,.18)"/><path d="M210 285c0-48 36-84 80-84s80 36 80 84" fill="rgba(255,255,255,.16)"/><circle cx="610" cy="120" r="46" fill="rgba(255,255,255,.18)"/><path d="M530 285c0-48 36-84 80-84s80 36 80 84" fill="rgba(255,255,255,.16)"/><rect x="352" y="72" width="196" height="44" rx="22" fill="rgba(255,255,255,.14)"/><text x="450" y="101" text-anchor="middle" fill="#fff" font-size="21" font-family="Tahoma">${badge}</text></svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-}
-
-const LEVEL_STORIES = {
-  1: { bgs: [makeSceneSvg("#0ea5e9","#312e81","Cinema P1"), makeSceneSvg("#1d4ed8","#581c87","Lights Out P2")], parts: [
-    { title: "الجزء 1: في السينما قبل فيلم الكرتون (Tariq & Lina)", note: "ركّز على التحية والاعتذار والجلوس.", q: "من قال: Hold on! Excuse me, is this seat free?", opts: ["Tariq", "Lina"], ans: "Lina", lines: [
-      { s: "Tariq", alt: false, en: "Good morning, Lina! <mark>What's up?</mark> I'm <mark>doing well</mark>.", ar: "صباح الخير يا لينا! شو الأخبار؟ أنا تمام الحمد لله." },
-      { s: "Lina", alt: true, en: "<mark>Hold on</mark>! <mark>Excuse me</mark>, is this seat free?", ar: "استنى شوي! لو سمحت، هذا المقعد فاضي؟" },
-      { s: "Tariq", alt: false, en: "<mark>No problem</mark>, <mark>my bad</mark>! Could you <mark>say that again</mark>?", ar: "ولا يهمك، غلطتي! ممكن تعيدها لو سمحت؟" }
-    ]},
-    { title: "الجزء 2: بعد الفيلم (Tariq & Lina)", note: "ركّز على الوداع والمواعيد.", q: "ماذا تعني Nice to meet you؟", opts: ["تشرفت بمعرفتك", "دير بالك"], ans: "تشرفت بمعرفتك", lines: [
-      { s: "Lina", alt: true, en: "<mark>Sounds good</mark>, <mark>I'm ready</mark> to head out.", ar: "تمام، أنا جاهزة للخروج." },
-      { s: "Tariq", alt: false, en: "<mark>Nice to meet you</mark> properly. <mark>Take care</mark>!", ar: "تشرفت بمعرفتك فعلاً. دير بالك!" }
-    ]}
-  ]},
-  2: { bgs: [makeSceneSvg("#d97706","#7c2d12","Cafe P1"), makeSceneSvg("#b45309","#451a03","Shop P2")], parts: [
-    { title: "الجزء 1: طلب القهوة (Omar & Sara)", note: "عبارات الطلب والذوق.", q: "ماذا تعني To go؟", opts: ["سفري", "بالبطاقة"], ans: "سفري", lines: [
-      { s: "Omar", alt: false, en: "One iced coffee <mark>to go</mark>, <mark>not too spicy</mark>.", ar: "قهوة مثلجة سفري، ومش حارة كثير." },
-      { s: "Sara", alt: true, en: "What dish do you <mark>recommend</mark>? This is <mark>delicious</mark>.", ar: "بأي طبق تنصح؟ هذا لذيذ جداً." }
-    ]},
-    { title: "الجزء 2: التسوق والحساب (Omar & Sara)", note: "الخصومات والدفع.", q: "من طلب الفاتورة؟", opts: ["Omar", "Sara"], ans: "Omar", lines: [
-      { s: "Omar", alt: false, en: "Can we have <mark>the bill</mark> and pay <mark>by card</mark>?", ar: "ممكن الحساب وندفع بالبطاقة؟" },
-      { s: "Sara", alt: true, en: "Any <mark>discount</mark>? Very <mark>affordable</mark> and <mark>in stock</mark>.", ar: "في خصم؟ سعره مناسب ومتوفر." }
-    ]}
-  ]},
-  3: { bgs: [makeSceneSvg("#0284c7","#0f766e","Traffic P1"), makeSceneSvg("#0369a1","#1e293b","Arrival P2")], parts: [
-    { title: "الجزء 1: وسط الزحمة (Zaid & Nora)", note: "المواصلات والاتجاهات.", q: "ماذا تعني Shortcut؟", opts: ["طريق مختصر", "حجز مسبق"], ans: "طريق مختصر", lines: [
-      { s: "Zaid", alt: false, en: "Stuck in a <mark>traffic jam</mark>. I know a <mark>shortcut</mark>.", ar: "علقنا في أزمة سير. أعرف طريقاً مختصراً." },
-      { s: "Nora", alt: true, en: "Go <mark>straight ahead</mark>, <mark>around the corner</mark>.", ar: "امشِ طوالي، على الزاوية." }
-    ]},
-    { title: "الجزء 2: الوصول (Zaid & Nora)", note: "المحطة والحجز.", q: "من قال إن الباص متأخر؟", opts: ["Zaid", "Nora"], ans: "Zaid", lines: [
-      { s: "Zaid", alt: false, en: "Get ready, <mark>next stop</mark>. Bus is <mark>delayed</mark>.", ar: "استعد، المحطة الجاية. الباص متأخر." },
-      { s: "Nora", alt: true, en: "I have a <mark>reservation</mark>. Just <mark>arrived</mark>!", ar: "عندي حجز. توني وصلت!" }
-    ]}
-  ]},
-  4: { bgs: [makeSceneSvg("#4f46e5","#1e1b4b","Standup P1"), makeSceneSvg("#3730a3","#0f172a","Review P2")], parts: [
-    { title: "الجزء 1: اجتماع الفريق (Adam & Maya)", note: "العمل والبرمجة.", q: "ماذا تعني Backup؟", opts: ["نسخة احتياطية", "إعادة جدولة"], ans: "نسخة احتياطية", lines: [
-      { s: "Adam", alt: false, en: "The <mark>deadline</mark> is tomorrow. This is <mark>urgent</mark>.", ar: "آخر موعد غداً. هذا عاجل." },
-      { s: "Maya", alt: true, en: "We found a <mark>workaround</mark> and kept a <mark>backup</mark>.", ar: "لقينا حل بديل ونسخة احتياطية." }
-    ]},
-    { title: "الجزء 2: المتابعة (Adam & Maya)", note: "الإنجاز والملاحظات.", q: "من قال All tasks are done؟", opts: ["Adam", "Maya"], ans: "Maya", lines: [
-      { s: "Adam", alt: false, en: "Any <mark>feedback</mark>? Can we <mark>reschedule</mark>?", ar: "في ملاحظات؟ نقدر نعيد الجدولة؟" },
-      { s: "Maya", alt: true, en: "All tasks are <mark>done</mark>. <mark>Make sense</mark>!", ar: "كل المهام منجزة. منطقي!" }
-    ]}
-  ]},
-  5: { bgs: [makeSceneSvg("#9333ea","#4c1d95","Shock P1"), makeSceneSvg("#7e22ce","#1e1b4b","Support P2")], parts: [
-    { title: "الجزء 1: ردود فعل (Karim & Dana)", note: "المشاعر اليومية.", q: "ماذا تعني No way؟", opts: ["مش معقول!", "ممكن بعدين"], ans: "مش معقول!", lines: [
-      { s: "Karim", alt: false, en: "Finished in an hour? <mark>No way</mark>!", ar: "خلصته بساعة؟ مش معقول!" },
-      { s: "Dana", alt: true, en: "Huge <mark>relief</mark>! <mark>Keep it up</mark>!", ar: "ارتياح كبير! استمر!" }
-    ]},
-    { title: "الجزء 2: تشجيع (Karim & Dana)", note: "الثقة والتقدير.", q: "من قال Step by step؟", opts: ["Karim", "Dana"], ans: "Dana", lines: [
-      { s: "Karim", alt: false, en: "A bit <mark>confused</mark>, <mark>maybe later</mark>.", ar: "شوي محتار، ممكن بعدين." },
-      { s: "Dana", alt: true, en: "<mark>Step by step</mark>. I <mark>appreciate</mark> you.", ar: "خطوة بخطوة. أقدّرك." }
-    ]}
-  ]},
-  6: { bgs: [makeSceneSvg("#059669","#064e3b","Morning P1"), makeSceneSvg("#047857","#0f172a","Evening P2")], parts: [
-    { title: "الجزء 1: روتين الصباح (Samir & Hala)", note: "الصحة والنشاط.", q: "ماذا تعني Stay hydrated؟", opts: ["اشرب ماء كفاية", "فحص دوري"], ans: "اشرب ماء كفاية", lines: [
-      { s: "Samir", alt: false, en: "<mark>Stay hydrated</mark> and <mark>wake up early</mark>.", ar: "اشرب ماء واصحَ بكير." },
-      { s: "Hala", alt: true, en: "<mark>Go for a walk</mark> and <mark>take a deep breath</mark>.", ar: "اطلع تمشى وخذ نفس عميق." }
-    ]},
-    { title: "الجزء 2: الراحة (Samir & Hala)", note: "النوم والتوازن.", q: "ماذا تعني Recharge؟", opts: ["إعادة شحن الطاقة", "وصفة طبية"], ans: "إعادة شحن الطاقة", lines: [
-      { s: "Samir", alt: false, en: "A <mark>balanced diet</mark> and <mark>checkup</mark>.", ar: "نظام متوازن وفحص دوري." },
-      { s: "Hala", alt: true, en: "Time to <mark>recharge</mark>.", ar: "وقت إعادة الشحن." }
-    ]}
-  ]},
-  7: { bgs: [makeSceneSvg("#0d9488","#134e4a","Budget P1"), makeSceneSvg("#0f766e","#042f2e","Checkout P2")], parts: [
-    { title: "الجزء 1: الميزانية (Rami & Jana)", note: "المال والخدمات.", q: "ماذا تعني Cut expenses؟", opts: ["قلّل المصاريف", "توصيل مجاني"], ans: "قلّل المصاريف", lines: [
-      { s: "Rami", alt: false, en: "<mark>Save up</mark> and <mark>keep the receipt</mark>.", ar: "ادّخر واحتفظ بالوصل." },
-      { s: "Jana", alt: true, en: "<mark>Cut expenses</mark> and check <mark>subscriptions</mark>.", ar: "قلّل المصاريف وراجع الاشتراكات." }
-    ]},
-    { title: "الجزء 2: الاتفاق (Rami & Jana)", note: "الأسعار والتوصيل.", q: "من سأل عن الفكة؟", opts: ["Rami", "Jana"], ans: "Jana", lines: [
-      { s: "Rami", alt: false, en: "<mark>Fair price</mark> with <mark>free delivery</mark>.", ar: "سعر عادل مع توصيل مجاني." },
-      { s: "Jana", alt: true, en: "Any small <mark>change</mark>?", ar: "معك فكة صغيرة؟" }
-    ]}
-  ]},
-  8: { bgs: [makeSceneSvg("#2563eb","#1e3a8a","Debate P1"), makeSceneSvg("#1d4ed8","#0f172a","Consensus P2")], parts: [
-    { title: "الجزء 1: النقاش (Tariq & Nadia)", note: "الإقناع والموازنة.", q: "ماذا تعني Bottom line؟", opts: ["الخلاصة", "حل وسط"], ans: "الخلاصة", lines: [
-      { s: "Tariq", alt: false, en: "Check <mark>pros and cons</mark>. <mark>In my view</mark>, practice wins.", ar: "شوف الإيجابيات والسلبيات. برأيي الممارسة أهم." },
-      { s: "Nadia", alt: true, en: "<mark>On the other hand</mark>, <mark>bottom line</mark> is testing.", ar: "من ناحية أخرى، الخلاصة الاختبار." }
-    ]},
-    { title: "الجزء 2: القرار (Tariq & Nadia)", note: "التوافق والنتائج.", q: "ماذا تعني Compromise؟", opts: ["حل وسط", "دليل"], ans: "حل وسط", lines: [
-      { s: "Tariq", alt: false, en: "<mark>Prioritize</mark> high-impact tasks.", ar: "رتّب الأولويات." },
-      { s: "Nadia", alt: true, en: "Good <mark>compromise</mark> and <mark>outcome</mark>.", ar: "حل وسط ونتيجة ممتازة." }
-    ]}
-  ]}
-};
-
-const DAILY_WOTD_POOL = [
-  { en: "Grab a coffee", ar: "نشرب قهوة", ex: "Let's grab a coffee.", exAr: "خلينا نشرب قهوة." },
-  { en: "Keep it up", ar: "استمر على هيك", ex: "Great job, keep it up!", exAr: "شغل ممتاز، استمر!" },
-  { en: "Make sense", ar: "منطقي / مفهوم", ex: "Does that make sense?", exAr: "هل هذا منطقي؟" }
-];
-function getAutoDailyWotd(){ const now=new Date(), start=new Date(now.getFullYear(),0,0); const day=Math.floor((now-start)/86400000); return { id:`auto_${now.getFullYear()}_${day}`, ...DAILY_WOTD_POOL[day%DAILY_WOTD_POOL.length] }; }
-function getActiveWotd(){ return state.customWotd || getAutoDailyWotd(); }
-
-const state = loadState();
-let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
-let activeLevelTab = "words", activeMainSection = "levels", activeAdminTab = "broadcast";
-let activeStoryPart = 0, activeStoryLineIdx = -1, storyHideAr = false;
-let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null;
-let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
-let lastSeenAnnouncement = (state.announcementText || "").trim();
-
-function sanitizeUserKey(name){ return String(name||"").trim().toLowerCase().replace(/[.#$[\]]/g,"_"); }
-function showTopAlert(text){ const el=document.getElementById("topAlertBanner"); if(!el)return; el.textContent=text; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),7000); }
-function canUserAccessAdmin(){ const u=(state.currentUser||"").trim().toLowerCase(); if(!u)return false; if(u==="khaled")return true; return (state.adminUsers||[]).map(x=>String(x).toLowerCase()).includes(u); }
-function syncAdminVisibility(){
-  const allowed=canUserAccessAdmin(), hashAdmin=!!state.allowAdminShortcut && window.location.hash==="#admin";
-  document.getElementById("adminToggleBtn").classList.toggle("ui-hidden",!(allowed||hashAdmin));
-  document.getElementById("maintAdminBtn").classList.toggle("ui-hidden",!(allowed||hashAdmin));
-  const showSugg=allowed && !!state.showSuggestions;
-  document.getElementById("suggestionsNavBtn")?.classList.toggle("ui-hidden",!showSugg);
-}
-
-function switchMainSection(sec){
-  activeMainSection=sec;
-  ["levels","wotd","cert","suggestions"].forEach(k=>{
-    const el=document.getElementById("section"+k.charAt(0).toUpperCase()+k.slice(1));
-    if(el) el.style.display = k===sec?"block":"none";
-    const btn=document.getElementById("nav"+k.charAt(0).toUpperCase()+k.slice(1));
-    if(btn) btn.classList.toggle("active",k===sec);
-  });
-  if(sec==="cert") renderGraduation();
-  if(sec==="wotd") renderWotd();
-}
-
-function switchLevelTab(tab){
-  activeLevelTab=tab; clearInterval(matchTimer);
-  ["words","story","game","quiz","mistakes"].forEach(t=>{
-    document.getElementById("level"+t.charAt(0).toUpperCase()+t.slice(1)+"View").style.display = t===tab?"block":"none";
-    document.getElementById("tab"+t.charAt(0).toUpperCase()+t.slice(1)).classList.toggle("active",t===tab);
-  });
-  if(tab==="story") renderStory();
-  if(tab==="game"){ document.getElementById("gameLevelNum").textContent=currentLevel; startMatchGame(); }
-  if(tab==="quiz") startQuiz();
-  if(tab==="mistakes") renderMistakes();
-}
-
-function switchAdminTab(tab){
-  activeAdminTab=tab;
-  const map={broadcast:"admSecBroadcast",users:"admSecUsers",stories:"admSecStories",archive:"admSecArchive",media:"admSecMedia",audit:"admSecAudit"};
-  Object.entries(map).forEach(([k,id])=>document.getElementById(id).classList.toggle("ui-hidden",k!==tab));
-  ["broadcast","users","stories","archive","media","audit"].forEach(k=>{
-    const el=document.getElementById("admTab"+k.charAt(0).toUpperCase()+k.slice(1));
-    if(el) el.classList.toggle("active",k===tab);
-  });
-  if(tab==="stories") loadStoryBgInput();
-}
-
-function getStoryBgValue(lv, partIdx){
-  const key = `${lv}_${partIdx}`;
-  if(state.storyBgUrls && state.storyBgUrls[key]) return `url("${state.storyBgUrls[key]}")`;
-  if(state.storyBgUrls && state.storyBgUrls[lv]) return `url("${state.storyBgUrls[lv]}")`;
-  const story = LEVEL_STORIES[lv] || LEVEL_STORIES[1];
-  return (story.bgs && story.bgs[partIdx]) || story.bgs[0];
-}
-
-function renderStory(){
-  const story=LEVEL_STORIES[currentLevel]||LEVEL_STORIES[1];
-  const part=story.parts[activeStoryPart]||story.parts[0];
-  document.getElementById("storyPart0Btn").className=activeStoryPart===0?"ok":"secondary";
-  document.getElementById("storyPart1Btn").className=activeStoryPart===1?"ok":"secondary";
-  const bg = getStoryBgValue(currentLevel, activeStoryPart);
-
-  const phraseSet = new Set();
-  part.lines.forEach(l=>{
-    const m = l.en.match(/<mark>(.*?)<\/mark>/g) || [];
-    m.forEach(x=>phraseSet.add(x.replace(/<\/?mark>/g,"")));
-  });
-  const pillsHtml = Array.from(phraseSet).map(p=>`<button type="button" class="scene-pill" onclick="speak('${encodeURIComponent(p)}',1)">🔊 ${p}</button>`).join("");
-
-  const linesHtml=part.lines.map((l,idx)=>{
-    const cleanEn=l.en.replace(/<\/?mark>/g,"");
-    return `<div class="story-line ${l.alt?"alt":""} ${activeStoryLineIdx===idx?"active-line":""}" onclick="activeStoryLineIdx=${idx};renderStory();speak('${encodeURIComponent(cleanEn)}',1)">
-      <div class="story-line-top">
-        <span class="story-speaker">${l.s}</span>
-        <button type="button" class="secondary" style="padding:3px 9px;font-size:.78rem;" onclick="event.stopPropagation();activeStoryLineIdx=${idx};renderStory();speak('${encodeURIComponent(cleanEn)}',1)">🔊</button>
-      </div>
-      <div class="story-en">${l.en}</div>
-      <div class="story-ar" style="display:${(storyHideAr||state.enOnly)?"none":"block"}">${l.ar}</div>
-    </div>`;
-  }).join("");
-
-  const quizKey = `l${currentLevel}_p${activeStoryPart}`;
-  const alreadyDone = !!(state.storyQuizDone && state.storyQuizDone[quizKey]);
-  const quizHtml = part.q ? `<div class="story-mini-quiz">
-    <div style="font-weight:800;margin-bottom:6px;">⚡ اختبار سريع بعد الحوار (+10 XP): ${part.q}</div>
-    <div class="actions">
-      ${part.opts.map(o=>`<button type="button" class="secondary" onclick="answerStoryQuiz('${quizKey}','${o}','${part.ans}')">${o}</button>`).join("")}
-      <span class="chip">${alreadyDone?"✅ مكتمل":"بانتظار إجابتك"}</span>
-    </div>
-  </div>` : "";
-
-  document.getElementById("storyContainer").innerHTML=`<div class="story-stage" style="background-image:${bg};">
-    <div class="story-head"><strong>${part.title}</strong><span class="tag">Level ${currentLevel} • Part ${activeStoryPart+1}</span></div>
-    <div class="scene-pills">${pillsHtml}</div>
-    <div class="story-lines">${linesHtml}</div>
-    <div class="story-note">💡 ${part.note} (اضغط على أي سطر لتظليله وسماعه)</div>
-    ${quizHtml}
-  </div>`;
-}
-
-function answerStoryQuiz(key, chosen, ans){
-  if(chosen!==ans) return showToast("جرّب مرة ثانية 🤔");
-  state.storyQuizDone = state.storyQuizDone || {};
-  if(!state.storyQuizDone[key]){
-    state.storyQuizDone[key] = true;
-    state.xp = (state.xp||0) + 10;
-    state.bonusXp = (state.bonusXp||0) + 10;
-    saveState(true); renderAll(); showToast("إجابة صحيحة! +10 XP 🎉");
-  } else {
-    showToast("أجبت على هذا السؤال مسبقاً ✅");
-  }
-}
-
-function speakCurrentStory(rate=1){
-  const story=LEVEL_STORIES[currentLevel]||LEVEL_STORIES[1];
-  const part=story.parts[activeStoryPart]||story.parts[0];
-  activeStoryLineIdx=0; renderStory();
-  speak(encodeURIComponent(part.lines.map(l=>`${l.s}: ${l.en.replace(/<\/?mark>/g,"")}`).join(". ")),rate);
-}
-
-function loadStoryBgInput(){
-  const lv=document.getElementById("adminStoryLevelSelect")?.value||"1";
-  const p=document.getElementById("adminStoryPartSelect")?.value||"0";
-  const inp=document.getElementById("adminStoryBgUrl");
-  if(inp) inp.value=(state.storyBgUrls && state.storyBgUrls[`${lv}_${p}`]) || "";
-  updateStoryBgPreview();
-}
-function updateStoryBgPreview(){
-  const lv=Number(document.getElementById("adminStoryLevelSelect")?.value||1);
-  const p=Number(document.getElementById("adminStoryPartSelect")?.value||0);
-  const url=(document.getElementById("adminStoryBgUrl")?.value||"").trim();
-  const prev=document.getElementById("adminStoryBgPreview");
-  if(!prev) return;
-  const fallback = (LEVEL_STORIES[lv]?.bgs?.[p]) || LEVEL_STORIES[1].bgs[0];
-  prev.style.backgroundImage = url ? `url("${url}")` : fallback;
-}
-function adminSaveStoryBg(){
-  const lv=document.getElementById("adminStoryLevelSelect").value;
-  const p=document.getElementById("adminStoryPartSelect").value;
-  state.storyBgUrls=state.storyBgUrls||{};
-  state.storyBgUrls[`${lv}_${p}`]=(document.getElementById("adminStoryBgUrl").value||"").trim();
-  saveState(false); renderStory(); updateStoryBgPreview(); showToast(`تم حفظ خلفية Level ${lv} - Part ${Number(p)+1} ✅`);
-}
-function adminClearStoryBg(){
-  const lv=document.getElementById("adminStoryLevelSelect").value;
-  const p=document.getElementById("adminStoryPartSelect").value;
-  state.storyBgUrls=state.storyBgUrls||{};
-  delete state.storyBgUrls[`${lv}_${p}`];
-  document.getElementById("adminStoryBgUrl").value="";
-  saveState(false); renderStory(); updateStoryBgPreview(); showToast("تمت استعادة الخلفية الافتراضية");
-}
-function previewAnnouncement(){
-  const txt=(document.getElementById("adminAnnouncementInput").value||"").trim();
-  document.getElementById("adminAnnPreview").textContent=txt?`معاينة: 📢 ${txt}`:"";
-}
-
-function getAccounts(){ try{return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||"{}");}catch{return{};} }
-function saveAccounts(acc){ try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(acc));}catch{} }
-function getArchive(){ try{return JSON.parse(localStorage.getItem(ARCHIVE_KEY)||"[]");}catch{return[];} }
-function saveArchive(arr){ try{localStorage.setItem(ARCHIVE_KEY,JSON.stringify(arr));}catch{} }
-function defaultState(){
-  return { currentUser:null,xp:0,streak:1,bestMatch:0,bonusXp:0,unlockedLevel:1,passedLevels:[],mastered:[],saved:[],mistakes:{},
-    storyQuizDone:{},visits:1,soundOn:true,enOnly:false,lang:"ar",certCustomName:"",certCustomCode:"",certUnlockedOverride:false,
-    maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى.",announcementText:"",
-    adminUsers:["khaled"],remoteAdminUsers:["khaled"],remoteConfigVersion:0,allowAdminShortcut:false,
-    showInstallBtn:true,showSuggestions:false,customWotd:null,wotdDoneId:null,storyBgUrls:{},suggestions:[],auditLog:[] };
-}
-function loadState(){
-  try{
-    const raw=JSON.parse(localStorage.getItem(KEY)||"{}");
-    return {...defaultState(),...raw,mistakes:raw.mistakes||{},storyQuizDone:raw.storyQuizDone||{},storyBgUrls:raw.storyBgUrls||{},suggestions:raw.suggestions||[],auditLog:raw.auditLog||[]};
-  }catch{return defaultState();}
-}
-function saveState(sync=true){
-  try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}
-  if(state.currentUser){
-    const acc=getAccounts(), k=sanitizeUserKey(state.currentUser);
-    if(acc[k]){
-      acc[k].data={xp:state.xp,streak:state.streak,bestMatch:state.bestMatch,bonusXp:state.bonusXp,unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,mastered:state.mastered,saved:state.saved,mistakes:state.mistakes,storyQuizDone:state.storyQuizDone,certCustomName:state.certCustomName,certCustomCode:state.certCustomCode,wotdDoneId:state.wotdDoneId};
-      saveAccounts(acc);
-      if(sync) syncUserProfileToFirebase(acc[k]);
+    function ensureContext() {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        ctx = new AudioCtx();
+      }
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
     }
+
+    function playTone(freq, duration = 0.18, type = "sine", gainVal = 0.12, delay = 0) {
+      if (!sfxEnabled) return;
+      const c = ensureContext();
+      if (!c) return;
+
+      const start = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.03);
+    }
+
+    function setAmbientChord(notes) {
+      currentThemeNotes = notes;
+    }
+
+    function startAmbient() {
+      stopAmbient();
+      if (!ambientEnabled) return;
+      const c = ensureContext();
+      if (!c) return;
+
+      let step = 0;
+      ambientTimer = setInterval(() => {
+        if (!ambientEnabled || !ctx || ctx.state !== "running") return;
+        const note = currentThemeNotes[step % currentThemeNotes.length];
+        step++;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(note * 0.5, ctx.currentTime);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.025, ctx.currentTime + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.4);
+      }, 1450);
+    }
+
+    function stopAmbient() {
+      if (ambientTimer) {
+        clearInterval(ambientTimer);
+        ambientTimer = null;
+      }
+    }
+
+    return {
+      unlock: () => {
+        ensureContext();
+        if (ambientEnabled && !ambientTimer) startAmbient();
+      },
+      setAmbientChord,
+      startAmbient,
+      stopAmbient,
+      setAmbientEnabled: (v) => {
+        ambientEnabled = v;
+        if (v) startAmbient(); else stopAmbient();
+      },
+      setSfxEnabled: (v) => { sfxEnabled = v; },
+      sfx: {
+        enter: () => { playTone(440, 0.14, "triangle", 0.12, 0); playTone(659.25, 0.22, "sine", 0.12, 0.1); },
+        exit: () => { playTone(523.25, 0.16, "sine", 0.11, 0); playTone(349.23, 0.26, "triangle", 0.11, 0.12); },
+        story: () => { playTone(587.33, 0.12, "sine", 0.09, 0); playTone(783.99, 0.18, "triangle", 0.08, 0.08); },
+        levelStart: (lvl) => {
+          const base = 330 + lvl * 75;
+          playTone(base, 0.12, "triangle", 0.11, 0);
+          playTone(base * 1.25, 0.18, "sine", 0.11, 0.1);
+        },
+        correct: () => { playTone(523.25, 0.1, "triangle", 0.13, 0); playTone(659.25, 0.1, "triangle", 0.13, 0.09); playTone(783.99, 0.22, "sine", 0.14, 0.18); },
+        wrong: () => { playTone(220, 0.18, "sawtooth", 0.09, 0); playTone(174.61, 0.26, "sawtooth", 0.09, 0.14); },
+        highEnd: () => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, 0.22, "triangle", 0.12, i * 0.11));
+        },
+        certificate: () => {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => playTone(n, 0.32, "sine", 0.14, i * 0.13));
+        }
+      }
+    };
+  })();
+
+  window.addEventListener("pointerdown", () => AudioEngine.unlock(), { once: false });
+
+  const STORY_PARTS = [
+    "الفصل 1: تبدأ رحلتك في مدينة الكلمات، حيث كل عبارة تفتح باباً جديداً نحو الثقة.",
+    "الفصل 2: القصة الآن مدمجة بأمان دون أن تقطع محرك الصوت أو تغيّر حالة التشغيل.",
+    "الفصل 3: استعد لتجاوز المراحل الثلاث والوصول إلى نهاية الهاي ثم استلام شهادتك."
+  ];
+
+  const QUESTIONS = [
+    { level: 1, q: "ما معنى كلمة (Achievement)؟", options: ["إنجاز", "رحلة", "مراجعة"], answer: 0 },
+    { level: 2, q: "اختر الجملة الصحيحة:", options: ["She don't know", "She doesn't know", "She no know"], answer: 1 },
+    { level: 3, q: "ما مرادف كلمة (Confident)؟", options: ["متردد", "واثق", "متعب"], answer: 1 }
+  ];
+
+  const SCREEN_THEMES = {
+    intro: { cls: "theme-intro", chord: [261.63, 329.63, 392.0, 493.88] },
+    story: { cls: "theme-story", chord: [293.66, 369.99, 440.0, 587.33] },
+    "level-1": { cls: "theme-level-1", chord: [261.63, 392.0, 523.25, 659.25] },
+    "level-2": { cls: "theme-level-2", chord: [220.0, 329.63, 440.0, 554.37] },
+    "level-3": { cls: "theme-level-3", chord: [246.94, 369.99, 493.88, 622.25] },
+    "high-end": { cls: "theme-high-end", chord: [392.0, 493.88, 587.33, 783.99] },
+    cert: { cls: "theme-cert", chord: [523.25, 659.25, 783.99, 1046.5] }
+  };
+
+  let storyIndex = 0;
+  let qIndex = 0;
+  let score = 0;
+  let ambientOn = true;
+  let sfxOn = true;
+
+  function applyTheme(key) {
+    const t = SCREEN_THEMES[key] || SCREEN_THEMES.intro;
+    document.body.className = t.cls;
+    AudioEngine.setAmbientChord(t.chord);
   }
-}
-async function syncUserProfileToFirebase(accEntry){
-  if(!accEntry||!accEntry.name)return;
-  const k=sanitizeUserKey(accEntry.name), d=accEntry.data||{};
-  try{await fetch(`${FIREBASE_DB_URL}/users/${k}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:accEntry.name,deleted:false,disabled:!!accEntry.disabled,xp:d.xp||0,unlockedLevel:d.unlockedLevel||1,updatedAt:new Date().toISOString()})});}catch{}
-}
-function showToast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._tm); t._tm=setTimeout(()=>t.style.display="none",2600); }
-function speak(encodedTxt,rate=1){
-  if(!("speechSynthesis" in window))return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(decodeURIComponent(encodedTxt));
-  u.lang="en-US"; u.rate=rate; speechSynthesis.speak(u);
-}
-function toggleLang(){ state.lang=state.lang==="ar"?"en":"ar"; document.documentElement.lang=state.lang; document.documentElement.dir=state.lang==="ar"?"rtl":"ltr"; document.getElementById("langToggleBtn").textContent=state.lang==="ar"?"🌐 English":"🌐 العربية"; saveState(false); renderWords(); renderStory(); }
-function toggleEnOnly(){ state.enOnly=!state.enOnly; document.getElementById("enOnlyBtn").textContent=state.enOnly?"🇸🇦 AR+EN":"🇬🇧 EN-Only"; saveState(false); renderWords(); renderStory(); }
-function toggleSound(){ state.soundOn=!state.soundOn; document.getElementById("soundToggleBtn").textContent=state.soundOn?"🔊 الصوت":"🔇 صامت"; saveState(false); }
-function testLaptopAudioNow(){ showToast("اختبار الصوت جاهز 🔊"); }
-function setAuthTab(m){ authTabMode=m; document.getElementById("tabLogin").classList.toggle("active",m==="login"); document.getElementById("tabRegister").classList.toggle("active",m==="register"); document.getElementById("accPassConfirm").style.display=m==="register"?"block":"none"; document.getElementById("authSubmitBtn").textContent=m==="register"?"إنشاء حساب":"دخول إلى حسابي"; }
-function submitAuthForm(){
-  const name=(document.getElementById("accName").value||"").trim(), pass=(document.getElementById("accPass").value||"").trim();
-  if(!name||pass.length<4) return document.getElementById("accError").textContent="أدخل اسم مستخدم ورمزاً 4+ أحرف.";
-  const acc=getAccounts(), k=sanitizeUserKey(name);
-  if(authTabMode==="register"){
-    if(acc[k]) return document.getElementById("accError").textContent="الحساب موجود مسبقاً.";
-    acc[k]={name,pass,disabled:false,data:{unlockedLevel:1,passedLevels:[],mastered:[],saved:[],mistakes:{},storyQuizDone:{},xp:0,streak:1,bestMatch:0,bonusXp:0}};
-    saveAccounts(acc);
-  } else if(!acc[k] || acc[k].pass!==pass) return document.getElementById("accError").textContent="بيانات الدخول غير صحيحة.";
-  if(acc[k].disabled) return document.getElementById("accError").textContent="الحساب مجمّد.";
-  state.currentUser=acc[k].name; Object.assign(state,acc[k].data||{}); currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
-  saveState(true); renderAll();
-}
-function logoutUser(){ state.currentUser=null; saveState(false); renderAll(); }
-function installApp(){ if(deferredInstallPrompt) deferredInstallPrompt.prompt(); else showToast("يمكنك تثبيت الصفحة من قائمة المتصفح 📲"); }
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;});
 
-function renderAll(){
-  const logged=!!state.currentUser;
-  document.getElementById("gateOverlay").style.display=logged?"none":"block";
-  document.getElementById("mainAppContent").style.display=logged?"block":"none";
-  document.getElementById("authArea").innerHTML=logged?`<span class="chip">👤 ${state.currentUser}</span><button class="secondary" onclick="logoutUser()">خروج</button>`:"";
-  document.getElementById("userGreeting").textContent=logged?`أهلاً ${state.currentUser} — اختر المستوى وابدأ القصص والكلمات`:"";
-  document.getElementById("xpVal").textContent=state.xp||0;
-  document.getElementById("streakVal").textContent=state.streak||1;
-  document.getElementById("bestMatchVal").textContent=state.bestMatch||0;
-  document.getElementById("completionVal").textContent=`${Array.from(new Set(state.passedLevels||[])).length}/${TOTAL_LEVELS}`;
-  document.getElementById("bonusVal").textContent=state.bonusXp||0;
-  const ann=document.getElementById("announceBar");
-  ann.textContent=state.announcementText?`📢 ${state.announcementText}`:"";
-  ann.classList.toggle("show",!!state.announcementText);
-  document.getElementById("maintenanceScreen").classList.toggle("show",!!state.maintenanceMode && !canUserAccessAdmin());
-  document.getElementById("maintenanceMsgText").textContent=state.maintenanceMsg||"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى.";
-  syncAdminVisibility();
-  renderLevelsGrid();
-  renderWords();
-  renderStory();
-  renderGraduation();
-  renderWotd();
-  updateMistakesBadge();
-}
+  function goScreen(name, themeKey = name) {
+    document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+    const target = document.getElementById("screen-" + name);
+    if (target) target.classList.add("active");
+    applyTheme(themeKey);
+  }
 
-function renderLevelsGrid(){
-  document.getElementById("levelsGrid").innerHTML=LEVELS.map(lvl=>{
-    const unlocked=lvl.level<=(state.unlockedLevel||1);
-    const passed=(state.passedLevels||[]).includes(lvl.level);
-    const masteredCount=lvl.words.filter(w=>(state.mastered||[]).includes(w.id)).length;
-    const pct=Math.round((masteredCount/lvl.words.length)*100);
-    return `<button class="level-box ${lvl.level===currentLevel?"active":""} ${passed?"passed":""} ${!unlocked?"locked":""}" ${!unlocked?"disabled":""} onclick="selectLevel(${lvl.level})">
-      <div class="level-box-top"><span>Level ${lvl.level}</span><span>${passed?"✅":unlocked?"🔓":"🔒"}</span></div>
-      <div class="level-box-name">${lvl.name}</div>
-      <div class="level-mini-bar"><div class="level-mini-fill" style="width:${pct}%"></div></div>
-      <div class="level-meta-row"><span>${masteredCount}/${lvl.words.length}</span><span>${pct}%</span></div>
-    </button>`;
-  }).join("");
-}
-function selectLevel(lv){ currentLevel=lv; activeStoryPart=0; activeStoryLineIdx=-1; renderLevelsGrid(); renderWords(); if(activeLevelTab==="story")renderStory(); if(activeLevelTab==="game")startMatchGame(); if(activeLevelTab==="quiz")startQuiz(); if(activeLevelTab==="mistakes")renderMistakes(); }
-function renderWords(){
-  const lvl=LEVELS[currentLevel-1];
-  document.getElementById("levelTitle").textContent=`Level ${lvl.level}`;
-  document.getElementById("levelBadge").textContent=lvl.name;
-  const q=(document.getElementById("searchInput").value||"").trim().toLowerCase();
-  const list=lvl.words.filter(w=>{
-    if(filterMode==="saved" && !(state.saved||[]).includes(w.id))return false;
-    return !q || w.en.toLowerCase().includes(q) || w.ar.includes(q);
-  });
-  const masteredCount=lvl.words.filter(w=>(state.mastered||[]).includes(w.id)).length;
-  document.getElementById("progressFill").style.width=`${Math.round((masteredCount/lvl.words.length)*100)}%`;
-  document.getElementById("wordsGrid").innerHTML=list.map(w=>{
-    const isM=(state.mastered||[]).includes(w.id), isS=(state.saved||[]).includes(w.id);
-    return `<div class="word-card ${isM?"mastered":""}">
-      <div class="word-head"><span>${w.emoji}</span><span class="tag">${w.tag}</span></div>
-      <div class="en">${w.en}</div>
-      <div class="ar ${blurMeanings?"hidden-meaning":""}" onclick="this.classList.remove('hidden-meaning')">${state.enOnly?"":w.ar}</div>
-      <div class="ex">${w.ex}</div>
-      <div class="ex-ar" style="display:${state.enOnly?"none":"block"}">${w.exAr}</div>
-      <div class="actions">
-        <button class="secondary" onclick="speak('${encodeURIComponent(w.en)}',1)">🔊</button>
-        <button class="secondary" onclick="toggleSave('${w.id}')">${isS?"⭐":"☆"}</button>
-        <button class="ok" onclick="toggleMaster('${w.id}')">${isM?"✓ متقن":"إتقان"}</button>
-      </div>
-    </div>`;
-  }).join("");
-}
-function toggleSave(id){ state.saved=state.saved||[]; const i=state.saved.indexOf(id); if(i>=0)state.saved.splice(i,1); else state.saved.push(id); saveState(true); renderWords(); }
-function toggleMaster(id){ state.mastered=state.mastered||[]; const i=state.mastered.indexOf(id); if(i>=0)state.mastered.splice(i,1); else{state.mastered.push(id);state.xp=(state.xp||0)+10;} saveState(true); renderAll(); }
-function updateMistakesBadge(){ const arr=(state.mistakes&&state.mistakes[currentLevel])||[]; document.getElementById("mistakesCountBadge").textContent=arr.length; }
-function renderMistakes(){
-  const lvl=LEVELS[currentLevel-1], ids=(state.mistakes&&state.mistakes[currentLevel])||[];
-  const list=lvl.words.filter(w=>ids.includes(w.id));
-  document.getElementById("mistakesGrid").innerHTML=list.length?list.map(w=>`<div class="word-card"><div class="en">${w.en}</div><div class="ar">${w.ar}</div><div class="ex">${w.ex}</div></div>`).join(""):"<div style='color:var(--muted)'>لا توجد أخطاء مسجلة في هذا الليفل.</div>";
-}
+  function startJourney() {
+    AudioEngine.unlock();
+    AudioEngine.sfx.enter();
+    score = 0;
+    qIndex = 0;
+    storyIndex = 0;
+    openStory();
+  }
 
-function startMatchGame(){
-  clearInterval(matchTimer); matchLeft=45; matchedCount=0; selectedEn=null; selectedAr=null;
-  document.getElementById("timerVal").textContent=matchLeft; document.getElementById("matchCountVal").textContent="0"; document.getElementById("gameStatus").textContent="";
-  const sample=[...LEVELS[currentLevel-1].words].sort(()=>Math.random()-.5).slice(0,5);
-  const enList=[...sample].sort(()=>Math.random()-.5), arList=[...sample].sort(()=>Math.random()-.5);
-  document.getElementById("enCol").innerHTML=enList.map(w=>`<button class="match-btn" data-id="${w.id}" onclick="pickMatch('en','${w.id}',this)">${w.en}</button>`).join("");
-  document.getElementById("arCol").innerHTML=arList.map(w=>`<button class="match-btn" data-id="${w.id}" onclick="pickMatch('ar','${w.id}',this)">${w.ar}</button>`).join("");
-  matchTimer=setInterval(()=>{ matchLeft--; document.getElementById("timerVal").textContent=matchLeft; if(matchLeft<=0){clearInterval(matchTimer);document.getElementById("gameStatus").textContent="انتهى الوقت!";} },1000);
-}
-function pickMatch(side,id,btn){
-  if(btn.classList.contains("matched"))return;
-  document.querySelectorAll(`#${side==="en"?"enCol":"arCol"} .match-btn`).forEach(b=>b.classList.remove("selected"));
-  btn.classList.add("selected");
-  if(side==="en")selectedEn={id,btn}; else selectedAr={id,btn};
-  if(selectedEn && selectedAr){
-    if(selectedEn.id===selectedAr.id){
-      selectedEn.btn.classList.add("matched"); selectedAr.btn.classList.add("matched"); matchedCount++;
-      document.getElementById("matchCountVal").textContent=matchedCount;
-      if(matchedCount===5){ clearInterval(matchTimer); state.xp=(state.xp||0)+30; state.bestMatch=Math.max(state.bestMatch||0,matchLeft); saveState(true); document.getElementById("gameStatus").textContent="أحسنت! +30 XP"; renderAll(); }
+  function openStory() {
+    AudioEngine.unlock();
+    AudioEngine.sfx.story();
+    document.getElementById("storyText").textContent = STORY_PARTS[storyIndex];
+    goScreen("story");
+  }
+
+  function nextStoryOrLevels() {
+    storyIndex++;
+    if (storyIndex < STORY_PARTS.length) {
+      AudioEngine.sfx.story();
+      document.getElementById("storyText").textContent = STORY_PARTS[storyIndex];
     } else {
-      state.mistakes=state.mistakes||{}; state.mistakes[currentLevel]=Array.from(new Set([...(state.mistakes[currentLevel]||[]),selectedEn.id]));
-      selectedEn.btn.classList.remove("selected"); selectedAr.btn.classList.remove("selected"); updateMistakesBadge();
+      startQuestion(0);
     }
-    selectedEn=null; selectedAr=null;
   }
-}
 
-function startQuiz(){
-  const pool=[...LEVELS[currentLevel-1].words].sort(()=>Math.random()-.5).slice(0,5);
-  quizQuestions=pool.map(w=>{
-    const opts=[w,...LEVELS[currentLevel-1].words.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
-    return {id:w.id,q:w.en,ans:w.ar,opts:opts.map(o=>o.ar)};
-  });
-  document.getElementById("quizBody").innerHTML=quizQuestions.map((q,i)=>`<div class="quiz-q"><div><b>${i+1}. ${q.q}</b></div><div class="opts">${q.opts.map(o=>`<label class="chip" style="cursor:pointer;"><input type="radio" name="q${i}" value="${o}"/> ${o}</label>`).join("")}</div></div>`).join("");
-  document.getElementById("quizResult").textContent="";
-}
-function submitQuiz(){
-  let score=0;
-  quizQuestions.forEach((q,i)=>{
-    const sel=document.querySelector(`input[name="q${i}"]:checked`);
-    if(sel && sel.value===q.ans) score++;
-    else { state.mistakes=state.mistakes||{}; state.mistakes[currentLevel]=Array.from(new Set([...(state.mistakes[currentLevel]||[]),q.id])); }
-  });
-  const pass=score>=LEVELS[currentLevel-1].passScore;
-  if(pass){
-    state.passedLevels=Array.from(new Set([...(state.passedLevels||[]),currentLevel]));
-    if(currentLevel>=(state.unlockedLevel||1) && currentLevel<TOTAL_LEVELS) state.unlockedLevel=currentLevel+1;
-    state.xp=(state.xp||0)+50;
+  function startQuestion(idx) {
+    qIndex = idx;
+    const item = QUESTIONS[qIndex];
+    AudioEngine.sfx.levelStart(item.level);
+    goScreen("level", "level-" + item.level);
+
+    document.getElementById("levelBadge").textContent = `المرحلة ${item.level} من ${QUESTIONS.length}`;
+    document.getElementById("scoreBadge").textContent = `النقاط: ${score}`;
+    document.getElementById("questionText").textContent = item.q;
+    document.getElementById("feedbackText").textContent = "";
+    document.getElementById("btnNextQuestion").style.display = "none";
+
+    const box = document.getElementById("optionsBox");
+    box.innerHTML = "";
+    item.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt;
+      btn.onclick = () => selectAnswer(i, btn);
+      box.appendChild(btn);
+    });
   }
-  saveState(true); renderAll();
-  document.getElementById("quizResult").textContent=pass?`ناجح (${score}/5) 🎉 +50 XP`:`حاول مرة أخرى (${score}/5)`;
-}
 
-function renderWotd(){ const w=getActiveWotd(); document.getElementById("wotdWord").textContent=`${w.en} — ${w.ar}`; document.getElementById("wotdDetails").textContent=w.ex; document.getElementById("wotdDetailsAr").textContent=w.exAr; }
-function speakWotd(r){ speak(encodeURIComponent(getActiveWotd().en),r); }
-function completeWotd(){ const w=getActiveWotd(); if(state.wotdDoneId===w.id)return showToast("أتقنتها مسبقاً"); state.wotdDoneId=w.id; state.xp=(state.xp||0)+20; saveState(true); renderAll(); showToast("+20 XP ✅"); }
+  function selectAnswer(chosen, btn) {
+    const item = QUESTIONS[qIndex];
+    const buttons = document.querySelectorAll(".option-btn");
+    buttons.forEach((b) => (b.disabled = true));
 
-function renderGraduation(){
-  const passed=Array.from(new Set(state.passedLevels||[])).length;
-  const unlocked=passed>=TOTAL_LEVELS || !!state.certUnlockedOverride;
-  document.getElementById("gradStatusText").textContent=`المراحل المنجزة: ${passed}/${TOTAL_LEVELS}`;
-  document.getElementById("studentCertWrap").classList.toggle("cert-locked-state",!unlocked);
-  document.getElementById("printCertBtn").disabled=!unlocked;
-  document.getElementById("downloadCertBtn").disabled=!unlocked;
-  const name=state.certCustomName || state.currentUser || "خَالِد أَيْمَن الشَّامِي";
-  document.getElementById("certName").textContent=name;
-  document.getElementById("certMeta").textContent=`XP: ${state.xp||0} | Code: ${state.certCustomCode||"AKM-2027"}`;
-  document.getElementById("certDate").textContent=new Date().toLocaleDateString("ar-JO");
-  document.getElementById("adminCertName").textContent=name;
-  document.getElementById("adminCertMeta").textContent=`XP: ${state.xp||0} | Levels: ${passed}/${TOTAL_LEVELS}`;
-}
-function notifyCertLocked(){ showToast("أكمِل المراحل الـ 8 لفتح الشهادة 🔒"); }
-function downloadCert(){ showToast("يمكنك حفظ الشهادة كـ PDF عبر زر الطباعة 🖨️"); }
-function sendChat(){ const inp=document.getElementById("chatInput"), v=(inp.value||"").trim(); if(!v)return; const box=document.getElementById("chatBox"); box.innerHTML+=`<div class="msg user">${v}</div><div class="msg bot">Great! Try using one of the story phrases in your next sentence.</div>`; inp.value=""; box.scrollTop=box.scrollHeight; }
+    if (chosen === item.answer) {
+      score += 10;
+      btn.classList.add("correct");
+      document.getElementById("feedbackText").textContent = "✅ إجابة صحيحة! +10 نقاط";
+      AudioEngine.sfx.correct();
+    } else {
+      btn.classList.add("wrong");
+      buttons[item.answer].classList.add("correct");
+      document.getElementById("feedbackText").textContent = "❌ إجابة غير دقيقة، تم تمييز الصحيحة.";
+      AudioEngine.sfx.wrong();
+    }
+    document.getElementById("scoreBadge").textContent = `النقاط: ${score}`;
+    document.getElementById("btnNextQuestion").style.display = "inline-block";
+  }
 
-function toggleAdmin(){ document.getElementById("adminPanel").classList.toggle("show"); }
-function unlockAdmin(){ if(document.getElementById("adminPinInput").value===ADMIN_PIN){ document.getElementById("adminContent").classList.add("unlocked"); refreshAdminPanel(); } else showToast("PIN غير صحيح"); }
-function lockAdminSession(){ document.getElementById("adminContent").classList.remove("unlocked"); }
-function refreshAdminPanel(){
-  const acc=getAccounts(), list=Object.values(acc);
-  document.getElementById("adminVisits").textContent=state.visits||1;
-  document.getElementById("adminUsers").textContent=list.length;
-  document.getElementById("adminArchiveCount").textContent=getArchive().length;
-  document.getElementById("adminSuggestionsCount").textContent=(state.suggestions||[]).length;
-  const q=(document.getElementById("adminUserSearch").value||"").trim().toLowerCase();
-  const flt=document.getElementById("adminUserFilter").value;
-  const sort=document.getElementById("adminUserSort").value;
-  let rows=list.filter(u=>!q || u.name.toLowerCase().includes(q));
-  if(flt==="active") rows=rows.filter(u=>!u.disabled);
-  if(flt==="disabled") rows=rows.filter(u=>!!u.disabled);
-  rows.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="level"?((b.data?.unlockedLevel||1)-(a.data?.unlockedLevel||1)):((b.data?.xp||0)-(a.data?.xp||0)));
-  document.getElementById("adminUsersList").innerHTML=rows.map(u=>{
-    const mPct = Math.round(((u.data?.mastered?.length||0)/TOTAL_WORDS_COUNT)*100);
-    return `<div class="admin-user-row"><div><b>${u.name}</b> — L${u.data?.unlockedLevel||1} — XP:${u.data?.xp||0} — إتقان:${mPct}% <span class="status-pill ${u.disabled?"rej":""}">${u.disabled?"مجمّد":"نشط"}</span></div><div class="actions"><button class="secondary" onclick="adminToggleUser('${u.name}')">${u.disabled?"تفعيل":"تجميد"}</button><button class="danger" onclick="adminArchiveUser('${u.name}')">أرشفة</button></div></div>`;
-  }).join("")||"لا يوجد طلاب.";
-  document.getElementById("adminArchiveList").innerHTML=getArchive().map(a=>`<div class="admin-user-row"><div><b>${a.name}</b> <span style="color:var(--muted);font-size:.78rem;">(${a.archivedAt||"مؤرشف"})</span></div><button class="ok" onclick="adminRestoreUser('${a.name}')">استرجاع</button></div>`).join("")||"الأرشيف فارغ.";
-  document.getElementById("adminSuggestionsList").innerHTML=(state.suggestions||[]).map(s=>`<div class="feedback-item"><span><b>${s.user}</b> (${s.type}): ${s.text}</span><span class="status-pill">مسجل</span></div>`).join("")||"لا توجد اقتراحات.";
-  document.getElementById("adminAuditList").innerHTML=(state.auditLog||[]).map(x=>`<div class="audit-item">${x}</div>`).join("")||"لا يوجد سجل.";
-  document.getElementById("adminMaintMsg").value=state.maintenanceMsg||"";
-  document.getElementById("adminAnnouncementInput").value=state.announcementText||"";
-  previewAnnouncement();
-  renderGraduation();
-}
-function logAudit(msg){ state.auditLog=[`[${new Date().toLocaleTimeString("ar-JO")}] ${msg}`,...(state.auditLog||[])].slice(0,40); }
-function adminToggleUser(name){ const acc=getAccounts(), k=sanitizeUserKey(name); if(acc[k]){acc[k].disabled=!acc[k].disabled;saveAccounts(acc);logAudit(`تبديل حالة ${name}`);refreshAdminPanel();} }
-function adminArchiveUser(name){ if(!confirm(`نقل ${name} إلى الأرشيف؟`))return; const acc=getAccounts(), k=sanitizeUserKey(name); if(!acc[k])return; const arch=getArchive(); arch.push({...acc[k],archivedAt:new Date().toLocaleDateString("ar-JO")}); saveArchive(arch); delete acc[k]; saveAccounts(acc); logAudit(`أرشفة ${name}`); refreshAdminPanel(); }
-function adminRestoreUser(name){ const arch=getArchive(), idx=arch.findIndex(x=>x.name===name); if(idx<0)return; const item=arch.splice(idx,1)[0]; delete item.archivedAt; saveArchive(arch); const acc=getAccounts(); acc[sanitizeUserKey(name)]=item; saveAccounts(acc); logAudit(`استرجاع ${name}`); refreshAdminPanel(); }
-function adminClearArchiveConfirm(){ if(!confirm("تفريغ الأرشيف نهائياً؟"))return; saveArchive([]); refreshAdminPanel(); }
-function adminClearAuditLog(){ state.auditLog=[]; saveState(false); refreshAdminPanel(); }
-function adminToggleMaintenance(){ state.maintenanceMode=!state.maintenanceMode; logAudit(`الصيانة: ${state.maintenanceMode}`); saveState(false); pushRemoteConfig(true); renderAll(); refreshAdminPanel(); }
-function adminSaveMaintenanceMsg(){ state.maintenanceMsg=document.getElementById("adminMaintMsg").value; saveState(false); pushRemoteConfig(true); renderAll(); }
-function adminSaveAnnouncement(){ state.announcementText=document.getElementById("adminAnnouncementInput").value; lastSeenAnnouncement=state.announcementText; saveState(false); pushRemoteConfig(true); renderAll(); }
-function adminClearAnnouncement(){ state.announcementText=""; document.getElementById("adminAnnouncementInput").value=""; saveState(false); pushRemoteConfig(true); renderAll(); }
-function adminGrantAdminRole(){ const u=(document.getElementById("adminGrantUserInput").value||"").trim().toLowerCase(); if(!u)return; state.adminUsers=Array.from(new Set([...(state.adminUsers||[]),u])); saveState(false); pushRemoteConfig(true); syncAdminVisibility(); }
-function adminUnlockAllLevels(){ state.unlockedLevel=TOTAL_LEVELS; state.passedLevels=[1,2,3,4,5,6,7,8]; saveState(true); renderAll(); }
-function adminResetLevels(){ state.unlockedLevel=1; state.passedLevels=[]; saveState(true); renderAll(); }
-function adminToggleCertOverride(){ state.certUnlockedOverride=!state.certUnlockedOverride; saveState(false); renderGraduation(); showToast(state.certUnlockedOverride?"تم فتح الشهادة يدوياً":"تم إغلاق التجاوز"); }
-function adminAddXp(n){ state.xp=(state.xp||0)+n; saveState(true); renderAll(); }
-function adminResetProgress(){ state.xp=0; state.unlockedLevel=1; state.passedLevels=[]; state.mastered=[]; state.storyQuizDone={}; saveState(true); renderAll(); }
-function adminSetCurrentLevel(){ currentLevel=Number(document.getElementById("adminTargetLevel").value)||1; renderAll(); }
-function adminSetCustomXp(){ state.xp=Number(document.getElementById("adminCustomXp").value)||0; saveState(true); renderAll(); }
-function adminApplyCertMeta(){ state.certCustomName=document.getElementById("adminCustomName").value.trim(); state.certCustomCode=document.getElementById("adminCustomCode").value.trim(); saveState(true); renderGraduation(); showToast("تم حفظ بيانات الشهادة ✅"); }
-function adminSaveMediaAndButtons(){ state.showSuggestions=document.getElementById("adminShowSuggestions").checked; saveState(false); syncAdminVisibility(); showToast("تم الحفظ ✅"); }
-function adminSaveWotd(){ const en=document.getElementById("adminWotdEn").value.trim(), ar=document.getElementById("adminWotdAr").value.trim(); if(!en||!ar)return; state.customWotd={id:"custom_"+Date.now(),en,ar,ex:en,exAr:ar}; saveState(false); pushRemoteConfig(true); renderWotd(); }
-function adminResetAutoWotd(){ state.customWotd=null; saveState(false); pushRemoteConfig(true); renderWotd(); }
-function copyBroadcastConfigJson(){ navigator.clipboard?.writeText(JSON.stringify({maintenanceMode:state.maintenanceMode,announcementText:state.announcementText,customWotd:state.customWotd},null,2)); showToast("تم نسخ JSON 📋"); }
-async function pushRemoteConfig(showMsg=false){
-  try{ await fetch(`${FIREBASE_DB_URL}/config.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({version:(state.remoteConfigVersion||0)+1,maintenanceMode:!!state.maintenanceMode,maintenanceMsg:state.maintenanceMsg||"",announcementText:state.announcementText||"",adminUsers:state.adminUsers||["khaled"],customWotd:state.customWotd||null})}); if(showMsg)showToast("تم البث ✅"); }catch{ if(showMsg)showToast("تعذر البث"); }
-}
-async function syncRemoteConfig(showMsg=false){
-  try{ const r=await fetch(`${FIREBASE_DB_URL}/config.json?t=${Date.now()}`); if(r.ok){ const c=await r.json(); if(c){ state.maintenanceMode=!!c.maintenanceMode; state.maintenanceMsg=c.maintenanceMsg||state.maintenanceMsg; if(c.announcementText && c.announcementText!==lastSeenAnnouncement){lastSeenAnnouncement=c.announcementText;showTopAlert(`📢 ${c.announcementText}`);} state.announcementText=c.announcementText||""; if(Array.isArray(c.adminUsers))state.adminUsers=c.adminUsers; state.customWotd=c.customWotd||null; document.getElementById("syncStatusChip").textContent=`📡 Sync v${c.version||1}`; renderAll(); if(showMsg)showToast("تمت المزامنة ✅"); } } }catch{}
-}
-function submitSuggestion(){ const txt=(document.getElementById("suggestionText").value||"").trim(); if(!txt)return; state.suggestions=[{user:state.currentUser||"guest",type:document.getElementById("suggestionType").value,text:txt},...(state.suggestions||[])]; document.getElementById("suggestionText").value=""; saveState(false); renderAll(); showToast("تم إرسال الاقتراح ✅"); }
-function toggleMaintMusicQuick(){ showToast("تم تبديل موسيقى الانتظار"); }
-function toggleMaintAdminGate(){ document.getElementById("maintAdminBox").classList.toggle("show"); }
-function unlockFromMaintenance(){ if(document.getElementById("maintPinInput").value===ADMIN_PIN){ state.maintenanceMode=false; renderAll(); } }
-function finishWelcomeSplash(){ document.getElementById("welcomeSplash").classList.remove("show"); }
-function toggleSplashMusicQuick(){ showToast("تم تبديل الموسيقى"); }
+  function nextQuestion() {
+    if (qIndex + 1 < QUESTIONS.length) {
+      startQuestion(qIndex + 1);
+    } else {
+      AudioEngine.sfx.highEnd();
+      document.getElementById("highEndSummary").textContent =
+        `أنهيت جميع المراحل بنجاح! مجموع نقاطك: ${score} من ${QUESTIONS.length * 10}.`;
+      goScreen("high-end");
+    }
+  }
 
-renderAll();
-syncRemoteConfig(false);
-setInterval(()=>syncRemoteConfig(false),25000);
+  function openCertificate() {
+    const name = (document.getElementById("playerName").value || "خالد").trim();
+    document.getElementById("certName").textContent = name;
+    document.getElementById("certDetails").textContent =
+      `أتمّ ${name} الرحلة والقصص والمراحل بنجاح بمجموع ${score} نقطة.`;
+    AudioEngine.sfx.certificate();
+    goScreen("cert");
+  }
+
+  function toggleAmbient() {
+    AudioEngine.unlock();
+    ambientOn = !ambientOn;
+    AudioEngine.setAmbientEnabled(ambientOn);
+    const btn = document.getElementById("btnToggleAmbient");
+    btn.textContent = ambientOn ? "🎵 موسيقى الخلفية: شغّالة" : "🔇 موسيقى الخلفية: متوقفة";
+    btn.classList.toggle("active-toggle", ambientOn);
+  }
+
+  function toggleSfx() {
+    AudioEngine.unlock();
+    sfxOn = !sfxOn;
+    AudioEngine.setSfxEnabled(sfxOn);
+    const btn = document.getElementById("btnToggleSfx");
+    btn.textContent = sfxOn ? "🔊 المؤثرات: شغّالة" : "🔕 المؤثرات: متوقفة";
+    btn.classList.toggle("active-toggle", sfxOn);
+    if (sfxOn) AudioEngine.sfx.correct();
+  }
+
+  function testAllSounds() {
+    AudioEngine.unlock();
+    AudioEngine.sfx.enter();
+    setTimeout(() => AudioEngine.sfx.correct(), 350);
+    setTimeout(() => AudioEngine.sfx.certificate(), 800);
+  }
+
+  function exitApp() {
+    AudioEngine.sfx.exit();
+    setTimeout(() => {
+      AudioEngine.stopAmbient();
+      goScreen("intro");
+    }, 320);
+  }
 </script>
 </body>
 </html>
-جارٍ عرض index-v2.html.
