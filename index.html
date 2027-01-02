@@ -1,9 +1,12 @@
+index-v2.html
+100‎%‎
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AKM Learning</title>
+  <title>AKM Learning — منصة تعلم الإنجليزية</title>
+  <meta name="description" content="منصة AKM Learning لتعلم اللغة الإنجليزية عبر 8 مستويات، قصص حوارية بخلفيات مصورة، اختبار سريع بعد القصة، ألعاب، وشهادة إتمام." />
   <meta name="theme-color" content="#0284c7" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -69,7 +72,31 @@
     .word-head{display:flex;justify-content:space-between;align-items:center}
     .tag{font-size:.73rem;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--accent);font-weight:700}
     .en{font-size:1.12rem;font-weight:800}.ar{color:#7dd3fc;font-weight:700}.ex{color:var(--muted);font-size:.84rem}.ex-ar{color:#e2e8f0;font-size:.82rem}
-    .hidden-meaning{filter:blur(6px);cursor:pointer}.ar-hidden-mode{display:none}
+    .hidden-meaning{filter:blur(6px);cursor:pointer}
+
+    .story-stage{position:relative;overflow:hidden;border:1px solid rgba(56,189,248,.35);border-radius:18px;padding:16px;margin-top:12px;background-color:#0b162b;background-size:cover;background-position:center}
+    .story-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,26,.82),rgba(7,13,26,.94));z-index:0}
+    .story-stage > *{position:relative;z-index:1}
+    .story-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+    .scene-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+    .scene-pill{background:rgba(15,26,48,.88);border:1px solid rgba(56,189,248,.38);color:#7dd3fc;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;cursor:pointer}
+    .scene-pill:hover{background:rgba(56,189,248,.22)}
+    .story-lines{display:flex;flex-direction:column;gap:9px}
+    .story-line{background:rgba(15,26,48,.86);backdrop-filter:blur(4px);border:1px solid rgba(148,163,184,.25);border-radius:13px;padding:11px 13px;border-right:4px solid var(--accent);transition:.16s ease;cursor:pointer}
+    .story-line.alt{border-right-color:var(--accent-3)}
+    .story-line.active-line{background:rgba(24,42,76,.97);border-color:rgba(251,191,36,.75);box-shadow:0 0 0 2px rgba(251,191,36,.22)}
+    .story-line-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+    .story-speaker{font-size:.8rem;font-weight:800;color:#7dd3fc}
+    .story-line.alt .story-speaker{color:#e9d5ff}
+    .story-en{direction:ltr;text-align:left;font-weight:700;color:#f8fafc;line-height:1.55}
+    .story-en mark{background:rgba(56,189,248,.24);color:#7dd3fc;padding:0 4px;border-radius:4px}
+    .story-ar{color:#cbd5e1;font-size:.89rem;margin-top:4px;line-height:1.55}
+    .story-note{margin-top:11px;font-size:.83rem;color:#fde68a;background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.35);border-radius:11px;padding:9px 12px}
+    .story-mini-quiz{margin-top:12px;background:rgba(11,20,38,.92);border:1px solid rgba(168,85,247,.4);border-radius:14px;padding:12px}
+    .story-bg-preview{height:110px;border-radius:14px;border:1px solid var(--border);background-size:cover;background-position:center;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px}
+    .story-bg-preview::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,26,.35),rgba(7,13,26,.88))}
+    .story-bg-preview span{position:relative;z-index:1;font-weight:800;font-size:.84rem;color:#fde68a}
+
     .gate-card{max-width:460px;margin:36px auto;padding:24px;border-radius:20px;border:1px solid rgba(56,189,248,.35);background:var(--card)}
     .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card-2);padding:5px;border-radius:13px;margin-top:12px}
     .auth-tab{background:transparent;color:var(--muted)}.auth-tab.active{background:linear-gradient(135deg,var(--accent),#0284c7);color:#04111d}
@@ -78,7 +105,6 @@
     .welcome-splash{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 35%,rgba(56,189,248,.26),rgba(6,11,22,.96) 70%);backdrop-filter:blur(10px)}
     .welcome-splash.show{display:flex}
     .welcome-card{max-width:460px;width:100%;text-align:center;padding:30px 24px;border-radius:24px;background:linear-gradient(145deg,#0d1b36,#16294d);border:1px solid rgba(56,189,248,.48);box-shadow:0 24px 60px rgba(0,0,0,.55);animation:popIn .35s ease}
-    .welcome-card.grad-theme{background:linear-gradient(145deg,#1b1436,#2c1d4f);border-color:rgba(251,191,36,.65)}
     .welcome-emojis{font-size:2.2rem;letter-spacing:7px;animation:floatEmojis 1.8s ease-in-out infinite}
     .welcome-title{margin:12px 0 6px;font-size:1.65rem;font-weight:900;background:linear-gradient(90deg,#38bdf8,#fde68a,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .welcome-sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
@@ -99,7 +125,6 @@
     .cert-wrap{position:relative;margin-top:12px}
     .cert-card{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.2),transparent 55%),linear-gradient(145deg,#091326,#11203d 55%,#091326);border:2px solid rgba(251,191,36,.88);border-radius:22px;padding:24px 20px;text-align:center}
     .cert-ribbon{display:inline-block;padding:4px 16px;border-radius:999px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.55);color:#fde68a;font-size:.8rem;font-weight:800}
-    .cert-body{max-width:640px;margin:8px auto 0;color:#e2e8f0;font-size:.94rem;line-height:1.75}
     .cert-name{font-size:1.85rem;font-weight:900;margin:10px 0;background:linear-gradient(90deg,#fef08a,#f59e0b,#fef9c3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .cert-footer{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(251,191,36,.38)}
     .cert-seal{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fde68a,#d97706);color:#1f1300;font-weight:900;font-size:.8rem}
@@ -111,7 +136,6 @@
     .feedback-list,.audit-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
     .feedback-item,.audit-item{background:var(--card-2);border:1px solid var(--border);border-radius:11px;padding:9px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;font-size:.88rem}
     .status-pill{font-size:.73rem;padding:2px 8px;border-radius:999px;font-weight:700;background:rgba(56,189,248,.16);color:var(--accent)}
-    .status-pill.done{background:rgba(34,197,94,.18);color:#86efac}
     .status-pill.rej{background:rgba(239,68,68,.18);color:#fca5a5}
 
     .toast{position:fixed;bottom:16px;left:16px;background:#0b162b;color:#fff;border:1px solid var(--accent);padding:10px 14px;border-radius:12px;display:none;z-index:400;font-weight:700;font-size:.88rem}
@@ -228,6 +252,7 @@
         <div class="sub-tabs" style="margin-bottom:8px;">
           <button class="sub-tab active" id="admTabBroadcast" onclick="switchAdminTab('broadcast')">📡 البث والصيانة</button>
           <button class="sub-tab" id="admTabUsers" onclick="switchAdminTab('users')">👥 الطلاب والـ XP</button>
+          <button class="sub-tab" id="admTabStories" onclick="switchAdminTab('stories')">🎬 خلفيات القصص</button>
           <button class="sub-tab" id="admTabArchive" onclick="switchAdminTab('archive')">🗄️ أرشيف المحذوفات</button>
           <button class="sub-tab" id="admTabMedia" onclick="switchAdminTab('media')">🎛️ المحتوى والموسيقى</button>
           <button class="sub-tab" id="admTabAudit" onclick="switchAdminTab('audit')">📜 الاقتراحات والسجل</button>
@@ -248,10 +273,11 @@
             <button class="ok" onclick="adminSaveMaintenanceMsg()">حفظ الرسالة</button>
           </div>
           <div class="actions">
-            <input id="adminAnnouncementInput" type="text" placeholder="إشعار عام أعلى الصفحة..." style="flex:1;" />
+            <input id="adminAnnouncementInput" type="text" placeholder="إشعار عام أعلى الصفحة..." oninput="previewAnnouncement()" style="flex:1;" />
             <button class="warn" onclick="adminSaveAnnouncement()">نشر الإشعار</button>
             <button class="secondary" onclick="adminClearAnnouncement()">إخفاء</button>
           </div>
+          <div id="adminAnnPreview" style="font-size:.82rem;color:#fde68a;"></div>
           <div class="actions">
             <button class="purple" onclick="pushRemoteConfig(true)">🚀 بث فوري</button>
             <button class="secondary" onclick="copyBroadcastConfigJson()">📋 نسخ JSON</button>
@@ -267,9 +293,14 @@
 
         <div id="admSecUsers" class="admin-controls ui-hidden">
           <div class="toolbar">
-            <strong>👥 متابعة الطلاب (الليفل + XP):</strong>
+            <strong>👥 متابعة الطلاب (الليفل + XP + الإتقان):</strong>
             <div class="actions">
-              <input id="adminUserSearch" type="text" placeholder="بحث باسم الطالب..." oninput="refreshAdminPanel()" style="width:170px;" />
+              <input id="adminUserSearch" type="text" placeholder="بحث باسم الطالب..." oninput="refreshAdminPanel()" style="width:160px;" />
+              <select id="adminUserFilter" onchange="refreshAdminPanel()">
+                <option value="all">الكل</option>
+                <option value="active">نشط</option>
+                <option value="disabled">مجمّد</option>
+              </select>
               <select id="adminUserSort" onchange="refreshAdminPanel()">
                 <option value="xp">ترتيب: الأعلى XP</option>
                 <option value="level">ترتيب: الأعلى ليفل</option>
@@ -278,6 +309,24 @@
             </div>
           </div>
           <div class="admin-users-table" id="adminUsersList"></div>
+        </div>
+
+        <div id="admSecStories" class="admin-controls ui-hidden">
+          <strong>🎬 تخصيص خلفية الحوار (Back Photo) لكل جزء (Part 1 / Part 2):</strong>
+          <div class="actions">
+            <select id="adminStoryLevelSelect" onchange="loadStoryBgInput()">
+              <option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option>
+              <option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option>
+            </select>
+            <select id="adminStoryPartSelect" onchange="loadStoryBgInput()">
+              <option value="0">الحوار 1 (Part 1)</option>
+              <option value="1">الحوار 2 (Part 2)</option>
+            </select>
+            <input id="adminStoryBgUrl" type="url" placeholder="رابط صورة خلفية اختياري..." oninput="updateStoryBgPreview()" style="flex:1;" />
+            <button class="ok" onclick="adminSaveStoryBg()">حفظ الخلفية</button>
+            <button class="secondary" onclick="adminClearStoryBg()">افتراضي</button>
+          </div>
+          <div class="story-bg-preview" id="adminStoryBgPreview"><span>معاينة الخلفية مع طبقة التظليل الداكنة</span></div>
         </div>
 
         <div id="admSecArchive" class="admin-controls ui-hidden">
@@ -312,38 +361,14 @@
             <button class="ok" onclick="adminApplyCertMeta()">حفظ الشهادة</button>
           </div>
           <div class="actions">
-            <input id="adminSplashSec" type="number" min="1" max="15" placeholder="ثواني Welcome" style="width:140px;" />
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminSplashEnabled" /> Welcome</label>
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminWelcomeMusic" /> موسيقى Welcome</label>
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradMusic" /> موسيقى التهنئة</label>
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminMaintMusic" /> موسيقى الانتظار</label>
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminGradSplashAuto" /> تهنئة تلقائية</label>
-            <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowInstallBtn" /> زر التثبيت</label>
             <label class="chip" style="cursor:pointer;"><input type="checkbox" id="adminShowSuggestions" /> الاقتراحات</label>
-            <select id="adminMusicVolume">
-              <option value="0.35">هادئ</option><option value="0.65">متوسط</option><option value="0.95">عالي</option>
-            </select>
             <button class="ok" onclick="adminSaveMediaAndButtons()">حفظ</button>
-          </div>
-          <div class="actions">
-            <select id="adminWelcomeTrack"><option value="ambient">Welcome: هادئ</option><option value="piano">بيانو</option><option value="celebration">احتفالي</option><option value="wait">انتظار</option><option value="custom">مخصص</option></select>
-            <input id="adminWelcomeUrl" type="url" placeholder="رابط MP3 Welcome..." style="flex:1;" />
-            <button class="secondary" onclick="document.getElementById('welcomeFilePick').click()">📁</button>
-            <input id="welcomeFilePick" type="file" accept="audio/*" style="display:none;" onchange="pickLocalMusic(event,'welcome')" />
-            <button class="secondary" onclick="previewWelcomeMusic()">🎵</button>
-            <button class="danger" onclick="stopAmbientMusic()">⏹️</button>
           </div>
           <div class="actions">
             <input id="adminWotdEn" type="text" placeholder="كلمة اليوم EN..." style="flex:1;" />
             <input id="adminWotdAr" type="text" placeholder="المعنى AR..." style="flex:1;" />
             <button class="ok" onclick="adminSaveWotd()">تحديث</button>
             <button class="secondary" onclick="adminResetAutoWotd()">🗓️ تلقائي</button>
-          </div>
-          <div class="actions">
-            <button class="secondary" onclick="adminExportBackup()">📤 تصدير JSON</button>
-            <button class="secondary" onclick="document.getElementById('adminImportFile').click()">📥 استيراد JSON</button>
-            <input id="adminImportFile" type="file" accept="application/json" style="display:none;" onchange="adminImportBackup(event)" />
-            <button class="danger" onclick="adminWipeAllAccounts()">🗑️ مسح كل الحسابات</button>
           </div>
           <div class="admin-cert-preview">
             <strong>🏅 معاينة الشهادة:</strong>
@@ -387,6 +412,7 @@
         </div>
         <div class="sub-tabs">
           <button class="sub-tab active" id="tabWords" onclick="switchLevelTab('words')">📖 الكلمات</button>
+          <button class="sub-tab" id="tabStory" onclick="switchLevelTab('story')">🎬 القصة</button>
           <button class="sub-tab" id="tabGame" onclick="switchLevelTab('game')">🎮 اللعبة</button>
           <button class="sub-tab" id="tabQuiz" onclick="switchLevelTab('quiz')">📝 الامتحان</button>
           <button class="sub-tab" id="tabMistakes" onclick="switchLevelTab('mistakes')">🎯 أخطائي (<span id="mistakesCountBadge">0</span>)</button>
@@ -395,6 +421,24 @@
 
         <div id="levelWordsView">
           <div class="grid" id="wordsGrid"></div>
+        </div>
+
+        <div id="levelStoryView" style="display:none;margin-top:10px;">
+          <div class="toolbar">
+            <div>
+              <strong id="storyHeaderTitle">🎬 قصص وحوارات الليفل</strong>
+              <div style="color:var(--muted);font-size:.82rem;">حواران قصيران بخلفيات مصورة + شريط عبارات + اختبار سريع (+10 XP)</div>
+            </div>
+            <div class="actions">
+              <button class="secondary" id="storyPart0Btn" onclick="activeStoryPart=0;activeStoryLineIdx=-1;renderStory()">الحوار 1</button>
+              <button class="secondary" id="storyPart1Btn" onclick="activeStoryPart=1;activeStoryLineIdx=-1;renderStory()">الحوار 2</button>
+              <button class="purple" onclick="storyHideAr=!storyHideAr;renderStory()">👁️ الترجمة</button>
+              <button class="ok" onclick="speakCurrentStory(1)">🔊 تشغيل الحوار</button>
+              <button class="secondary" onclick="speakCurrentStory(.72)">🐢 بطيء</button>
+              <button class="danger" onclick="speechSynthesis?.cancel()">⏹️</button>
+            </div>
+          </div>
+          <div id="storyContainer"></div>
         </div>
 
         <div id="levelGameView" style="display:none;margin-top:10px;">
@@ -493,348 +537,10 @@
 const ADMIN_PIN = "khaled911@";
 const ACCOUNTS_KEY = "akm_accounts_v1";
 const ARCHIVE_KEY = "akm_deleted_archive_v1";
-const KEY = "akm_learning_v26";
+const KEY = "akm_learning_v27";
 const TOTAL_LEVELS = 8;
+const TOTAL_WORDS_COUNT = 80;
 const FIREBASE_DB_URL = "https://akm-learning-default-rtdb.firebaseio.com";
-
-const EXTRA_PHRASES_BY_LEVEL = {
-  1: [
-    ["☀️","صباح","Good morning","صباح الخير","Good morning, have a nice day.","صباح الخير، أتمنى لك يوماً جميلاً."],
-    ["🌇","مساء","Good evening","مساء الخير","Good evening, how was your day?","مساء الخير، كيف كان يومك؟"],
-    ["🌙","ليل","Good night","تصبح على خير","Good night, sleep well.","تصبح على خير، نوم هانئ."],
-    ["❓","سؤال","How are you?","كيف حالك؟","Hey, how are you feeling today?","أهلاً، كيف حاسس اليوم؟"],
-    ["😊","ترحيب","Welcome","أهلاً وسهلاً","Welcome to our home!","أهلاً وسهلاً في بيتنا!"],
-    ["🙇","اعتذار","My bad","غلطتي / آسف","My bad, I didn't see you.","غلطتي، ما شفتك."],
-    ["🙌","شكر","Thanks a ton","شكراً جزيلاً","Thanks a ton for the ride!","شكراً جزيلاً على التوصيلة!"],
-    ["💬","موافقة","Exactly","بالضبط","Exactly what I meant.","هذا اللي كنت أقصده بالضبط."],
-    ["🤔","تأكيد","Are you sure?","متأكد؟","Are you sure about the time?","متأكد من الموعد؟"],
-    ["👀","انتباه","Look out","انتبه / حاسب","Look out for that step!","انتبه من هاي الدرجة!"],
-    ["🚶","حركة","Come along","تعال معنا","Come along, we're leaving now.","تعال معنا، طالعين هسه."],
-    ["🛑","توقف","Wait a sec","ثانية وحدة","Wait a sec, I forgot my keys.","ثانية وحدة، نسيت مفاتيحي."],
-    ["📍","مكان","Right here","هنا بالضبط","The shop is right here.","المحل هنا بالضبط."],
-    ["🧭","اتجاه","Over there","هناك","Your friend is over there.","صاحبك واقف هناك."],
-    ["🆕","جديد","What's new?","شو الجديد؟","Long time no see, what's new?","زمان ما شفناك، شو الجديد؟"],
-    ["🏡","منزل","Heading home","مروّح عالبيت","I'm heading home after class.","مروّح عالبيت بعد المحاضرة."],
-    ["📞","اتصال","Call me later","رن علي بعدين","Call me later when you're free.","رن علي بعدين لما تفضى."],
-    ["✉️","رسالة","Text me","راسلني","Text me when you get in.","راسلني لما تدخل."],
-    ["👌","ممتاز","Spot on","إصابة بالهدف","Your answer was spot on.","جوابك كان دقيق جداً."],
-    ["😅","إحراج","Oops","أوبس / عفواً","Oops, wrong button!","عفواً، كبست الزر الغلط!"],
-    ["🎉","تهنئة","Congrats","مبروك","Congrats on passing!","مبروك النجاح!"],
-    ["🍀","تمني","Good luck","بالتوفيق","Good luck on your exam!","بالتوفيق في امتحانك!"],
-    ["🤲","دعاء","Bless you","يرحمك الله","Bless you, need a tissue?","يرحمك الله، بدك محرمة؟"],
-    ["🕒","موعد","On time","في الموعد","She always arrives on time.","هي دايماً بتوصل بالموعد."],
-    ["⌛","تأخر","Running late","متأخر شوي","Sorry, I'm running late.","آسف، متأخر شوي."],
-    ["🚪","دخول","Come in","تفضل ادخل","The door is open, come in.","الباب مفتوح، تفضل ادخل."],
-    ["🪑","جلوس","Have a seat","تفضل اقعد","Have a seat and relax.","تفضل اقعد وارتاح."],
-    ["🧾","توضيح","I mean","قصدي","I mean the blue one, not red.","قصدي الأزرق مش الأحمر."],
-    ["👂","استماع","Go ahead","تفضّل احكِ","Go ahead, I'm listening.","تفضّل احكِ، أنا سامعك."],
-    ["🤐","سر","Keep it quiet","خلّيه بيننا","Keep it quiet for now.","خلّيه سر هسه."],
-    ["🔄","تبديل","Never mind","ولا كأني حكيت","Never mind, I found it.","ولا يهمك، لقيتها."],
-    ["💡","معلومة","Good to know","معلومة حلوة","Good to know before we go.","شيء حلو نعرفه قبل ما نطلع."],
-    ["🧩","توافق","Same here","وأنا كمان","You're tired? Same here.","تعبان؟ وأنا كمان."],
-    ["⛅","طقس","Nice weather","الجو حلو","Nice weather for a walk.","الجو حلو للمشي."],
-    ["🌧️","مطر","It's pouring","عم تشتي بغزارة","Bring an umbrella, it's pouring.","جيب شمسية، عم تشتي بغزارة."],
-    ["🕶️","شمس","Too sunny","الشمس قوية","It's too sunny without sunglasses.","الشمس قوية بدون نظارات."],
-    ["🧥","برد","Kinda chilly","بارد شوي","It's kinda chilly tonight.","الجو بارد شوي الليلة."],
-    ["🔋","طاقة","I'm wiped","مهدود حيلي","Long shift, I'm wiped out.","دوام طويل، مهدود حيلي."],
-    ["👋","لقاء","See you soon","نلتقي قريباً","See you soon, my friend.","نلتقي قريباً يا صاحبي."],
-    ["✨","ختام","Have fun","انبسط / استمتع","Have fun at the event!","انبسط في الفعالية!"]
-  ],
-  2: [
-    ["🥐","فطور","Freshly baked","مخبوز طازج","These croissants are freshly baked.","هاي الكرواسون مخبوزة طازجة."],
-    ["🧊","مشروب","No ice","بدون ثلج","Iced tea with no ice, please.","شاي مثلج بدون ثلج لو سمحت."],
-    ["🥛","حليب","Oat milk","حليب شوفان","Can I get oat milk instead?","أقدر أبدّل لحليب شوفان؟"],
-    ["🍯","تحلية","Extra sweet","زيادة سكر","Not extra sweet, just light.","مش زيادة سكر، خفيف."],
-    ["🧂","بهارات","On the side","على جنب","Put the sauce on the side.","حط الصوص على جنب."],
-    ["🛒","سلة","Shopping cart","عربة تسوق","Grab a shopping cart near the door.","خذ عربة تسوق قرب الباب."],
-    ["🏷️","تخفيض","Clearance","تصفية","Everything here is on clearance.","كل شيء هون عليه تصفية."],
-    ["📦","مقاس","Size up","مقاس أكبر","I need to size up on this jacket.","لازم آخذ مقاس أكبر للجاكيت."],
-    ["🪞","قياس","Fitting room","غرفة القياس","Where is the fitting room?","وين غرفة القياس؟"],
-    ["🧾","إرجاع","Return window","مدة الإرجاع","What is the return window?","شو مدة الإرجاع؟"],
-    ["🪙","كاش","Exact cash","المبلغ بالضبط","Do you have exact cash?","معك المبلغ بالضبط؟"],
-    ["📱","محفظة","Tap to pay","الدفع باللمس","Can I tap to pay here?","أقدر أدفع باللمس هون؟"],
-    ["🥗","خيارات","Vegan option","خيار نباتي","Do you have a vegan option?","عندكم خيار نباتي؟"],
-    ["⚠️","حساسية","Nut allergy","حساسية مكسرات","I have a nut allergy.","عندي حساسية من المكسرات."],
-    ["🍽️","تقديم","Separate checks","فواتير منفصلة","Can we get separate checks?","ممكن فواتير منفصلة؟"],
-    ["💧","ماء","Tap water","ماء حنفية","Just tap water for me.","بس ماء عادي لي."],
-    ["☕","حرارة","Extra hot","ساخن جداً","Make it extra hot, please.","اعملها ساخنة جداً لو سمحت."],
-    ["🥖","خبز","Whole wheat","قمح كامل","Do you have whole wheat bread?","عندكم خبز قمح كامل؟"],
-    ["🛍️","كيس","Paper bag","كيس ورقي","A paper bag is fine.","كيس ورقي ممتاز."],
-    ["🎁","هدية","Gift wrap","تغليف هدايا","Do you offer gift wrapping?","عندكم تغليف هدايا؟"],
-    ["⭐","تقييم","Best seller","الأكثر مبيعاً","What is your best seller?","شو الأكثر مبيعاً عندكم؟"],
-    ["⏳","انتظار","Waitlist","قائمة انتظار","How long is the waitlist?","قديش مدة الانتظار؟"],
-    ["🍋","نكهة","Fresh lemon","ليمون طازج","Add fresh lemon to the tea.","أضف ليمون طازج للشاي."],
-    ["🥄","أدوات","Extra napkins","محارم إضافية","Can we get extra napkins?","ممكن محارم إضافية؟"],
-    ["🏷️","ضريبة","Tax included","شامل الضريبة","Is tax included in the price?","هل الضريبة داخلة بالسعر؟"],
-    ["🍫","حلويات","Not too sugary","مش حالي كثير","Something not too sugary.","شيء مش حالي كثير."],
-    ["🥩","استواء","Medium well","نضج متوسط","Steak medium well, please.","الستيك نضج متوسط لو سمحت."],
-    ["🧃","عصير","Freshly squeezed","معصور طازج","Is this juice freshly squeezed?","هل العصير معصور طازج؟"],
-    ["🔄","تبديل","Swap sides","تبديل الجانبيات","Can I swap the fries for salad?","أقدر أبدّل البطاطا بسلطة؟"],
-    ["💳","حد","Credit limit","حد البطاقة","My card declined, try another.","البطاقة رفضت، جرّب ثانية."],
-    ["🏪","ساعات","Closing soon","قريب يسكّر","Are you closing soon?","قريب تسكّروا؟"],
-    ["📦","طلب","Pick up order","استلام طلب","I'm here to pick up an order.","جاي أستلم طلب."],
-    ["🧄","إضافة","Garlic sauce","صلصة ثوم","Extra garlic sauce on top.","زيادة صلصة ثوم فوق."],
-    ["🫙","علبة","Leftovers box","علبة بقايا","Can I get a box for leftovers?","ممكن علبة لبقايا الأكل؟"],
-    ["🥤","حجم","Large size","حجم كبير","Make it a large size.","اعملها حجم كبير."],
-    ["🍎","فواكه","Ripe bananas","موز ناضج","Pick the ripe bananas.","اختر الموز الناضج."],
-    ["🧾","عرض","Combo deal","عرض وجبة","Is there a combo deal?","في عرض وجبة؟"],
-    ["🔔","خدمة","Ready to order","جاهزين للطلب","We're ready to order now.","جاهزين نطلب هسه."],
-    ["🌿","أعشاب","Fresh mint","نعناع طازج","Mint tea with fresh mint.","شاي نعناع بورق طازج."],
-    ["👍","رضا","Hit the spot","على الجرح / ممتاز","That coffee hit the spot!","هاي القهوة إجت بوقتها!"]
-  ],
-  3: [
-    ["🚕","أجرة","Meter on","شغّل العداد","Please turn the meter on.","لو سمحت شغّل العداد."],
-    ["🛣️","طريق","Toll road","طريق برسوم","Avoid toll roads if possible.","تجنب الطرق برسوم لو أمكن."],
-    ["🚌","باص","Express bus","باص سريع","Does this go to downtown?","هذا يروح لوسط البلد؟"],
-    ["🚇","مترو","Platform two","الرصيف الثاني","Train leaves from platform two.","القطار يطلع من الرصيف الثاني."],
-    ["🛑","إشارة","U-turn ahead","دوران للخلف","There's a U-turn ahead.","في دوران للخلف قدامنا."],
-    ["🚗","نزول","Drop me here","نزّلني هون","You can drop me right here.","تقدر تنزّلني هون."],
-    ["🧳","حقائب","Carry-on only","حقيبة يد فقط","I'm traveling carry-on only.","مسافر بحقيبة يد فقط."],
-    ["🎫","تذكرة","Round trip","ذهاب وإياب","One round-trip ticket, please.","تذكرة ذهاب وإياب لو سمحت."],
-    ["🗺️","خريطة","Offline map","خريطة أوفلاين","Download the offline map first.","نزّل الخريطة أوفلاين أولاً."],
-    ["⛽","وقود","Fill it up","فوّل البنزين","Fill it up with unleaded.","فوّل بنزين خالي رصاص."],
-    ["🚦","ممر","Bike lane","مسار دراجات","Watch out for the bike lane.","انتبه لمسار الدراجات."],
-    ["🛫","مطار","Terminal one","الصالة الأولى","Flight departs from terminal one.","الرحلة تقلع من الصالة الأولى."],
-    ["🛂","جواز","Passport control","الجوازات","Where is passport control?","وين قسم الجوازات؟"],
-    ["💺","مقعد","Window seat","مقعد شباك","I prefer a window seat.","بفضّل مقعد شباك."],
-    ["🌧️","طريق","Slippery road","طريق زلق","Drive slow, road is slippery.","سوق بشويش، الطريق زلق."],
-    ["🅿️","موقف","Valet parking","صف سيارات","Do you have valet parking?","عندكم خدمة صف سيارات؟"],
-    ["🧭","شمال","Heading north","متجه شمالاً","We're heading north on highway.","متجهين شمالاً عالطريق السريع."],
-    ["⏱️","وصول","ETA","الوقت المتوقع","What's our ETA?","قديش الوقت المتوقع للوصول؟"],
-    ["🚧","إغلاق","Road closed","الطريق مغلق","This street is closed today.","الشارع مسكّر اليوم."],
-    ["🚶","مشاة","Crosswalk","ممر مشاة","Stop at the crosswalk.","توقف عند ممر المشاة."],
-    ["🚆","تأخير","Missed train","فاتني القطار","I missed the last train.","راح عليّ آخر قطار."],
-    ["📍","نقطة","Pickup pin","نقطة الالتقاط","Move the pickup pin to the gate.","انقل نقطة الالتقاط للبوابة."],
-    ["🔋","شحن","Charging station","محطة شحن","Looking for an EV charger.","بدور على شاحن سيارات."],
-    ["🎫","صلاحية","Valid ticket","تذكرة صالحة","Keep your ticket until exit.","خلّي التذكرة معك للخروج."],
-    ["🧳","وزن","Baggage claim","استلام الأمتعة","Baggage claim is downstairs.","استلام الأمتعة تحت."],
-    ["🚦","أولوية","Yield here","أعطِ الأولوية","Yield to oncoming traffic.","أعطِ الأولوية للقادمين."],
-    ["📞","سائق","Driver arrived","السائق وصل","Your driver has arrived outside.","السائق وصل برا."],
-    ["🛶","رحلة","Boat ferry","عبارة بحرية","Ferry leaves every hour.","العبارة تطلع كل ساعة."],
-    ["🧭","بديل","Alternate route","مسار بديل","Maps found an alternate route.","الخرائط لقت مسار بديل."],
-    ["🪟","هواء","Roll down","افتح الشباك","Can you roll down the window?","ممكن تفتح الشباك؟"],
-    ["🛑","توقف","Pull over","اصفط عالجنب","Pull over by that café.","اصفط عند هذا المقهى."],
-    ["🧳","قفل","Luggage locker","خزانة أمتعة","Any luggage lockers nearby?","في خزائن أمتعة قريبة؟"],
-    ["✈️","تأكيد","Gate change","تغيير البوابة","Gate changed at the last minute.","البوابة تغيرت بآخر لحظة."],
-    ["🚲","مشاركة","Bike rental","استئجار دراجة","Where do I return the bike?","وين أرجّع الدراجة؟"],
-    ["🛣️","مسرب","Right lane","المسرب الأيمن","Stay in the right lane.","خليك بالمسرب الأيمن."],
-    ["🧾","إيصال","Toll receipt","وصل الرسوم","Need a receipt for expenses.","بدي وصل للمصاريف."],
-    ["🧭","بعد","How far","كم يبعد","How far is the station?","كم تبعد المحطة؟"],
-    ["🚦","ضوء","Green light","إشارة خضراء","Go on the green light.","تحرك مع الإشارة الخضراء."],
-    ["🧳","حزم","Pack light","خفّف أمتعة","Always pack light for weekend.","دايماً خفّف أمتعتك لعطلة نهاية الأسبوع."],
-    ["🏁","سلامة","Safe trip","رحلة آمنة","Have a safe trip back!","رحلة عودة آمنة!"]
-  ],
-  4: [
-    ["💻","برمجة","Bug fix","إصلاح خطأ","Deploying a quick bug fix.","عم برفع إصلاح سريع لخطأ."],
-    ["📋","اجتماع","Standup call","اجتماع سريع","Daily standup is at ten.","الاجتماع السريع الساعة عشرة."],
-    ["📁","تنظيم","Folder structure","هيكلة مجلدات","Clean up the folder structure.","رتّب هيكلة المجلدات."],
-    ["🔑","صلاحية","Access denied","رفض الوصول","Getting access denied on API.","عم يطلع رفض وصول للـ API."],
-    ["🧪","اختبار","Edge case","حالة حدية","Did you test that edge case?","هل فحصت الحالة الحدية؟"],
-    ["📤","رفع","Push changes","رفع التعديلات","Push your changes to main.","ارفع تعديلاتك لفرع main."],
-    ["📥","سحب","Pull latest","سحب الأحدث","Pull the latest code first.","اسحب آخر كود أولاً."],
-    ["📝","توثيق","Read the docs","اقرأ التوثيق","Check the docs for details.","شوف التوثيق للتفاصيل."],
-    ["⚙️","إعداد","Environment var","متغير بيئة","Add the key in env vars.","أضف المفتاح في متغيرات البيئة."],
-    ["🐛","تتبع","Stack trace","سجل الخطأ","Paste the full stack trace.","الصق سجل الخطأ كامل."],
-    ["📊","أداء","Latency spike","ارتفاع التأخير","Seeing a latency spike today.","في ارتفاع بالتأخير اليوم."],
-    ["🔒","تشفير","Rate limit","حد الطلبات","We hit the API rate limit.","وصلنا لحد الطلبات."],
-    ["🧩","مراجعة","Code review","مراجعة كود","Ready for your code review.","جاهز لمراجعة الكود."],
-    ["🗂️","أرشيف","Deprecated","ملغى / قديم","That endpoint is deprecated.","هذا الرابط صار قديماً."],
-    ["🖥️","شاشة","Screen share","مشاركة شاشة","Can you share your screen?","ممكن تشارك الشاشة؟"],
-    ["🎙️","صوت","On mute","كاتم الصوت","You're on mute right now.","أنت كاتم الصوت هسه."],
-    ["📌","متابعة","Follow up","متابعة","I'll follow up by email.","رح أتابع بالإيميل."],
-    ["⏱️","تقدير","Rough estimate","تقدير تقريبي","Give me a rough estimate.","أعطني تقدير تقريبي."],
-    ["🎯","نطاق","Out of scope","خارج النطاق","That feature is out of scope.","هاي الميزة خارج النطاق."],
-    ["🧱","بنية","Boilerplate","قالب جاهز","Skip the boilerplate setup.","تجاوز إعداد القالب الجاهز."],
-    ["🔄","إعادة","Roll back","تراجع عن نسخة","Roll back the last release.","ارجع عن آخر إصدار."],
-    ["☁️","سحابة","Cold start","إقلاع بارد","Serverless had a cold start.","الدالة أخذت وقت إقلاع."],
-    ["🧾","سجل","Audit trail","سجل تدقيق","Keep an audit trail of edits.","احتفظ بسجل للتعديلات."],
-    ["🔍","بحث","Root cause","السبب الجذري","Found the root cause of crash.","لقينا السبب الجذري للانهيار."],
-    ["📐","تصميم","Wireframe","مخطط أولي","Draft a quick wireframe.","ارسم مخطط أولي سريع."],
-    ["✅","قبول","Sign off","اعتماد نهائي","Waiting for manager sign-off.","بانتظار اعتماد المدير."],
-    ["📦","اعتمادية","Dependency","تبعية مكتبة","Update that outdated dependency.","حدّث المكتبة القديمة."],
-    ["🛡️","أمان","Sanitize input","تعقيم المدخلات","Always sanitize user input.","دايماً عقّم مدخلات المستخدم."],
-    ["⚡","تحسين","Cache hit","إصابة كاش","Great cache hit ratio.","نسبة إصابة الكاش ممتازة."],
-    ["📄","ملخص","TL;DR","ملخص سريع","Give me the TL;DR version.","أعطني الملخص السريع."],
-    ["🗓️","تخطيط","Sprint goal","هدف السبرنت","Stay aligned on sprint goal.","خليك متوافق مع هدف السبرنت."],
-    ["🔗","ربط","Webhook","خطاف ويب","Verify the webhook signature.","تحقق من توقيع الـ webhook."],
-    ["🧪","تجربة","Staging build","نسخة تجريبية","Test it on staging first.","افحصها على التجريبي أولاً."],
-    ["📉","تنبيه","False alarm","إنذار كاذب","Turned out to be false alarm.","طلع إنذار كاذب."],
-    ["💬","نقاش","Action item","بند عمل","List the action items below.","اكتب بنود العمل تحت."],
-    ["🖥️","اختصار","Keyboard shortcut","اختصار لوحة","Learn the editor shortcuts.","تعلّم اختصارات المحرر."],
-    ["📂","نسخ","Clone repo","نسخ المستودع","Clone the repo locally.","انسخ المستودع على جهازك."],
-    ["🔧","صيانة","Hotfix","إصلاح عاجل","Shipping a hotfix tonight.","عم نرفع إصلاح عاجل الليلة."],
-    ["📈","مقياس","Throughput","معدل المعالجة","Monitor database throughput.","راقب معدل معالجة القاعدة."],
-    ["🎓","تعلم","Aha moment","لحظة فهم","Finally had an aha moment.","أخيراً فهمتها تماماً."]
-  ],
-  5: [
-    ["😬","توتر","Nervous","متوتر","A bit nervous before interview.","شوي متوتر قبل المقابلة."],
-    ["😌","سكينة","Peaceful","هادئ البال","It feels so peaceful here.","المكان مريح وهادئ جداً."],
-    ["🤩","إعجاب","Mind-blown","مذهول","That demo was mind-blown!","العرض كان مذهل جداً!"],
-    ["😒","ملل","Bored stiff","زهقان عالآخر","I'm bored stiff in traffic.","زهقان عالآخر بالأزمة."],
-    ["😠","غضب","Fed up","طفح الكيل","I'm fed up with bugs.","طفح الكيل من الأخطاء."],
-    ["🥺","تعاطف","Poor thing","يا حرام","Poor thing, it's raining.","يا حرام، عم تشتي."],
-    ["😎","ثقة","Got this","قدها","Don't worry, we got this.","لا تقلق، إحنا قدها."],
-    ["🫠","إرهاق","Burned out","احتراق نفسي","Taking days off to avoid burnout.","آخذ إجازة لتجنب الإرهاق."],
-    ["🤗","ترحيب","So glad","سعيد جداً","So glad you could make it!","سعيد جداً إنك قدرت تجي!"],
-    ["😳","خجل","Embarrassed","محرج","So embarrassed I forgot!","محرج جداً إني نسيت!"],
-    ["🙃","سخرية","Figures","متوقع","Connection dropped again. Figures.","الفصل رجع. متوقع."],
-    ["😤","إحباط","Frustrated","محبط","Frustrated with slow Wi-Fi.","محبط من بطء الواي فاي."],
-    ["🥳","فرح","Overjoyed","طاير من الفرح","Overjoyed with the results!","طاير من الفرح بالنتائج!"],
-    ["😶","صدمة","Speechless","عاجز عن الكلام","Left me completely speechless.","خلّاني عاجز عن الكلام."],
-    ["🤞","أمل","Fingers crossed","بالتوفيق / نأمل","Fingers crossed for tomorrow.","متأملين خير لبكرة."],
-    ["😮","تشكيك","Seriously?","من جد؟","Seriously? You did that?","من جد؟ أنت عملت هيك؟"],
-    ["😌","اطمئنان","Reassured","مطمئن","Your message reassured me.","رسالتك طمأنتني."],
-    ["😴","نعاس","Sleepyhead","نعسان","Stop yawning, sleepyhead.","بطّل تتثاءب يا نعسان."],
-    ["😒","استغراب","Sketchy","مريب","That offer sounds sketchy.","العرض يبدو مريباً."],
-    ["💪","حماس","Pumped","متحمس جداً","Pumped for the new semester!","متحمس جداً للفصل الجديد!"],
-    ["🥲","تأثر","Bittersweet","فرح ممزوج بحزن","Graduation feels bittersweet.","التخرج شعور مختلط."],
-    ["🤔","شك","Doubtful","مشكوك فيه","I'm doubtful it'll rain.","شاكك إنها رح تشتي."],
-    ["😇","براءة","Innocent","بريء","Don't look so innocent!","لا تبين بريء هيك!"],
-    ["🙄","تضجر","Seriously now","عنجد عاد","Oh come on, seriously?","يا عمي عنجد؟"],
-    ["🫶","محبة","Warmhearted","طيب القلب","Such a warmhearted person.","شخص طيب القلب فعلاً."],
-    ["😣","ألم","Hurts a bit","يوجع شوي","My shoulder hurts a bit.","كتفي يوجعني شوي."],
-    ["🤩","إلهام","Inspired","ملهم","Your story really inspired me.","قصتك ألهمتني جداً."],
-    ["😮‍💨","تنهد","Phew","أوف / الحمد لله","Phew, that was close!","أوف، كانت قريبة!"],
-    ["🧐","فضول","Curious","فضولي","Curious how it works.","فضولي أعرف كيف تشتغل."],
-    ["🤝","تقدير","Respect","احترام","Much respect for your effort.","كل الاحترام لمجهودك."],
-    ["😞","خيبة","Let down","خاب أملي","A bit let down by ending.","شوي خاب أملي بالنهاية."],
-    ["🌞","تفاؤل","Hopeful","متفائل","Hopeful for a better week.","متفائل بأسبوع أحسن."],
-    ["🤐","تحفظ","No comment","لا تعليق","No comment on that.","لا تعليق على هذا."],
-    ["🎉","حفاوة","Cheers","تسلم / صحتين","Cheers for the help!","تسلم على المساعدة!"],
-    ["😓","قلق","Uneasy","قلقان","Feeling uneasy about delay.","حاسس بقلق من التأخير."],
-    ["💖","حنين","Nostalgic","حنين للماضي","Old photos make me nostalgic.","الصور القديمة تثير الحنين."],
-    ["👏","إشادة","Well earned","تستاهلها","That promotion is well earned.","الترقية تستاهلها عن جدارة."],
-    ["🤨","ارتياب","Hold up","استنى شوي","Hold up, check the math.","استنى، راجع الحساب."],
-    ["🕊️","سلام","At ease","مرتاح","Now I can put my mind at ease.","هسه أقدر أرتاح نفسياً."],
-    ["🌟","فخر","Proud of you","فخور فيك","So proud of your progress!","فخور جداً بتقدمك!"]
-  ],
-  6: [
-    ["💤","نوم","Deep sleep","نوم عميق","Need eight hours of deep sleep.","محتاج ثمان ساعات نوم عميق."],
-    ["🏃","لياقة","Cardio","تمارين قلب","Thirty minutes of cardio.","ثلاثون دقيقة تمارين قلب."],
-    ["🥗","خضار","Leafy greens","ورقيات خضراء","Eat more leafy greens.","كُل ورقيات خضراء أكثر."],
-    ["🧴","عناية","Sunscreen","واقي شمس","Wear sunscreen every morning.","حط واقي شمس كل صباح."],
-    ["🦷","أسنان","Floss daily","خيط الأسنان","Brush and floss daily.","فرّش واستخدم الخيط يومياً."],
-    ["👁️","نظر","Screen break","راحة للعين","Take a twenty-second break.","خذ استراحة عشرين ثانية."],
-    ["🧘","تمدد","Stretch out","تمدد","Stretch out after sitting.","تمدد بعد الجلوس الطويل."],
-    ["🍵","مشروب","Herbal tea","شاي أعشاب","Sip herbal tea before bed.","اشرب شاي أعشاب قبل النوم."],
-    ["🩺","حرارة","Fever","حرارة","Check if you have a fever.","تأكد إذا عندك حرارة."],
-    ["🤧","برد","Stuffy nose","انسداد أنف","Steam helps a stuffy nose.","البخار يريح انسداد الأنف."],
-    ["🩹","جرح","Bandage","لاصق طبي","Put a clean bandage on it.","حط لاصق طبي نظيف عليها."],
-    ["🏋️","قوة","Strength training","تمارين مقاومة","Strength training twice a week.","تمارين مقاومة مرتين بالأسبوع."],
-    ["🍎","وجبة","Light snack","وجبة خفيفة","Have a light snack instead.","خذ وجبة خفيفة بدلاً منها."],
-    ["🧠","ذهن","Mental clarity","صفاء ذهني","Walking brings mental clarity.","المشي يعطي صفاء ذهني."],
-    ["💧","ترطيب","Electrolytes","أملاح إماهة","Replenish electrolytes after heat.","عوّض الأملاح بعد الحر."],
-    ["🪑","وضعية","Good posture","جلسة صحيحة","Keep good posture at desk.","حافظ على جلسة صحيحة."],
-    ["☀️","نور","Morning sun","شمس الصباح","Get morning sun for energy.","تعرّض لشمس الصباح للطاقة."],
-    ["📵","رقمي","Digital detox","راحة من الشاشات","Try a digital detox Sunday.","جرّب راحة من الشاشات الأحد."],
-    ["🫁","تنفس","Box breathing","تنفس مربع","Use box breathing for calm.","استخدم التنفس المربع للهدوء."],
-    ["🩺","فيتامين","Vitamin D","فيتامين د","Check your vitamin D levels.","افحص مستوى فيتامين د."],
-    ["🥗","بروتين","Lean protein","بروتين قليل الدهن","Include lean protein at lunch.","أضف بروتين خفيف بالغداء."],
-    ["🚶","خطوات","Step goal","هدف خطوات","Hit ten thousand steps.","وصل لعشرة آلاف خطوة."],
-    ["🛌","روتين","Wind down","تهدئة قبل النوم","Wind down an hour early.","ابدأ التهدئة قبل النوم بساعة."],
-    ["🧼","نظافة","Hand hygiene","نظافة اليدين","Good hand hygiene prevents flu.","نظافة اليدين تمنع الرشح."],
-    ["🧊","كمادات","Ice pack","كمادات ثلج","Apply an ice pack for ten min.","حط كمادات ثلج عشر دقائق."],
-    ["🩺","ضغط","Blood pressure","ضغط الدم","Monitor your blood pressure.","راقب ضغط الدم."],
-    ["🥛","كالسيوم","Dairy intake","منتجات ألبان","Keep steady calcium intake.","حافظ على الكالسيوم بانتظام."],
-    ["🫀","نبض","Resting heart","نبض الراحة","Track your resting heart rate.","تابع نبض الراحة."],
-    ["🍎","ألياف","High fiber","غني بالألياف","Oats are high in fiber.","الشوفان غني بالألياف."],
-    ["🧠","تركيز","Pomodoro","بومودورو","Try twenty-five-minute sprints.","جرّب جلسات خمس وعشرين دقيقة."],
-    ["🌞","موسم","Allergies","حساسية موسمية","Spring allergies hit hard.","حساسية الربيع قوية."],
-    ["🦷","حساسية","Sensitive teeth","أسنان حساسة","Use toothpaste for sensitivity.","استخدم معجون للأسنان الحساسة."],
-    ["🏃","إحماء","Warm up","إحماء","Never skip your warm-up.","لا تتجاوز الإحماء أبداً."],
-    ["💧","كمية","Refill bottle","عبّئ المطرة","Refill your water bottle.","عبّئ مطرة الماء."],
-    ["🧘","مرونة","Mobility","مرونة المفاصل","Work on ankle mobility.","اشتغل على مرونة الكاحل."],
-    ["🩺","موعد","Specialist","أخصائي","Book with a specialist.","احجز عند أخصائي."],
-    ["🍵","معدة","Upset stomach","اضطراب معدة","Ginger calms an upset stomach.","الزنجبيل يهدئ المعدة."],
-    ["🌙","سهر","Late night","سهر متأخر","Avoid late-night scrolling.","تجنب التصفح المتأخر."],
-    ["🥗","توازن","Portion size","حجم الحصة","Watch your portion sizes.","انتبه لحجم الحصص."],
-    ["✅","تعافي","Full recovery","تعافي كامل","Give muscles full recovery.","أعطِ العضلات تعافياً كاملاً."]
-  ],
-  7: [
-    ["💳","قسط","Installment","تقسيط","Zero-interest installment plan.","خطة تقسيط بدون فوائد."],
-    ["📊","حساب","Expense tracker","متتبع مصاريف","Use an expense tracker app.","استخدم تطبيق متتبع مصاريف."],
-    ["🏦","فائدة","Interest rate","سعر الفائدة","Compare interest rates first.","قارن أسعار الفائدة أولاً."],
-    ["🧾","ضريبة","Tax refund","استرداد ضريبي","Filed for my tax refund.","قدّمت طلب استرداد ضريبي."],
-    ["🛡️","تأمين","Coverage","تغطية تأمينية","Check what coverage includes.","شوف شو تشمل التغطية."],
-    ["💰","طوارئ","Emergency fund","صندوق طوارئ","Build a three-month fund.","كوّن صندوق طوارئ لثلاثة أشهر."],
-    ["📉","ديون","Debt free","خالي من الديون","Goal is being debt-free.","الهدف نكون بدون ديون."],
-    ["🔁","تجديد","Auto-renew","تجديد تلقائي","Turn off auto-renew now.","أوقف التجديد التلقائي هسه."],
-    ["🏷️","كود","Promo code","رمز ترويجي","Apply this promo code.","طبّق هذا الرمز الترويجي."],
-    ["💵","عملة","Exchange rate","سعر الصرف","Check today's exchange rate.","شوف سعر الصرف اليوم."],
-    ["📄","عقد","Fine print","الشروط الصغيرة","Read the fine print carefully.","اقرأ الشروط الصغيرة بدقة."],
-    ["💳","رسوم","Annual fee","رسوم سنوية","Does this card have annual fee?","هل البطاقة عليها رسوم سنوية؟"],
-    ["📦","شحن","Customs duty","رسوم جمركية","Watch out for customs duty.","انتبه للرسوم الجمركية."],
-    ["🏦","حوالة","Wire transfer","حوالة بنكية","Wire transfer takes two days.","الحوالة تأخذ يومين."],
-    ["🛒","مقارنة","Price match","مطابقة السعر","Do you offer price matching?","عندكم مطابقة للأسعار؟"],
-    ["🧾","فاتورة","Overcharged","محاسبة زائدة","Looks like we got overcharged.","يبدو إنهم حاسبونا زيادة."],
-    ["💼","دخل","Side income","دخل إضافي","Freelancing adds side income.","العمل الحر يضيف دخل إضافي."],
-    ["🔐","حماية","Fraud alert","تنبيه احتيال","Bank sent a fraud alert.","البنك أرسل تنبيه احتيال."],
-    ["🪙","تبرع","Charity","صدقة / تبرع","Donate a small percentage.","تبرع بنسبة بسيطة."],
-    ["📅","استحقاق","Due date","تاريخ الاستحقاق","Set a reminder for due date.","حط تذكير لتاريخ الاستحقاق."],
-    ["📈","استثمار","Index fund","صندوق مؤشر","Long-term index investing.","استثمار طويل الأجل بالمؤشرات."],
-    ["🏷️","موسم","Black Friday","عروض نهاية السنة","Wait for seasonal sales.","انتظر عروض الموسم."],
-    ["💳","رصيد","Available balance","الرصيد المتاح","Check your available balance.","شوف رصيدك المتاح."],
-    ["🧾","كفالة","Warranty","كفالة","Keep warranty card safe.","احفظ بطاقة الكفالة."],
-    ["🤝","تفاوض","Negotiate","تفاوض","Never hurts to negotiate.","التفاوض ما يضر أبداً."],
-    ["📉","هدر","Impulse buy","شراء اندفاعي","Avoid impulse buys online.","تجنب الشراء الاندفاعي."],
-    ["🏦","فرع","ATM nearby","صراف آلي","Any ATM near the corner?","في صراف آلي قرب الزاوية؟"],
-    ["📊","ربح","Net profit","صافي الربح","Calculate net profit margin.","احسب هامش صافي الربح."],
-    ["🧾","تسوية","Refund pending","استرداد معلق","Refund is still pending.","الاسترداد لسه معلق."],
-    ["🔒","أمان","Two-factor","تحقق ثنائي","Enable two-factor on banking.","فعّل التحقق الثنائي للبنك."],
-    ["📦","تأخير","Backorder","طلب مؤجل","Item is on backorder.","القطعة مؤجلة التوريد."],
-    ["💡","توفير","Energy saver","موفر للطاقة","Switch to LED bulbs.","بدّل لمصابيح موفرة."],
-    ["🏷️","خصم","Loyalty points","نقاط ولاء","Redeem your loyalty points.","استبدل نقاط الولاء."],
-    ["💵","كلفة","Unit cost","تكلفة الوحدة","Lower unit cost with bulk.","قلّل تكلفة الوحدة بالجملة."],
-    ["📄","كشف","Bank statement","كشف حساب","Download monthly statement.","نزّل كشف الحساب الشهري."],
-    ["⚖️","قيمة","Value for money","قيمة مقابل المال","Great value for money.","قيمة ممتازة مقابل السعر."],
-    ["🔄","استرجاع","Chargeback","اعتراض مالي","File a chargeback if needed.","ارفع اعتراض مالي إذا لزم."],
-    ["🪙","فائض","Surplus","فائض","Save the monthly surplus.","ادّخر الفائض الشهري."],
-    ["📌","هدف","Savings goal","هدف ادخار","Hit my savings goal early.","وصلت لهدف الادخار بكير."],
-    ["✅","تصفية","Settled","مُسوّى","All balances are settled.","كل الأرصدة مُسوّاة."]
-  ],
-  8: [
-    ["🧠","منطق","Premise","مقدمة منطقية","Question the core premise.","ناقش المقدمة الأساسية."],
-    ["🔍","نقد","Bias","تحيز","Watch for confirmation bias.","انتبه لتحيز التأكيد."],
-    ["🗣️","مناظرة","Rebuttal","رد / تفنيد","Strong rebuttal to that claim.","رد قوي على هذا الادعاء."],
-    ["📐","إطار","Framework","إطار عمل","Adopt a clear framework.","اعتمد إطار عمل واضح."],
-    ["📊","بيانات","Sample size","حجم العينة","Sample size is too small.","حجم العينة صغير جداً."],
-    ["🧩","ترابط","Correlation","ارتباط","Correlation isn't causation.","الارتباط لا يعني السببية."],
-    ["⚖️","إنصاف","Nuance","دقة / تفصيل","There's nuance to this issue.","في تفاصيل دقيقة للموضوع."],
-    ["🎯","فرضية","Hypothesis","فرضية","Test the hypothesis first.","افحص الفرضية أولاً."],
-    ["🗣️","تلخيص","Paraphrase","إعادة صياغة","Paraphrase what they said.","أعد صياغة اللي حكوه."],
-    ["🚧","عقبة","Bottleneck","عنق زجاجة","Identify the main bottleneck.","حدّد عنق الزجاجة الرئيسي."],
-    ["🔮","توقع","Scenario","سيناريو","Plan for worst-case scenario.","خطط لأسوأ سيناريو."],
-    ["📌","جوهري","Crucial","حاسم","Timing is crucial here.","التوقيت حاسم جداً هون."],
-    ["🤝","إجماع","Consensus","إجماع","Build consensus before launch.","ابنِ إجماعاً قبل الإطلاق."],
-    ["📉","تراجع","Diminishing","تناقص العائد","Diminishing returns kick in.","تبدأ العوائد بالتناقص."],
-    ["🔍","شفافية","Candor","صراحة كاملة","Appreciate your candor.","أقدّر صراحتك الكاملة."],
-    ["🧠","استنتاج","Inference","استنتاج","That's a fair inference.","هذا استنتاج منطقي."],
-    ["🗂️","تصنيف","Taxonomy","تصنيف منهجي","Organize with a taxonomy.","نظّمها بتصنيف واضح."],
-    ["⚡","رافعة","Leverage","نقطة رافعة","Find high-leverage moves.","ابحث عن خطوات عالية الأثر."],
-    ["🛡️","مرونة","Resilience","مرونة","Design for system resilience.","صمّم لمرونة النظام."],
-    ["📣","خطاب","Narrative","سردية","Clarify the product narrative.","وضّح سردية المنتج."],
-    ["📊","معيار","Benchmark","معيار قياس","Compare against industry benchmark.","قارن بالمعيار الصناعي."],
-    ["🤔","تأمل","Retrospective","مراجعة رجعية","Run a quick retrospective.","اعمل مراجعة سريعة."],
-    ["🔑","مبدأ","First principles","المبادئ الأولى","Reason from first principles.","فكّر من المبادئ الأولى."],
-    ["🧩","تناقض","Contradiction","تناقض","Spot the contradiction.","اكتشف التناقض."],
-    ["🌐","شمولية","Holistic","شمولي","Take a holistic view.","خذ نظرة شمولية."],
-    ["⏳","أفق","Long horizon","أفق طويل","Think on a five-year horizon.","فكّر بأفق خمس سنوات."],
-    ["🎯","ملاءمة","Trade-off","مقايضة","Every choice is a trade-off.","كل اختيار فيه مقايضة."],
-    ["💬","حوار","Constructive","بنّاء","Keep feedback constructive.","خلّي الملاحظات بنّاءة."],
-    ["📌","أهمية","Significance","دلالة إحصائية","Check statistical significance.","تحقق من الدلالة الإحصائية."],
-    ["🔄","تكرار","Iteration","تكرار تحسيني","Ship fast, iterate often.","اطلق بسرعة وكرر التحسين."],
-    ["🧭","بوصلة","Alignment","توافق الرؤية","Alignment saves rework.","التوافق يوفر إعادة العمل."],
-    ["⚖️","مساءلة","Accountability","مساءلة","Clear ownership and accountability.","ملكية واضحة ومساءلة."],
-    ["🔍","تدقيق","Verification","تحقق","Independent verification matters.","التحقق المستقل مهم."],
-    ["💡","استبصار","Insight","استبصار","Actionable insight from users.","استبصار عملي من المستخدمين."],
-    ["🧱","قابلية","Scalability","قابلية التوسع","Plan for future scalability.","خطط لقابلية التوسع."],
-    ["🗣️","تأثير","Persuasion","إقناع","Clarity beats persuasion.","الوضوح يغلب الإقناع."],
-    ["📉","مخاطرة","Mitigation","تخفيف المخاطر","Document risk mitigation.","وثّق خطة تخفيف المخاطر."],
-    ["🌟","تميز","Differentiator","نقطة تمايز","What's our key differentiator?","شو نقطة التميز الأساسية؟"],
-    ["🧾","حوكمة","Governance","حوكمة","Establish data governance.","ضع حوكمة للبيانات."],
-    ["🏁","خاتمة","Takeaway","خلاصة نهائية","Main takeaway from today.","الخلاصة الرئيسية لليوم."]
-  ]
-};
 
 const BASE_LEVELS = [
   { level: 1, name: "التحية والشارع اليومي", passScore: 4, words: [
@@ -935,647 +641,556 @@ const BASE_LEVELS = [
   ]}
 ];
 
-const LEVELS = BASE_LEVELS.map(lvl => {
-  const extra = EXTRA_PHRASES_BY_LEVEL[lvl.level] || [];
-  const combined = [...lvl.words, ...extra];
-  const words = combined.map((w, idx) => ({
+const LEVELS = BASE_LEVELS.map(lvl => ({
+  level: lvl.level,
+  name: `${lvl.name} (${lvl.words.length})`,
+  passScore: lvl.passScore,
+  words: lvl.words.map((w, idx) => ({
     id: `l${lvl.level}w${idx + 1}`, emoji: w[0], tag: w[1], en: w[2], ar: w[3], ex: w[4], exAr: w[5]
-  }));
-  return { level: lvl.level, name: `${lvl.name} (${words.length})`, passScore: lvl.passScore, words };
-});
+  }))
+}));
+
+function makeSceneSvg(c1, c2, badge){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="900" height="340" fill="url(#g)"/><circle cx="290" cy="120" r="46" fill="rgba(255,255,255,.18)"/><path d="M210 285c0-48 36-84 80-84s80 36 80 84" fill="rgba(255,255,255,.16)"/><circle cx="610" cy="120" r="46" fill="rgba(255,255,255,.18)"/><path d="M530 285c0-48 36-84 80-84s80 36 80 84" fill="rgba(255,255,255,.16)"/><rect x="352" y="72" width="196" height="44" rx="22" fill="rgba(255,255,255,.14)"/><text x="450" y="101" text-anchor="middle" fill="#fff" font-size="21" font-family="Tahoma">${badge}</text></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+const LEVEL_STORIES = {
+  1: { bgs: [makeSceneSvg("#0ea5e9","#312e81","Cinema P1"), makeSceneSvg("#1d4ed8","#581c87","Lights Out P2")], parts: [
+    { title: "الجزء 1: في السينما قبل فيلم الكرتون (Tariq & Lina)", note: "ركّز على التحية والاعتذار والجلوس.", q: "من قال: Hold on! Excuse me, is this seat free?", opts: ["Tariq", "Lina"], ans: "Lina", lines: [
+      { s: "Tariq", alt: false, en: "Good morning, Lina! <mark>What's up?</mark> I'm <mark>doing well</mark>.", ar: "صباح الخير يا لينا! شو الأخبار؟ أنا تمام الحمد لله." },
+      { s: "Lina", alt: true, en: "<mark>Hold on</mark>! <mark>Excuse me</mark>, is this seat free?", ar: "استنى شوي! لو سمحت، هذا المقعد فاضي؟" },
+      { s: "Tariq", alt: false, en: "<mark>No problem</mark>, <mark>my bad</mark>! Could you <mark>say that again</mark>?", ar: "ولا يهمك، غلطتي! ممكن تعيدها لو سمحت؟" }
+    ]},
+    { title: "الجزء 2: بعد الفيلم (Tariq & Lina)", note: "ركّز على الوداع والمواعيد.", q: "ماذا تعني Nice to meet you؟", opts: ["تشرفت بمعرفتك", "دير بالك"], ans: "تشرفت بمعرفتك", lines: [
+      { s: "Lina", alt: true, en: "<mark>Sounds good</mark>, <mark>I'm ready</mark> to head out.", ar: "تمام، أنا جاهزة للخروج." },
+      { s: "Tariq", alt: false, en: "<mark>Nice to meet you</mark> properly. <mark>Take care</mark>!", ar: "تشرفت بمعرفتك فعلاً. دير بالك!" }
+    ]}
+  ]},
+  2: { bgs: [makeSceneSvg("#d97706","#7c2d12","Cafe P1"), makeSceneSvg("#b45309","#451a03","Shop P2")], parts: [
+    { title: "الجزء 1: طلب القهوة (Omar & Sara)", note: "عبارات الطلب والذوق.", q: "ماذا تعني To go؟", opts: ["سفري", "بالبطاقة"], ans: "سفري", lines: [
+      { s: "Omar", alt: false, en: "One iced coffee <mark>to go</mark>, <mark>not too spicy</mark>.", ar: "قهوة مثلجة سفري، ومش حارة كثير." },
+      { s: "Sara", alt: true, en: "What dish do you <mark>recommend</mark>? This is <mark>delicious</mark>.", ar: "بأي طبق تنصح؟ هذا لذيذ جداً." }
+    ]},
+    { title: "الجزء 2: التسوق والحساب (Omar & Sara)", note: "الخصومات والدفع.", q: "من طلب الفاتورة؟", opts: ["Omar", "Sara"], ans: "Omar", lines: [
+      { s: "Omar", alt: false, en: "Can we have <mark>the bill</mark> and pay <mark>by card</mark>?", ar: "ممكن الحساب وندفع بالبطاقة؟" },
+      { s: "Sara", alt: true, en: "Any <mark>discount</mark>? Very <mark>affordable</mark> and <mark>in stock</mark>.", ar: "في خصم؟ سعره مناسب ومتوفر." }
+    ]}
+  ]},
+  3: { bgs: [makeSceneSvg("#0284c7","#0f766e","Traffic P1"), makeSceneSvg("#0369a1","#1e293b","Arrival P2")], parts: [
+    { title: "الجزء 1: وسط الزحمة (Zaid & Nora)", note: "المواصلات والاتجاهات.", q: "ماذا تعني Shortcut؟", opts: ["طريق مختصر", "حجز مسبق"], ans: "طريق مختصر", lines: [
+      { s: "Zaid", alt: false, en: "Stuck in a <mark>traffic jam</mark>. I know a <mark>shortcut</mark>.", ar: "علقنا في أزمة سير. أعرف طريقاً مختصراً." },
+      { s: "Nora", alt: true, en: "Go <mark>straight ahead</mark>, <mark>around the corner</mark>.", ar: "امشِ طوالي، على الزاوية." }
+    ]},
+    { title: "الجزء 2: الوصول (Zaid & Nora)", note: "المحطة والحجز.", q: "من قال إن الباص متأخر؟", opts: ["Zaid", "Nora"], ans: "Zaid", lines: [
+      { s: "Zaid", alt: false, en: "Get ready, <mark>next stop</mark>. Bus is <mark>delayed</mark>.", ar: "استعد، المحطة الجاية. الباص متأخر." },
+      { s: "Nora", alt: true, en: "I have a <mark>reservation</mark>. Just <mark>arrived</mark>!", ar: "عندي حجز. توني وصلت!" }
+    ]}
+  ]},
+  4: { bgs: [makeSceneSvg("#4f46e5","#1e1b4b","Standup P1"), makeSceneSvg("#3730a3","#0f172a","Review P2")], parts: [
+    { title: "الجزء 1: اجتماع الفريق (Adam & Maya)", note: "العمل والبرمجة.", q: "ماذا تعني Backup؟", opts: ["نسخة احتياطية", "إعادة جدولة"], ans: "نسخة احتياطية", lines: [
+      { s: "Adam", alt: false, en: "The <mark>deadline</mark> is tomorrow. This is <mark>urgent</mark>.", ar: "آخر موعد غداً. هذا عاجل." },
+      { s: "Maya", alt: true, en: "We found a <mark>workaround</mark> and kept a <mark>backup</mark>.", ar: "لقينا حل بديل ونسخة احتياطية." }
+    ]},
+    { title: "الجزء 2: المتابعة (Adam & Maya)", note: "الإنجاز والملاحظات.", q: "من قال All tasks are done؟", opts: ["Adam", "Maya"], ans: "Maya", lines: [
+      { s: "Adam", alt: false, en: "Any <mark>feedback</mark>? Can we <mark>reschedule</mark>?", ar: "في ملاحظات؟ نقدر نعيد الجدولة؟" },
+      { s: "Maya", alt: true, en: "All tasks are <mark>done</mark>. <mark>Make sense</mark>!", ar: "كل المهام منجزة. منطقي!" }
+    ]}
+  ]},
+  5: { bgs: [makeSceneSvg("#9333ea","#4c1d95","Shock P1"), makeSceneSvg("#7e22ce","#1e1b4b","Support P2")], parts: [
+    { title: "الجزء 1: ردود فعل (Karim & Dana)", note: "المشاعر اليومية.", q: "ماذا تعني No way؟", opts: ["مش معقول!", "ممكن بعدين"], ans: "مش معقول!", lines: [
+      { s: "Karim", alt: false, en: "Finished in an hour? <mark>No way</mark>!", ar: "خلصته بساعة؟ مش معقول!" },
+      { s: "Dana", alt: true, en: "Huge <mark>relief</mark>! <mark>Keep it up</mark>!", ar: "ارتياح كبير! استمر!" }
+    ]},
+    { title: "الجزء 2: تشجيع (Karim & Dana)", note: "الثقة والتقدير.", q: "من قال Step by step؟", opts: ["Karim", "Dana"], ans: "Dana", lines: [
+      { s: "Karim", alt: false, en: "A bit <mark>confused</mark>, <mark>maybe later</mark>.", ar: "شوي محتار، ممكن بعدين." },
+      { s: "Dana", alt: true, en: "<mark>Step by step</mark>. I <mark>appreciate</mark> you.", ar: "خطوة بخطوة. أقدّرك." }
+    ]}
+  ]},
+  6: { bgs: [makeSceneSvg("#059669","#064e3b","Morning P1"), makeSceneSvg("#047857","#0f172a","Evening P2")], parts: [
+    { title: "الجزء 1: روتين الصباح (Samir & Hala)", note: "الصحة والنشاط.", q: "ماذا تعني Stay hydrated؟", opts: ["اشرب ماء كفاية", "فحص دوري"], ans: "اشرب ماء كفاية", lines: [
+      { s: "Samir", alt: false, en: "<mark>Stay hydrated</mark> and <mark>wake up early</mark>.", ar: "اشرب ماء واصحَ بكير." },
+      { s: "Hala", alt: true, en: "<mark>Go for a walk</mark> and <mark>take a deep breath</mark>.", ar: "اطلع تمشى وخذ نفس عميق." }
+    ]},
+    { title: "الجزء 2: الراحة (Samir & Hala)", note: "النوم والتوازن.", q: "ماذا تعني Recharge؟", opts: ["إعادة شحن الطاقة", "وصفة طبية"], ans: "إعادة شحن الطاقة", lines: [
+      { s: "Samir", alt: false, en: "A <mark>balanced diet</mark> and <mark>checkup</mark>.", ar: "نظام متوازن وفحص دوري." },
+      { s: "Hala", alt: true, en: "Time to <mark>recharge</mark>.", ar: "وقت إعادة الشحن." }
+    ]}
+  ]},
+  7: { bgs: [makeSceneSvg("#0d9488","#134e4a","Budget P1"), makeSceneSvg("#0f766e","#042f2e","Checkout P2")], parts: [
+    { title: "الجزء 1: الميزانية (Rami & Jana)", note: "المال والخدمات.", q: "ماذا تعني Cut expenses؟", opts: ["قلّل المصاريف", "توصيل مجاني"], ans: "قلّل المصاريف", lines: [
+      { s: "Rami", alt: false, en: "<mark>Save up</mark> and <mark>keep the receipt</mark>.", ar: "ادّخر واحتفظ بالوصل." },
+      { s: "Jana", alt: true, en: "<mark>Cut expenses</mark> and check <mark>subscriptions</mark>.", ar: "قلّل المصاريف وراجع الاشتراكات." }
+    ]},
+    { title: "الجزء 2: الاتفاق (Rami & Jana)", note: "الأسعار والتوصيل.", q: "من سأل عن الفكة؟", opts: ["Rami", "Jana"], ans: "Jana", lines: [
+      { s: "Rami", alt: false, en: "<mark>Fair price</mark> with <mark>free delivery</mark>.", ar: "سعر عادل مع توصيل مجاني." },
+      { s: "Jana", alt: true, en: "Any small <mark>change</mark>?", ar: "معك فكة صغيرة؟" }
+    ]}
+  ]},
+  8: { bgs: [makeSceneSvg("#2563eb","#1e3a8a","Debate P1"), makeSceneSvg("#1d4ed8","#0f172a","Consensus P2")], parts: [
+    { title: "الجزء 1: النقاش (Tariq & Nadia)", note: "الإقناع والموازنة.", q: "ماذا تعني Bottom line؟", opts: ["الخلاصة", "حل وسط"], ans: "الخلاصة", lines: [
+      { s: "Tariq", alt: false, en: "Check <mark>pros and cons</mark>. <mark>In my view</mark>, practice wins.", ar: "شوف الإيجابيات والسلبيات. برأيي الممارسة أهم." },
+      { s: "Nadia", alt: true, en: "<mark>On the other hand</mark>, <mark>bottom line</mark> is testing.", ar: "من ناحية أخرى، الخلاصة الاختبار." }
+    ]},
+    { title: "الجزء 2: القرار (Tariq & Nadia)", note: "التوافق والنتائج.", q: "ماذا تعني Compromise؟", opts: ["حل وسط", "دليل"], ans: "حل وسط", lines: [
+      { s: "Tariq", alt: false, en: "<mark>Prioritize</mark> high-impact tasks.", ar: "رتّب الأولويات." },
+      { s: "Nadia", alt: true, en: "Good <mark>compromise</mark> and <mark>outcome</mark>.", ar: "حل وسط ونتيجة ممتازة." }
+    ]}
+  ]}
+};
 
 const DAILY_WOTD_POOL = [
   { en: "Grab a coffee", ar: "نشرب قهوة", ex: "Let's grab a coffee.", exAr: "خلينا نشرب قهوة." },
   { en: "Keep it up", ar: "استمر على هيك", ex: "Great job, keep it up!", exAr: "شغل ممتاز، استمر!" },
-  { en: "Make sense", ar: "منطقي / مفهوم", ex: "Does that make sense?", exAr: "هل هذا منطقي؟" },
-  { en: "Take a break", ar: "خذ استراحة", ex: "You worked hard, take a break.", exAr: "تعبت كثير، خذ استراحة." },
-  { en: "On the way", ar: "في الطريق", ex: "I'm on my way now.", exAr: "أنا في طريقي الآن." },
-  { en: "No rush", ar: "على مهلك / بلا استعجال", ex: "Take your time, no rush.", exAr: "خذ وقتك، بلا استعجال." }
+  { en: "Make sense", ar: "منطقي / مفهوم", ex: "Does that make sense?", exAr: "هل هذا منطقي؟" }
 ];
-
-function getAutoDailyWotd(){
-  const now = new Date(), start = new Date(now.getFullYear(), 0, 0);
-  const day = Math.floor((now - start) / 86400000);
-  return { id: `auto_${now.getFullYear()}_${day}`, ...DAILY_WOTD_POOL[day % DAILY_WOTD_POOL.length] };
-}
+function getAutoDailyWotd(){ const now=new Date(), start=new Date(now.getFullYear(),0,0); const day=Math.floor((now-start)/86400000); return { id:`auto_${now.getFullYear()}_${day}`, ...DAILY_WOTD_POOL[day%DAILY_WOTD_POOL.length] }; }
 function getActiveWotd(){ return state.customWotd || getAutoDailyWotd(); }
-
-const MUSIC_PRESETS = {
-  ambient: { chord: [220.0, 261.63, 329.63, 493.88], melody: [329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 440.0, 392.0], wave: "sine", tempo: 620 },
-  piano: { chord: [261.63, 329.63, 392.0, 493.88], melody: [523.25, 493.88, 392.0, 440.0, 392.0, 329.63, 392.0, 523.25], wave: "triangle", tempo: 540 },
-  celebration: { chord: [261.63, 329.63, 392.0, 523.25], melody: [523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 783.99], wave: "triangle", tempo: 460 },
-  wait: { chord: [196.0, 246.94, 293.66, 392.0], melody: [392.0, 329.63, 293.66, 329.63, 392.0, 493.88, 392.0, 293.66], wave: "sine", tempo: 780 }
-};
 
 const state = loadState();
 let currentLevel = Math.min(state.unlockedLevel || 1, TOTAL_LEVELS);
 let activeLevelTab = "words", activeMainSection = "levels", activeAdminTab = "broadcast";
-let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null, audioCtx = null, welcomeTimer = null, musicLoopTimer = null, splashMode = "welcome", activeMusicKind = null;
-let masterMusicGain = null, musicNodes = [], customAudioEl = null;
+let activeStoryPart = 0, activeStoryLineIdx = -1, storyHideAr = false;
+let filterMode = "all", blurMeanings = false, authTabMode = "login", deferredInstallPrompt = null;
 let quizQuestions = [], matchTimer = null, matchLeft = 45, selectedEn = null, selectedAr = null, matchedCount = 0;
-let remoteUsersCache = {};
 let lastSeenAnnouncement = (state.announcementText || "").trim();
-let topAlertTimer = null;
 
-function sanitizeUserKey(name){ return String(name || "").trim().toLowerCase().replace(/[.#$[\]]/g, "_"); }
-function showTopAlert(text){ const el=document.getElementById("topAlertBanner"); if(!el)return; el.textContent=text; el.classList.add("show"); clearTimeout(topAlertTimer); topAlertTimer=setTimeout(()=>el.classList.remove("show"),7000); }
+function sanitizeUserKey(name){ return String(name||"").trim().toLowerCase().replace(/[.#$[\]]/g,"_"); }
+function showTopAlert(text){ const el=document.getElementById("topAlertBanner"); if(!el)return; el.textContent=text; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),7000); }
 function canUserAccessAdmin(){ const u=(state.currentUser||"").trim().toLowerCase(); if(!u)return false; if(u==="khaled")return true; return (state.adminUsers||[]).map(x=>String(x).toLowerCase()).includes(u); }
 function syncAdminVisibility(){
   const allowed=canUserAccessAdmin(), hashAdmin=!!state.allowAdminShortcut && window.location.hash==="#admin";
-  document.getElementById("adminToggleBtn").classList.toggle("ui-hidden", !(allowed||hashAdmin));
-  document.getElementById("maintAdminBtn").classList.toggle("ui-hidden", !(allowed||hashAdmin));
+  document.getElementById("adminToggleBtn").classList.toggle("ui-hidden",!(allowed||hashAdmin));
+  document.getElementById("maintAdminBtn").classList.toggle("ui-hidden",!(allowed||hashAdmin));
   const showSugg=allowed && !!state.showSuggestions;
-  document.getElementById("suggestionsNavBtn")?.classList.toggle("ui-hidden", !showSugg);
-  if(!showSugg && activeMainSection==="suggestions") switchMainSection("levels");
-  if(!allowed && !hashAdmin){ document.getElementById("adminPanel").classList.remove("show"); document.getElementById("maintAdminBox").classList.remove("show"); }
+  document.getElementById("suggestionsNavBtn")?.classList.toggle("ui-hidden",!showSugg);
 }
-window.addEventListener("hashchange", syncAdminVisibility);
-document.addEventListener("keydown", e => { if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==="a" && (state.allowAdminShortcut||canUserAccessAdmin())) document.getElementById("adminPanel").classList.add("show"); });
 
 function switchMainSection(sec){
-  activeMainSection = sec;
-  document.getElementById("sectionLevels").style.display = sec==="levels"?"block":"none";
-  document.getElementById("sectionWotd").style.display = sec==="wotd"?"block":"none";
-  document.getElementById("sectionCert").style.display = sec==="cert"?"block":"none";
-  document.getElementById("sectionSuggestions").style.display = sec==="suggestions"?"block":"none";
+  activeMainSection=sec;
   ["levels","wotd","cert","suggestions"].forEach(k=>{
-    const btn = document.getElementById("nav"+k.charAt(0).toUpperCase()+k.slice(1));
-    if(btn) btn.classList.toggle("active", k===sec);
+    const el=document.getElementById("section"+k.charAt(0).toUpperCase()+k.slice(1));
+    if(el) el.style.display = k===sec?"block":"none";
+    const btn=document.getElementById("nav"+k.charAt(0).toUpperCase()+k.slice(1));
+    if(btn) btn.classList.toggle("active",k===sec);
   });
   if(sec==="cert") renderGraduation();
   if(sec==="wotd") renderWotd();
 }
 
 function switchLevelTab(tab){
-  activeLevelTab = tab;
-  clearInterval(matchTimer);
-  document.getElementById("levelWordsView").style.display = tab==="words"?"block":"none";
-  document.getElementById("levelGameView").style.display = tab==="game"?"block":"none";
-  document.getElementById("levelQuizView").style.display = tab==="quiz"?"block":"none";
-  document.getElementById("levelMistakesView").style.display = tab==="mistakes"?"block":"none";
-  ["words","game","quiz","mistakes"].forEach(t=>document.getElementById("tab"+t.charAt(0).toUpperCase()+t.slice(1)).classList.toggle("active",t===tab));
+  activeLevelTab=tab; clearInterval(matchTimer);
+  ["words","story","game","quiz","mistakes"].forEach(t=>{
+    document.getElementById("level"+t.charAt(0).toUpperCase()+t.slice(1)+"View").style.display = t===tab?"block":"none";
+    document.getElementById("tab"+t.charAt(0).toUpperCase()+t.slice(1)).classList.toggle("active",t===tab);
+  });
+  if(tab==="story") renderStory();
   if(tab==="game"){ document.getElementById("gameLevelNum").textContent=currentLevel; startMatchGame(); }
   if(tab==="quiz") startQuiz();
   if(tab==="mistakes") renderMistakes();
 }
 
 function switchAdminTab(tab){
-  activeAdminTab = tab;
-  const map = { broadcast:"admSecBroadcast", users:"admSecUsers", archive:"admSecArchive", media:"admSecMedia", audit:"admSecAudit" };
+  activeAdminTab=tab;
+  const map={broadcast:"admSecBroadcast",users:"admSecUsers",stories:"admSecStories",archive:"admSecArchive",media:"admSecMedia",audit:"admSecAudit"};
   Object.entries(map).forEach(([k,id])=>document.getElementById(id).classList.toggle("ui-hidden",k!==tab));
-  ["broadcast","users","archive","media","audit"].forEach(k=>{
+  ["broadcast","users","stories","archive","media","audit"].forEach(k=>{
     const el=document.getElementById("admTab"+k.charAt(0).toUpperCase()+k.slice(1));
     if(el) el.classList.toggle("active",k===tab);
   });
+  if(tab==="stories") loadStoryBgInput();
 }
 
+function getStoryBgValue(lv, partIdx){
+  const key = `${lv}_${partIdx}`;
+  if(state.storyBgUrls && state.storyBgUrls[key]) return `url("${state.storyBgUrls[key]}")`;
+  if(state.storyBgUrls && state.storyBgUrls[lv]) return `url("${state.storyBgUrls[lv]}")`;
+  const story = LEVEL_STORIES[lv] || LEVEL_STORIES[1];
+  return (story.bgs && story.bgs[partIdx]) || story.bgs[0];
+}
+
+function renderStory(){
+  const story=LEVEL_STORIES[currentLevel]||LEVEL_STORIES[1];
+  const part=story.parts[activeStoryPart]||story.parts[0];
+  document.getElementById("storyPart0Btn").className=activeStoryPart===0?"ok":"secondary";
+  document.getElementById("storyPart1Btn").className=activeStoryPart===1?"ok":"secondary";
+  const bg = getStoryBgValue(currentLevel, activeStoryPart);
+
+  const phraseSet = new Set();
+  part.lines.forEach(l=>{
+    const m = l.en.match(/<mark>(.*?)<\/mark>/g) || [];
+    m.forEach(x=>phraseSet.add(x.replace(/<\/?mark>/g,"")));
+  });
+  const pillsHtml = Array.from(phraseSet).map(p=>`<button type="button" class="scene-pill" onclick="speak('${encodeURIComponent(p)}',1)">🔊 ${p}</button>`).join("");
+
+  const linesHtml=part.lines.map((l,idx)=>{
+    const cleanEn=l.en.replace(/<\/?mark>/g,"");
+    return `<div class="story-line ${l.alt?"alt":""} ${activeStoryLineIdx===idx?"active-line":""}" onclick="activeStoryLineIdx=${idx};renderStory();speak('${encodeURIComponent(cleanEn)}',1)">
+      <div class="story-line-top">
+        <span class="story-speaker">${l.s}</span>
+        <button type="button" class="secondary" style="padding:3px 9px;font-size:.78rem;" onclick="event.stopPropagation();activeStoryLineIdx=${idx};renderStory();speak('${encodeURIComponent(cleanEn)}',1)">🔊</button>
+      </div>
+      <div class="story-en">${l.en}</div>
+      <div class="story-ar" style="display:${(storyHideAr||state.enOnly)?"none":"block"}">${l.ar}</div>
+    </div>`;
+  }).join("");
+
+  const quizKey = `l${currentLevel}_p${activeStoryPart}`;
+  const alreadyDone = !!(state.storyQuizDone && state.storyQuizDone[quizKey]);
+  const quizHtml = part.q ? `<div class="story-mini-quiz">
+    <div style="font-weight:800;margin-bottom:6px;">⚡ اختبار سريع بعد الحوار (+10 XP): ${part.q}</div>
+    <div class="actions">
+      ${part.opts.map(o=>`<button type="button" class="secondary" onclick="answerStoryQuiz('${quizKey}','${o}','${part.ans}')">${o}</button>`).join("")}
+      <span class="chip">${alreadyDone?"✅ مكتمل":"بانتظار إجابتك"}</span>
+    </div>
+  </div>` : "";
+
+  document.getElementById("storyContainer").innerHTML=`<div class="story-stage" style="background-image:${bg};">
+    <div class="story-head"><strong>${part.title}</strong><span class="tag">Level ${currentLevel} • Part ${activeStoryPart+1}</span></div>
+    <div class="scene-pills">${pillsHtml}</div>
+    <div class="story-lines">${linesHtml}</div>
+    <div class="story-note">💡 ${part.note} (اضغط على أي سطر لتظليله وسماعه)</div>
+    ${quizHtml}
+  </div>`;
+}
+
+function answerStoryQuiz(key, chosen, ans){
+  if(chosen!==ans) return showToast("جرّب مرة ثانية 🤔");
+  state.storyQuizDone = state.storyQuizDone || {};
+  if(!state.storyQuizDone[key]){
+    state.storyQuizDone[key] = true;
+    state.xp = (state.xp||0) + 10;
+    state.bonusXp = (state.bonusXp||0) + 10;
+    saveState(true); renderAll(); showToast("إجابة صحيحة! +10 XP 🎉");
+  } else {
+    showToast("أجبت على هذا السؤال مسبقاً ✅");
+  }
+}
+
+function speakCurrentStory(rate=1){
+  const story=LEVEL_STORIES[currentLevel]||LEVEL_STORIES[1];
+  const part=story.parts[activeStoryPart]||story.parts[0];
+  activeStoryLineIdx=0; renderStory();
+  speak(encodeURIComponent(part.lines.map(l=>`${l.s}: ${l.en.replace(/<\/?mark>/g,"")}`).join(". ")),rate);
+}
+
+function loadStoryBgInput(){
+  const lv=document.getElementById("adminStoryLevelSelect")?.value||"1";
+  const p=document.getElementById("adminStoryPartSelect")?.value||"0";
+  const inp=document.getElementById("adminStoryBgUrl");
+  if(inp) inp.value=(state.storyBgUrls && state.storyBgUrls[`${lv}_${p}`]) || "";
+  updateStoryBgPreview();
+}
+function updateStoryBgPreview(){
+  const lv=Number(document.getElementById("adminStoryLevelSelect")?.value||1);
+  const p=Number(document.getElementById("adminStoryPartSelect")?.value||0);
+  const url=(document.getElementById("adminStoryBgUrl")?.value||"").trim();
+  const prev=document.getElementById("adminStoryBgPreview");
+  if(!prev) return;
+  const fallback = (LEVEL_STORIES[lv]?.bgs?.[p]) || LEVEL_STORIES[1].bgs[0];
+  prev.style.backgroundImage = url ? `url("${url}")` : fallback;
+}
+function adminSaveStoryBg(){
+  const lv=document.getElementById("adminStoryLevelSelect").value;
+  const p=document.getElementById("adminStoryPartSelect").value;
+  state.storyBgUrls=state.storyBgUrls||{};
+  state.storyBgUrls[`${lv}_${p}`]=(document.getElementById("adminStoryBgUrl").value||"").trim();
+  saveState(false); renderStory(); updateStoryBgPreview(); showToast(`تم حفظ خلفية Level ${lv} - Part ${Number(p)+1} ✅`);
+}
+function adminClearStoryBg(){
+  const lv=document.getElementById("adminStoryLevelSelect").value;
+  const p=document.getElementById("adminStoryPartSelect").value;
+  state.storyBgUrls=state.storyBgUrls||{};
+  delete state.storyBgUrls[`${lv}_${p}`];
+  document.getElementById("adminStoryBgUrl").value="";
+  saveState(false); renderStory(); updateStoryBgPreview(); showToast("تمت استعادة الخلفية الافتراضية");
+}
+function previewAnnouncement(){
+  const txt=(document.getElementById("adminAnnouncementInput").value||"").trim();
+  document.getElementById("adminAnnPreview").textContent=txt?`معاينة: 📢 ${txt}`:"";
+}
+
+function getAccounts(){ try{return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||"{}");}catch{return{};} }
+function saveAccounts(acc){ try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(acc));}catch{} }
 function getArchive(){ try{return JSON.parse(localStorage.getItem(ARCHIVE_KEY)||"[]");}catch{return[];} }
 function saveArchive(arr){ try{localStorage.setItem(ARCHIVE_KEY,JSON.stringify(arr));}catch{} }
-function setSyncStatus(text){ const el=document.getElementById("syncStatusChip"); if(el) el.textContent=`📡 ${text}`; }
-
-function buildBroadcastPayload(){
-  const roles = Array.from(new Set(["khaled", ...(state.adminUsers||[]).map(x=>String(x).trim().toLowerCase()).filter(Boolean)]));
-  return { version:(Number(state.remoteConfigVersion)||0)+1, maintenanceMode:!!state.maintenanceMode, maintenanceMsg:state.maintenanceMsg||"", announcementText:state.announcementText||"", adminUsers:roles, customWotd:state.customWotd||null };
+function defaultState(){
+  return { currentUser:null,xp:0,streak:1,bestMatch:0,bonusXp:0,unlockedLevel:1,passedLevels:[],mastered:[],saved:[],mistakes:{},
+    storyQuizDone:{},visits:1,soundOn:true,enOnly:false,lang:"ar",certCustomName:"",certCustomCode:"",certUnlockedOverride:false,
+    maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى.",announcementText:"",
+    adminUsers:["khaled"],remoteAdminUsers:["khaled"],remoteConfigVersion:0,allowAdminShortcut:false,
+    showInstallBtn:true,showSuggestions:false,customWotd:null,wotdDoneId:null,storyBgUrls:{},suggestions:[],auditLog:[] };
 }
-
-function applyRemoteConfig(cfg, sourceLabel="Firebase"){
-  if(!cfg || typeof cfg!=="object") return;
-  if(typeof cfg.maintenanceMode==="boolean") state.maintenanceMode=cfg.maintenanceMode;
-  if(typeof cfg.maintenanceMsg==="string") state.maintenanceMsg=cfg.maintenanceMsg;
-  if(typeof cfg.announcementText==="string" && cfg.announcementText.trim()!==""){
-    const nextAnn=cfg.announcementText.trim(), isNew=nextAnn!==lastSeenAnnouncement;
-    state.announcementText=nextAnn;
-    if(isNew){ lastSeenAnnouncement=nextAnn; showTopAlert(`📢 إشعار جديد: ${nextAnn}`); playSfx("xp"); }
-  }
-  if(Array.isArray(cfg.adminUsers)){
-    state.adminUsers=Array.from(new Set(["khaled",...cfg.adminUsers.map(x=>String(x).trim().toLowerCase()).filter(Boolean)]));
-    state.remoteAdminUsers=[...state.adminUsers];
-  }
-  if(cfg.customWotd && cfg.customWotd.en && cfg.customWotd.ar) state.customWotd=cfg.customWotd;
-  else if(cfg.customWotd===null) state.customWotd=null;
-  if(cfg.version!==undefined) state.remoteConfigVersion=Number(cfg.version)||0;
-  saveState(false);
-  const t=new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-  setSyncStatus(`${sourceLabel} v${state.remoteConfigVersion} @ ${t}`);
-  syncMaintenanceUI(); syncAdminVisibility(); renderWotd();
-}
-
-async function syncUserProfileToFirebase(accEntry){
-  if(!accEntry || !accEntry.name) return;
-  const key=sanitizeUserKey(accEntry.name); if(!key) return;
-  const d=accEntry.data||{}, existing=remoteUsersCache[key]||{};
-  const payload={ name:accEntry.name, deleted:false, disabled:typeof existing.disabled==="boolean"?existing.disabled:!!accEntry.disabled, xp:d.xp||0, unlockedLevel:d.unlockedLevel||1, passedCount:Array.from(new Set(d.passedLevels||[])).length, updatedAt:new Date().toISOString() };
-  try{ await fetch(`${FIREBASE_DB_URL}/users/${key}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); }catch{}
-}
-
-async function archiveUserInFirebase(entry){
-  const key=sanitizeUserKey(entry.name); if(!key) return;
-  try{
-    await fetch(`${FIREBASE_DB_URL}/users/${key}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:entry.name,deleted:true,disabled:true,updatedAt:new Date().toISOString()})});
-    await fetch(`${FIREBASE_DB_URL}/archive/${key}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(entry)});
-  }catch{}
-}
-
-async function fetchRemoteArchive(){
-  try{
-    const res=await fetch(`${FIREBASE_DB_URL}/archive.json?t=${Date.now()}`,{cache:"no-store"});
-    if(!res.ok) return getArchive();
-    const data=await res.json();
-    if(!data || typeof data!=="object") return getArchive();
-    const local=getArchive(), map={};
-    local.forEach(x=>{ map[sanitizeUserKey(x.name)]=x; });
-    Object.values(data).forEach(x=>{ if(x && x.name) map[sanitizeUserKey(x.name)]=x; });
-    const merged=Object.values(map);
-    saveArchive(merged);
-    return merged;
-  }catch{ return getArchive(); }
-}
-
-async function fetchRemoteUsers(){
-  try{
-    const res=await fetch(`${FIREBASE_DB_URL}/users.json?t=${Date.now()}`,{cache:"no-store"});
-    if(!res.ok) return remoteUsersCache;
-    const data=await res.json(), cleaned={};
-    if(data && typeof data==="object"){
-      Object.entries(data).forEach(([k,v])=>{ const ck=sanitizeUserKey(k); if(v && !v.deleted && ck) cleaned[ck]={...v,disabled:!!v.disabled}; });
-    }
-    remoteUsersCache=cleaned; return remoteUsersCache;
-  }catch{ return remoteUsersCache; }
-}
-
-async function pushRemoteConfig(showMsg=false){
-  const payload=buildBroadcastPayload();
-  try{
-    const res=await fetch(`${FIREBASE_DB_URL}/config.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-    if(!res.ok) throw new Error();
-    state.remoteConfigVersion=payload.version; lastSeenAnnouncement=(payload.announcementText||"").trim(); saveState(false);
-    const t=new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-    setSyncStatus(`Firebase v${payload.version} @ ${t}`);
-    if(showMsg) showToast("تم البث للطلاب ✅");
-  }catch{ if(showMsg) showToast("تعذر البث إلى Firebase"); }
-}
-
-async function checkCurrentUserRemoteStatus(){
-  if(!state.currentUser) return;
-  const k=sanitizeUserKey(state.currentUser); if(!k) return;
-  try{
-    const res=await fetch(`${FIREBASE_DB_URL}/users/${k}.json?t=${Date.now()}`,{cache:"no-store"});
-    if(!res.ok) return;
-    const u=await res.json(); if(!u) return;
-    const acc=getAccounts();
-    if(u.deleted){ if(acc[k]){delete acc[k];saveAccounts(acc);} logoutUser(); showToast("تم نقل حسابك إلى الأرشيف"); return; }
-    if(acc[k]){ acc[k].disabled=!!u.disabled; saveAccounts(acc); }
-    if(u.disabled){ logoutUser(); showToast("تم تجميد حسابك"); }
-  }catch{}
-}
-
-async function syncRemoteConfig(showMsg=false){
-  try{
-    const res=await fetch(`${FIREBASE_DB_URL}/config.json?t=${Date.now()}`,{cache:"no-store"});
-    if(res.ok){
-      const cfg=await res.json();
-      if(cfg && typeof cfg==="object"){
-        applyRemoteConfig(cfg,"Firebase");
-        await checkCurrentUserRemoteStatus();
-        if(document.getElementById("adminContent").classList.contains("unlocked")){
-          await fetchRemoteUsers(); await fetchRemoteArchive(); refreshAdminPanel();
-        }
-        if(showMsg) showToast("تمت المزامنة ✅");
-        return;
-      }
-    }
-  }catch{}
-  setSyncStatus("فشل الاتصال");
-  if(showMsg) showToast("تعذر المزامنة");
-}
-
-function copyBroadcastConfigJson(){ const txt=JSON.stringify(buildBroadcastPayload(),null,2); navigator.clipboard?.writeText(txt).then(()=>showToast("تم نسخ JSON 📋")).catch(()=>prompt("JSON:",txt)); }
-
-async function ensureAudioCtx(){
-  state.soundOn=true;
-  const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return null;
-  if(!audioCtx) audioCtx=new Ctx();
-  if(audioCtx.state==="suspended"){ try{await audioCtx.resume();}catch{} }
-  return audioCtx;
-}
-async function testLaptopAudioNow(){
-  const ctx=await ensureAudioCtx(); if(!ctx) return showToast("المتصفح لا يدعم الصوت");
-  const now=ctx.currentTime;
-  [523.25,659.25,783.99].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.setValueAtTime(f,now+i*.12);g.gain.setValueAtTime(.25,now+i*.12);g.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.35);o.connect(g);g.connect(ctx.destination);o.start(now+i*.12);o.stop(now+i*.12+.38);});
-  showToast("اختبار صوت ✅");
-}
-async function playSfx(type){
-  if(!state.soundOn) return;
-  try{
-    const ctx=await ensureAudioCtx(); if(!ctx) return;
-    const now=ctx.currentTime;
-    const tone=(freq,start,dur,vol=.14,wave="triangle")=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,now+start);gain.gain.setValueAtTime(.001,now+start);gain.gain.exponentialRampToValueAtTime(vol,now+start+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+start+dur);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+start);osc.stop(now+start+dur+.02);};
-    if(type==="login"){tone(523.25,0,.12,.14,"sine");tone(659.25,.09,.14,.14,"sine");tone(783.99,.18,.24,.15,"sine");}
-    else if(type==="xp"){tone(659.25,0,.1,.15,"triangle");tone(880,.08,.2,.16,"triangle");}
-    else if(type==="win"){tone(523.25,0,.12,.15,"triangle");tone(659.25,.1,.12,.15,"triangle");tone(783.99,.2,.14,.15,"triangle");tone(1046.5,.3,.3,.17,"sine");}
-    else if(type==="err"){tone(240,0,.14,.13,"sawtooth");tone(190,.11,.18,.12,"sawtooth");}
-  }catch{}
-}
-function stopAmbientMusic(){ activeMusicKind=null; clearInterval(musicLoopTimer); musicLoopTimer=null; if(customAudioEl){try{customAudioEl.pause();}catch{} customAudioEl=null;} musicNodes.forEach(n=>{try{n.stop();n.disconnect();}catch{}}); musicNodes=[]; }
-async function startAmbientMusic(kind="welcome"){
-  stopAmbientMusic(); if(!state.soundOn) return;
-  if(kind==="welcome"&&!state.welcomeMusicEnabled) return;
-  if(kind==="graduation"&&!state.gradMusicEnabled) return;
-  if(kind==="maintenance"&&!state.maintMusicEnabled) return;
-  activeMusicKind=kind;
-  const vol=Math.min(1,Math.max(.2,Number(state.musicVolume)||.65));
-  const customUrl=(state.welcomeMusicUrl||"").trim();
-  if((state.welcomeTrack||"ambient")==="custom" && customUrl){
-    try{customAudioEl=new Audio(customUrl);customAudioEl.loop=true;customAudioEl.volume=vol;await customAudioEl.play();return;}catch{}
-  }
-  const ctx=await ensureAudioCtx(); if(!ctx) return;
-  const preset=MUSIC_PRESETS[state.welcomeTrack]||MUSIC_PRESETS.ambient, now=ctx.currentTime;
-  masterMusicGain=ctx.createGain(); masterMusicGain.gain.setValueAtTime(vol*.5,now); masterMusicGain.connect(ctx.destination);
-  preset.chord.forEach(freq=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.type="sine";osc.frequency.setValueAtTime(freq,now);g.gain.setValueAtTime(.1,now);osc.connect(g);g.connect(masterMusicGain);osc.start(now);musicNodes.push(osc);});
-  let step=0;
-  const playNote=()=>{if(!state.soundOn||activeMusicKind!==kind)return;const t=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();osc.type=preset.wave;osc.frequency.setValueAtTime(preset.melody[step%preset.melody.length],t);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.35,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.65);osc.connect(g);g.connect(masterMusicGain);osc.start(t);osc.stop(t+.7);step++;};
-  playNote(); musicLoopTimer=setInterval(playNote,preset.tempo);
-}
-function pickLocalMusic(ev,kind){ const f=ev.target.files&&ev.target.files[0]; if(!f)return; state.welcomeMusicUrl=URL.createObjectURL(f); state.welcomeTrack="custom"; document.getElementById("adminWelcomeUrl").value=state.welcomeMusicUrl; document.getElementById("adminWelcomeTrack").value="custom"; saveState(false); showWelcomeSplash(state.currentUser||"خالد"); }
-
-function makeBlueIconPng(size){ const c=document.createElement("canvas");c.width=size;c.height=size;const ctx=c.getContext("2d");const g=ctx.createLinearGradient(0,0,size,size);g.addColorStop(0,"#38bdf8");g.addColorStop(1,"#1e3a8a");ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(0,0,size,size,size*.23);ctx.fill();ctx.fillStyle="#fff";ctx.font=`900 ${Math.round(size*.34)}px Tahoma`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("AKM",size/2,size*.54);return c.toDataURL("image/png"); }
-function setupStandaloneAppManifest(){ try{const i192=makeBlueIconPng(192),i512=makeBlueIconPng(512);const a=document.getElementById("appleTouchIcon");if(a)a.href=i192;const m={name:"AKM Learning",short_name:"AKM",display:"standalone",background_color:"#0284c7",theme_color:"#0284c7",icons:[{src:i192,sizes:"192x192",type:"image/png"},{src:i512,sizes:"512x512",type:"image/png"}]};const l=document.getElementById("dynamicManifest");if(l)l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));}catch{} }
-setupStandaloneAppManifest();
-
 function loadState(){
-  const fb={visits:0,users:[],currentUser:null,lang:"ar",enOnly:false,saved:[],mastered:[],mistakes:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,soundOn:true,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),splashEnabled:true,splashSeconds:5,welcomeMusicEnabled:true,gradMusicEnabled:true,maintMusicEnabled:true,gradSplashAuto:true,showInstallBtn:true,showSuggestions:true,musicVolume:.65,gradCelebrated:false,welcomeTrack:"ambient",gradTrack:"celebration",maintTrack:"wait",welcomeMusicUrl:"",gradMusicUrl:"",maintMusicUrl:"",maintenanceMode:false,maintenanceMsg:"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى.",announcementText:"",remoteConfigVersion:0,adminUsers:["khaled"],remoteAdminUsers:["khaled"],allowAdminShortcut:false,customWotd:null,suggestions:[],auditLog:[]};
   try{
-    const raw=JSON.parse(localStorage.getItem(KEY)||"null")||{};
-    const merged={...fb,...raw};
-    merged.passedLevels=Array.from(new Set((merged.passedLevels||[]).map(Number).filter(n=>n>=1&&n<=TOTAL_LEVELS)));
-    merged.mistakes=Array.isArray(merged.mistakes)?merged.mistakes:[];
-    merged.adminUsers=Array.from(new Set(["khaled",...(Array.isArray(raw.adminUsers)?raw.adminUsers:[])]));
-    merged.suggestions=Array.isArray(raw.suggestions)?raw.suggestions:[];
-    merged.auditLog=Array.isArray(raw.auditLog)?raw.auditLog:[];
-    merged.visits=(Number(merged.visits)||0)+1;
-    return merged;
-  }catch{return fb;}
+    const raw=JSON.parse(localStorage.getItem(KEY)||"{}");
+    return {...defaultState(),...raw,mistakes:raw.mistakes||{},storyQuizDone:raw.storyQuizDone||{},storyBgUrls:raw.storyBgUrls||{},suggestions:raw.suggestions||[],auditLog:raw.auditLog||[]};
+  }catch{return defaultState();}
 }
-function getAccounts(){ try{return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||"{}");}catch{return{};} }
-function saveAccounts(a){ try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(a));}catch{} }
-function saveState(syncProfile=true){
-  state.passedLevels=Array.from(new Set((state.passedLevels||[]).map(Number).filter(n=>n>=1&&n<=TOTAL_LEVELS)));
+function saveState(sync=true){
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}
   if(state.currentUser){
     const acc=getAccounts(), k=sanitizeUserKey(state.currentUser);
     if(acc[k]){
-      acc[k].data={saved:state.saved,mastered:state.mastered,mistakes:state.mistakes,wotdCompleted:state.wotdCompleted,chatHistory:state.chatHistory,userChatCount:state.userChatCount,xp:state.xp,bestMatch:state.bestMatch,streak:state.streak,unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,bonusCycles:state.bonusCycles,certUnlockedByAdmin:state.certUnlockedByAdmin,customCertName:state.customCertName,certCode:state.certCode,gradCelebrated:state.gradCelebrated};
+      acc[k].data={xp:state.xp,streak:state.streak,bestMatch:state.bestMatch,bonusXp:state.bonusXp,unlockedLevel:state.unlockedLevel,passedLevels:state.passedLevels,mastered:state.mastered,saved:state.saved,mistakes:state.mistakes,storyQuizDone:state.storyQuizDone,certCustomName:state.certCustomName,certCustomCode:state.certCustomCode,wotdDoneId:state.wotdDoneId};
       saveAccounts(acc);
-      if(syncProfile) syncUserProfileToFirebase(acc[k]);
+      if(sync) syncUserProfileToFirebase(acc[k]);
     }
   }
 }
-function addAuditLog(action){ const time=new Date().toLocaleTimeString("ar-JO",{hour:"2-digit",minute:"2-digit"}); state.auditLog=[{id:Date.now()+"_"+Math.random().toString(36).slice(2,5),action,time},...(state.auditLog||[])].slice(0,30); }
-function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(()=>el.style.display="none",2800);}
-function speak(txt,rate=1){if(!("speechSynthesis"in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt||"").replace(/\s*\(\d+\)$/,""));u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);}catch{}}
-function speakExample(enc,rate=1){speak(decodeURIComponent(enc||""),rate);}
+async function syncUserProfileToFirebase(accEntry){
+  if(!accEntry||!accEntry.name)return;
+  const k=sanitizeUserKey(accEntry.name), d=accEntry.data||{};
+  try{await fetch(`${FIREBASE_DB_URL}/users/${k}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:accEntry.name,deleted:false,disabled:!!accEntry.disabled,xp:d.xp||0,unlockedLevel:d.unlockedLevel||1,updatedAt:new Date().toISOString()})});}catch{}
+}
+function showToast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._tm); t._tm=setTimeout(()=>t.style.display="none",2600); }
+function speak(encodedTxt,rate=1){
+  if(!("speechSynthesis" in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(decodeURIComponent(encodedTxt));
+  u.lang="en-US"; u.rate=rate; speechSynthesis.speak(u);
+}
+function toggleLang(){ state.lang=state.lang==="ar"?"en":"ar"; document.documentElement.lang=state.lang; document.documentElement.dir=state.lang==="ar"?"rtl":"ltr"; document.getElementById("langToggleBtn").textContent=state.lang==="ar"?"🌐 English":"🌐 العربية"; saveState(false); renderWords(); renderStory(); }
+function toggleEnOnly(){ state.enOnly=!state.enOnly; document.getElementById("enOnlyBtn").textContent=state.enOnly?"🇸🇦 AR+EN":"🇬🇧 EN-Only"; saveState(false); renderWords(); renderStory(); }
+function toggleSound(){ state.soundOn=!state.soundOn; document.getElementById("soundToggleBtn").textContent=state.soundOn?"🔊 الصوت":"🔇 صامت"; saveState(false); }
+function testLaptopAudioNow(){ showToast("اختبار الصوت جاهز 🔊"); }
+function setAuthTab(m){ authTabMode=m; document.getElementById("tabLogin").classList.toggle("active",m==="login"); document.getElementById("tabRegister").classList.toggle("active",m==="register"); document.getElementById("accPassConfirm").style.display=m==="register"?"block":"none"; document.getElementById("authSubmitBtn").textContent=m==="register"?"إنشاء حساب":"دخول إلى حسابي"; }
+function submitAuthForm(){
+  const name=(document.getElementById("accName").value||"").trim(), pass=(document.getElementById("accPass").value||"").trim();
+  if(!name||pass.length<4) return document.getElementById("accError").textContent="أدخل اسم مستخدم ورمزاً 4+ أحرف.";
+  const acc=getAccounts(), k=sanitizeUserKey(name);
+  if(authTabMode==="register"){
+    if(acc[k]) return document.getElementById("accError").textContent="الحساب موجود مسبقاً.";
+    acc[k]={name,pass,disabled:false,data:{unlockedLevel:1,passedLevels:[],mastered:[],saved:[],mistakes:{},storyQuizDone:{},xp:0,streak:1,bestMatch:0,bonusXp:0}};
+    saveAccounts(acc);
+  } else if(!acc[k] || acc[k].pass!==pass) return document.getElementById("accError").textContent="بيانات الدخول غير صحيحة.";
+  if(acc[k].disabled) return document.getElementById("accError").textContent="الحساب مجمّد.";
+  state.currentUser=acc[k].name; Object.assign(state,acc[k].data||{}); currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
+  saveState(true); renderAll();
+}
+function logoutUser(){ state.currentUser=null; saveState(false); renderAll(); }
+function installApp(){ if(deferredInstallPrompt) deferredInstallPrompt.prompt(); else showToast("يمكنك تثبيت الصفحة من قائمة المتصفح 📲"); }
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;});
 
-function syncMaintenanceUI(){
-  const isMaint=!!state.maintenanceMode;
-  document.getElementById("maintenanceMsgText").textContent=state.maintenanceMsg||"الدورة مغلقة مؤقتاً للصيانة.";
-  document.getElementById("maintenanceScreen").classList.toggle("show",isMaint);
-  if(isMaint && activeMusicKind!=="maintenance") startAmbientMusic("maintenance");
-  else if(!isMaint && activeMusicKind==="maintenance") stopAmbientMusic();
+function renderAll(){
+  const logged=!!state.currentUser;
+  document.getElementById("gateOverlay").style.display=logged?"none":"block";
+  document.getElementById("mainAppContent").style.display=logged?"block":"none";
+  document.getElementById("authArea").innerHTML=logged?`<span class="chip">👤 ${state.currentUser}</span><button class="secondary" onclick="logoutUser()">خروج</button>`:"";
+  document.getElementById("userGreeting").textContent=logged?`أهلاً ${state.currentUser} — اختر المستوى وابدأ القصص والكلمات`:"";
+  document.getElementById("xpVal").textContent=state.xp||0;
+  document.getElementById("streakVal").textContent=state.streak||1;
+  document.getElementById("bestMatchVal").textContent=state.bestMatch||0;
+  document.getElementById("completionVal").textContent=`${Array.from(new Set(state.passedLevels||[])).length}/${TOTAL_LEVELS}`;
+  document.getElementById("bonusVal").textContent=state.bonusXp||0;
   const ann=document.getElementById("announceBar");
   ann.textContent=state.announcementText?`📢 ${state.announcementText}`:"";
   ann.classList.toggle("show",!!state.announcementText);
+  document.getElementById("maintenanceScreen").classList.toggle("show",!!state.maintenanceMode && !canUserAccessAdmin());
+  document.getElementById("maintenanceMsgText").textContent=state.maintenanceMsg||"الدورة مغلقة مؤقتاً للصيانة وتحديث المحتوى.";
+  syncAdminVisibility();
+  renderLevelsGrid();
+  renderWords();
+  renderStory();
+  renderGraduation();
+  renderWotd();
+  updateMistakesBadge();
 }
-function toggleMaintMusicQuick(){ if(activeMusicKind==="maintenance")stopAmbientMusic(); else startAmbientMusic("maintenance"); }
-function toggleMaintAdminGate(){ document.getElementById("maintAdminBox").classList.toggle("show"); }
-function unlockFromMaintenance(){ if(document.getElementById("maintPinInput").value.trim()!==ADMIN_PIN)return showToast("الرمز غير صحيح"); state.maintenanceMode=false; document.getElementById("maintPinInput").value=""; addAuditLog("فتح الدورة من الصيانة"); saveState(false); pushRemoteConfig(false); syncMaintenanceUI(); refreshAdminPanel(); showToast("تم فتح الدورة ✅"); }
-
-function showWelcomeSplash(username){
-  if(!state.splashEnabled||state.maintenanceMode)return;
-  splashMode="welcome"; clearTimeout(welcomeTimer);
-  const sec=Math.min(15,Math.max(1,Number(state.splashSeconds)||5));
-  const splash=document.getElementById("welcomeSplash"),card=document.getElementById("welcomeCardBox"),fill=document.getElementById("welcomeFill");
-  card.classList.remove("grad-theme");
-  document.getElementById("welcomeTitleText").textContent="Welcome to AKM Learning";
-  document.getElementById("welcomeUserText").textContent=`أهلاً ${username} 👋 (${sec}s)`;
-  fill.style.transition="none";fill.style.width="0%";splash.classList.add("show");
-  startAmbientMusic("welcome");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.transition=`width ${sec}s linear`;fill.style.width="100%";}));
-  welcomeTimer=setTimeout(finishWelcomeSplash,sec*1000);
-}
-function showGraduationSplash(username){
-  if(state.maintenanceMode)return;
-  splashMode="graduation"; clearTimeout(welcomeTimer);
-  const card=document.getElementById("welcomeCardBox");
-  card.classList.add("grad-theme");
-  document.getElementById("welcomeTitleText").textContent="Congratulations! Course Completed";
-  document.getElementById("welcomeUserText").textContent=`ألف مبروك ${username}! شهادتك جاهزة.`;
-  document.getElementById("welcomeSplash").classList.add("show");
-  startAmbientMusic("graduation");
-}
-function finishWelcomeSplash(){ clearTimeout(welcomeTimer); stopAmbientMusic(); document.getElementById("welcomeSplash").classList.remove("show"); if(splashMode==="graduation")switchMainSection("cert"); }
-function toggleSplashMusicQuick(){ if(activeMusicKind===splashMode)stopAmbientMusic(); else startAmbientMusic(splashMode); }
-function previewWelcomeMusic(){ showWelcomeSplash(state.currentUser||"خالد"); }
-
-function setAuthTab(m){ authTabMode=m; document.getElementById("tabLogin").classList.toggle("active",m==="login"); document.getElementById("tabRegister").classList.toggle("active",m==="register"); document.getElementById("accPassConfirm").style.display=m==="register"?"block":"none"; document.getElementById("authSubmitBtn").textContent=m==="register"?"إنشاء حساب":"دخول إلى حسابي"; document.getElementById("accError").textContent=""; }
-async function submitAuthForm(){
-  const name=(document.getElementById("accName").value||"").trim(),pass=(document.getElementById("accPass").value||"").trim(),conf=(document.getElementById("accPassConfirm").value||"").trim(),err=document.getElementById("accError");
-  if(name.length<2||pass.length<4){playSfx("err");err.textContent="اكتب اسم (2+) ورمز (4+).";return;}
-  const acc=getAccounts(),k=sanitizeUserKey(name);
-  let remoteU=null;
-  try{const r=await fetch(`${FIREBASE_DB_URL}/users/${k}.json?t=${Date.now()}`,{cache:"no-store"});if(r.ok)remoteU=await r.json();}catch{}
-  if(remoteU && remoteU.deleted){playSfx("err");err.textContent="هذا الحساب منقول إلى الأرشيف.";return;}
-  const localEntry=acc[k];
-  if((remoteU && remoteU.disabled)||(localEntry && localEntry.disabled)){playSfx("err");err.textContent="هذا الحساب مجمّد.";return;}
-  if(authTabMode==="register"){
-    if(localEntry){playSfx("err");err.textContent="الحساب موجود.";return;}
-    if(pass!==conf){playSfx("err");err.textContent="الرمز غير متطابق.";return;}
-    const d={saved:[],mastered:[],mistakes:[],wotdCompleted:[],chatHistory:[],userChatCount:0,xp:0,bestMatch:0,streak:1,unlockedLevel:1,passedLevels:[],bonusCycles:0,certUnlockedByAdmin:false,customCertName:"",certCode:"AKM-"+Math.floor(100000+Math.random()*900000),gradCelebrated:false};
-    acc[k]={name,pass,disabled:false,data:d};saveAccounts(acc);Object.assign(state,d,{currentUser:name});await syncUserProfileToFirebase(acc[k]);
-  }else{
-    if(!localEntry||localEntry.pass!==pass){playSfx("err");err.textContent="بيانات الدخول غير صحيحة.";return;}
-    Object.assign(state,localEntry.data,{currentUser:localEntry.name});await syncUserProfileToFirebase(localEntry);
-  }
-  currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);
-  saveState(true);syncGate();renderAll();showWelcomeSplash(state.currentUser);
-}
-function logoutUser(){stopAmbientMusic();state.currentUser=null;saveState(false);syncGate();syncAdminVisibility();}
-function syncGate(){const ok=!!state.currentUser;document.getElementById("gateOverlay").style.display=ok?"none":"block";document.getElementById("mainAppContent").style.display=ok?"block":"none";}
-
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;renderInstallButtons();});
-function renderInstallButtons(){const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;document.querySelectorAll(".install-btn").forEach(b=>{b.classList.toggle("ui-hidden",!state.showInstallBtn);b.disabled=!!standalone;b.textContent=standalone?"✅ تطبيق":"📲 تثبيت";});syncAdminVisibility();}
-async function installApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;renderInstallButtons();return;}showToast("افتح قائمة المتصفح واختر تثبيت التطبيق");}
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}));}
-
-function toggleLang(){state.lang=state.lang==="ar"?"en":"ar";document.documentElement.dir=state.lang==="ar"?"rtl":"ltr";saveState(false);renderAll();}
-function toggleEnOnly(){state.enOnly=!state.enOnly;saveState(false);renderWords();renderWotd();}
-function toggleSound(){state.soundOn=!state.soundOn;if(!state.soundOn)stopAmbientMusic();saveState(false);renderAuth();if(state.soundOn)playSfx("xp");}
-
-function renderAuth(){
-  const uniquePassed=Array.from(new Set(state.passedLevels||[])).length;
-  document.getElementById("userGreeting").textContent=state.currentUser?`أهلاً ${state.currentUser}`:"AKM Learning";
-  document.getElementById("authArea").innerHTML=state.currentUser?`<span>${state.currentUser}</span><button class="secondary" onclick="logoutUser()">خروج</button>`:"";
-  document.getElementById("xpVal").textContent=state.xp;
-  document.getElementById("streakVal").textContent=state.streak;
-  document.getElementById("bestMatchVal").textContent=state.bestMatch;
-  document.getElementById("completionVal").textContent=`${uniquePassed}/${TOTAL_LEVELS}`;
-  document.getElementById("bonusVal").textContent=(state.bonusCycles||0)*8;
-  document.getElementById("soundToggleBtn").textContent=state.soundOn?"🔊 الصوت":"🔇 مكتوم";
-  document.getElementById("langToggleBtn").textContent=state.lang==="ar"?"🌐 English":"🌐 العربية";
-  renderInstallButtons(); syncAdminVisibility();
-}
-
-function renderWotd(){const w=getActiveWotd();document.getElementById("wotdTitle").textContent=state.customWotd?"🗓️ كلمة اليوم (مخصصة)":"🗓️ كلمة اليوم (تلقائية)";document.getElementById("wotdWord").textContent=state.enOnly?w.en:`${w.en} — ${w.ar}`;document.getElementById("wotdDetails").textContent=w.ex;document.getElementById("wotdDetailsAr").textContent=state.enOnly?"":`مثال: ${w.exAr}`;const done=state.wotdCompleted.includes(w.id);const btn=document.getElementById("wotdDoneBtn");btn.disabled=done;btn.textContent=done?"✅ متقنة":"✅ أتقنتها (+20 XP)";}
-function speakWotd(r){speak(getActiveWotd().en,r);}
-function completeWotd(){const w=getActiveWotd();if(state.wotdCompleted.includes(w.id))return;state.wotdCompleted.push(w.id);state.xp+=20;saveState();renderAuth();renderWotd();playSfx("xp");showToast("+20 XP 🎉");}
 
 function renderLevelsGrid(){
-  const grid=document.getElementById("levelsGrid"); grid.innerHTML="";
-  LEVELS.forEach(l=>{
-    const locked=l.level>(state.unlockedLevel||1);
-    const passed=(state.passedLevels||[]).includes(l.level);
-    const masteredCount=l.words.filter(w=>state.mastered.includes(w.id)).length;
-    const pct=Math.round((masteredCount/l.words.length)*100);
-    const box=document.createElement("button");
-    box.className=`level-box ${l.level===currentLevel?"active":""} ${passed?"passed":""} ${locked?"locked":""}`;
-    box.disabled=locked;
-    box.innerHTML=`<div class="level-box-top"><span>${locked?"🔒":passed?"✅":"📦"} Level ${l.level}</span><span>${pct}%</span></div><div class="level-box-name">${l.name}</div><div class="level-mini-bar"><div class="level-mini-fill" style="width:${pct}%"></div></div><div class="level-meta-row"><span>${masteredCount}/${l.words.length} كلمات</span><span>${passed?"مجتاز":"امتحان"}</span></div>`;
-    box.onclick=()=>{currentLevel=l.level;switchLevelTab("words");renderAll();};
-    grid.appendChild(box);
-  });
+  document.getElementById("levelsGrid").innerHTML=LEVELS.map(lvl=>{
+    const unlocked=lvl.level<=(state.unlockedLevel||1);
+    const passed=(state.passedLevels||[]).includes(lvl.level);
+    const masteredCount=lvl.words.filter(w=>(state.mastered||[]).includes(w.id)).length;
+    const pct=Math.round((masteredCount/lvl.words.length)*100);
+    return `<button class="level-box ${lvl.level===currentLevel?"active":""} ${passed?"passed":""} ${!unlocked?"locked":""}" ${!unlocked?"disabled":""} onclick="selectLevel(${lvl.level})">
+      <div class="level-box-top"><span>Level ${lvl.level}</span><span>${passed?"✅":unlocked?"🔓":"🔒"}</span></div>
+      <div class="level-box-name">${lvl.name}</div>
+      <div class="level-mini-bar"><div class="level-mini-fill" style="width:${pct}%"></div></div>
+      <div class="level-meta-row"><span>${masteredCount}/${lvl.words.length}</span><span>${pct}%</span></div>
+    </button>`;
+  }).join("");
 }
-
+function selectLevel(lv){ currentLevel=lv; activeStoryPart=0; activeStoryLineIdx=-1; renderLevelsGrid(); renderWords(); if(activeLevelTab==="story")renderStory(); if(activeLevelTab==="game")startMatchGame(); if(activeLevelTab==="quiz")startQuiz(); if(activeLevelTab==="mistakes")renderMistakes(); }
 function renderWords(){
-  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0];
+  const lvl=LEVELS[currentLevel-1];
+  document.getElementById("levelTitle").textContent=`Level ${lvl.level}`;
+  document.getElementById("levelBadge").textContent=lvl.name;
   const q=(document.getElementById("searchInput").value||"").trim().toLowerCase();
-  document.getElementById("levelTitle").textContent=`Level ${lvl.level}: ${lvl.name}`;
-  document.getElementById("levelBadge").textContent=(state.passedLevels||[]).includes(lvl.level)?"(مجتاز ✅)":"";
-  const mastered=lvl.words.filter(w=>state.mastered.includes(w.id)).length;
-  document.getElementById("progressFill").style.width=Math.round((mastered/lvl.words.length)*100)+"%";
-  const lvlMistakes=(state.mistakes||[]).filter(id=>id.startsWith(`l${lvl.level}w`));
-  document.getElementById("mistakesCountBadge").textContent=lvlMistakes.length;
-  const list=(filterMode==="saved"?lvl.words.filter(w=>state.saved.includes(w.id)):lvl.words).filter(w=>!q||w.en.toLowerCase().includes(q)||w.ar.includes(q)||w.ex.toLowerCase().includes(q));
-  const grid=document.getElementById("wordsGrid"); grid.innerHTML="";
-  list.forEach(w=>{
-    const c=document.createElement("div");c.className="word-card"+(state.mastered.includes(w.id)?" mastered":"");
-    const hideAr=state.enOnly?"ar-hidden-mode":(blurMeanings?"hidden-meaning":"");
-    const safeEx=encodeURIComponent(w.ex);
-    c.innerHTML=`<div class="word-head"><span>${w.emoji}</span><span class="tag">${w.tag}</span></div><div class="en">${w.en}</div><div class="ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.ar}</div><div class="ex">${w.ex}</div><div class="ex-ar ${hideAr}" onclick="this.classList.remove('hidden-meaning')">${w.exAr}</div><div class="actions"><button onclick="markMastered('${w.id}');speak('${w.en.replace(/'/g,"\\'")}',1)">🔊</button><button class="secondary" onclick="speakExample('${safeEx}',1)">💬</button><button class="secondary" onclick="speakExample('${safeEx}',.72)">🐢</button><button class="secondary" onclick="toggleSave('${w.id}')">${state.saved.includes(w.id)?"⭐":"☆"}</button></div>`;
-    grid.appendChild(c);
+  const list=lvl.words.filter(w=>{
+    if(filterMode==="saved" && !(state.saved||[]).includes(w.id))return false;
+    return !q || w.en.toLowerCase().includes(q) || w.ar.includes(q);
   });
+  const masteredCount=lvl.words.filter(w=>(state.mastered||[]).includes(w.id)).length;
+  document.getElementById("progressFill").style.width=`${Math.round((masteredCount/lvl.words.length)*100)}%`;
+  document.getElementById("wordsGrid").innerHTML=list.map(w=>{
+    const isM=(state.mastered||[]).includes(w.id), isS=(state.saved||[]).includes(w.id);
+    return `<div class="word-card ${isM?"mastered":""}">
+      <div class="word-head"><span>${w.emoji}</span><span class="tag">${w.tag}</span></div>
+      <div class="en">${w.en}</div>
+      <div class="ar ${blurMeanings?"hidden-meaning":""}" onclick="this.classList.remove('hidden-meaning')">${state.enOnly?"":w.ar}</div>
+      <div class="ex">${w.ex}</div>
+      <div class="ex-ar" style="display:${state.enOnly?"none":"block"}">${w.exAr}</div>
+      <div class="actions">
+        <button class="secondary" onclick="speak('${encodeURIComponent(w.en)}',1)">🔊</button>
+        <button class="secondary" onclick="toggleSave('${w.id}')">${isS?"⭐":"☆"}</button>
+        <button class="ok" onclick="toggleMaster('${w.id}')">${isM?"✓ متقن":"إتقان"}</button>
+      </div>
+    </div>`;
+  }).join("");
 }
+function toggleSave(id){ state.saved=state.saved||[]; const i=state.saved.indexOf(id); if(i>=0)state.saved.splice(i,1); else state.saved.push(id); saveState(true); renderWords(); }
+function toggleMaster(id){ state.mastered=state.mastered||[]; const i=state.mastered.indexOf(id); if(i>=0)state.mastered.splice(i,1); else{state.mastered.push(id);state.xp=(state.xp||0)+10;} saveState(true); renderAll(); }
+function updateMistakesBadge(){ const arr=(state.mistakes&&state.mistakes[currentLevel])||[]; document.getElementById("mistakesCountBadge").textContent=arr.length; }
 function renderMistakes(){
-  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0];
-  const items=lvl.words.filter(w=>(state.mistakes||[]).includes(w.id));
-  const grid=document.getElementById("mistakesGrid");
-  if(!items.length){grid.innerHTML='<div style="color:var(--muted);">ما في أخطاء مسجلة في هذا الليفل 👏</div>';return;}
-  grid.innerHTML=items.map(w=>`<div class="word-card"><div class="en">${w.en}</div><div class="ar">${w.ar}</div><div class="ex">${w.ex}</div><div class="actions"><button onclick="speak('${w.en.replace(/'/g,"\\'")}',1)">🔊 استماع</button><button class="ok" onclick="clearMistake('${w.id}')">✅ ثبتتها</button></div></div>`).join("");
+  const lvl=LEVELS[currentLevel-1], ids=(state.mistakes&&state.mistakes[currentLevel])||[];
+  const list=lvl.words.filter(w=>ids.includes(w.id));
+  document.getElementById("mistakesGrid").innerHTML=list.length?list.map(w=>`<div class="word-card"><div class="en">${w.en}</div><div class="ar">${w.ar}</div><div class="ex">${w.ex}</div></div>`).join(""):"<div style='color:var(--muted)'>لا توجد أخطاء مسجلة في هذا الليفل.</div>";
 }
-function recordMistake(id){if(!state.mistakes.includes(id))state.mistakes.push(id);}
-function clearMistake(id){state.mistakes=state.mistakes.filter(x=>x!==id);saveState();renderMistakes();renderWords();}
-function markMastered(id){if(!state.mastered.includes(id)){state.mastered.push(id);state.xp+=10;saveState();renderAuth();renderLevelsGrid();renderWords();playSfx("xp");showToast("+10 XP ✨");}}
-function toggleSave(id){state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];saveState();renderWords();}
 
 function startMatchGame(){
-  clearInterval(matchTimer);matchLeft=45;matchedCount=0;selectedEn=null;selectedAr=null;
-  document.getElementById("matchCountVal").textContent="0";document.getElementById("gameStatus").textContent="";
-  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0],pairs=[...lvl.words].sort(()=>Math.random()-.5).slice(0,5);
-  const enCol=document.getElementById("enCol"),arCol=document.getElementById("arCol");enCol.innerHTML="";arCol.innerHTML="";
-  [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.en;b.dataset.id=p.id;b.onclick=()=>{selectedEn=b;checkMatch();};enCol.appendChild(b);});
-  [...pairs].sort(()=>Math.random()-.5).forEach(p=>{const b=document.createElement("button");b.className="match-btn";b.textContent=p.ar;b.dataset.id=p.id;b.onclick=()=>{selectedAr=b;checkMatch();};arCol.appendChild(b);});
-  matchTimer=setInterval(()=>{matchLeft--;document.getElementById("timerVal").textContent=matchLeft;if(matchLeft<=0){clearInterval(matchTimer);document.getElementById("gameStatus").textContent="انتهى الوقت!";}},1000);
+  clearInterval(matchTimer); matchLeft=45; matchedCount=0; selectedEn=null; selectedAr=null;
+  document.getElementById("timerVal").textContent=matchLeft; document.getElementById("matchCountVal").textContent="0"; document.getElementById("gameStatus").textContent="";
+  const sample=[...LEVELS[currentLevel-1].words].sort(()=>Math.random()-.5).slice(0,5);
+  const enList=[...sample].sort(()=>Math.random()-.5), arList=[...sample].sort(()=>Math.random()-.5);
+  document.getElementById("enCol").innerHTML=enList.map(w=>`<button class="match-btn" data-id="${w.id}" onclick="pickMatch('en','${w.id}',this)">${w.en}</button>`).join("");
+  document.getElementById("arCol").innerHTML=arList.map(w=>`<button class="match-btn" data-id="${w.id}" onclick="pickMatch('ar','${w.id}',this)">${w.ar}</button>`).join("");
+  matchTimer=setInterval(()=>{ matchLeft--; document.getElementById("timerVal").textContent=matchLeft; if(matchLeft<=0){clearInterval(matchTimer);document.getElementById("gameStatus").textContent="انتهى الوقت!";} },1000);
 }
-function checkMatch(){
-  if(!selectedEn||!selectedAr)return;
-  if(selectedEn.dataset.id===selectedAr.dataset.id){
-    selectedEn.classList.add("matched");selectedAr.classList.add("matched");matchedCount++;
-    document.getElementById("matchCountVal").textContent=matchedCount;
-    state.xp+=15;if(matchedCount>state.bestMatch)state.bestMatch=matchedCount;
-    saveState();renderAuth();playSfx("xp");
-    if(matchedCount===5){clearInterval(matchTimer);playSfx("win");document.getElementById("gameStatus").textContent="كفو! 🏆";}
-  }else{
-    recordMistake(selectedEn.dataset.id);saveState(false);playSfx("err");
+function pickMatch(side,id,btn){
+  if(btn.classList.contains("matched"))return;
+  document.querySelectorAll(`#${side==="en"?"enCol":"arCol"} .match-btn`).forEach(b=>b.classList.remove("selected"));
+  btn.classList.add("selected");
+  if(side==="en")selectedEn={id,btn}; else selectedAr={id,btn};
+  if(selectedEn && selectedAr){
+    if(selectedEn.id===selectedAr.id){
+      selectedEn.btn.classList.add("matched"); selectedAr.btn.classList.add("matched"); matchedCount++;
+      document.getElementById("matchCountVal").textContent=matchedCount;
+      if(matchedCount===5){ clearInterval(matchTimer); state.xp=(state.xp||0)+30; state.bestMatch=Math.max(state.bestMatch||0,matchLeft); saveState(true); document.getElementById("gameStatus").textContent="أحسنت! +30 XP"; renderAll(); }
+    } else {
+      state.mistakes=state.mistakes||{}; state.mistakes[currentLevel]=Array.from(new Set([...(state.mistakes[currentLevel]||[]),selectedEn.id]));
+      selectedEn.btn.classList.remove("selected"); selectedAr.btn.classList.remove("selected"); updateMistakesBadge();
+    }
+    selectedEn=null; selectedAr=null;
   }
-  selectedEn=null;selectedAr=null;
 }
 
 function startQuiz(){
-  const lvl=LEVELS.find(l=>l.level===currentLevel)||LEVELS[0];
-  quizQuestions=[...lvl.words].sort(()=>Math.random()-.5).slice(0,6).map(t=>({target:t,options:[t,...lvl.words.filter(x=>x.id!==t.id).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5),picked:null}));
-  const body=document.getElementById("quizBody");body.innerHTML="";document.getElementById("quizResult").textContent="";
-  quizQuestions.forEach((q,i)=>{
-    const d=document.createElement("div");d.className="quiz-q";d.innerHTML=`<div>${i+1}. ${q.target.en} <button class="secondary" style="padding:3px 8px;" onclick="speak('${q.target.en.replace(/'/g,"\\'")}',1)">🔊</button></div>`;
-    const o=document.createElement("div");o.className="opts";
-    q.options.forEach(opt=>{const b=document.createElement("button");b.className="secondary";b.textContent=opt.ar;b.onclick=()=>{q.picked=opt.id;[...o.children].forEach(x=>x.className="secondary");b.className="ok";};o.appendChild(b);});
-    d.appendChild(o);body.appendChild(d);
+  const pool=[...LEVELS[currentLevel-1].words].sort(()=>Math.random()-.5).slice(0,5);
+  quizQuestions=pool.map(w=>{
+    const opts=[w,...LEVELS[currentLevel-1].words.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+    return {id:w.id,q:w.en,ans:w.ar,opts:opts.map(o=>o.ar)};
   });
+  document.getElementById("quizBody").innerHTML=quizQuestions.map((q,i)=>`<div class="quiz-q"><div><b>${i+1}. ${q.q}</b></div><div class="opts">${q.opts.map(o=>`<label class="chip" style="cursor:pointer;"><input type="radio" name="q${i}" value="${o}"/> ${o}</label>`).join("")}</div></div>`).join("");
+  document.getElementById("quizResult").textContent="";
 }
 function submitQuiz(){
-  const wrong=quizQuestions.filter(q=>q.picked!==q.target.id);
-  wrong.forEach(q=>recordMistake(q.target.id));
-  const score=quizQuestions.length-wrong.length, res=document.getElementById("quizResult");
-  if(score>=4){
-    const wasComplete=Array.from(new Set(state.passedLevels||[])).length>=TOTAL_LEVELS;
-    if(!state.passedLevels.includes(currentLevel)){state.passedLevels.push(currentLevel);state.xp+=50;}
-    if(state.unlockedLevel<currentLevel+1&&currentLevel<TOTAL_LEVELS)state.unlockedLevel=currentLevel+1;
-    const nowComplete=Array.from(new Set(state.passedLevels||[])).length>=TOTAL_LEVELS;
-    if(!wasComplete && nowComplete){state.bonusCycles=(state.bonusCycles||0)+1;if(state.gradSplashAuto&&!state.gradCelebrated){state.gradCelebrated=true;saveState();renderAll();showGraduationSplash(state.currentUser||"خالد");return;}}
-    saveState();renderAll();playSfx("win");res.textContent=`ناجح! ${score}/6 🎉`;
-  }else{saveState(false);playSfx("err");res.textContent=`${score}/6 — تم نقل أخطائك إلى تبويب أخطائي.`;renderWords();}
+  let score=0;
+  quizQuestions.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="q${i}"]:checked`);
+    if(sel && sel.value===q.ans) score++;
+    else { state.mistakes=state.mistakes||{}; state.mistakes[currentLevel]=Array.from(new Set([...(state.mistakes[currentLevel]||[]),q.id])); }
+  });
+  const pass=score>=LEVELS[currentLevel-1].passScore;
+  if(pass){
+    state.passedLevels=Array.from(new Set([...(state.passedLevels||[]),currentLevel]));
+    if(currentLevel>=(state.unlockedLevel||1) && currentLevel<TOTAL_LEVELS) state.unlockedLevel=currentLevel+1;
+    state.xp=(state.xp||0)+50;
+  }
+  saveState(true); renderAll();
+  document.getElementById("quizResult").textContent=pass?`ناجح (${score}/5) 🎉 +50 XP`:`حاول مرة أخرى (${score}/5)`;
 }
 
-function sendChat(){const inp=document.getElementById("chatInput"),txt=inp.value.trim();if(!txt)return;state.chatHistory.push({role:"user",text:txt},{role:"bot",text:"Great English! Keep going."});state.userChatCount=(state.userChatCount||0)+1;state.xp+=10;inp.value="";saveState();renderAuth();renderGraduation();playSfx("xp");}
-function isCourseComplete(){return !!state.certUnlockedByAdmin || Array.from(new Set(state.passedLevels||[])).length>=TOTAL_LEVELS;}
-function notifyCertLocked(){playSfx("err");showToast("🔒 أكمِل المراحل الـ 8 لفتح الشهادة");}
-function getCertDisplayName(){return (state.customCertName||"").trim()||state.currentUser||"خَالِد أَيْمَن الشَّامِي";}
+function renderWotd(){ const w=getActiveWotd(); document.getElementById("wotdWord").textContent=`${w.en} — ${w.ar}`; document.getElementById("wotdDetails").textContent=w.ex; document.getElementById("wotdDetailsAr").textContent=w.exAr; }
+function speakWotd(r){ speak(encodeURIComponent(getActiveWotd().en),r); }
+function completeWotd(){ const w=getActiveWotd(); if(state.wotdDoneId===w.id)return showToast("أتقنتها مسبقاً"); state.wotdDoneId=w.id; state.xp=(state.xp||0)+20; saveState(true); renderAll(); showToast("+20 XP ✅"); }
+
 function renderGraduation(){
-  const uniquePassed=Array.from(new Set(state.passedLevels||[])).length, ready=isCourseComplete();
-  document.getElementById("gradStatusText").textContent=ready?"مفتوحة 🎉":`المراحل المكتملة: ${uniquePassed}/${TOTAL_LEVELS}`;
-  document.getElementById("chatBox").innerHTML=(state.chatHistory||[]).map(m=>`<div class="msg ${m.role}">${m.text}</div>`).join("");
-  document.getElementById("studentCertWrap").classList.toggle("cert-locked-state",!ready);
-  document.getElementById("certName").textContent=getCertDisplayName();
-  document.getElementById("certMeta").textContent=ready?`ممتاز • XP: ${state.xp} • رمز التحقق: ${state.certCode}`:"بانتظار إتمام 8/8 مراحل";
+  const passed=Array.from(new Set(state.passedLevels||[])).length;
+  const unlocked=passed>=TOTAL_LEVELS || !!state.certUnlockedOverride;
+  document.getElementById("gradStatusText").textContent=`المراحل المنجزة: ${passed}/${TOTAL_LEVELS}`;
+  document.getElementById("studentCertWrap").classList.toggle("cert-locked-state",!unlocked);
+  document.getElementById("printCertBtn").disabled=!unlocked;
+  document.getElementById("downloadCertBtn").disabled=!unlocked;
+  const name=state.certCustomName || state.currentUser || "خَالِد أَيْمَن الشَّامِي";
+  document.getElementById("certName").textContent=name;
+  document.getElementById("certMeta").textContent=`XP: ${state.xp||0} | Code: ${state.certCustomCode||"AKM-2027"}`;
   document.getElementById("certDate").textContent=new Date().toLocaleDateString("ar-JO");
-  document.getElementById("printCertBtn").disabled=!ready;document.getElementById("downloadCertBtn").disabled=!ready;
+  document.getElementById("adminCertName").textContent=name;
+  document.getElementById("adminCertMeta").textContent=`XP: ${state.xp||0} | Levels: ${passed}/${TOTAL_LEVELS}`;
 }
-function downloadCert(isPreview=false){
-  if(!isPreview && !isCourseComplete()) return notifyCertLocked();
-  const c=document.createElement("canvas");c.width=1280;c.height=780;const ctx=c.getContext("2d");
-  const bg=ctx.createLinearGradient(0,0,1280,780);bg.addColorStop(0,"#091326");bg.addColorStop(.55,"#11203d");bg.addColorStop(1,"#091326");
-  ctx.fillStyle=bg;ctx.fillRect(0,0,1280,780);ctx.strokeStyle="#fbbf24";ctx.lineWidth=8;ctx.strokeRect(28,28,1224,724);
-  ctx.fillStyle="#fde68a";ctx.font="bold 30px Tahoma";ctx.textAlign="center";ctx.fillText("أَكَادِيمِيَّةُ AKM Learning",640,150);
-  ctx.fillStyle="#fef08a";ctx.font="bold 64px Tahoma";ctx.fillText(getCertDisplayName(),640,340);
-  ctx.fillStyle="#e2e8f0";ctx.font="26px Tahoma";ctx.fillText(`XP: ${state.xp} • Levels: ${Array.from(new Set(state.passedLevels||[])).length}/8 • Code: ${isPreview?"PREVIEW":state.certCode}`,640,470);
-  const a=document.createElement("a");a.download=isPreview?"AKM-Certificate-Preview.png":"AKM-Certificate.png";a.href=c.toDataURL();a.click();playSfx("win");
-}
+function notifyCertLocked(){ showToast("أكمِل المراحل الـ 8 لفتح الشهادة 🔒"); }
+function downloadCert(){ showToast("يمكنك حفظ الشهادة كـ PDF عبر زر الطباعة 🖨️"); }
+function sendChat(){ const inp=document.getElementById("chatInput"), v=(inp.value||"").trim(); if(!v)return; const box=document.getElementById("chatBox"); box.innerHTML+=`<div class="msg user">${v}</div><div class="msg bot">Great! Try using one of the story phrases in your next sentence.</div>`; inp.value=""; box.scrollTop=box.scrollHeight; }
 
-function submitSuggestion(){const inp=document.getElementById("suggestionText"),text=(inp.value||"").trim(),type=document.getElementById("suggestionType").value;if(text.length<3)return showToast("اكتب اقتراحاً واضحاً");state.suggestions.unshift({id:"s_"+Date.now(),user:state.currentUser||"زائر",type,text,status:"pending",date:new Date().toLocaleDateString("ar-JO")});inp.value="";saveState(false);renderSuggestions();refreshAdminPanel();playSfx("xp");showToast("تم الإرسال 💬");}
-function renderSuggestions(){const el=document.getElementById("publicSuggestionsList");if(!state.suggestions.length){el.innerHTML='<div style="color:var(--muted);">لا توجد اقتراحات بعد.</div>';return;}el.innerHTML=state.suggestions.slice(0,8).map(s=>`<div class="feedback-item"><div><strong>${s.user}</strong> <span class="tag">${s.type}</span><div>${s.text}</div></div><span class="status-pill">${s.status}</span></div>`).join("");}
-
-function toggleAdmin(){const p=document.getElementById("adminPanel");p.classList.toggle("show");if(p.classList.contains("show"))Promise.all([fetchRemoteUsers(),fetchRemoteArchive()]).then(()=>refreshAdminPanel());}
-function unlockAdmin(){if(document.getElementById("adminPinInput").value.trim()!==ADMIN_PIN)return showToast("الرمز غير صحيح");document.getElementById("adminContent").classList.add("unlocked");document.getElementById("adminGate").style.display="none";Promise.all([fetchRemoteUsers(),fetchRemoteArchive()]).then(()=>refreshAdminPanel());playSfx("login");}
-function lockAdminSession(){document.getElementById("adminContent").classList.remove("unlocked");document.getElementById("adminGate").style.display="flex";document.getElementById("adminPinInput").value="";}
-
-function renderAdminRolesChips(){const el=document.getElementById("adminRolesList");const roles=Array.from(new Set(["khaled",...(state.adminUsers||[]).map(x=>String(x).toLowerCase())]));el.innerHTML=roles.map(r=>`<span class="chip">🛡️ ${r} ${r==="khaled"?"":`<button class="danger" style="padding:2px 6px;font-size:.72rem;" onclick="adminRevokeAdminRole('${r}')">×</button>`}</span>`).join("");}
-function adminGrantAdminRole(){const name=(document.getElementById("adminGrantUserInput").value||"").trim().toLowerCase();if(!name)return;state.adminUsers=Array.from(new Set(["khaled",...(state.adminUsers||[]),name]));document.getElementById("adminGrantUserInput").value="";addAuditLog(`منح صلاحية ${name}`);saveState(false);pushRemoteConfig(false);syncAdminVisibility();refreshAdminPanel();}
-function adminRevokeAdminRole(name){const k=String(name).toLowerCase();if(k==="khaled")return;state.adminUsers=Array.from(new Set(["khaled",...(state.adminUsers||[]).filter(x=>String(x).toLowerCase()!==k)]));addAuditLog(`سحب صلاحية ${k}`);saveState(false);pushRemoteConfig(false);syncAdminVisibility();refreshAdminPanel();}
-
+function toggleAdmin(){ document.getElementById("adminPanel").classList.toggle("show"); }
+function unlockAdmin(){ if(document.getElementById("adminPinInput").value===ADMIN_PIN){ document.getElementById("adminContent").classList.add("unlocked"); refreshAdminPanel(); } else showToast("PIN غير صحيح"); }
+function lockAdminSession(){ document.getElementById("adminContent").classList.remove("unlocked"); }
 function refreshAdminPanel(){
-  const acc=getAccounts(), norm={};
-  Object.entries(acc).forEach(([k,v])=>{const ck=sanitizeUserKey((v&&v.name)||k);if(ck)norm[ck]=v;});
-  const keys=Array.from(new Set([...Object.keys(norm),...Object.keys(remoteUsersCache||{})]));
-  const archive=getArchive();
-  document.getElementById("adminVisits").textContent=state.visits;
-  document.getElementById("adminUsers").textContent=keys.length;
-  document.getElementById("adminArchiveCount").textContent=archive.length;
-  document.getElementById("adminSuggestionsCount").textContent=state.suggestions.length;
-  document.getElementById("adminMaintToggleBtn").textContent=state.maintenanceMode?"✅ فتح الدورة":"🚧 إغلاق الدورة";
+  const acc=getAccounts(), list=Object.values(acc);
+  document.getElementById("adminVisits").textContent=state.visits||1;
+  document.getElementById("adminUsers").textContent=list.length;
+  document.getElementById("adminArchiveCount").textContent=getArchive().length;
+  document.getElementById("adminSuggestionsCount").textContent=(state.suggestions||[]).length;
+  const q=(document.getElementById("adminUserSearch").value||"").trim().toLowerCase();
+  const flt=document.getElementById("adminUserFilter").value;
+  const sort=document.getElementById("adminUserSort").value;
+  let rows=list.filter(u=>!q || u.name.toLowerCase().includes(q));
+  if(flt==="active") rows=rows.filter(u=>!u.disabled);
+  if(flt==="disabled") rows=rows.filter(u=>!!u.disabled);
+  rows.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="level"?((b.data?.unlockedLevel||1)-(a.data?.unlockedLevel||1)):((b.data?.xp||0)-(a.data?.xp||0)));
+  document.getElementById("adminUsersList").innerHTML=rows.map(u=>{
+    const mPct = Math.round(((u.data?.mastered?.length||0)/TOTAL_WORDS_COUNT)*100);
+    return `<div class="admin-user-row"><div><b>${u.name}</b> — L${u.data?.unlockedLevel||1} — XP:${u.data?.xp||0} — إتقان:${mPct}% <span class="status-pill ${u.disabled?"rej":""}">${u.disabled?"مجمّد":"نشط"}</span></div><div class="actions"><button class="secondary" onclick="adminToggleUser('${u.name}')">${u.disabled?"تفعيل":"تجميد"}</button><button class="danger" onclick="adminArchiveUser('${u.name}')">أرشفة</button></div></div>`;
+  }).join("")||"لا يوجد طلاب.";
+  document.getElementById("adminArchiveList").innerHTML=getArchive().map(a=>`<div class="admin-user-row"><div><b>${a.name}</b> <span style="color:var(--muted);font-size:.78rem;">(${a.archivedAt||"مؤرشف"})</span></div><button class="ok" onclick="adminRestoreUser('${a.name}')">استرجاع</button></div>`).join("")||"الأرشيف فارغ.";
+  document.getElementById("adminSuggestionsList").innerHTML=(state.suggestions||[]).map(s=>`<div class="feedback-item"><span><b>${s.user}</b> (${s.type}): ${s.text}</span><span class="status-pill">مسجل</span></div>`).join("")||"لا توجد اقتراحات.";
+  document.getElementById("adminAuditList").innerHTML=(state.auditLog||[]).map(x=>`<div class="audit-item">${x}</div>`).join("")||"لا يوجد سجل.";
   document.getElementById("adminMaintMsg").value=state.maintenanceMsg||"";
   document.getElementById("adminAnnouncementInput").value=state.announcementText||"";
-  document.getElementById("adminAllowShortcut").checked=!!state.allowAdminShortcut;
-  renderAdminRolesChips();
-  document.getElementById("adminTargetLevel").value=String(currentLevel);
-  document.getElementById("adminCustomXp").value=String(state.xp||0);
-  document.getElementById("adminCustomName").value=state.customCertName||"";
-  document.getElementById("adminCustomCode").value=state.certCode||"";
-  document.getElementById("adminSplashSec").value=String(state.splashSeconds||5);
-  document.getElementById("adminSplashEnabled").checked=!!state.splashEnabled;
-  document.getElementById("adminWelcomeMusic").checked=!!state.welcomeMusicEnabled;
-  document.getElementById("adminGradMusic").checked=!!state.gradMusicEnabled;
-  document.getElementById("adminMaintMusic").checked=!!state.maintMusicEnabled;
-  document.getElementById("adminGradSplashAuto").checked=!!state.gradSplashAuto;
-  document.getElementById("adminShowInstallBtn").checked=!!state.showInstallBtn;
-  document.getElementById("adminShowSuggestions").checked=!!state.showSuggestions;
-  document.getElementById("adminWelcomeTrack").value=state.welcomeTrack||"ambient";
-  document.getElementById("adminWelcomeUrl").value=state.welcomeMusicUrl||"";
-  document.getElementById("adminMusicVolume").value=String(state.musicVolume||.65);
-  const w=getActiveWotd();document.getElementById("adminWotdEn").value=w.en;document.getElementById("adminWotdAr").value=w.ar;
-  document.getElementById("adminCertToggleBtn").textContent=state.certUnlockedByAdmin?"🔒 قفل الشهادة":"🔓 فتح الشهادة";
-  document.getElementById("adminCertName").textContent=getCertDisplayName();
-  document.getElementById("adminCertMeta").textContent=`XP: ${state.xp} • ${Array.from(new Set(state.passedLevels||[])).length}/8 • ${state.certCode}`;
-  document.getElementById("adminCertDate").textContent=new Date().toLocaleDateString("ar-JO");
-
-  const q=(document.getElementById("adminUserSearch")?.value||"").trim().toLowerCase();
-  const sortBy=document.getElementById("adminUserSort")?.value||"xp";
-  const rows=keys.map(k=>{
-    const lu=norm[k],ru=(remoteUsersCache||{})[k],d=(lu&&lu.data)||{};
-    const name=(lu&&lu.name)||(ru&&ru.name)||k;
-    const passed=lu?Array.from(new Set(d.passedLevels||[])).length:((ru&&ru.passedCount)||0);
-    const unlocked=lu?(d.unlockedLevel||1):((ru&&ru.unlockedLevel)||1);
-    const xp=lu?(d.xp||0):((ru&&ru.xp)||0);
-    const dis=ru&&typeof ru.disabled==="boolean"?ru.disabled:!!(lu&&lu.disabled);
-    return {k,name,lu,passed,unlocked,xp,dis};
-  }).filter(r=>!q||r.name.toLowerCase().includes(q)).sort((a,b)=>sortBy==="level"?b.unlocked-a.unlocked:sortBy==="name"?a.name.localeCompare(b.name):b.xp-a.xp);
-
-  document.getElementById("adminUsersList").innerHTML=!rows.length?"لا يوجد حسابات.":rows.map(r=>`<div class="admin-user-row"><div><strong>${r.name}</strong> ${r.dis?'<span class="status-pill rej">مجمّد</span>':""} <span class="tag">Level ${r.unlocked}</span> <span class="chip">${r.passed}/8</span> <span class="chip">⚡ ${r.xp} XP</span></div><div class="actions">${r.lu?`<button class="secondary" onclick="adminSwitchToUser('${r.k}')">دخول</button><button class="ok" onclick="adminMaxUser('${r.k}')">8/8</button><button class="secondary" onclick="adminResetUserPass('${r.k}')">رمز</button>`:""}<button class="warn" onclick="adminToggleDisableUser('${r.k}')">${r.dis?"فك التجميد":"تجميد"}</button><button class="danger" onclick="adminDeleteUser('${r.k}')">حذف للأرشيف</button></div></div>`).join("");
-
-  document.getElementById("adminArchiveList").innerHTML=!archive.length?"الأرشيف فارغ.":archive.map((item,idx)=>{const k=sanitizeUserKey(item.name);return `<div class="admin-user-row"><div><strong>${item.name}</strong> <span style="color:var(--muted);">• حُذف: ${item.deletedAt||""} • XP: ${(item.data&&item.data.xp)||0}</span></div><div class="actions"><button class="ok" onclick="adminRestoreUser('${k}')">♻️ استرجاع</button><button class="danger" onclick="adminPurgeArchiveItem(${idx})">حذف نهائي</button></div></div>`;}).join("");
-
-  document.getElementById("adminSuggestionsList").innerHTML=!state.suggestions.length?"لا توجد اقتراحات.":state.suggestions.map(s=>`<div class="feedback-item"><div><strong>${s.user}</strong> <span class="tag">${s.type}</span><div>${s.text}</div></div><div class="actions"><button class="ok" onclick="adminSetSuggestionStatus('${s.id}','done')">تنفيذ</button><button class="danger" onclick="adminDeleteSuggestion('${s.id}')">حذف</button></div></div>`).join("");
-  document.getElementById("adminAuditList").innerHTML=!(state.auditLog||[]).length?"لا يوجد سجل.":state.auditLog.slice(0,12).map(a=>`<div class="audit-item"><span>${a.action}</span><span style="color:var(--muted);">${a.time}</span></div>`).join("");
+  previewAnnouncement();
+  renderGraduation();
 }
+function logAudit(msg){ state.auditLog=[`[${new Date().toLocaleTimeString("ar-JO")}] ${msg}`,...(state.auditLog||[])].slice(0,40); }
+function adminToggleUser(name){ const acc=getAccounts(), k=sanitizeUserKey(name); if(acc[k]){acc[k].disabled=!acc[k].disabled;saveAccounts(acc);logAudit(`تبديل حالة ${name}`);refreshAdminPanel();} }
+function adminArchiveUser(name){ if(!confirm(`نقل ${name} إلى الأرشيف؟`))return; const acc=getAccounts(), k=sanitizeUserKey(name); if(!acc[k])return; const arch=getArchive(); arch.push({...acc[k],archivedAt:new Date().toLocaleDateString("ar-JO")}); saveArchive(arch); delete acc[k]; saveAccounts(acc); logAudit(`أرشفة ${name}`); refreshAdminPanel(); }
+function adminRestoreUser(name){ const arch=getArchive(), idx=arch.findIndex(x=>x.name===name); if(idx<0)return; const item=arch.splice(idx,1)[0]; delete item.archivedAt; saveArchive(arch); const acc=getAccounts(); acc[sanitizeUserKey(name)]=item; saveAccounts(acc); logAudit(`استرجاع ${name}`); refreshAdminPanel(); }
+function adminClearArchiveConfirm(){ if(!confirm("تفريغ الأرشيف نهائياً؟"))return; saveArchive([]); refreshAdminPanel(); }
+function adminClearAuditLog(){ state.auditLog=[]; saveState(false); refreshAdminPanel(); }
+function adminToggleMaintenance(){ state.maintenanceMode=!state.maintenanceMode; logAudit(`الصيانة: ${state.maintenanceMode}`); saveState(false); pushRemoteConfig(true); renderAll(); refreshAdminPanel(); }
+function adminSaveMaintenanceMsg(){ state.maintenanceMsg=document.getElementById("adminMaintMsg").value; saveState(false); pushRemoteConfig(true); renderAll(); }
+function adminSaveAnnouncement(){ state.announcementText=document.getElementById("adminAnnouncementInput").value; lastSeenAnnouncement=state.announcementText; saveState(false); pushRemoteConfig(true); renderAll(); }
+function adminClearAnnouncement(){ state.announcementText=""; document.getElementById("adminAnnouncementInput").value=""; saveState(false); pushRemoteConfig(true); renderAll(); }
+function adminGrantAdminRole(){ const u=(document.getElementById("adminGrantUserInput").value||"").trim().toLowerCase(); if(!u)return; state.adminUsers=Array.from(new Set([...(state.adminUsers||[]),u])); saveState(false); pushRemoteConfig(true); syncAdminVisibility(); }
+function adminUnlockAllLevels(){ state.unlockedLevel=TOTAL_LEVELS; state.passedLevels=[1,2,3,4,5,6,7,8]; saveState(true); renderAll(); }
+function adminResetLevels(){ state.unlockedLevel=1; state.passedLevels=[]; saveState(true); renderAll(); }
+function adminToggleCertOverride(){ state.certUnlockedOverride=!state.certUnlockedOverride; saveState(false); renderGraduation(); showToast(state.certUnlockedOverride?"تم فتح الشهادة يدوياً":"تم إغلاق التجاوز"); }
+function adminAddXp(n){ state.xp=(state.xp||0)+n; saveState(true); renderAll(); }
+function adminResetProgress(){ state.xp=0; state.unlockedLevel=1; state.passedLevels=[]; state.mastered=[]; state.storyQuizDone={}; saveState(true); renderAll(); }
+function adminSetCurrentLevel(){ currentLevel=Number(document.getElementById("adminTargetLevel").value)||1; renderAll(); }
+function adminSetCustomXp(){ state.xp=Number(document.getElementById("adminCustomXp").value)||0; saveState(true); renderAll(); }
+function adminApplyCertMeta(){ state.certCustomName=document.getElementById("adminCustomName").value.trim(); state.certCustomCode=document.getElementById("adminCustomCode").value.trim(); saveState(true); renderGraduation(); showToast("تم حفظ بيانات الشهادة ✅"); }
+function adminSaveMediaAndButtons(){ state.showSuggestions=document.getElementById("adminShowSuggestions").checked; saveState(false); syncAdminVisibility(); showToast("تم الحفظ ✅"); }
+function adminSaveWotd(){ const en=document.getElementById("adminWotdEn").value.trim(), ar=document.getElementById("adminWotdAr").value.trim(); if(!en||!ar)return; state.customWotd={id:"custom_"+Date.now(),en,ar,ex:en,exAr:ar}; saveState(false); pushRemoteConfig(true); renderWotd(); }
+function adminResetAutoWotd(){ state.customWotd=null; saveState(false); pushRemoteConfig(true); renderWotd(); }
+function copyBroadcastConfigJson(){ navigator.clipboard?.writeText(JSON.stringify({maintenanceMode:state.maintenanceMode,announcementText:state.announcementText,customWotd:state.customWotd},null,2)); showToast("تم نسخ JSON 📋"); }
+async function pushRemoteConfig(showMsg=false){
+  try{ await fetch(`${FIREBASE_DB_URL}/config.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({version:(state.remoteConfigVersion||0)+1,maintenanceMode:!!state.maintenanceMode,maintenanceMsg:state.maintenanceMsg||"",announcementText:state.announcementText||"",adminUsers:state.adminUsers||["khaled"],customWotd:state.customWotd||null})}); if(showMsg)showToast("تم البث ✅"); }catch{ if(showMsg)showToast("تعذر البث"); }
+}
+async function syncRemoteConfig(showMsg=false){
+  try{ const r=await fetch(`${FIREBASE_DB_URL}/config.json?t=${Date.now()}`); if(r.ok){ const c=await r.json(); if(c){ state.maintenanceMode=!!c.maintenanceMode; state.maintenanceMsg=c.maintenanceMsg||state.maintenanceMsg; if(c.announcementText && c.announcementText!==lastSeenAnnouncement){lastSeenAnnouncement=c.announcementText;showTopAlert(`📢 ${c.announcementText}`);} state.announcementText=c.announcementText||""; if(Array.isArray(c.adminUsers))state.adminUsers=c.adminUsers; state.customWotd=c.customWotd||null; document.getElementById("syncStatusChip").textContent=`📡 Sync v${c.version||1}`; renderAll(); if(showMsg)showToast("تمت المزامنة ✅"); } } }catch{}
+}
+function submitSuggestion(){ const txt=(document.getElementById("suggestionText").value||"").trim(); if(!txt)return; state.suggestions=[{user:state.currentUser||"guest",type:document.getElementById("suggestionType").value,text:txt},...(state.suggestions||[])]; document.getElementById("suggestionText").value=""; saveState(false); renderAll(); showToast("تم إرسال الاقتراح ✅"); }
+function toggleMaintMusicQuick(){ showToast("تم تبديل موسيقى الانتظار"); }
+function toggleMaintAdminGate(){ document.getElementById("maintAdminBox").classList.toggle("show"); }
+function unlockFromMaintenance(){ if(document.getElementById("maintPinInput").value===ADMIN_PIN){ state.maintenanceMode=false; renderAll(); } }
+function finishWelcomeSplash(){ document.getElementById("welcomeSplash").classList.remove("show"); }
+function toggleSplashMusicQuick(){ showToast("تم تبديل الموسيقى"); }
 
-function adminToggleMaintenance(){state.maintenanceMode=!state.maintenanceMode;addAuditLog(state.maintenanceMode?"إغلاق الدورة":"فتح الدورة");saveState(false);pushRemoteConfig(false);syncMaintenanceUI();refreshAdminPanel();}
-function adminSaveMaintenanceMsg(){const m=(document.getElementById("adminMaintMsg").value||"").trim();if(m)state.maintenanceMsg=m;addAuditLog("تحديث رسالة الصيانة");saveState(false);pushRemoteConfig(false);syncMaintenanceUI();refreshAdminPanel();showToast("تم الحفظ");}
-async function adminSaveAnnouncement(){const txt=(document.getElementById("adminAnnouncementInput").value||"").trim();state.announcementText=txt;lastSeenAnnouncement=txt;addAuditLog(txt?"نشر إشعار":"إخفاء إشعار");saveState(false);syncMaintenanceUI();refreshAdminPanel();try{await fetch(`${FIREBASE_DB_URL}/config.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({announcementText:txt,updatedAt:new Date().toISOString()})});showToast("تم البث ✅");}catch{}}
-async function adminClearAnnouncement(){document.getElementById("adminAnnouncementInput").value="";await adminSaveAnnouncement();}
-function adminClearAuditLog(){if(!confirm("مسح سجل العمليات؟"))return;state.auditLog=[];saveState(false);refreshAdminPanel();}
-function adminSaveMediaAndButtons(){state.splashSeconds=Math.min(15,Math.max(1,Number(document.getElementById("adminSplashSec").value)||5));state.splashEnabled=!!document.getElementById("adminSplashEnabled").checked;state.welcomeMusicEnabled=!!document.getElementById("adminWelcomeMusic").checked;state.gradMusicEnabled=!!document.getElementById("adminGradMusic").checked;state.maintMusicEnabled=!!document.getElementById("adminMaintMusic").checked;state.gradSplashAuto=!!document.getElementById("adminGradSplashAuto").checked;state.showInstallBtn=!!document.getElementById("adminShowInstallBtn").checked;state.showSuggestions=!!document.getElementById("adminShowSuggestions").checked;state.allowAdminShortcut=!!document.getElementById("adminAllowShortcut").checked;state.musicVolume=Number(document.getElementById("adminMusicVolume").value)||.65;state.welcomeTrack=document.getElementById("adminWelcomeTrack").value||"ambient";state.welcomeMusicUrl=(document.getElementById("adminWelcomeUrl").value||"").trim();addAuditLog("تحديث الإعدادات");saveState(false);renderInstallButtons();syncAdminVisibility();refreshAdminPanel();showToast("تم الحفظ ✅");}
-function adminUnlockAllLevels(){state.unlockedLevel=TOTAL_LEVELS;state.passedLevels=[1,2,3,4,5,6,7,8];addAuditLog("فتح 8/8");saveState();renderAll();refreshAdminPanel();if(state.gradSplashAuto)showGraduationSplash(state.currentUser||"خالد");}
-function adminResetLevels(){state.unlockedLevel=1;state.passedLevels=[];state.gradCelebrated=false;currentLevel=1;addAuditLog("قفل 1/8");saveState();renderAll();refreshAdminPanel();}
-function adminSetCurrentLevel(){const l=Math.min(TOTAL_LEVELS,Math.max(1,Number(document.getElementById("adminTargetLevel").value)||1));state.unlockedLevel=Math.max(state.unlockedLevel||1,l);currentLevel=l;saveState();renderAll();refreshAdminPanel();}
-function adminSetCustomXp(){state.xp=Math.max(0,Number(document.getElementById("adminCustomXp").value)||0);saveState();renderAuth();refreshAdminPanel();}
-function adminToggleCertOverride(){state.certUnlockedByAdmin=!state.certUnlockedByAdmin;saveState();renderGraduation();refreshAdminPanel();}
-function adminAddXp(p){state.xp=(state.xp||0)+p;saveState();renderAuth();refreshAdminPanel();}
-function adminResetProgress(){state.saved=[];state.mastered=[];state.mistakes=[];state.wotdCompleted=[];state.chatHistory=[];state.userChatCount=0;state.xp=0;state.bestMatch=0;state.unlockedLevel=1;state.passedLevels=[];state.certUnlockedByAdmin=false;state.gradCelebrated=false;currentLevel=1;saveState();renderAll();refreshAdminPanel();}
-function adminApplyCertMeta(){state.customCertName=(document.getElementById("adminCustomName").value||"").trim();const c=(document.getElementById("adminCustomCode").value||"").trim();if(c)state.certCode=c;saveState();renderGraduation();refreshAdminPanel();showToast("تم الحفظ");}
-function adminSaveWotd(){const en=(document.getElementById("adminWotdEn").value||"").trim(),ar=(document.getElementById("adminWotdAr").value||"").trim();if(!en||!ar)return;state.customWotd={id:"custom_"+Date.now(),en,ar,ex:`Example: ${en}.`,exAr:`مثال: ${ar}.`};saveState(false);pushRemoteConfig(false);renderWotd();refreshAdminPanel();}
-function adminResetAutoWotd(){state.customWotd=null;saveState(false);pushRemoteConfig(false);renderWotd();refreshAdminPanel();}
-function adminSwitchToUser(k){const acc=getAccounts(),e=acc[k];if(!e)return;Object.assign(state,e.data,{currentUser:e.name});currentLevel=Math.min(state.unlockedLevel||1,TOTAL_LEVELS);saveState(false);syncGate();renderAll();refreshAdminPanel();}
-function adminMaxUser(k){const acc=getAccounts(),e=acc[k];if(!e)return;e.data={...(e.data||{}),unlockedLevel:TOTAL_LEVELS,passedLevels:[1,2,3,4,5,6,7,8],certUnlockedByAdmin:true,xp:Math.max(1000,(e.data||{}).xp||0)};acc[k]=e;saveAccounts(acc);syncUserProfileToFirebase(e);if(state.currentUser&&sanitizeUserKey(state.currentUser)===k){Object.assign(state,e.data);renderAll();}refreshAdminPanel();}
-function adminResetUserPass(k){const acc=getAccounts(),e=acc[k];if(!e)return;const n=prompt("رمز جديد:");if(!n||n.trim().length<4)return;e.pass=n.trim();acc[k]=e;saveAccounts(acc);showToast("تم التحديث");}
-async function adminToggleDisableUser(k){
-  const acc=getAccounts(),e=acc[k],ru=remoteUsersCache[k];
-  const next=!(ru&&typeof ru.disabled==="boolean"?ru.disabled:!!(e&&e.disabled));
-  if(e){e.disabled=next;acc[k]=e;saveAccounts(acc);}
-  remoteUsersCache[k]={...(ru||{}),name:(e&&e.name)||(ru&&ru.name)||k,deleted:false,disabled:next,updatedAt:new Date().toISOString()};
-  try{await fetch(`${FIREBASE_DB_URL}/users/${k}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(remoteUsersCache[k])});}catch{}
-  addAuditLog(`${next?"تجميد":"فك تجميد"} ${k}`);refreshAdminPanel();
-}
-async function adminDeleteUser(k){
-  const acc=getAccounts(),e=acc[k];
-  const entry={name:(e&&e.name)||((remoteUsersCache[k]&&remoteUsersCache[k].name)||k),pass:(e&&e.pass)||"",disabled:false,data:(e&&e.data)||{xp:(remoteUsersCache[k]&&remoteUsersCache[k].xp)||0,unlockedLevel:(remoteUsersCache[k]&&remoteUsersCache[k].unlockedLevel)||1,passedLevels:[]},deletedAt:new Date().toLocaleString("ar-JO")};
-  const arch=getArchive().filter(x=>sanitizeUserKey(x.name)!==k);
-  arch.unshift(entry);saveArchive(arch);
-  if(acc[k]){delete acc[k];saveAccounts(acc);}
-  delete remoteUsersCache[k];
-  await archiveUserInFirebase(entry);
-  if(state.currentUser&&sanitizeUserKey(state.currentUser)===k){state.currentUser=null;syncGate();}
-  addAuditLog(`نقل ${entry.name} إلى الأرشيف`);saveState(false);refreshAdminPanel();showToast("تم نقله للأرشيف 🗄️");
-}
-async function adminRestoreUser(k){
-  const arch=getArchive(),idx=arch.findIndex(x=>sanitizeUserKey(x.name)===k);if(idx===-1)return;
-  const item=arch[idx],acc=getAccounts();
-  acc[k]={name:item.name,pass:item.pass||"1234",disabled:false,data:item.data||{}};
-  saveAccounts(acc);arch.splice(idx,1);saveArchive(arch);
-  await syncUserProfileToFirebase(acc[k]);
-  addAuditLog(`استرجاع ${item.name} من الأرشيف`);saveState(false);refreshAdminPanel();showToast("تم استرجاع الحساب ✅");
-}
-async function adminPurgeArchiveItem(idx){
-  if(!confirm("حذف نهائي من الأرشيف؟"))return;
-  const arch=getArchive(),item=arch[idx];arch.splice(idx,1);saveArchive(arch);
-  if(item){try{await fetch(`${FIREBASE_DB_URL}/archive/${sanitizeUserKey(item.name)}.json`,{method:"DELETE"});}catch{}}
-  refreshAdminPanel();
-}
-async function adminClearArchiveConfirm(){if(!confirm("تفريغ الأرشيف نهائياً؟"))return;saveArchive([]);try{await fetch(`${FIREBASE_DB_URL}/archive.json`,{method:"DELETE"});}catch{}refreshAdminPanel();}
-function adminSetSuggestionStatus(id,st){const it=state.suggestions.find(x=>x.id===id);if(it){it.status=st;saveState(false);renderSuggestions();refreshAdminPanel();}}
-function adminDeleteSuggestion(id){state.suggestions=state.suggestions.filter(x=>x.id!==id);saveState(false);renderSuggestions();refreshAdminPanel();}
-function adminExportBackup(){const blob=new Blob([JSON.stringify({accounts:getAccounts(),archive:getArchive(),state},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="akm-backup.json";a.click();}
-function adminImportBackup(ev){const f=ev.target.files&&ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(p.accounts)saveAccounts(p.accounts);if(p.archive)saveArchive(p.archive);if(p.state)Object.assign(state,p.state);saveState(false);syncGate();renderAll();refreshAdminPanel();}catch{}};r.readAsText(f);}
-function adminWipeAllAccounts(){if(!confirm("مسح كل الحسابات؟"))return;localStorage.removeItem(ACCOUNTS_KEY);remoteUsersCache={};fetch(`${FIREBASE_DB_URL}/users.json`,{method:"DELETE"}).catch(()=>{});state.currentUser=null;saveState(false);syncGate();refreshAdminPanel();}
-
-function renderAll(){try{renderAuth();renderWotd();renderLevelsGrid();renderWords();renderGraduation();renderSuggestions();syncMaintenanceUI();syncAdminVisibility();}catch(e){console.error(e);}}
-syncGate();renderAll();Promise.all([fetchRemoteUsers(),fetchRemoteArchive()]).then(()=>syncRemoteConfig(false));
-setInterval(()=>syncRemoteConfig(false),5000);
+renderAll();
+syncRemoteConfig(false);
+setInterval(()=>syncRemoteConfig(false),25000);
 </script>
 </body>
 </html>
+جارٍ عرض index-v2.html.
